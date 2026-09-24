@@ -1,7 +1,7 @@
 +++
 slug = "bee-2-6-0-release"
-banner = "/uploads/bee-2-6-0.jpg"
-images = [ "/uploads/bee-2-6-0.jpg" ]
+banner = "/uploads/bee-2-6-0.webp"
+images = [ "/uploads/bee-2-6-0.webp" ]
 categories = [ "Development updates" ]
 date = 2025-07-22T00:00:00.000Z
 description = "Bee v2.6.0 brings faster than ever startup times (~10x faster!) so you can get busy uploading and downloading from Swarm in just a couple minutes."

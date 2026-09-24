@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/dev-update-june.jpeg"
-images = [ "/uploads/dev-update-june.jpeg" ]
+banner = "/uploads/dev-update-june.webp"
+images = [ "/uploads/dev-update-june.webp" ]
 categories = [ "Development updates" ]
 date = 2024-07-05T00:00:00.000Z
 description = "The Research Track began writing specifications and discovery on Swarm multichain support options and will be moving to development ASAP."

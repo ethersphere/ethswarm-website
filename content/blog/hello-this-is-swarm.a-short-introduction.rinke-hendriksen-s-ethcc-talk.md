@@ -18,11 +18,11 @@ Rinke sees Swarm as a global hard drive hosted by computers across the globe, wh
 
 The difference is that uploaded files are split into smaller pieces of data called chunks and distributed to nodes all over the world. Downloading in this context is essentially requesting these pieces and puzzling them back together, Rinke explained. It is only for the person who requests specific content that these chunks make sense.
 
-![](/uploads/2-7.png)
+![](/uploads/2-7.webp)
 
 Being this global hard drive gives Swarm some unique properties listed in the figure below.
 
-![](/uploads/3-4.png)
+![](/uploads/3-4.webp)
 
 # How Swarm works
 
@@ -32,15 +32,15 @@ He continued by listing the benefits of becoming a Swarm node operator: _“Ther
 
 The second important thing about Swarm is that its network uses a specific type of a distributed hash table called Forwarding Kademlia. Let’s say Alice (address 0000) wants to send a message to Dave (address 1111). The question here is, what kind of a connectivity pattern does Alice have to follow to always be able to send a message to Dave?
 
-![](/uploads/4-5.png)
+![](/uploads/4-5.webp)
 
-![](/uploads/5-3.png)
+![](/uploads/5-3.webp)
 
 What happens is explained in the figure below. Alice sends a message for Dave to Bob. Bob still doesn’t know who Dave is but he does know Carol, who is more likely to know Dave. He forwards her the message and since Carol actually knows Dave she sends the message to him. The exact opposite route happens when Dave sends a message back to Alice.
 
-![](/uploads/6-2.png)
+![](/uploads/6-2.webp)
 
-![](/uploads/7-2.png)
+![](/uploads/7-2.webp)
 
 # Chunks are the key
 
@@ -48,9 +48,9 @@ But Swarm nodes don’t just forward messages. This is reserved for uploading an
 
 The chunk address is provided by the hash of the data or is attested to by a digital signature of the uploader to provide the integrity of the data.
 
-![](/uploads/9-2.png)
+![](/uploads/9-2.webp)
 
-![](/uploads/-.png)
+![](/uploads/-.webp)
 
 This design has an important consequence. Nobody in the forwarding chain knows who the originator of the request is. The forwarder only knows that the request is coming from the currently requesting node. _“This facilitates the privacy of whoever is downloading via Swarm,”_ Rinke says.
 
@@ -58,7 +58,7 @@ This design has an important consequence. Nobody in the forwarding chain knows w
 
 The reason nodes act in this collaborative way is because they are financially motivated to do so. Alice has to pay to receive the desired chunk and the payment amount corresponds to the distance the chunk has to travel. The payment is also dispersed along the forwarding chain so that each node pockets some profit (see figure below). The profit is paid out either in Swarm’s native token, BZZ, or in reciprocal services.
 
-![](/uploads/11-1.png)
+![](/uploads/11-1.webp)
 
 # What if Swarm runs out of space?
 
@@ -70,7 +70,7 @@ _“Basically, how we do this is that every chunk has a payment reference, which
 
 Although the greater part of the talk revolved around Swarm’s DISC (Distributed Storage of Chunks), the final part of the talk focused on how Swarm actually fits into the Web3 narrative.
 
-![](/uploads/12-1.png)
+![](/uploads/12-1.webp)
 
 _“Just as the hard drive on its own doesn’t really give meaning to the data, the DISC doesn’t give meaning to the chunks. It’s the data structures and how we interpret those chunks that gives meaning to them,”_ Rinke added.
 

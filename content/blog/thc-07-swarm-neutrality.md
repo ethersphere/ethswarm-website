@@ -1,7 +1,7 @@
 +++
 slug = "is-net-neutrality-important-for-blockchains"
-banner = "/uploads/7-THC.png"
-images = [ "/uploads/7-THC.png" ]
+banner = "/uploads/7-THC.webp"
+images = [ "/uploads/7-THC.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-09-27T00:00:01.000Z
 description = "Today, Tim Wu is a law professor at Columbia University and a White House official who advises the Biden administration on legal and economic issues. But in 2003, he was an associate professor at the University of Virginia Law School. Back then, he coined a term that still shapes the debate about fair use of the communications infrastructure and the Internet: “net neutrality.”"
@@ -24,7 +24,7 @@ This article is part of [The Hivemaker's Code](https://toolkit.ethswarm.org/) se
 
 ## How to Balance a Challenging Demand
 
-![pattern](/uploads/pattern3-7.png)
+![pattern](/uploads/pattern3-7.webp)
 
 **Authors: Oliver Lukitsch, Michal Matlon, Gregor Žavcer, Thomas Fundneider, Markus Peschl, Lena Müller-Naendrup**
 
@@ -48,7 +48,7 @@ The blockchain community is traditionally skeptical about top-down regulation, w
 
 ## Does Net Neutrality Lessen the Potential of Blockchain?
 
-![pattern](/uploads/pattern3-4.png)
+![pattern](/uploads/pattern3-4.webp)
 
 We know that blockchain networks can suffer from congestion under load. The best example is an ICO (initial coin offering) of a new project entering the market. For instance, the ICO of the Bancor foundation issuing their BNT token clogged the Ethereum network for three hours.
 
@@ -60,7 +60,7 @@ Moreover, as the nodes in a blockchain network are formed randomly, the data tha
 
 ## Traffic Prioritization in Blockchain Networks
 
-![pattern](/uploads/pattern3-0.png)
+![pattern](/uploads/pattern3-0.webp)
 
 Such prioritization is already happening on certain blockchain networks. First and foremost, on the Bitcoin blockchain. This practice is called “paid prioritization.” Transactions on the blockchain can be prioritized for “monetary payoff,” allowing miners to put transactions that yield higher payoff into a “fast lane.” Transactions that deliver smaller rewards, on the other hand, will remain in the slow lane. This leads to rising fees in times of strong congestion.
 
@@ -90,7 +90,7 @@ An example for such a network is [Swarm](https://www.ethswarm.org/). It's a netw
 
 ## Conclusion
 
-![pattern](/uploads/pattern3-2.png)
+![pattern](/uploads/pattern3-2.webp)
 
 The distributed nature of blockchain raises concerns over its scalability while also challenging the neutrality of blockchain networks. It is a challenge centralized content providers have solved by deploying powerful distribution networks. But can blockchain networks learn from centralized solutions without compromising their core vision?
 
@@ -106,7 +106,7 @@ We are yet to see which solutions will gain the upper hand and what the future o
 
 ## Key Insights
 
-![pattern](/uploads/pattern3-1.png)
+![pattern](/uploads/pattern3-1.webp)
 
 - Blockchain networks can deal with peak bandwidth events by prioritizing traffic.
 - Net neutrality in decentralized peer-to-peer networks can make such networks prone to congestion.
@@ -114,7 +114,7 @@ We are yet to see which solutions will gain the upper hand and what the future o
 
 ## References
 
-![pattern](/uploads/pattern3-8.png)
+![pattern](/uploads/pattern3-8.webp)
 
 - Telecommunications Policy\_ 44 (5): 101869. https://doi.org/10.1016/j.telpol.2019.101869.
 - Nihalani, Ashvin. 2017. “Net Neutrality and the Blockchain.” _Blockchain at Berkeley_ (blog). December 7, 2017. https://medium.com/blockchain-at-berkeley/net-neutrality-and-the-blockchain-22b17b3cad1.

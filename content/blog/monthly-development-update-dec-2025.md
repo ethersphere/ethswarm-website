@@ -1,7 +1,7 @@
 +++
 slug = "monthly-development-update-december-2025"
-banner = "/uploads/DevUpdate-1225.png"
-images = [ "/uploads/DevUpdate-1225.png" ]
+banner = "/uploads/DevUpdate-1225.webp"
+images = [ "/uploads/DevUpdate-1225.webp" ]
 categories = [ "Development updates" ]
 date = 2026-01-05T00:00:00.000Z
 description = "December closed out a focused month of release readiness and ecosystem momentum across Swarm."

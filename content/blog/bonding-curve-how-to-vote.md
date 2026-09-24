@@ -1,7 +1,7 @@
 +++
 slug = "your-voice-matters-how-to-vote-in-the-swarm-bonding-curve-community-vote"
-banner = "/uploads/bc1111.png"
-images = [ "/uploads/bc1111.png" ]
+banner = "/uploads/bc1111.webp"
+images = [ "/uploads/bc1111.webp" ]
 categories = [ "Ecosystem" ]
 date = 2024-04-10T00:00:01.000Z
 description = "This guide will walk you through the steps to cast your vote on the latest proposal using Snapshot."
@@ -50,7 +50,7 @@ The minimum BZZ required to vote is 10, and your vote V is calculated as:
 
 
 
-![voting-power](/uploads/wp.png)
+![voting-power](/uploads/wp.webp)
 
 
 **Example**
@@ -88,11 +88,11 @@ Voting closes on April-25-2024, at 11:59 PM UTC.
 
 
 
-![snapshot](/uploads/sn1.png)
+![snapshot](/uploads/sn1.webp)
 
 Please watch this demo developed by a community member to learn how to cast your vote:
 
-[![youtube](/uploads/video-bodning-curve.png)](https://youtu.be/vzWweyUmh7Q)
+[![youtube](/uploads/video-bodning-curve.webp)](https://youtu.be/vzWweyUmh7Q)
 
 
 

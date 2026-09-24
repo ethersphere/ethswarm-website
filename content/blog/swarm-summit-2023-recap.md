@@ -1,7 +1,7 @@
 +++
 slug = "swarm-virtual-summit-swarm-is-ready.-ready-to-grow."
-banner = "/uploads/Swarm-summit.png"
-images = [ "/uploads/Swarm-summit.png" ]
+banner = "/uploads/Swarm-summit.webp"
+images = [ "/uploads/Swarm-summit.webp" ]
 categories = [ "Events" ]
 date = 2023-07-04T04:00:00.000Z
 description = "As the summer light symbolically vanquished the darkness on 21 June, Swarm network kicked off its three-day Swarm Virtual Summit. This year, the network's global community gathered in the virtual world, giving all its diverse members a chance to watch and listen to leading voices and keen enthusiasts across different fields on the online stage."

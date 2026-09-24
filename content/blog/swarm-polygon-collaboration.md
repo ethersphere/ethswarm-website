@@ -1,7 +1,7 @@
 +++
 slug = "swarm-foundation-unveils-collaboration-with-polygon-village"
-banner = "/uploads/polygon-grey.png"
-images = [ "/uploads/polygon-grey.png" ]
+banner = "/uploads/polygon-grey.webp"
+images = [ "/uploads/polygon-grey.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-12-21T12:00:00.000Z
 description = "In an exciting turning point, the Swarm Foundation unveils a stepping stone collaboration with Polygon Village, the force in blockchain scalability and interoperability. This collaboration is set to catalyse the growth of both ecosystems, underscoring Polygon Lab's remarkable contributions to the blockchain world, and remarking on Swarm Network’s role in the World Computer. "

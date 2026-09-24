@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-october-2024"
-banner = "/uploads/bc.png"
-images = [ "/uploads/bc.png" ]
+banner = "/uploads/bc.webp"
+images = [ "/uploads/bc.webp" ]
 categories = [ "Development updates" ]
 date = 2024-11-15T00:00:00.000Z
 description = "In this report, we analyze the Swarm network’s performance for October 2024, providing insights into various key metrics including total rewards, win values, node earnings, and geographic distribution."
@@ -27,7 +27,7 @@ This metric shows the total rewards paid out across the entire network for each 
 | September | 99,124                       |
 | October   | 89,250                       |
 
-![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-October-2024.png)
+![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-October-2024.webp)
 
 In October, the total network rewards saw a decrease to 89,250 xBZZ from September’s 99,124 xBZZ. This decline follows the rebound observed in September.
 
@@ -44,7 +44,7 @@ This metric is the median win amount for each win event, providing insight into 
 | September | 30.05                     |
 | October   | 27.70                     |
 
-![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-October-2024.png)
+![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-October-2024.webp)
 
 The median win value in October was 27.70 xBZZ, which represents a slight drop from September’s value of 30.05 xBZZ. 
 
@@ -61,7 +61,7 @@ This metric shows the average win amount for each win event, offering an underst
 | September | 32.58                      |
 | October   | 28.07                      |
 
-![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-October-2024.png)
+![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-October-2024.webp)
 
 The average win value for October was 28.07 xBZZ, showing a decrease from September’s 32.58 xBZZ. While this is a drop, the value is still higher than the low seen in August, indicating a return to more typical levels after the previous month’s dip.
 
@@ -95,7 +95,7 @@ This metric shows the total number of active staking nodes, defined as nodes tha
 | September | 5,667                      |
 | October   | 7,331                      |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-October-2024.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-October-2024.webp)
 
 October saw a modest increase in active staking nodes, rising to 7,304 from September’s 5,667. 
 
@@ -148,7 +148,7 @@ This section breaks down active staking nodes by country, providing insights int
 | September     | 3,440  | 655     | 1,503   | 3       | N/A           | 66    |
 | October       | 4,819  | 736     | 1,688   | 10          | 13           | 65    |
 
-![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-October-2024.png)
+![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-October-2024.webp)
 
 In October, the network saw a significant increase in the number of active staking nodes from China, while Germany saw a minor reduction in node counts and Finland saw a moderate increase. The United States continued to be absent from the top ranks, and countries like Spain and the Netherlands experienced increases in their participation, contributing to the "Other" category.
 

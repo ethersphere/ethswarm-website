@@ -1,7 +1,7 @@
 +++
 slug = "swarm-summit-2024-upload-the-future"
-banner = "/uploads/Summit2024_general.png"
-images = [ "/uploads/Summit2024_general.png" ]
+banner = "/uploads/Summit2024_general.webp"
+images = [ "/uploads/Summit2024_general.webp" ]
 categories = [ "Events" ]
 date = 2024-05-29T00:00:00.000Z
 description = "This time, we're setting up in Central Europe’s hidden gem, Ljubljana, Slovenia. From 20 to 21 June we’ll get together at the local cultural powerhouse, Kino Šiška, with a roster of builders and believers who see beyond the horizon and understand that the future is being written in today’s code."
@@ -50,7 +50,7 @@ The following day will take attendees to [Bled](https://en.wikipedia.org/wiki/Mu
 
 But before all of that, the Swarm Foundation team and community will gather in Ljubljana to kick off our adventure with two days of innovation, collaboration, idea sharing, and hacking at the Swarm Hackdays. 
 
-![Ljubljana](/uploads/Ljubljana.jpeg)
+![Ljubljana](/uploads/Ljubljana.webp)
 Photo by Freepik
 
 
@@ -78,7 +78,7 @@ After the Summit concludes on Friday, there will be an afterparty at the same ve
 
  **Time to let loose and have fun**!
 
-[![Modeselektor](/uploads/modeselektor.png)](https://www.youtube.com/watch?v=ufcN7Xas2c0)
+[![Modeselektor](/uploads/modeselektor.webp)](https://www.youtube.com/watch?v=ufcN7Xas2c0)
 
 
 Modeselektor are the legendary and heavily influential Berlin DJ duo that have been shaping the electronic music scene with their flamboyant DJ sets and genre-melding productions, shifting from IDM to glitch, electro house and hip-hop, topping the sets off with their cheeky, absurdist sense of humour. The authorities of modern electronica.
@@ -92,7 +92,7 @@ On the last day, we will head to [Bled](https://en.wikipedia.org/wiki/Municipali
 
 
 
-![Bled](/uploads/bled.jpg)
+![Bled](/uploads/bled.webp)
 Photo by Freepik
 
 This final day promises to be a laidback and enjoyable experience, perfect for unwinding and reflecting on the productive days of the Summit, enjoying the world famous “kremšnita” cake while breathing in the fresh alpine air. 

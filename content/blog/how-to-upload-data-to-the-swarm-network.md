@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/desktopap.png"
-images = [ "/uploads/desktopap.png" ]
+banner = "/uploads/desktopap.webp"
+images = [ "/uploads/desktopap.webp" ]
 categories = [ "Tutorials" ]
 date = 2021-07-20T22:00:00.000Z
 description = "Running the Swarm Desktop App (Beta) in light mode lets you upload files, folders or websites to the Swarm network. To do that you first need to buy postage stamps."
@@ -25,11 +25,11 @@ You can buy postage stamps on your node’s dashboard. There are two options:
 
 Select the Files tab on the left, then upload a file, folder or website.
 
-![](/uploads/1-4.png)
+![](/uploads/1-4.png.webp)
 
 Click “Add postage stamp” and then “Buy new stamp” if you don’t have any yet.
 
-![](/uploads/2-5.png)
+![](/uploads/2-5.webp)
 
 This will open the “Buy new postage stamp” window with two parameters that you’ll need to specify: Depth and Amount.
 
@@ -39,31 +39,31 @@ This will open the “Buy new postage stamp” window with two parameters that y
 
 Go to the Account tab and click Buy new postage stamps. This will open the same “Buy new postage stamp” window as in Option 1.
 
-![](/uploads/3-2.png)
+![](/uploads/3-2.png.webp)
 
 Once you buy a postage stamp you can see all the active ones in the Stamps tab where you can manage them and extend their validity, so your data will not get deleted from the network.
 
-![](/uploads/4-3.png)
+![](/uploads/4-3.webp)
 
 # Upload data to Swarm
 
 When you have postage stamps, you can upload files. First go to the “Files” tab. Here you can choose between three options, depending on what you want to upload: a single file, a folder or a website. After choosing your option you’ll need to add a postage stamp.
 
-![](/uploads/5.png)
+![](/uploads/5.png.webp)
 
 Click “Add postage stamp” and choose a postage stamp.
 
-![](/uploads/6-1.png)
+![](/uploads/6-1.webp)
 
-![](/uploads/7-1.png)
+![](/uploads/7-1.webp)
 
 Click “Proceed with the selected stamp” and upload your data.
 
-![](/uploads/8-1.png)
+![](/uploads/8-1.webp)
 
-![](/uploads/9-1.png)
+![](/uploads/9-1.webp)
 
-![](/uploads/10-1.png)
+![](/uploads/10-1.webp)
 
 Once your file is uploaded a Swarm hash and Swarm Gateway link will be displayed (which you can use to share the file with others) along with other pertinent information.
 

@@ -1,7 +1,7 @@
 +++
 slug = "swarm-2.0-swarm-is-production-ready-time-to-build"
-banner = "/uploads/swarm2-recap.png"
-images = [ "/uploads/swarm2-recap.png" ]
+banner = "/uploads/swarm2-recap.webp"
+images = [ "/uploads/swarm2-recap.webp" ]
 categories = [ "Events" ]
 date = 2023-12-31T00:00:00.000Z
 description = "Swarm 2.0 introduces the decentralised Price Oracle and erasure codes to the Swarm network, creating something utterly unique in the decentralised storage space."
@@ -26,11 +26,11 @@ Add hardened privacy and security mechanisms, and you get a Swarm network that i
 
 To underscore its commitment to the open-source credo, the Swarm Foundation released **[a set of new public dashboards](https://network.ethswarm.org/)** that increase network visibility and transparency.
 
-![sla](/uploads/sla.png)
+![sla](/uploads/sla.webp)
 
 ## Impressive network growth in 2023
 
-![storage](/uploads/storage.png)
+![storage](/uploads/storage.webp)
 
 2023 was a year of tremendous growth for the Swarm network. Since March, its node count has increased manifold, Črt Ahlin explained.
 
@@ -52,7 +52,7 @@ Having EO and other public data stored in Swarm can produce measurable positive 
 
 To build further on the decentralised nature of the project, the Swarm network is **transitioning to a community-driven developmental approach**.
 
-![papers](/uploads/papers.png)
+![papers](/uploads/papers.webp)
 
 For this purpose, SF has published all of its most **[relevant papers](https://papers.ethswarm.org/)** for anyone interested in building on and expanding Swarm’s tech. This includes the **Whitepaper**, **The Book of Swarm**, **Swarm specification** and the **Erasure Coding** **paper** (publishing pending).
 

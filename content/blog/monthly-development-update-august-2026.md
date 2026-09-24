@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/devupdate0826.png"
-images = [ "/uploads/devupdate0826.png" ]
+banner = "/uploads/devupdate0826.webp"
+images = [ "/uploads/devupdate0826.webp" ]
 categories = [ "Development updates" ]
 date = 2026-09-05T00:00:00.000Z
 description = "August was a month of hardening the foundations while pushing more of Swarm into practical use: Bee 2.8.2 strengthened node resilience and security, Bee-JS 13 and the new Core SDK brought Swarm primitives out of the node and into applications, and for the first time the Swarm Community Call was streamed live over Swarm."

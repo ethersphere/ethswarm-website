@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-september"
-banner = "/uploads/state-of-network-blog.png"
-images = [ "/uploads/state-of-network-blog.png" ]
+banner = "/uploads/state-of-network-blog.webp"
+images = [ "/uploads/state-of-network-blog.webp" ]
 categories = [ "Development updates" ]
 date = 2023-10-11T00:00:00.000Z
 description = "Let's take a dive into the Swarm network's performance metrics for September. The  details below offer a window into individual node earnings, win value statistics, and the geographical node distribution. By juxtaposing September's metrics with August's data, we can explore the network's growth patterns."

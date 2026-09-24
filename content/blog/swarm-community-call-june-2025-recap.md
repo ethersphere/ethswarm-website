@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-26-june-recap"
-banner = "/uploads/SCC-recap0625.png"
-images = [ "/uploads/SCC-recap0625.png" ]
+banner = "/uploads/SCC-recap0625.webp"
+images = [ "/uploads/SCC-recap0625.webp" ]
 categories = [ "Events" ]
 date = 2025-07-02T00:00:00.000Z
 description = "The June 2025 Swarm Community Call provided important updates from core development, community discussions on tokenomics, and showcased performance and UX innovations."

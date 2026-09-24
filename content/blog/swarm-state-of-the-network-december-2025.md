@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-december-2025"
-banner = "/uploads/sotn-december-25.jpg"
-images = [ "/uploads/sotn-december-25.jpg" ]
+banner = "/uploads/sotn-december-25.webp"
+images = [ "/uploads/sotn-december-25.webp" ]
 categories = [ "Development updates" ]
 date = 2026-01-14T00:00:00.000Z
 description = "This report provides an overview of the Swarm network’s key metrics for December 2025, including rewards, participation levels, and node distribution, and places them in context with recent monthly trends.    "
@@ -36,7 +36,7 @@ This metric shows the total storage incentive rewards paid out across the networ
 | December  | **38,477**                |
 
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-December-2025.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-December-2025.webp)
 
 Total network rewards in December reached 38,477 xBZZ, representing a slight decrease compared to November’s 39,109 xBZZ. 
 
@@ -53,7 +53,7 @@ Total network rewards in December reached 38,477 xBZZ, representing a slight dec
 | December  | **11.53**                |
 
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-December-2025.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-December-2025.webp)
 
 
 The median win value in December was 11.53 xBZZ, slightly lower than November’s 12.04 xBZZ. 
@@ -70,7 +70,7 @@ The median win value in December was 11.53 xBZZ, slightly lower than November’
 | December  | **11.68**                 |
 
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-December-2025.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-December-2025.webp)
 
 Average win values decreased to 11.68 xBZZ in December from 13.09 xBZZ in November.  
 
@@ -86,7 +86,7 @@ Average win values decreased to 11.68 xBZZ in December from 13.09 xBZZ in Novemb
 | December  | **≈ 18.68**                        |
 
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-December-2025.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-December-2025.webp)
 
 Average earnings per active staking node in December were approximately 18.68 xBZZ, slightly below November’s 19.40 xBZZ. Despite this small decline, per-node earnings remain historically high compared to the preceding months.
 
@@ -102,7 +102,7 @@ Average earnings per active staking node in December were approximately 18.68 xB
 | December  | **2,060**                  |
 
 
-![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-December-2025.png)
+![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-December-2025.webp)
 
 The total number of active staking nodes increased slightly to 2,060 in December, up from 2,018 in November. 
 
@@ -118,7 +118,7 @@ The total number of active staking nodes increased slightly to 2,060 in December
 | December  | **4,760**                  |
 
 
-![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-December-2025.png)
+![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-December-2025.webp)
 
 Total reachable full nodes declined further to 4,760 in December, down from 5,299 in November. 
 
@@ -133,7 +133,7 @@ Total reachable full nodes declined further to 4,760 in December, down from 5,29
 | November  | 1,433               |
 | December  | 1,513               |
 
-![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-December-2025.png)
+![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-December-2025.webp)
 
 The number of winning nodes increased to 1,513 in December, up from 1,433 in November. This indicates that, despite fewer overall reachable nodes, a slightly larger portion of active participants successfully won rewards during the month.
 

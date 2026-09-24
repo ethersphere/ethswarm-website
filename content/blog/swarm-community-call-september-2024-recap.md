@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-26-september-recap"
-banner = "/uploads/SCC-sep-recap.png"
-images = [ "/uploads/SCC-sep-recap.png" ]
+banner = "/uploads/SCC-sep-recap.webp"
+images = [ "/uploads/SCC-sep-recap.webp" ]
 categories = [ "Events" ]
 date = 2024-10-01T00:00:00.000Z
 description = "The Swarm Community Call in September was filled with updates and new ideas, most of which were driven by community input"

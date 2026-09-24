@@ -1,7 +1,7 @@
 +++
 slug = "swarm-foundation-partners-with-futured-in-the-national-accelerator-network"
-banner = "/uploads/futurED-partner.png"
-images = [ "/uploads/futurED-partner.png" ]
+banner = "/uploads/futurED-partner.webp"
+images = [ "/uploads/futurED-partner.webp" ]
 categories = [ "Ecosystem" ]
 date = 2024-01-16T00:00:00.000Z
 description = "The Swarm Foundation is thrilled to announce its partnership with FuturED, a key player in the CDP Venture Capital National Accelerator Network. This collaboration is focused on identifying and accelerating the most promising national and international startups that are innovating in AI-based learning experiences."

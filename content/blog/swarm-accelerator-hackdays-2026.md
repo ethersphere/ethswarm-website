@@ -1,7 +1,7 @@
 +++
 slug = "swarm-accelerator-2026-hackdays-eleven-projects-one-decentralized-stack"
-banner = "/uploads/hackdays-2026-hero.jpg"
-images = [ "/uploads/hackdays-2026-hero.jpg" ]
+banner = "/uploads/hackdays-2026-hero.webp"
+images = [ "/uploads/hackdays-2026-hero.webp" ]
 categories = [ "Events" ]
 date = 2026-05-19T00:00:00.000Z
 description = "For five days in late April, eleven teams formed, built, and demoed projects on top of Swarm — spanning AI agents, decentralized data marketplaces, mobile browsers, food traceability, email bridges, and more. Here's what they built."
@@ -18,7 +18,7 @@ The throughline across all of them: practical infrastructure that makes Swarm ea
 
 Here's what the teams built.
 
-![Hackdays discussion in progress](/uploads/hackdays-2026-discussion.jpg)
+![Hackdays discussion in progress](/uploads/hackdays-2026-discussion.webp)
 
 ---
 
@@ -26,7 +26,7 @@ Here's what the teams built.
 
 **Links:** [GitHub](https://github.com/Solar-Punk-Ltd/swarm-ai-data-exchange)
 
-![Swarm AI Data Exchange demo screenshot](/uploads/hackdays-2026-ai-data-exchange.png)
+![Swarm AI Data Exchange demo screenshot](/uploads/hackdays-2026-ai-data-exchange.webp)
 
 **The problem.** AI agents and humans don't have a secure, private, and trustless way to share and monetize gated data with each other.
 
@@ -42,7 +42,7 @@ Here's what the teams built.
 
 **Links:** [swarmblocks.eth.limo](https://swarmblocks.eth.limo/) · [GitHub](https://github.com/snaha/fullcircle-research)
 
-![Full Circle block explorer prototype](/uploads/hackdays-2026-full-circle.png)
+![Full Circle block explorer prototype](/uploads/hackdays-2026-full-circle.webp)
 
 **The problem.** Indexing and storing massive Ethereum historical datasets — think 25 million blocks and states — on Swarm is too slow, memory-intensive, and technically challenging today.
 
@@ -58,7 +58,7 @@ Here's what the teams built.
 
 **Links:** [GitHub (Apiary Suite)](https://github.com/Apiary-Suite)
 
-![Swarm Collab document editing demo](/uploads/hackdays-2026-swarm-collab.png)
+![Swarm Collab document editing demo](/uploads/hackdays-2026-swarm-collab.webp)
 
 **The problem.** Light clients on Swarm can't currently do real-time application communication without a centralized server in the middle.
 
@@ -73,7 +73,7 @@ Here's what the teams built.
 ## 4. Swarm Volumes API
 
 
-![Swarm Volumes Sepolia demo](/uploads/hackdays-2026-swarm-volumes.png)
+![Swarm Volumes Sepolia demo](/uploads/hackdays-2026-swarm-volumes.webp)
 
 **The problem.** Dynamic pricing in the existing Swarm postage stamp batch system makes data expiry hard to predict — and predictability is what developers expect from cloud storage.
 
@@ -88,7 +88,7 @@ Here's what the teams built.
 ## 5. MCP Swarm Apps
 
 
-![MCP Swarm Apps VS Code demo](/uploads/hackdays-2026-mcp-swarm-apps.png)
+![MCP Swarm Apps VS Code demo](/uploads/hackdays-2026-mcp-swarm-apps.webp)
 
 **The problem.** Complex Swarm operations are hard to surface natively inside natural-language AI assistants.
 
@@ -104,7 +104,7 @@ Here's what the teams built.
 
 **Links:** [freedombrowser.eth.limo](https://freedombrowser.eth.limo/) · [GitHub](https://github.com/solardev-xyz/freedom-browser)
 
-![Freedom Browser iOS and Android demo](/uploads/hackdays-2026-mobile-freedom-browser.png)
+![Freedom Browser iOS and Android demo](/uploads/hackdays-2026-mobile-freedom-browser.webp)
 
 **The problem.** Running a peer-to-peer node natively on mobile is hard — memory and load requirements rarely play well with iOS and Android constraints.
 
@@ -120,7 +120,7 @@ Here's what the teams built.
 
 **Links:** [GitHub](https://github.com/GasperX93/swarm-notify)
 
-![Nook redesigned UI with shared drives](/uploads/hackdays-2026-swarm-notify.png)
+![Nook redesigned UI with shared drives](/uploads/hackdays-2026-swarm-notify.webp)
 
 **The problem.** Encrypted content sharing on Swarm lacks discoverability, notifications, and an inbox model — making collaboration friction-heavy.
 
@@ -135,7 +135,7 @@ Here's what the teams built.
 ## 8. BDF Protocol — Food Traceability
 
 
-![BDF Protocol berry traceability demo](/uploads/hackdays-2026-bdf-protocol.png)
+![BDF Protocol berry traceability demo](/uploads/hackdays-2026-bdf-protocol.webp)
 
 **The problem.** Verifying food provenance through traditional intermediaries breaks trust; doing it fully on-chain breaks the bank on gas fees.
 
@@ -150,7 +150,7 @@ Here's what the teams built.
 ## 9. The Hive Node
 
 
-![Hive Node IPFS-to-Swarm migration demo](/uploads/hackdays-2026-hive-node.png)
+![Hive Node IPFS-to-Swarm migration demo](/uploads/hackdays-2026-hive-node.webp)
 
 **The problem.** Migrating projects that depend on centralized IPFS gateways over to a fully decentralized Swarm network takes too much effort.
 
@@ -178,7 +178,7 @@ Here's what the teams built.
 ## 11. Dmail
 
 
-![Dmail Thunderbird and Roundcube demo](/uploads/hackdays-2026-dmail.png)
+![Dmail Thunderbird and Roundcube demo](/uploads/hackdays-2026-dmail.webp)
 
 **The problem.** Bridging core Web1/Web2 internet protocols — SMTP and IMAP — with Web3 decentralized storage, without breaking the way people already use email.
 
@@ -192,7 +192,7 @@ Here's what the teams built.
 
 ## Closing Thoughts
 
-![Hackdays closing demo session](/uploads/hackdays-2026-closing.jpg)
+![Hackdays closing demo session](/uploads/hackdays-2026-closing.webp)
 
 Eleven teams. Five days. One decentralized stack.
 

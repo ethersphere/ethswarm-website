@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/dev-update-dec.png"
-images = [ "/uploads/dev-update-dec.png" ]
+banner = "/uploads/dev-update-dec.webp"
+images = [ "/uploads/dev-update-dec.webp" ]
 categories = [ "Development updates" ]
 date = 2024-01-05T00:15:00.000Z
 description = "The Research Track successfully concluded Phases 3 and 4 of the storage incentives roadmap, enhancing system security and network decentralisation. Erasure codes are currently in the testnet phase, with plans for a mainnet release."

@@ -1,7 +1,7 @@
 +++
 slug = "announcing-the-outcome-of-swarms-bonding-curve-vote"
-banner = "/uploads/bc2.png"
-images = [ "/uploads/bc2.png" ]
+banner = "/uploads/bc2.webp"
+images = [ "/uploads/bc2.webp" ]
 categories = [ "Ecosystem" ]
 date = 2024-04-26T00:00:01.000Z
 description = "Les jeux sont faits: the Swarm community has decided to shut down the bonding curve. The voting held on Snapshot regarding the future of the Swarm bonding curve started on March 28  concluded on April 25 at 11:59 PM UTC."

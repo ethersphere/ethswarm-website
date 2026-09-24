@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/dev-update-november.png"
-images = [ "/uploads/dev-update-november.png" ]
+banner = "/uploads/dev-update-november.webp"
+images = [ "/uploads/dev-update-november.webp" ]
 categories = [ "Development updates" ]
 date = 2023-12-05T00:15:00.000Z
 description = "November was the month that set the final stage for the upcoming Price Oracle, bringing with it massive security and pricing benefits."

@@ -26,7 +26,7 @@ Following this upbeat announcement, it was time for **Elad Nachmias**, Swarm’s
 
 Elad’s team’s ceaseless work in the last six months has also transformed the Swarm network from stuttering to a really stable one. _“We’re seeing really nice results with speeds somewhere between 0.5 and 2 MB/s. To some, that may not seem much, but for those that are familiar with the technical difficulties of getting something like Swarm right will understand that it is an incredibly complex task,”_ he concluded.
 
-![](/uploads/1.jpeg)
+![](/uploads/1.jpeg.webp)
 
 # Incentives for storing data are coming
 
@@ -63,13 +63,13 @@ She rounded off her presentation with Fairdrive’s “explore” capabilities. 
 
 Closely related to Fairdrive is the Fair Data protocol, which the former uses as its base for interacting with other dApps. As explained by the following presenter, Viktor Toth, the protocol development goal is to connect existing decentralised storage technologies, such as Swarm, and dApps that use them. This would bring several benefits, which include those listed in the slide below.
 
-![](/uploads/2-4.png)
+![](/uploads/2-4.webp)
 
 But for dApps to truly be able to utilise each other’s data or aggregate it, we’ll need a consensus on data structures, Viktor explained. This will be achieved through the six-milestone roadmap presented in the picture below. The first five milestones will create a fully functional ecosystem on Swarm, while the sixth milestone will enable integration with systems beyond Swarm, Viktor concluded.
 
 Proposals for the Fair Data protocol **can already be submitted** [**here**](https://github.com/fairDataSociety/FIPs).
 
-![](/uploads/3-1.png)
+![](/uploads/3-1.png.webp)
 
 # The Great Data Upload and Gitcoin bounties
 
@@ -89,7 +89,7 @@ Following Tomaž’s presentation was **Robert de Groot** who presented Swarm’
 
 The course is available to those either building a project on Swarm or building their own thing and who have a viable proof-of-concept they wish to validate. Early selection will start on **18th January 2022**, so don’t hesitate to [**sign up**](https://my.ethswarm.org/accelerator)!
 
-![](/uploads/4-2.png)
+![](/uploads/4-2.webp)
 
 # “We Are Millions“ hackathon in March 2022
 

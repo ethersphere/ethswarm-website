@@ -1,7 +1,7 @@
 +++
 slug = "anonymity-in-the-cryptosphere"
-banner = "/uploads/5-THC-anonymity.png"
-images = [ "/uploads/5-THC-anonymity.png" ]
+banner = "/uploads/5-THC-anonymity.webp"
+images = [ "/uploads/5-THC-anonymity.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-09-13T00:00:01.000Z
 description = "Living in the twenties of the 21st century, we find ourselves in an increasingly surveilled world, ranging from our physical spaces to the digital sphere. Yet, privacy and anonymity are pillars of democracy and an open, liberal society. They enable social innovation, whistle-blowing, and investigative journalism around the globe. "
@@ -24,7 +24,7 @@ This article is part of [The Hivemaker's Code](https://toolkit.ethswarm.org/) se
 
 ## A balancing act between crime and an open society
 
-![pattern](/uploads/pattern5-0.png)
+![pattern](/uploads/pattern5-0.webp)
 
 **Authors: Oliver Lukitsch, Michal Matlon, Gregor Žavcer, Thomas Fundneider, Markus Peschl, Lena Müller-Naendrup**
 
@@ -46,7 +46,7 @@ The anonymity of blockchain can create a safe harbor for illegal activities. Yet
 
 ## What Crimes is Crypto Good For?
 
-![pattern](/uploads/pattern5-1.png)
+![pattern](/uploads/pattern5-1.webp)
 
 There are different types of crimes that crypto networks enable. We cannot provide an exhaustive list here, but we will attempt to provide an overview.
 
@@ -82,7 +82,7 @@ In the current discussion, however, we might risk presenting anonymity one-sided
 
 ## Anonymity is Not Just “Nice to Have”
 
-![pattern](/uploads/pattern5-2.png)
+![pattern](/uploads/pattern5-2.webp)
 
 We should consider any constraint on anonymity in light of social openness and democracy. Yet, this is and always has been a premise under threat.
 
@@ -132,7 +132,7 @@ However, users can demand a proper price tag to be put on their most personal as
 
 ## Key Insights
 
-![pattern](/uploads/pattern5-3.png)
+![pattern](/uploads/pattern5-3.webp)
 
 - Although anonymity may create a safe harbor for illegal activities, it is also a vital instrument to safeguard the values of an open, democratic society.
 - Rug pull schemes are a form of ponzi scheme that caught the public’s attention, though they are not linked to blockchain per se.
@@ -144,7 +144,7 @@ However, users can demand a proper price tag to be put on their most personal as
 
 ## References
 
-![pattern](/uploads/pattern5-4.png)
+![pattern](/uploads/pattern5-4.webp)
 
 - Bregman, Rutger. 2021. _Humankind: A Hopeful History_. Bloomsbury Publishing.
 - Kfir, Isaac. 2020. “Cryptocurrencies, National Security, Crime and Terrorism.” _Comparative Strategy_ 39 (2): 113–27. https://doi.org/10.1080/01495933.2020.1718983.

@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-november"
-banner = "/uploads/danis-blog.jpeg"
-images = [ "/uploads/danis-blog.jpeg" ]
+banner = "/uploads/danis-blog.webp"
+images = [ "/uploads/danis-blog.webp" ]
 categories = [ "Development updates" ]
 date = 2023-12-12T00:00:00.000Z
 description = "In this comprehensive report, we delve into the key metrics and trends that have shaped the Swarm network throughout November. This month's analysis brings a focus on various critical aspects of the network, including the total active staking nodes, connectable nodes, winning nodes, and the geographic distribution of active nodes. Additionally, we explore the network's total monthly rewards, average and median win values, and the average earnings per active staking node."
@@ -31,7 +31,7 @@ This metric shows the total rewards paid out across the entire network for each 
 | October      | 152,868                      |
 | **November** | **148,617**                  |
 
-![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-November.png)
+![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-November.webp)
 
 In November, the Swarm network distributed a total of 148,617 xBZZ in rewards. While this marks a slight decrease from October's peak, it still represents one of the higher monthly payouts, reflecting sustained network activity and engagement.
 
@@ -48,7 +48,7 @@ This metric is the median win amount for each win event.
 | October      | 46.84                    |
 | **November** | **46.83**                |
 
-![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-November.png)
+![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-November.webp)
 
 The median win value in November was 46.83 xBZZ, closely paralleling October's value. This consistency in median values suggests a stable and significant reward size for typical win events in the network.
 
@@ -65,7 +65,7 @@ This metric is the average win amount for each win event.
 | October      | 62.09                     |
 | **November** | **47.41**                 |
 
-![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-November.png)
+![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-November.webp)
 
 For November, the average win value was 47.41 xBZZ. This indicates a slight decrease from October's all-time high but still shows a substantial value, signifying robust individual win events and consistent network participation.
 
@@ -82,7 +82,7 @@ This metric shows the average monthly earnings for an active staking node.
 | October      | 14.73                              |
 | **November** | **8.12**                           |
 
-![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-November.png)
+![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-November.webp)
 
 In November, the average earnings per active staking node decreased to 8.12 xBZZ. The decrease in average earnings per node is reflective of the recent dramatic growth in the number of active staking nodes, perhaps reflecting growing interest in the Swarm network from node operators.
 
@@ -99,7 +99,7 @@ This metric shows the total active staking nodes by month.
 | October      | 10,367                     |
 | **November** | **18,297**                 |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-November.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-November.webp)
 
 November saw a significant increase in active staking nodes, rising to 18,297, which is a growth of just over 100% from the previous month. This continues the recent trend of rapid growth in the number of active staking nodes.
 
@@ -116,7 +116,7 @@ This metric shows the total number of unique active staking nodes which have won
 | October      | 2,462               |
 | **November** | **2,787**           |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-November.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-November.webp)
 
 November saw a new peak with 2,787 unique active staking nodes winning at least once, continuing the upward trend observed in recent months. Note that there are a total of approximately 3,450 chances to win each month, which puts a ceiling on the possible total winning nodes per month.
 
@@ -133,7 +133,7 @@ This metric shows the total number of active staking nodes across the top four c
 | October      | 6,242      | 2,042     | 1,543     | 175     | 282           | 91     |
 | **November** | **14,270** | **1,976** | **1,531** | **113** | **344**       | **63** |
 
-![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-November.png)
+![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-November.webp)
 
 November observed a shift in the distribution of active staking nodes across countries, with China continuing to lead and experiencing a significant increase in node growth. Notably, Finland and the USA also saw moderate increases in node counts since October. This shift reflects the dynamic and evolving geographic distribution of network participants.
 

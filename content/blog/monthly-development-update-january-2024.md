@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/dev-update-feb.png"
-images = [ "/uploads/dev-update-feb.png" ]
+banner = "/uploads/dev-update-feb.webp"
+images = [ "/uploads/dev-update-feb.webp" ]
 categories = [ "Development updates" ]
 date = 2024-02-05T00:00:00.000Z
 description = "The Research Track is preparing for the imminent release of Swarm 2.0, featuring erasure codes that will deliver groundbreaking data availability."

@@ -1,7 +1,7 @@
 +++
 slug = "bonding-curve-voting-ama"
-banner = "/uploads/bc04.png"
-images = [ "/uploads/bc04.png" ]
+banner = "/uploads/bc04.webp"
+images = [ "/uploads/bc04.webp" ]
 categories = [ "Ecosystem" ]
 date = 2024-04-03T00:00:01.000Z
 description = "As the voting on the bonding curve is ongoing until April 25th 2024, many questions have been asked by the community, and this document aims to answer them."

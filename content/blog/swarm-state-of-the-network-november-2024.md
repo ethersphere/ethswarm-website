@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-november-2024"
-banner = "/uploads/sotn-november-2024.png"
-images = [ "/uploads/sotn-november-2024.png" ]
+banner = "/uploads/sotn-november-2024.webp"
+images = [ "/uploads/sotn-november-2024.webp" ]
 categories = [ "Development updates" ]
 date = 2024-12-03T00:00:00.000Z
 description = "In this report, we analyze the Swarm network’s performance for November 2024. By examining key metrics such as total rewards, win values, average node earnings, and geographic distribution, we gain insights into the network's trends and dynamics."
@@ -26,7 +26,7 @@ This metric shows the total rewards paid out across the entire network for each 
 | October   | 89,250                       |
 | November  | 54,053                       |
 
-![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-November-2024.png)
+![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-November-2024.webp)
 
 November saw a decline in total network rewards to 54,053 xBZZ, representing a significant drop from October. This decline aligns with a broader reduction in win values and earnings across the network.
 
@@ -43,7 +43,7 @@ This metric is the median win amount for each win event, providing insight into 
 | October   | 27.70                     |
 | November  | 17.44                     |
 
-![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-November-2024.png)
+![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-November-2024.webp)
 
 The median win value for November was 17.44 xBZZ, a significant decrease from October’s 27.70 xBZZ. This indicates lower typical rewards per win event compared to previous months.
 
@@ -60,7 +60,7 @@ This metric shows the average win amount for each win event, offering an underst
 | October   | 28.07                      |
 | November  | 17.13                      |
 
-![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-November-2024.png)
+![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-November-2024.webp)
 
 The average win value dropped to 17.13 xBZZ in November, reflecting a significant reduction in the distribution of rewards per win event.
 
@@ -94,7 +94,7 @@ This metric shows the total number of active staking nodes, defined as nodes tha
 | October   | 7,331                      |
 | November  | 7,830                      |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-November-2024.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-November-2024.webp)
 
 November saw a slight increase in active staking nodes to 7,830, continuing the recovery trend from September’s low participation levels.
 
@@ -126,7 +126,7 @@ This metric tracks the number of unique staking nodes that won the redistributio
 | October   | 2,588               |
 | November  | 2,588               |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-November-2024.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-November-2024.webp)
 
 The total number of winning nodes remained stable at 2,588 in November, showing no change from October (note that while the number of winning nodes is coincidently the same, the total number of win events and the set of winning nodes both differ from the previous month).
 

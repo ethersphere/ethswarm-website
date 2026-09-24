@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-27-july-recap"
-banner = "/uploads/scc_recap-july-2023.png"
-images = [ "/uploads/scc_recap-july-2023.png" ]
+banner = "/uploads/scc_recap-july-2023.webp"
+images = [ "/uploads/scc_recap-july-2023.webp" ]
 categories = [ "Events" ]
 date = 2023-08-02T00:00:00.000Z
 description = "For those who missed out on our monthly gathering on Discord, with the latest news, retrospective and a debate on features and future plans, here is a short recap of July's Swarm Community Call."

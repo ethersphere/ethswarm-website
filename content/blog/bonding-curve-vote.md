@@ -1,7 +1,7 @@
 +++
 slug = "how-to-participate-in-the-bonding-curve-vote"
-banner = "/uploads/bc111.png"
-images = [ "/uploads/bc111.png" ]
+banner = "/uploads/bc111.webp"
+images = [ "/uploads/bc111.webp" ]
 categories = [ "Ecosystem" ]
 date = 2024-03-28T00:00:01.000Z
 description = "The Swarm protocol is at a pivotal moment with an upcoming vote on the future of the bonding curve mechanism."
@@ -36,7 +36,7 @@ Please note that if the bonding curve gets voted down, the smart contract will b
 
 
 
-![bee](/uploads/bee-line.jpeg)
+![bee](/uploads/bee-line.webp)
 
 
 
@@ -70,7 +70,7 @@ For _X_ BZZ held beyond the initial 10, your vote V is calculated as
 
 
 
-![formula](/uploads/formula.png)
+![formula](/uploads/formula.webp)
 
 where the square brackets [∙] denote the integral part; that is, the largest integer smaller than the value inside the brackets. The reason 9 is subtracted instead of 10 from _X_ under the square root is to ensure that someone with 10 BZZ gets a vote.
 
@@ -78,7 +78,7 @@ This ensures a fair representation of all community members' voices. For example
 
 
 
-![voting-power](/uploads/wp.png)
+![voting-power](/uploads/wp.webp)
 
 
 Figure 1: The number of votes (y-axis) as a function of the number of BZZ tokens in a wallet (x-axis). The left panel shows how the number of votes increases up to having 100 BZZ; the right panel does the same but up to 1000 BZZ. The vertical dotted line is at 10 BZZ, the smallest amount of tokens making one eligible to vote in the first place.

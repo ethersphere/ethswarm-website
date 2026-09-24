@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-october"
-banner = "/uploads/state-of-network-blog.png"
-images = [ "/uploads/state-of-network-blog.png" ]
+banner = "/uploads/state-of-network-blog.webp"
+images = [ "/uploads/state-of-network-blog.webp" ]
 categories = [ "Development updates" ]
 date = 2023-11-06T00:00:00.000Z
 description = "Over the last six months, the Swarm network has shown substantial growth and increased activity. This is evident from the rising total monthly rewards, average and median win values, and the average earnings per active staking node. The number of active nodes, both staking and non-staking, has significantly increased, with a notable rise in active staking nodes, especially from countries like China, Germany, and Finland."

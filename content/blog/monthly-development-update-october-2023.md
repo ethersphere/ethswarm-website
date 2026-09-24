@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/dev-update-october.png"
-images = [ "/uploads/dev-update-october.png" ]
+banner = "/uploads/dev-update-october.webp"
+images = [ "/uploads/dev-update-october.webp" ]
 categories = [ "Development updates" ]
 date = 2023-11-05T00:15:00.000Z
 description = "October has seen some important shifts in the wider Swarm ecosystem. The Bee Track successfully released Bee 1.17.5 featuring smaller but impactful improvements."

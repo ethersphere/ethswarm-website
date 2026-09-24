@@ -49,15 +49,15 @@ The first thing you need to do is to install DAppNode to your Raspberry Pi. This
 
 **Step 2.1** — You will need a VPN connection for remote access to DAppNode. After finishing the DAppNode installation, you will see a QR code with a link to the VPN.
 
-![](/uploads/1-5.png)
+![](/uploads/1-5.png.webp)
 
 **Step 2.2:** Scan the QR code or just open the link in your browser and the DAppNode connection setup page should appear:
 
-![](/uploads/2-6.png)
+![](/uploads/2-6.webp)
 
 **Step 2.3:** If your Raspberry Pi is in the same network as your computer, you will need to change the IP address in the link provided. To find out your Raspberry Pi’s IP address, execute the following terminal command: “ifconfig”. You should see this:
 
-![](/uploads/3-3.png)
+![](/uploads/3-3.webp)
 
 **Step 2.4:** Now update your link with the right IP address
 
@@ -73,11 +73,11 @@ The first thing you need to do is to install DAppNode to your Raspberry Pi. This
 
 **Step 2.8:** Click on the Tunelblick icon and connect on VPN to DAppNode
 
-![](/uploads/4-4.png)
+![](/uploads/4-4.webp)
 
 **Step 2.9 (If your connection doesn’t work — part 1):** you may need to edit your .ovpn file. To do so, open your .ovpn file in a .txt editor and change the order of lines 6 and 7. Put the local network IP above the remote network IP.
 
-![](/uploads/5-2.png)
+![](/uploads/5-2.webp)
 
 **Step 2.10 (If your connection doesn’t work — part 2):** Save the file and import it again as a new profile (before deleting the old profile).
 

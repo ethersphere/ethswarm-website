@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/desktopap.png"
-images = [ "/uploads/desktopap.png" ]
+banner = "/uploads/desktopap.webp"
+images = [ "/uploads/desktopap.webp" ]
 categories = [ "Development updates" ]
 date = 2022-07-05T22:00:00.000Z
 description = "The Swarm Foundation’s JS Track released Swarm Desktop (Beta), its biggest software release since the mainnet launch. Swarm Desktop enables one-click setup of a Swarm network node, simple interaction with the network without crypto onboarding and introduces two additional modes of operation — ultra light and light mode. It’s available for download here for Windows, MacOS and Linux."

@@ -1,7 +1,7 @@
 +++
 slug = "how-to-create-an-nft-and-store-metadata-on-swarm"
-banner = "/uploads/NFTonSwarm.png"
-images = [ "/uploads/NFTonSwarm.png" ]
+banner = "/uploads/NFTonSwarm.webp"
+images = [ "/uploads/NFTonSwarm.webp" ]
 categories = [ "Tutorials" ]
 date = 2023-07-17T04:00:00.000Z
 description = "This article provides a comprehensive guide on deploying, minting, and importing NFTs on the Swarm Network."

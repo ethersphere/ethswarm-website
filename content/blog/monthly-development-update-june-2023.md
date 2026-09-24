@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/dev_update_june.png"
-images = [ "/uploads/dev_update_june.png" ]
+banner = "/uploads/dev_update_june.webp"
+images = [ "/uploads/dev_update_june.webp" ]
 categories = [ "Development updates" ]
 date = 2023-07-05T01:00:00.000Z
 description = "June marked an important point in the Swarm network development. The new localstore was released on private and public testnet and the new revised and updated edition of the Book of Swarm is now available. The Research Track has also made it much easier to find nodes that couldn’t enter the storage incentives game and understand the circumstances."

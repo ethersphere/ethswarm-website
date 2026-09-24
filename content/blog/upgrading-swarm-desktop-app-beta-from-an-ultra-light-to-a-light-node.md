@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/desktopap.png"
-images = [ "/uploads/desktopap.png" ]
+banner = "/uploads/desktopap.webp"
+images = [ "/uploads/desktopap.webp" ]
 categories = [ "Tutorials" ]
 date = 2021-06-20T22:00:00.000Z
 description = "Go to the official Swarm Desktop webpage and download the installer. Run it and wait for the process to finish. Everything should be automatic and the node should set up by itself. A successful installation is indicated by the green status icon in the bottom left-hand side corner."
@@ -27,7 +27,7 @@ You can use different providers to create your RCP endpoint; this example uses G
 - Choose the + Create new API key option and name your API key.
 - When the API key is created click API Key Settings
 
-![](/uploads/api.png)
+![](/uploads/api.webp)
 
 - **Press Generate Endpoint**
 - Choose: Blockchain Gnosis Chain
@@ -35,7 +35,7 @@ You can use different providers to create your RCP endpoint; this example uses G
 - Network: Mainnet
 - Press Create
 
-![](/uploads/endpoint.png)
+![](/uploads/endpoint.webp)
 
 - An RPC URL will be generated and it should look similar to the one in the picture below. Copy the RPC URL and go back to the Swarm Desktop app
 
@@ -45,15 +45,15 @@ You can use different providers to create your RCP endpoint; this example uses G
 
 Select the Info tab on the left-hand side and click “Setup wallet”.
 
-![](/uploads/1-1.png)
+![](/uploads/1-1.png.webp)
 
 Paste the RPC URL you have created on Getblock. If you have created an RPC endpoint on the Gnosis chain before this procedure, you can use that one. Click the “Connect” button.
 
-![](/uploads/2-1.png)
+![](/uploads/2-1.png.webp)
 
 Your node’s RPC endpoint is now set up.
 
-![](/uploads/3.png)
+![](/uploads/3.png.webp)
 
 Add funds to your node
 
@@ -75,11 +75,11 @@ Once you have xDAI in your wallet you need to send them to your **node wallet’
 
 To swap the xDAI first click the “Proceed” button
 
-![](/uploads/4.png)
+![](/uploads/4.png.webp)
 
 Choose the desired swapping amount and click the “Swap now” button.
 
-![](/uploads/4-1.png)
+![](/uploads/4-1.png.webp)
 
 ## Top-up using your existing crypto (DAI)
 
@@ -87,7 +87,7 @@ Use your existing DAI or buy them from an exchange and add them to your wallet. 
 
 Click on the network selection menu in the upper right-hand side corner and choose the “Add Network” option.
 
-![](/uploads/6.png)
+![](/uploads/6.png.webp)
 
 Fill the fields with the following information and click “Save”:
 
@@ -107,19 +107,19 @@ When you have xDAI in your wallet go back to your node.
 
 Go to the “Info” tab and click “Setup wallet”
 
-![](/uploads/7.png)
+![](/uploads/7.png.webp)
 
 Connect to the RPC endpoint.
 
-![](/uploads/8.png)
+![](/uploads/8.webp)
 
 Choose the “Use DAI” option
 
-![](/uploads/9.png)
+![](/uploads/9.webp)
 
 Click on the address under the “Funding wallet address” to copy it. Now you have everything to send the funds from your Metamask to your node.
 
-![](/uploads/10.png)
+![](/uploads/10.webp)
 
 **Send only minimal amounts at first to make sure all the addresses are correct and everything works as it should!**
 
@@ -131,15 +131,15 @@ If you have a gift code, you can redeem it to top-up your node:
 - Connect to the RPC endpoint
 - Choose the “Use a gift code” option
 
-![](/uploads/11.png)
+![](/uploads/11.webp)
 
 - Enter your gift code and click “Proceed”
 
-![](/uploads/12.png)
+![](/uploads/12.webp)
 
 - Click “Send all your funds to your node”
 
-![](/uploads/13.png)
+![](/uploads/13.webp)
 
 Once your node is funded it will restart automatically.
 

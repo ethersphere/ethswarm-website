@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/devupdate0125.jpg"
-images = [ "/uploads/devupdate0125.jpg" ]
+banner = "/uploads/devupdate0125.webp"
+images = [ "/uploads/devupdate0125.webp" ]
 categories = [ "Development updates" ]
 date = 2025-01-05T00:01:00.000Z
 description = "This month, the focus was on improving upload and download speeds in Swarm, with teams working closely together to test bug fixes and benchmark results.Bee 2.4.0 was released in honour of ldeffenb."

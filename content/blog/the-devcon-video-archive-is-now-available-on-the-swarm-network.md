@@ -19,7 +19,7 @@ Four intense days of talks, workshops and presentations produced an incredible l
 
 Delivering the entire Devcon’s archive in a Web3 manner wasn’t an easy feat to pull. But, thanks to the great collaboration between the Swarm Foundation (SF), Etherna, Ethereum Foundation (EF) and Devcon teams it took only two months for this spur-of-the-moment idea to become a reality. If you’re interested, you can [read the official Devcon Improvement Proposal 19 here](https://github.com/efdevcon/DIPs/blob/master/DIPs/DIP-19.md).
 
-![](/uploads/efdevcon-tweet.png)
+![](/uploads/efdevcon-tweet.webp)
 
 # Almost 100 GB Streamed in one week
 

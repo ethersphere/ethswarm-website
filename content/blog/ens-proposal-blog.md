@@ -1,7 +1,7 @@
 +++
 slug = "ens-on-swarm-decentralised-storage"
-banner = "/uploads/ens_blog.jpeg"
-images = [ "/uploads/ens_blog.jpeg" ]
+banner = "/uploads/ens_blog.webp"
+images = [ "/uploads/ens_blog.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-08-23T03:00:00.000Z
 description = "The Swarm Foundation made a proposal to implement ENS on Swarm, a full-blown name resolution service handled completely off-chain yet in a cryptographically provable way allowing for trustless provision in a decentralised environment that would address two of issues of the current ENS architecture"

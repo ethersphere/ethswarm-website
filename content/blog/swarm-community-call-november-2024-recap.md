@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-28-november-recap"
-banner = "/uploads/scc-recap-nov.png"
-images = [ "/uploads/scc-recap-nov.png" ]
+banner = "/uploads/scc-recap-nov.webp"
+images = [ "/uploads/scc-recap-nov.webp" ]
 categories = [ "Events" ]
 date = 2024-12-03T00:00:00.000Z
 description = "In November, the Swarm Community Call brought exciting updates from across the project teams."

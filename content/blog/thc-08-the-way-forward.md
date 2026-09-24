@@ -1,7 +1,7 @@
 +++
 slug = "the-way-forward"
-banner = "/uploads/thc-9.png"
-images = [ "/uploads/thc-9.png" ]
+banner = "/uploads/thc-9.webp"
+images = [ "/uploads/thc-9.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-10-11T00:00:01.000Z
 description = "Thirteen years have now passed since the introduction of Bitcoin in 2009. We can only wonder whether Satoshi Nakamoto could have imagined the wave his creation would start. Over twenty thousand crypto projects are currently listed by trackers worldwide, with a total value of about one trillion dollars (as of October 2022)."
@@ -26,7 +26,7 @@ This article is part of [The Hivemaker's Code](https://toolkit.ethswarm.org/) se
 
 ## Living Ecosystems for the Open Society
 
-![pattern](/uploads/pattern9-0.png)
+![pattern](/uploads/pattern9-0.webp)
 
 Thirteen years have now passed since the introduction of Bitcoin in 2009. We can only wonder whether Satoshi Nakamoto could have imagined the wave his creation would start. Over twenty thousand crypto projects are currently listed by trackers worldwide, with a total value of about one trillion dollars (as of October 2022).
 

@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-june-2025"
-banner = "/uploads/sotn-june-25.jpg"
-images = [ "/uploads/sotn-june-25.jpg" ]
+banner = "/uploads/sotn-june-25.webp"
+images = [ "/uploads/sotn-june-25.webp" ]
 categories = [ "Development updates" ]
 date = 2025-07-14T00:00:00.000Z
 description = "The June 2025 edition of the State of the Network report presents an overview of key activity and performance metrics across the Swarm network. These figures provide insight into node participation, reward distribution, and geographic activity throughout the month."
@@ -40,7 +40,7 @@ This metric shows the total storage incentives rewards paid out across the entir
 |    May      |   27,851                        |
 |    June      |   24,545                    |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-June-2025.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-June-2025.webp)
 
 Total network rewards decreased from 27,851 xBZZ in May to 24,545 xBZZ in June, a drop of approximately 11.9%.
 
@@ -57,7 +57,7 @@ This metric is the median win amount for each win event, providing insight into 
 |   May       |  8.12                         |
 |    June      |   7.38                    |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-June-2025.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-June-2025.webp)
 
  The median win value declined slightly from 8.12 xBZZ in May to 7.38 xBZZ in June.
 
@@ -75,7 +75,7 @@ This metric shows the average win amount for each win event, offering an underst
 |    June      |   7.44             |
 
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-June-2025.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-June-2025.webp)
 
 Average win values saw a small decrease from 8.24 xBZZ in May to 7.44 xBZZ in June.
 
@@ -92,7 +92,7 @@ This metric shows the average monthly earnings for an active staking node, with 
 |    May     |    5.28                       |
 |    June      | 4.97                     |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-June-2025.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-June-2025.webp)
 
 Average earnings per active staking node fell from 5.28 xBZZ in May to 4.97 xBZZ in June.
 
@@ -109,7 +109,7 @@ This metric shows the total number of active staking nodes, defined as full node
 |    May      |    5,277                       |
 |    June      | 4,934                     |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-June-2025.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-June-2025.webp)
 
  The number of active staking nodes decreased from 5,277 in May to 4,934 in June, a decline of 6.5%.
 
@@ -126,7 +126,7 @@ This metric counts the total number of unique full nodes (as determined by uniqu
 |   May |  9,371                    |
 |    June      |  8,473                    |
 
-![chart-Total-Reachable-Full-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-June-2025.png)
+![chart-Total-Reachable-Full-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-June-2025.webp)
 
 Reachable full nodes declined from 9,371 in May to 8,473 in June, a reduction of about 9.6%.
 
@@ -143,7 +143,7 @@ This metric tracks the number of unique staking nodes that won the redistributio
 |  May  |  2,052                     |
 |    June      |  2,197                    |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-June-2025.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-June-2025.webp)
 
  The number of winning nodes increased slightly from 2,052 in May to 2,197 in June.
 

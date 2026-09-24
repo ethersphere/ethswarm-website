@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/DevUpdate-aug.jpeg"
-images = [ "/uploads/DevUpdate-aug.jpeg" ]
+banner = "/uploads/DevUpdate-aug.webp"
+images = [ "/uploads/DevUpdate-aug.webp" ]
 categories = [ "Development updates" ]
 date = 2024-09-05T00:00:00.000Z
 description = "In August, the Bee Track deployed the Bee 2.2 release on the public testnet. Expect a final release soon. It includes Access Control Trie (ACT) for managing the confidentiality of content, neighbourhood hopping with transferable stakes and the option to withdraw stakes."

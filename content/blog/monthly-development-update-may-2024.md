@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/dev-update-may.png"
-images = [ "/uploads/dev-update-may.png" ]
+banner = "/uploads/dev-update-may.webp"
+images = [ "/uploads/dev-update-may.webp" ]
 categories = [ "Development updates" ]
 date = 2024-06-05T00:00:00.000Z
 description = "Bee 2.1 is out and live. Key changes include improved stability, performance and limits to the number of freezes per round."

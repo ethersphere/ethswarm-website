@@ -1,7 +1,7 @@
 +++
 slug = "anticipating-the-buzz-the-return-of-the-swarm-virtual-summit"
-banner = "/uploads/Swarm-summit.png"
-images = [ "/uploads/Swarm-summit.png" ]
+banner = "/uploads/Swarm-summit.webp"
+images = [ "/uploads/Swarm-summit.webp" ]
 categories = [ "Events" ]
 date = 2023-06-07T04:00:00.000Z
 description = "It has been three long years since our last gathering in the vibrant city of Madrid, where ideas sparked, connections were made, and the Swarm community came together."

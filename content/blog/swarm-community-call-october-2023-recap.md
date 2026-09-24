@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-26-october-recap"
-banner = "/uploads/scc-oct-recap.png"
-images = [ "/uploads/scc-oct-recap.png" ]
+banner = "/uploads/scc-oct-recap.webp"
+images = [ "/uploads/scc-oct-recap.webp" ]
 categories = [ "Events" ]
 date = 2023-10-29T00:00:00.000Z
 description = "Swarm network is undergoing exponential growth, currently accounting for well over 16k active nodes, which is a 4.01x monthly increase, allowing for excellent levels of data replication, further decentralisation and robustness of the network in general."

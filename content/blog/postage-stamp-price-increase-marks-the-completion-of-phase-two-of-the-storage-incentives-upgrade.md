@@ -1,7 +1,7 @@
 +++
 slug = "postage-stamp-price-increases-as-swarm-network-reaches-milestone-of-self-sustainability"
-banner = "/uploads/postage-stamp-img.png"
-images = [ "/uploads/postage-stamp-img.png" ]
+banner = "/uploads/postage-stamp-img.webp"
+images = [ "/uploads/postage-stamp-img.webp" ]
 categories = [ "Development updates" ]
 date = 2023-02-20T23:00:00.000Z
 description = "This upgrade is a significant milestone in the development of the Swarm network, as it enables Swarm node operators to earn rewards in exchange for contributing their storage resources to the network. "
@@ -22,7 +22,7 @@ Swarm storage incentives are based on a collection of mechanisms which are desig
 
 The above mentioned mechanisms together allow for nodes to participate in the Schelling game. The Schelling game is similar to consensus mechanisms commonly seen in blockchain networks and distributed software. It involves a multi-step process which begins with the commit step where nodes must each submit proof of the data chunks they are meant to be storing, followed by a reveal stage where all nodes reveal their proofs and check each other’s proofs. The process ends with a reward stage, where one of the honest nodes is picked as the winner based on chance weighted according to their amount of stake. This is a very brief generalisation of the process, and a more detailed description of it can be found on Swarm Foundation’s blog [here](https://blog.ethswarm.org/foundation/2022/monthly-ecosystem-call-29-september-2022-recap/).
 
-![Swarm incentives mechanism](/uploads/storage-incentives.png "Swarm incentives mechanism")
+![Swarm incentives mechanism](/uploads/storage-incentives.webp "Swarm incentives mechanism")
 
 _Swarm incentives mechanism_
 
@@ -30,7 +30,7 @@ _Swarm incentives mechanism_
 
 With the incentives system in place, the upcoming increase in postage stamp fees will significantly increase the earning potential for node operators. Calculating potential rewards for a node is relatively simple. Nodes are rewarded in proportion to the total storage rent paid between fee redistribution rounds as weighted by their amount of stake:
 
-![Expected reward formula](/uploads/storage_formula.png "Expected reward formula")
+![Expected reward formula](/uploads/storage_formula.webp "Expected reward formula")
 
 _Expected reward formula_
 

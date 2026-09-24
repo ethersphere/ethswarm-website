@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/bonding.png"
-images = [ "/uploads/bonding.png" ]
+banner = "/uploads/bonding.webp"
+images = [ "/uploads/bonding.webp" ]
 categories = [ "Development updates" ]
 date = 2021-10-19T16:00:00.000Z
 description = "A comprehensive description of the insights of the single faucet of BZZ Token, explained in detail."
@@ -25,7 +25,7 @@ A bonding curve is a mathematical function in the form of y=f(x) that determines
 
 Let’s elaborate on this. On a traditional exchange, market makers use the available pricing data of users wanting to buy and sell tokens, actively adjusting the price so that token purchases and sales can happen instantaneously. Users can set buy and sell orders to ensure that transactions only occur when a token reaches a certain price, and unfortunately, this may never occur.
 
-![](/uploads/0_ynwspei_iqw0tkzk.png)
+![](/uploads/0_ynwspei_iqw0tkzk.webp)
 
 _Figure 1._ A traditional market maker exchange platform
 
@@ -103,7 +103,7 @@ This shows us that the 120th million BZZ token minted would cost 687 million DAI
 
 We can visualise the high polynomial order of taking several values for the maximum supply, and how each value affects the market cap.
 
-![](/uploads/0_pn3uz-0z2a5n_l-b.png)
+![](/uploads/0_pn3uz-0z2a5n_l-b.webp)
 
 _Figure 4. BZZ supply affecting price and market cap_
 

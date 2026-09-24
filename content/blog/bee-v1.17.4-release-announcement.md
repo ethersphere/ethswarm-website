@@ -1,7 +1,7 @@
 +++
 slug = "bee-1-17-4-pre-announcement"
-banner = "/uploads/1-17-4-pre-release.png"
-images = [ "/uploads/1-17-4-pre-release.png" ]
+banner = "/uploads/1-17-4-pre-release.webp"
+images = [ "/uploads/1-17-4-pre-release.webp" ]
 categories = [ "Development updates" ]
 date = 2023-09-19T00:00:00.000Z
 description = "The 1.17.4 update will be going live later this week. As this release will introduce breaking changes at the protocol level, it is important to update your nodes as soon as possible, so please be on the lookout for the release announcement and ready to update your nodes later this week."

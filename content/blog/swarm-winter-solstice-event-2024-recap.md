@@ -1,7 +1,7 @@
 +++
 slug = "swarm-winter-solstice-event-2024-time-for-real-world-impact"
-banner = "/uploads/WSE-recap.png"
-images = [ "/uploads/WSE-recap.png" ]
+banner = "/uploads/WSE-recap.webp"
+images = [ "/uploads/WSE-recap.webp" ]
 categories = [ "Events" ]
 date = 2024-12-23T00:00:00.000Z
 description = "This year’s Winter Solstice Event marked a decisive turning point. Now feature-complete, Swarm stands ready for its next chapter: to deliver on the promise of being the backbone of Web3. "
@@ -12,7 +12,7 @@ _template = "post"
 
 This year’s [Winter Solstice Event](https://x.com/i/broadcasts/1BdGYEnNLNzGX) marked a decisive turning point. Now feature-complete, Swarm stands ready for its next chapter: to deliver on the promise of being the backbone of Web3. 
 
-[![Swarm Winter Solstice Event](/uploads/Solstice-video.png)](https://x.com/i/broadcasts/1BdGYEnNLNzGX)
+[![Swarm Winter Solstice Event](/uploads/Solstice-video.webp)](https://x.com/i/broadcasts/1BdGYEnNLNzGX)
 
 
 ## **2024: Swarm becomes feature complete**

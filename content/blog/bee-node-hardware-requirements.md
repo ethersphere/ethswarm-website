@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/bee-req.png"
-images = [ "/uploads/bee-req.png" ]
+banner = "/uploads/bee-req.webp"
+images = [ "/uploads/bee-req.webp" ]
 categories = ["Tutorials"]
 date = 2023-05-18T04:00:00Z
 description = "Over the last several months the Bee dev team has been hard at work with the rollout of the storage incentives system which will ensure that node operators who share their disk space with the network will get rewarded. Along the way the dev team has been continually testing various aspects of the health of the network and monitoring community feedback in order to diagnose any issues. One issue which has come up is that of node performance. Some node operators may be missing out on earning storage incentives due to insufficient hardware performance. To address this issue, we’ve put together this guide for benchmarking node performance so node operators can make sure that their nodes are running optimally."
@@ -31,7 +31,7 @@ sudo apt install speedtest-cli
 speedtest
 ```
 
-![](/uploads/S1RFl9mB3.png)
+![](/uploads/S1RFl9mB3.webp)
 
 Next check whether hardware performance is sufficient. The `sampler` process is the main performance affected process for Bee nodes. It is the process where the node takes a sample of data from its reserve and calculates a hash as a part of the storage fee redistribution process. The process may fail or time out if the node's hardware specifications aren't high enough. If a node is able to complete the sampler process in under 6 minutes, then its performance should be sufficient. To check a node's performance the `/rchash/{depth}/{anchor}` endpoint of the API may be used.
 

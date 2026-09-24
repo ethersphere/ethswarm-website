@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-25-june-recap"
-banner = "/uploads/SCC0626-recap.png"
-images = [ "/uploads/SCC0626-recap.png" ]
+banner = "/uploads/SCC0626-recap.webp"
+images = [ "/uploads/SCC0626-recap.webp" ]
 categories = [ "Events" ]
 date = 2026-07-03T00:00:00.000Z
 description = "June's Swarm Community Call covered the upcoming non-breaking Bee 2.8.1 release in final testing, and an extended field report from Berlin Blockchain Week — talks, panels, The Plural Monolith livecoding installation, a Subcult demo, and DeSci conversations."

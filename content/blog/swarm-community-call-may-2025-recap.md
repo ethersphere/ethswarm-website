@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-19-may-recap"
-banner = "/uploads/SCC-recap-0525.png"
-images = [ "/uploads/SCC-recap-0525.png" ]
+banner = "/uploads/SCC-recap-0525.webp"
+images = [ "/uploads/SCC-recap-0525.webp" ]
 categories = [ "Events" ]
 date = 2025-06-06T00:00:00.000Z
 description = "May’s Swarm Community Call was somewhat special, as the team tuned in live from EthPrague. From a simplified node experience to new client implementations and discussions on token utility, May’s call highlighted progress toward making Swarm more accessible, performant, and integrated with real-world use cases."

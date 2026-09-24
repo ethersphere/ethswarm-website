@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-may-2025"
-banner = "/uploads/sotn-may-25.jpg"
-images = [ "/uploads/sotn-may-25.jpg" ]
+banner = "/uploads/sotn-may-25.webp"
+images = [ "/uploads/sotn-may-25.webp" ]
 categories = [ "Development updates" ]
 date = 2025-06-16T00:00:00.000Z
 description = "May saw a modest rebound in xBZZ-denominated rewards and node participation compared to April. Although some metrics remained below their earlier peaks, the network demonstrated signs of stabilization."
@@ -39,7 +39,7 @@ This metric shows the total storage incentives rewards paid out across the entir
 | April   |    24,441                   |
 |    **May**      |   **27,851**                        |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-May-2025.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-May-2025.webp)
 
 Total network rewards increased to 27,851 xBZZ in May, up 14% from April’s 24,441 xBZZ.
 
@@ -56,7 +56,7 @@ This metric is the median win amount for each win event, providing insight into 
 | April   |   7.21                    |
 |   **May**       |  **8.12**                         |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-May-2025.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-May-2025.webp)
 
 Median win values rose to 8.12 xBZZ in May, an increase of 12.6% from April’s 7.21 xBZZ.
 
@@ -73,7 +73,7 @@ This metric shows the average win amount for each win event, offering an underst
 | April   |    7.51                    |
 |   **May**       |     **8.24**                       |
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-May-2025.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-May-2025.webp)
 
 Average win values climbed to 8.24 xBZZ in May, up 9.7% from April’s 7.51 xBZZ.
 
@@ -90,7 +90,7 @@ This metric shows the average monthly earnings for an active staking node, with 
 | April   |   4.88                    |
 |    **May**     |    **5.28**                       |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-May-2025.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-May-2025.webp)
 
 Average earnings per active staking node increased to 5.28 xBZZ, up 8.2% from April’s 4.88 xBZZ.
 
@@ -107,7 +107,7 @@ This metric shows the total number of active staking nodes, defined as full node
 | April   |    5,008                  |
 |    **May**      |    **5,277**                       |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-May-2025.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-May-2025.webp)
 
 The number of active staking nodes rose to 5,277 in May, an increase of 5.4% from April’s 5,008.
 
@@ -124,7 +124,7 @@ This metric counts the total number of unique full nodes (as determined by uniqu
 | April   |    12,054                   |
 |   **May** |  **9,371**                     |
 
-![chart-Total-Reachable-Full-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-May-2025.png)
+![chart-Total-Reachable-Full-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-May-2025.webp)
 
 Reachable full nodes declined to 9,371 in May, down 22.2% from April’s 12,054.
 
@@ -141,7 +141,7 @@ This metric tracks the number of unique staking nodes that won the redistributio
 | April   |   2,197                    |
 |  **May**  |  **2,052**                     |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-May-2025.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-May-2025.webp)
 
 The number of winning nodes declined to 2,052 in May, down 6.6% from April’s 2,197.
 

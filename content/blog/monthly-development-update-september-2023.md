@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/dev-update-september.png"
-images = [ "/uploads/dev-update-september.png" ]
+banner = "/uploads/dev-update-september.webp"
+images = [ "/uploads/dev-update-september.webp" ]
 categories = [ "Development updates" ]
 date = 2023-10-05T00:15:00.000Z
 description = "September saw a fresh stream of new releases, announcements and publications that reflect Swarm’s evolving vitality. A new Bee 1.17.4 is out and it comes with a sizable changelog, a **breaking change** (make sure to update your node) and **improved user experience for node operators**."

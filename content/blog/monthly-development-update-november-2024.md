@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/devupdate-nov.png"
-images = [ "/uploads/devupdate-nov.png" ]
+banner = "/uploads/devupdate-nov.webp"
+images = [ "/uploads/devupdate-nov.webp" ]
 categories = [ "Development updates" ]
 date = 2024-12-05T00:01:00.000Z
 description = "The Swarm network is preparing for an important upgrade. SWIP-21 is already on the public testnet and once implemented, it will increase nodes’ reserve size."

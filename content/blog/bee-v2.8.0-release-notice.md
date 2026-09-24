@@ -1,7 +1,7 @@
 +++
 slug = "bee-2-8-release"
-banner = "/uploads/bee-2-8.jpg"
-images = [ "/uploads/bee-2-8.jpg" ]
+banner = "/uploads/bee-2-8.webp"
+images = [ "/uploads/bee-2-8.webp" ]
 categories = [ "Development updates" ]
 date = 2026-05-26T00:00:00.000Z
 description = "Bee v2.8.0 is a security-focused release that hardens Bee's p2p layer with improvements to handshake validation, peer address records, underlay handling, signed timestamps, nonce validation, chequebook verification, and protocol compatibility. It includes breaking p2p protocol changes, so node operators should upgrade promptly."

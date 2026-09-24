@@ -1,7 +1,7 @@
 +++
 slug = "swarm-summit-2024-upload-the-future-recap"
-banner = "/uploads/summit-recap.png"
-images = [ "/uploads/summit-recap.png" ]
+banner = "/uploads/summit-recap.webp"
+images = [ "/uploads/summit-recap.webp" ]
 categories = [ "Events" ]
 date = 2024-07-02T00:00:00.000Z
 description = "On 20-21 June 2024, the developer of decentralised data storage and distribution technology Swarm held its sixth annual summit which was also Swarm’s first IRL summit in five years."
@@ -48,7 +48,7 @@ Swarm is uniquely positioned to support decentralised AI applications. With stro
 
 
 
-![alt_text](/uploads/image3.png)
+![alt_text](/uploads/image3.webp)
 
 
 [Elad Verbin](https://x.com/verbine) of the European DeepTech venture fund [Lunar Ventures](https://x.com/Lunar_VC) presented how decentralised storage (and especially Swarm) will be used for building AI-powered dApps. He explained what the landscape of decentralised AI-powered applications will look like, covered the engineering considerations of how to combine decentralised storage and decentralised computation for such dApps, and showed some rough system designs that can already be deployed today.
@@ -56,7 +56,7 @@ Swarm is uniquely positioned to support decentralised AI applications. With stro
 Watch the full talk [here](https://streameth.org/swarm/watch?session=667448d507f92b086c435718)
 
 
-![alt_text](/uploads/image7.png)
+![alt_text](/uploads/image7.webp)
 
 
 Tadej Fius, CTO of the Slovenia-based [Datafund](https://datafund.io/), a protocol for guarding personal data, safe storage, and ethical data exchange, talked about immutable data provenance and leveraging Swarm for secure tracing. Blockchain + Swarm can be used as a synergetic solution where Swarm stores immutable data while blockchain stores references and time stamps. Thus, transparency, integrity, and tamper-proof records are ensured. Tadej also presented Hubee Registry, a public decentralised registry for AI models, datasets, and resources that is integrated with Swarm for live, on-chain accessibility.
@@ -73,11 +73,11 @@ Since the 2010s, instructions on how to set up your Bee Node, honey lemonade rec
 On 17–19 June, at the Swarm Hackdays side event at the Ljubljana [Computer History Museum](https://www.racunalniski-muzej.si/en/home-english/) that preceded the summit, participants built a hack that created [a transcoding service for video from Swarm](https://github.com/Solar-Punk-Ltd/hackdays-livepeer), meaning you can stream at a lower quality than the original directly from the network — if you need to.
 
 
-![alt_text](/uploads/image9.png)
+![alt_text](/uploads/image9.webp)
 
 
 
-![alt_text](/uploads/image18.png)
+![alt_text](/uploads/image18.webp)
 
 
 [Levente Kiss](https://www.linkedin.com/in/levente-kiss-956a7022a/) of [SolarPunk](https://x.com/SolarPunk_buzz) showed [how to stream audio and video in a decentralised way](https://streameth.org/swarm/watch?session=6674242807f92b086c420015) on Swarm in a functional PoC client-side application. In segmented streaming, Swarm can replace the transcoder, origin server, caching/edge servers, and a VOD archive for AVC, HEVC, VP9, and AV1 video codecs and MP3, AAC, and AC-3 audio codecs in MP4, HLS, and MPEG-DASH streaming. Levente tried it right at the summit; and it worked flawlessly.
@@ -94,7 +94,7 @@ Sergio Marchese of the independent decentralised video platform [Etherna](https:
 
 Watch the full talk [here](https://streameth.org/swarm/watch?session=6674270207f92b086c420740)
 
-![alt_text](/uploads/image19.png)
+![alt_text](/uploads/image19.webp)
 
 
 And by the way, the upcoming Ethereum Developer Conference, Southeast Asia [DevCon7](https://devcon.org/en/), will host its videos [on Swarm](https://x.com/EFDevcon/status/1804152357674193207).
@@ -116,7 +116,7 @@ SolarPunk Tech Lead András Arányi explored content access control on Swarm. Wi
 Watch the full talk [here](https://streameth.org/swarm/watch?session=667422b007f92b086c41fb65)
 
 
-![alt_text](/uploads/image2.png)
+![alt_text](/uploads/image2.webp)
 
 
 [Philippe Schommers](https://x.com/filoozom), Head of Infrastructure at [Gnosis](https://x.com/GnosisChain) who previously worked at Swarm, presented the vision for Gnosis 3.0 and announced that Gnosis has started to store L2 data on Swarm, ensuring the long-term preservation of it. L2 data in Gnosis, coming from financial applications like Gnosis Pay, will exponentially grow and require a private, secure, and permissionless enclave to be stored. Swarm is excited to welcome more web3 services willing to store their data in its decentralised storage and contribute to the self-sustainability of the web3 ecosystem — like [Lastic](https://x.com/lastic_xyz), a protocol-agnostic blockspace marketplace on Polkadot that can serve as DA as a Service for app developers so that they can choose the solution that suits the best case. Since Data Availability is something all scaling solutions need, Lastic allows scaling solutions to be subsidised for their Data Availability usage.
@@ -140,7 +140,7 @@ Swarm is fostering innovation through fellowships focused on Data Availability, 
 
 
 
-![alt_text](/uploads/image10.png)
+![alt_text](/uploads/image10.webp)
 
 
 At the summit, Swarm announced a new fellowship to create a DA layer, offering the primitives needed for any DA challenge. It will require a new Swarm Data Layer that will submit an attestation that the data is indeed available, and will be able to do it for different blockchains. The Swarm Data Layer testnet and launch are expected later this year.
@@ -150,7 +150,7 @@ At the summit, Swarm announced a new fellowship to create a DA layer, offering t
 
 
 
-![alt_text](/uploads/image4.png)
+![alt_text](/uploads/image4.webp)
 
 
 Migrating from IPFS to Swarm is a breeze, offering better performance and more robust features. Swarm’s seamless integration with existing systems and enhanced data handling capabilities make it a superior choice for decentralised storage, ensuring your data is always accessible and secure.
@@ -161,7 +161,7 @@ Looking at download times for existing downloads (the IPFS server with content w
 
 
 
-![alt_text](/uploads/image11.jpg)
+![alt_text](/uploads/image11.webp)
 
 
 Swarm DevRel officer [Ramesh Pallikara](https://www.linkedin.com/in/ramesh-pallikara-b1182b2/) presented what everyone needs to know about IPFS and Swarm, highlighted the pros and cons, and showed a guide on how to migrate data from IPFS and use Swarm instead.
@@ -189,7 +189,7 @@ Watch the full talk [here](https://streameth.org/swarm/watch?session=667543590d4
 ## Running Swarm in the Browser: Unstoppable, Data-Rich dApps in Your Browser
 
 
-![alt_text](/uploads/image8.png)
+![alt_text](/uploads/image8.webp)
 
 
 One of the most groundbreaking developments is the ability to run Swarm in the browser. This innovation makes it possible to run fully functional, _data-rich_ dApps directly in the browser, significantly lowering the web3 entry barrier for web2 users and developers alike and making connecting to the network more convenient. Imagine, for example, having contacts from Safe stored securely and encrypted on Swarm.

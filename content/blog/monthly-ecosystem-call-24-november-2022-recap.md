@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/storage-incentives-ama.png"
-images = [ "/uploads/storage-incentives-ama.png" ]
+banner = "/uploads/storage-incentives-ama.webp"
+images = [ "/uploads/storage-incentives-ama.webp" ]
 categories = [ "Events" ]
 date = 2022-11-28T04:00:00.000Z
 description = "End of the month is here, and as is now the habit, last Thursday was reserved for the Monthly Ecosystem Call"

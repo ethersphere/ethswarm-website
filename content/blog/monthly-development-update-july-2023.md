@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/devupdate-jul-23.png"
-images = [ "/uploads/devupdate-jul-23.png" ]
+banner = "/uploads/devupdate-jul-23.webp"
+images = [ "/uploads/devupdate-jul-23.webp" ]
 categories = [ "Development updates" ]
 date = 2023-08-04T13:15:00.000Z
 description = "In July, a major step was taken for the Swarm network with the unveiling of the new Localstore, which will be included in the latest Bee 1.17.0. Phase 4 of the storage incentives roadmap will also be released in the next few days, as will the latest updates to the price oracle, which is currently being tested extensively."

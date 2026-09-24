@@ -1,7 +1,7 @@
 +++
 slug = "joining-the-swarm-grants-program-a-step-by-step-guide"
-banner = "/uploads/full-moon.png"
-images = [ "/uploads/full-moon.png" ]
+banner = "/uploads/full-moon.webp"
+images = [ "/uploads/full-moon.webp" ]
 categories = [ "Grants" ]
 date = 2023-09-29T00:00:01.000Z
 description = "Are you looking to incorporate decentralised storage solutions into your project? If yes, then the Swarm Association Grants Program is here to support you. With financial support, the program aims to onboard promising projects and expand the Swarm Association's ecosystem. This blog will walk you through the process of applying for a grant."

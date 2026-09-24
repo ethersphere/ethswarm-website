@@ -1,7 +1,7 @@
 +++
 slug = "swarm-network-paves-the-way-for-event-evolution-partnerships-with-streameth-etherna-and-mego"
-banner = "/uploads/swarm-partnerships.png"
-images = [ "/uploads/swarm-partnerships.png" ]
+banner = "/uploads/swarm-partnerships.webp"
+images = [ "/uploads/swarm-partnerships.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-08-24T12:00:00.000Z
 description = "Some exciting news for all event-goers: Swarm Foundation has joined forces with three awesome names of the events ecosystem: StreamETH, Etherna, and Mego. Together, they're shaking up the game and propelling the events industry into a new era. Let's dive right into the highlights!"

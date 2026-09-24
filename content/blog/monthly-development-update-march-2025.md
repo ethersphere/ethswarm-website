@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/DevUpdate0325.jpg"
-images = [ "/uploads/DevUpdate0325.jpg" ]
+banner = "/uploads/DevUpdate0325.webp"
+images = [ "/uploads/DevUpdate0325.webp" ]
 categories = [ "Development updates" ]
 date = 2025-04-05T00:01:00.000Z
 description = "In March 2025, the Bee Track focused on improving upload and download efficiency with Release 2.5, including optimisations to the pusher, pushsync protocol, and peer routing."

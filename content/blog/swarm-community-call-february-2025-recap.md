@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-27-february-recap"
-banner = "/uploads/SCCrecap0225.jpg"
-images = [ "/uploads/SCCrecap0225.jpg" ]
+banner = "/uploads/SCCrecap0225.webp"
+images = [ "/uploads/SCCrecap0225.webp" ]
 categories = [ "Events" ]
 date = 2025-03-04T00:00:00.000Z
 description = "Web3 is sometimes difficult for the end user because of the underlying reimagined  infrastructure that is focused on agency and privacy. That’s why we need to make it better."

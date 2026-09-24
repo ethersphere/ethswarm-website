@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-january-2025"
-banner = "/uploads/sotn-jan-25.jpg"
-images = [ "/uploads/sotn-jan-25.jpg" ]
+banner = "/uploads/sotn-jan-25.webp"
+images = [ "/uploads/sotn-jan-25.webp" ]
 categories = [ "Development updates" ]
 date = 2025-02-06T00:00:00.000Z
 description = "January data reflects a trend towards greater stability, with many metrics remaining roughly in line with those of the previous month. While rewards did continue to decrease, the rate of decrease has slowed significantly, and network participation from nodes remains relatively stable, reflecting continued dedication to the network."
@@ -40,7 +40,7 @@ This metric shows the total rewards distributed across the entire network for ea
 | December  | 36,521                       |
 | January   | 29,976                        |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-January-2025.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-January-2025.webp)
 
 Total network rewards fell to **29,976 xBZZ**, representing an **18% decline** from December’s **36,521 xBZZ**. While the downward trend continued, the rate of decline was less steep compared to previous months, suggesting a trend towards stabilization in reward distribution dynamics.
 
@@ -57,7 +57,7 @@ This metric provides insights into the typical reward nodes can expect from a si
 | December  | 9.93                      |
 | January   | 8.48                       |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-January-2025.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-January-2025.webp)
 
 Median win values dropped to **8.48 xBZZ**, a **14.6% decrease** from December’s **9.93 xBZZ**. This represents a more moderate decline than the previous month’s **43.1% drop**, again suggesting a trend towards increasing stabilization.
 
@@ -74,7 +74,7 @@ This metric shows the average reward amount for each win event across the networ
 | December  | 11.15                      |
 | January   | 9.13                        |
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-January-2025.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-January-2025.webp)
 
 Average win values declined to **9.13 xBZZ**, down **18.2%** from December’s **11.15 xBZZ**. Although this follows the overall downward trend, the decline was less sharp than the previous month, further showing signs of stabilization.
 
@@ -92,7 +92,7 @@ This metric tracks the average monthly earnings for an active staking node.
 | December  | 4.69                               |
 | January   | 4.10                               |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-January-2025.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-January-2025.webp)
 
 Average monthly earnings per active staking node decreased to **4.10 xBZZ**, a **12.6% drop** from December’s **4.69 xBZZ**. The smaller decline compared to previous months suggests that individual earnings are gradually finding a new equilibrium.
 
@@ -112,7 +112,7 @@ This metric shows the total number of active staking nodes, defined as nodes tha
 | December  | 7,793                      |
 | January   | 7,315                      |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-January-2025.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-January-2025.webp)
 
 The number of active staking nodes fell to **7,315**, a **6.1% decrease** from December’s **7,793**. Despite this reduction, node participation remains relatively stable, suggesting that a strong core of operators continues to engage with the network.
 
@@ -129,7 +129,7 @@ This metric counts the total number of unique full nodes (as determined by uniqu
 | December  | 15,007                     |
 | January   | 12,240                     |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-January-2025.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-January-2025.webp)
 
 
 Total reachable full nodes declined to **12,240**, an **18.4% drop** from December’s **15,007**. This marks the largest decrease since August, potentially indicating a shift in operator activity or infrastructure consolidation within the network.
@@ -147,7 +147,7 @@ This metric tracks the number of unique staking nodes that won the redistributio
 | December  | 2,611               |
 | January   | 2,547               |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-January-2025.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-January-2025.webp)
 
 The number of winning nodes declined slightly to **2,547**, a **2.4% decrease** from December’s **2,611**. The relatively small drop suggests that rewards continue to be distributed broadly among participants, reinforcing the decentralized nature of the incentives structure.
 

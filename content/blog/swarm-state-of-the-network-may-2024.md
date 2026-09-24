@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-may-2024"
-banner = "/uploads/danis-blog.jpeg"
-images = [ "/uploads/danis-blog.jpeg" ]
+banner = "/uploads/danis-blog.webp"
+images = [ "/uploads/danis-blog.webp" ]
 categories = [ "Development updates" ]
 date = 2024-06-07T00:00:00.000Z
 description = "The May state of the network report continues to depict the evolving dynamics within the Swarm network, reflecting adjustments and shifts in various metrics."
@@ -26,7 +26,7 @@ This metric shows the total rewards paid out across the entire network for each 
 | April     | 76,024                       |
 | May       | 109,209                      |
 
-![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-May-2024.png)
+![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-May-2024.webp)
 
 In May, the total network rewards saw a notable increase to 109,209 xBZZ, reversing the declining trend from the previous months.
 
@@ -42,7 +42,7 @@ This metric is the median win amount for each win event.
 | April     | 22.27                     |
 | May       | 32.65                     |
 
-![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-May-2024.png)
+![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-May-2024.webp)
 
 
 The median win value increased to 32.65 xBZZ in May, indicating an increase from the sharp decline observed in April.
@@ -59,7 +59,7 @@ This metric is the average win amount for each win event.
 | April     | 25.43                      |
 | May       | 36.56                      |
 
-![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-May-2024.png)
+![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-May-2024.webp)
 
 In May, the average win value increased to 36.56 xBZZ, increasing from the lower values in the previous two months.
 
@@ -76,7 +76,7 @@ This metric shows the average monthly earnings for an active staking node (with 
 | April     | 5.64                               |
 | May       | 10.66                              |
 
-![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-May-2024.png)
+![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-May-2024.webp)
 
 The average earnings per active staking node rose to 10.66 xBZZ in May, indicating an increase in average earnings from March and April.
 
@@ -95,7 +95,7 @@ This metric shows the total active staking nodes by month.
 | May       | 10,245                    |
 
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-May-2024.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-May-2024.webp)
 
 In May, the total number of active staking nodes (nodes with at least one commit in the month) decreased to 10,198.
 
@@ -118,7 +118,7 @@ This metric shows the total number of unique active staking nodes which have won
 | May       | 2,554                |
 
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-May-2024.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-May-2024.webp)
 
 
 The number of winning nodes increased to 2,554 in May, marking a steady rise from the previous month. 
@@ -138,7 +138,7 @@ This metric shows the total number of active staking nodes across the top four c
 | April         | 7,249  | 1,912   | 2,291   | 1,851   | 92            | 91    | 
 | May           | 6,014  | 1,671   | 2,075   | 339   | 83            | 63    |
 
-![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-May-2024.png)
+![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-May-2024.webp)
 
 In May, the number of active staking nodes declined across all categories. 
 

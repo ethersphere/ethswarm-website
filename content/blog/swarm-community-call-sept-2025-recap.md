@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-25-september-recap"
-banner = "/uploads/SCC-recap-092025.png"
-images = [ "/uploads/SCC-recap-092025.png" ]
+banner = "/uploads/SCC-recap-092025.webp"
+images = [ "/uploads/SCC-recap-092025.webp" ]
 categories = [ "Events" ]
 date = 2025-10-01T00:00:00.000Z
 description = "The September Swarm Community Call highlighted major progress toward the upcoming Bee 2.7 release, an update on incentive system research, and ecosystem presentations ..."

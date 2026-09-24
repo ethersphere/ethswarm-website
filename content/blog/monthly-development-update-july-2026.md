@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/devupdate0726.png"
-images = [ "/uploads/devupdate0726.png" ]
+banner = "/uploads/devupdate0726.webp"
+images = [ "/uploads/devupdate0726.webp" ]
 categories = [ "Development updates" ]
 date = 2026-08-05T00:00:00.000Z
 description = "July saw Swarm development return to its regular pace after the Bee v2.8.1 stabilization release, with work advancing across the protocol, research, developer tooling, applications, and the wider ecosystem."

@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/swarm2026.png"
-images = [ "/uploads/swarm2026.png" ]
+banner = "/uploads/swarm2026.webp"
+images = [ "/uploads/swarm2026.webp" ]
 categories = [ "Development updates" ]
 date = 2025-12-20T00:00:00.000Z
 description = "The strategic direction for 2026 is structured around five key themes that define where Swarm will concentrate research, core development, and ecosystem efforts over the year."

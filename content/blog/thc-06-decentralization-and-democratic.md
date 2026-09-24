@@ -1,7 +1,7 @@
 +++
 slug = "democracy-and-decentralization"
-banner = "/uploads/6-THC.png"
-images = [ "/uploads/6-THC.png" ]
+banner = "/uploads/6-THC.webp"
+images = [ "/uploads/6-THC.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-09-20T00:00:01.000Z
 description = "The world we live in today is unjust. Glaring inequalities exist between the global North and the South, but also within European economies. All this can make it challenging to feel like there is progress happening. It seems we are moving backward, leaving humankind in a worse state than we found it."
@@ -24,7 +24,7 @@ This article is part of [The Hivemaker's Code](https://toolkit.ethswarm.org/) se
 
 ## How Do They Fit Together?
 
-![pattern](/uploads/pattern6-0.png)
+![pattern](/uploads/pattern6-0.webp)
 
 **Authors: Oliver Lukitsch, Michal Matlon, Gregor Žavcer, Thomas Fundneider, Markus Peschl, Lena Müller-Naendrup**
 
@@ -68,7 +68,7 @@ But even looking at the community as a whole and disregarding the uneven distrib
 
 ## Inclusivity and Web3
 
-![pattern](/uploads/pattern6-1.png)
+![pattern](/uploads/pattern6-1.webp)
 
 In his 2022 study, Koray Caliskan, a Strategic Design and Management professor at the New School, investigated a blockchain community called Electra. Specifically, how power was distributed and organized in its ecosystem.
 
@@ -110,7 +110,7 @@ There are two non-exclusive ways to solve the tension above. The first is to set
 
 ## Proof of Work, Proof of Stake, Proof of Personhood
 
-![pattern](/uploads/pattern6-2.png)
+![pattern](/uploads/pattern6-2.webp)
 
 A major obstacle for any blockchain prevents it from unleashing its democratic and power disseminating potential. This potential is undercut by how blockchains enable open participation in its consensus mechanism while simultaneously preventing “Sybil attacks.”
 
@@ -164,7 +164,7 @@ These allow specific entities (souls), whether individuals or organizations, to 
 
 ## Fairness and Openness as Conflicting Democratic Values
 
-![pattern](/uploads/pattern6-3.png)
+![pattern](/uploads/pattern6-3.webp)
 
 Blockchain certainly has economic promises. In part, the public awareness and hype about blockchain can be traced back to its financial promise. Yet Web3 promises to establish a worldwide web that its users own, where the agency of single stakeholders such as corporations and states is limited, while the agency of a majority of users can grow. That’s the democratic promise of blockchain.
 
@@ -174,7 +174,7 @@ You might object that Proof of Stake will create an even playing field for every
 
 ## Web3: How to Create an Open Society?
 
-![pattern](/uploads/pattern6-4.png)
+![pattern](/uploads/pattern6-4.webp)
 
 In many global economies, the unequal distribution of resources is a fundamental systemic condition. But there are political institutions that can counteract these tendencies. For instance, states impose taxes, prevent monopolies, and regulate fair competition between market players. Hence, while it is not (and cannot be) the main function of a blockchain to counter inequality, it can only be the role of its governance.
 
@@ -256,7 +256,7 @@ One of the biggest threats to Web3 is that its promise of a self-sovereign and d
 
 ## Key insights
 
-![pattern](/uploads/pattern6-5.png)
+![pattern](/uploads/pattern6-5.webp)
 
 - The crypto sphere has the disposition to exacerbate inequality and create oligopolies and crypto-aristocracies.
 - Openness does not (necessarily) lead to more inclusivity and fairness
@@ -273,7 +273,7 @@ One of the biggest threats to Web3 is that its promise of a self-sovereign and d
 
 ## References
 
-![pattern](/uploads/pattern6-6.png)
+![pattern](/uploads/pattern6-6.webp)
 
 - Borge, Maria, Eleftherios Kokoris-Kogias, Philipp Jovanovic, Linus Gasser, Nicolas Gailly, and Bryan Ford. 2017. “Proof-of-Personhood: Redemocratizing Permissionless Cryptocurrencies.” In _2017 IEEE European Symposium on Security and Privacy Workshops (EuroS PW)_, 23–26.[ https://doi.org/10.1109/EuroSPW.2017.46](https://doi.org/10.1109/EuroSPW.2017.46).
 - Caliskan, Koray. 2022. “Data Money Makers: An Ethnographic Analysis of a Global Cryptocurrency Community.” _The British Journal of Sociology_ 73 (1): 168–87. https://doi.org/10.1111/1468-4446.12916.

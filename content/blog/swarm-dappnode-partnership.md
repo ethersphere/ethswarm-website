@@ -1,7 +1,7 @@
 +++
 slug = "swarm-and-dappnode-joining-forces-to-empower-decentralised-storage"
-banner = "/uploads/dappnode-partner.png"
-images = [ "/uploads/dappnode-partner.png" ]
+banner = "/uploads/dappnode-partner.webp"
+images = [ "/uploads/dappnode-partner.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-10-17T10:00:01.000Z
 description = "Dappnode empowers node operators to exert enhanced control across various blockchain networks, from validating transactions and participating in consensus mechanisms to bolstering network security, all in a seamless and autonomous manner."
@@ -30,4 +30,4 @@ Every purchase of [Dappnode hardware](https://dappnode.com/collections/all) will
 
 An upcoming Ask-Me-Anything (AMA) session, hosted on [Dappnode's Discord](https://discord.com/events/747647430450741309/1163863260148289727) on Wednesday, October 25th, will be dedicated to engaging with the community, resolving queries, and ensuring that every DappNode user can maximize their participation and rewards in the Swarm network.
 
-![pattern](/uploads/flayer-dappnode.png)
+![pattern](/uploads/flayer-dappnode.webp)

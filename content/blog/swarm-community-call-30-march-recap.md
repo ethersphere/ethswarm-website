@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/scc_recap-march.png"
-images = [ "/uploads/scc_recap-march.png" ]
+banner = "/uploads/scc_recap-march.webp"
+images = [ "/uploads/scc_recap-march.webp" ]
 categories = [ "Events" ]
 date = 2023-04-03T22:00:00.000Z
 description = """

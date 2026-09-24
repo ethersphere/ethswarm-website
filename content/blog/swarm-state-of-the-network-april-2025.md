@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-april-2025"
-banner = "/uploads/sotn-april-25.jpg"
-images = [ "/uploads/sotn-april-25.jpg" ]
+banner = "/uploads/sotn-april-25.webp"
+images = [ "/uploads/sotn-april-25.webp" ]
 categories = [ "Development updates" ]
 date = 2025-05-13T00:00:00.000Z
 description = "April saw a return to declining xBZZ-denominated rewards and node participation, reversing the brief rebound observed in March. However, it is important to note that this apparent downturn coincided with a near 100% increase in the fiat price of BZZ."
@@ -38,7 +38,7 @@ This metric shows the total storage incentives rewards paid out across the entir
 | March     | 39,853                       |
 | **April**   |    **24,441**                   |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-April-2025.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-April-2025.webp)
 
 Total network rewards dropped to 24,441 xBZZ in April, down 38.7% from March’s 39,853 xBZZ. This is the lowest monthly total since February.
 
@@ -56,7 +56,7 @@ This metric is the median win amount for each win event, providing insight into 
 | **April**   |    **7.21**                    |
 
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-April-2025.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-April-2025.webp)
 
 Median win values declined to 7.21 xBZZ, down from 11.73 xBZZ in March—a 38.6% reduction. 
 
@@ -74,7 +74,7 @@ This metric shows the average win amount for each win event, offering an underst
 | **April**   |    **7.51**                    |
 
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-April-2025.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-April-2025.webp)
 
 Average win values fell to 7.51 xBZZ from 12.21 xBZZ in March, a 38.5% decrease. 
 
@@ -91,7 +91,7 @@ This metric shows the average monthly earnings for an active staking node, with 
 | March     | 7.02                               |
 | **April**   |   **4.88**                    |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-April-2025.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-April-2025.webp)
 
 Average earnings per active staking node fell to 4.88 xBZZ in April, down from 7.02 xBZZ in March — a 31.6% decline. However, when considered alongside the nearly 100% increase in the fiat price of BZZ, the actual economic impact may have been neutral or even likely positive for many node operators.
 
@@ -108,7 +108,7 @@ This metric shows the total number of active staking nodes, defined as full node
 | March     | 5,676                      |
 | **April**   |    **5,008**                  |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-April-2025.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-April-2025.webp)
 
 The number of active staking nodes dropped to 5,008 in April, an 11.8% decline from March. 
 
@@ -125,7 +125,7 @@ This metric counts the total number of unique full nodes (as determined by uniqu
 | March     | 13,481                     |
 | **April**   |    **12,054**                   |
 
-![chart-Total-Reachable-Full-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-April-2025.png)
+![chart-Total-Reachable-Full-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-April-2025.webp)
 
 Reachable full nodes saw a moderate decrease of 10.6%, from 13,481 in March to 12,054 in April. 
 
@@ -142,7 +142,7 @@ This metric tracks the number of unique staking nodes that won the redistributio
 | March     | 2,253               |
 | **April**   |   **2,197**                    |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-April-2025.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-April-2025.webp)
 
 The number of winning nodes fell very slightly to 2,197 from 2,253 in March, only a 2.5% decrease. 
 
@@ -185,7 +185,7 @@ This metric shows the total number of active staking nodes globally for the mont
 | Switzerland       | 1                |
 | Norway            | 1                |
 
-![chart-Unique-txSenders-vs.-Country-April-2025.png](/uploads/chart-Unique-txSenders-vs.-Country-April-2025.png)
+![chart-Unique-txSenders-vs.-Country-April-2025.png](/uploads/chart-Unique-txSenders-vs.-Country-April-2025.webp)
 
 The country-level distribution of active staking nodes remains largely unchanged. Finland and China continue to account for the majority of the network, with Germany a distant third. Minor movements in lower-ranked countries had no meaningful effect on the overall landscape.
  

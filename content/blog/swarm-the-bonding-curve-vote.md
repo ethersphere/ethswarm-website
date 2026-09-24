@@ -1,7 +1,7 @@
 +++
 slug = "swarms-community-governance-the-bonding-curve-vote"
-banner = "/uploads/bc1.png"
-images = [ "/uploads/bc1.png" ]
+banner = "/uploads/bc1.webp"
+images = [ "/uploads/bc1.webp" ]
 categories = [ "Ecosystem" ]
 date = 2024-03-11T13:00:01.000Z
 description = "On February 29, 2024, the Swarm Foundation addressed concerns about the current relevance of the Swarm bonding curve design. They announced that the bonding curve's existence would be put to a vote, offering the community the choice to either shut it down or validate its continuation."

@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/swarm-shtuka.png"
-images = [ "/uploads/swarm-shtuka.png" ]
+banner = "/uploads/swarm-shtuka.webp"
+images = [ "/uploads/swarm-shtuka.webp" ]
 categories = [ "Ecosystem" ]
 date = 2025-07-01T00:00:01.000Z
 description = "Swarm Foundation is excited to announce that Shtuka Research is partnering with the organisation as an external research contributor to map out the economic landscape of the Swarm Network"

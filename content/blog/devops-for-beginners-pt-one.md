@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/devops-for-beginners-pt-one.png"
-images = [ "/uploads/devops-for-beginners-pt-one.png" ]
+banner = "/uploads/devops-for-beginners-pt-one.webp"
+images = [ "/uploads/devops-for-beginners-pt-one.webp" ]
 categories = [ "Tutorials" ]
 date = 2024-04-25T00:00:00.000Z
 description = "This guide serves as an entry point into DevOps for anyone interested in operating a Bee node. While it specifically addresses the needs of Bee node operators, the fundamentals covered are broadly applicable, making it a useful resource for aspiring node operators across many distributed p2p networks and blockchains."

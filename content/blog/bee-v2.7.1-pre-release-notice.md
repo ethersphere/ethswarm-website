@@ -1,7 +1,7 @@
 +++
 slug = "bee-2-7-1-release"
-banner = "/uploads/bee-2-7-1.jpg"
-images = [ "/uploads/bee-2-7-1.jpg" ]
+banner = "/uploads/bee-2-7-1.webp"
+images = [ "/uploads/bee-2-7-1.webp" ]
 categories = [ "Development updates" ]
 date = 2026-03-18T00:00:00.000Z
 description = "Bee v2.7.1 is a patch release focused on improvements to the implementation of the multiple p2p protocol support introduced in 2.7.0. It also includes faster startup times, a crash fix, and general maintenance. The release goes live on March 23rd."

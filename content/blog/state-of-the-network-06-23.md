@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-june-2023"
-banner = "/uploads/state-of-network-blog.png"
-images = [ "/uploads/state-of-network-blog.png" ]
+banner = "/uploads/state-of-network-blog.webp"
+images = [ "/uploads/state-of-network-blog.webp" ]
 categories = [ "Development updates" ]
 date = 2023-06-20T00:00:00.000Z
 description = "The last few months have been a transformative time for Swarm. Development is progressing on multiple fronts, and the hard work of the research and development teams is reflected by network growth and performance improvements. In this article we discuss the state of the network on multiple fronts."
@@ -54,9 +54,9 @@ Parallel to the ongoing rollout of the storage incentives system, the Swarm dev 
 
 Let’s take a look at exactly how all those changes have actually affected network performance. Based on metrics collected by the Bee dev team, there have been major improvements in network performance over the month of May. Starting with upload speed – in April the average upload speed was 187 kbps, while in May it increased to 1700 kbps, an almost tenfold increase! The download error rate has also decreased to practically zero since the 1.16.0 update from mid-May. Download speeds have not changed significantly, but have remained at a stable speed of close to 450 kbps. For an average website of around 2000 kb, it would take a little over one second to complete an upload, and from four to five seconds for a download.
 
-![](/uploads/april-smoketest.png)_April Smoke Test_
+![](/uploads/april-smoketest.webp)_April Smoke Test_
 
-![](/uploads/may-smoketest.png)_May Smoke Test_
+![](/uploads/may-smoketest.webp)_May Smoke Test_
 
 ## Moving Forward
 

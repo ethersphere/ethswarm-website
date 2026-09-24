@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-march"
-banner = "/uploads/bc.png"
-images = [ "/uploads/bc.png" ]
+banner = "/uploads/bc.webp"
+images = [ "/uploads/bc.webp" ]
 categories = [ "Development updates" ]
 date = 2024-04-03T00:00:00.000Z
 description = "In the March edition of our 'State of the Network series, we provide an in-depth look at the Swarm network's metrics and the notable changes they have undergone. This month's report captures a dynamic period for the network, characterized by significant variations in rewards, participation, and geographical distribution of nodes. Through this analysis, stakeholders can gain insights into the evolving landscape of the Swarm network, marked by shifts in monthly rewards, win values, average earnings per node, and the global distribution of active nodes." 
@@ -26,7 +26,7 @@ This metric shows the total rewards paid out across the entire network for each 
 | February  | 152,974                      |
 | March     | 104,657                      |
 
-![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-March.png)
+![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-March.webp)
 
 In March, total network rewards saw a notable decrease to 104,657 xBZZ, marking the lowest payout in the recent months, underscoring a change in network utilisation.
 
@@ -43,7 +43,7 @@ This metric is the median win amount for each win event.
 | February  | 49.15                     |
 | March     | 27.43                     |
 
-![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-March.png)
+![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-March.webp)
 
 The median win values experienced a marked decline to 27.43 xBZZ, reflecting a decrease in the typical reward amount won by nodes in win events.
 
@@ -59,7 +59,7 @@ This metric is the average win amount for each win event.
 | February  | 54.42                      |
 | March     | 34.96                      |
 
-![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-March.png)
+![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-March.webp)
 
 Average win values also saw a reduction, settling at 34.96 xBZZ, indicating a lower average reward amount collected per win across the network.
 
@@ -76,7 +76,7 @@ This metric shows the average monthly earnings for an active staking node (defin
 | February  | 13.21                              |
 | March     | 7.71                              |
 
-![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-March.png)
+![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-March.webp)
 
 In line with the trend for other metrics, the average monthly earnings for an active staking node decreased significantly to 7.711 xBZZ in March, reflecting a downturn in earnings across active nodes.
 
@@ -93,7 +93,7 @@ This metric shows the total active staking nodes by month (again, defined as a n
 | February  | 11,576                     |
 | March     | 13,571                      |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-March.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-March.webp)
 
 March recorded an increase in the total number of active staking nodes to 13,571, showing a rebound in network participation compared to the previous month.
 
@@ -110,7 +110,7 @@ This metric shows the total number of unique active staking nodes which have won
 | February  | 2,814                |
 | March     | 2,413                |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-March.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-March.webp)
 
 The total number of unique winning nodes slightly decreased to 2,413, indicating a small shift in the composition of winning participants within the network.
 
@@ -128,7 +128,7 @@ This metric shows the total number of active staking nodes across the top four c
 | February      | 6,787  | 1,958   | 1,952   | 688     | 116           | 75    |
 | March         | 7,785  | 1,953   | 2,232   | 1,408   | 91            | 102   |
 
-![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-March.png)
+![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-March.webp)
 
 The geographic distribution of active staking nodes in March showed notable changes, with increases in nodes from China, Finland, and "Other" countries, while the "Unknown" category saw a substantial increase. 
 

@@ -1,7 +1,7 @@
 +++
 slug = "swarm-summit-2024-upload-the-future.-call-for-papers-open"
-banner = "/uploads/Summit2024_general.png"
-images = [ "/uploads/Summit2024_general.png" ]
+banner = "/uploads/Summit2024_general.webp"
+images = [ "/uploads/Summit2024_general.webp" ]
 categories = [ "Events" ]
 date = 2024-04-17T00:00:00.000Z
 description = "It's been quite a stretch since we last met in person for a Swarm Summit—five whole years. Following last year’s virtual gathering, the Summit is returning live!"

@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-28-may-recap"
-banner = "/uploads/SCC0526-recap.png"
-images = [ "/uploads/SCC0526-recap.png" ]
+banner = "/uploads/SCC0526-recap.webp"
+images = [ "/uploads/SCC0526-recap.webp" ]
 categories = [ "Events" ]
 date = 2026-06-02T00:00:00.000Z
 description = "May’s Swarm Community Call covered a breaking Bee 2.8.0 release requiring urgent operator upgrades, a research update on the next wave of protocol work, two Swarm Hackweek follow-ups, and a full EthPrague + hackathon report with bounty winners."

@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-30-january-recap"
-banner = "/uploads/SCC-jan-recap2025.png"
-images = [ "/uploads/SCC-jan-recap2025.png" ]
+banner = "/uploads/SCC-jan-recap2025.webp"
+images = [ "/uploads/SCC-jan-recap2025.webp" ]
 categories = [ "Events" ]
 date = 2025-02-04T00:00:00.000Z
 description = "The January Swarm Community Call kicked off 2025 with significant updates across core development areas, highlighting planned performance improvements and the upcoming multichain feature."

@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/ethprague-2026-hero.jpg"
-images = [ "/uploads/ethprague-2026-hero.jpg" ]
+banner = "/uploads/ethprague-2026-hero.webp"
+images = [ "/uploads/ethprague-2026-hero.webp" ]
 categories = [ "Events" ]
 date = 2026-05-20T00:00:00.000Z
 description = "Swarm Foundation joined ETHPrague 2026 — running a booth, mentoring teams, giving talks, and backing nine hackathon projects across four named bounties, one track award, and four custom Swarm rewards."
@@ -22,9 +22,9 @@ Read the [official ETHPrague 2026 recap](https://ducttapeevents.notion.site/ETHP
 
 Set up in the café area, the Swarm booth was the place to meet the team, ask direct questions, and get a practical look at what we are building — from decentralized frontend hosting with Beeport to decentralized streaming, hackathon guidance, and early conversations around the upcoming ambassador program. Uplifting conversations over specialty coffee and the local classic, Marlenka honey nuggets, moved from “what’s the difference between Swarm and IPFS?” to deeper dives into postage stamps, Feeds, ACT, and what it actually takes to build on decentralized infrastructure.
 
-![The Swarm booth at ETHPrague 2026](/uploads/ethprague-2026-booth.jpg)
+![The Swarm booth at ETHPrague 2026](/uploads/ethprague-2026-booth.webp)
 
-![Conversations at the Swarm booth](/uploads/ethprague-2026-booth-2.jpg)
+![Conversations at the Swarm booth](/uploads/ethprague-2026-booth-2.webp)
 
 ---
 
@@ -37,21 +37,21 @@ Three sessions on the program featured Swarm voices — a foundational protocol 
 
 Viktor walked through the spectrum of what's possible on Swarm — from free self-hosting at one end to high-availability, low-latency delivery at the other — and how the protocol's primitives and tooling combine into distinct service tiers. The framing: a practical on-ramp from Web2-style usage to fully decentralized infrastructure, without the usual "rewrite your stack" cliff.
 
-![Viktor Trón presenting From Free to Fast at ETHPrague 2026](/uploads/ethprague-2026-viktor-talk.png)
+![Viktor Trón presenting From Free to Fast at ETHPrague 2026](/uploads/ethprague-2026-viktor-talk.webp)
 
 #### Decentralisation Theatre
 **Speaker:** Migle Rakitaite (Swarm Foundation)  ·  **9 May, 16:00 · Grégr Stage**  ·  [Watch](https://www.youtube.com/watch?v=5lvPOVB3zlg)
 
 October 2025: AWS went down — and so did Coinbase, MetaMask, Base, and half of "decentralized" crypto. Migle's talk was an honest audit of where the stack actually breaks — frontends, gateways, RPCs, DNS — and why fixing it requires the one thing the industry is bad at: working together instead of pretending we're not all building the same thing.
 
-![Migle Rakitaite presenting Decentralisation Theatre at ETHPrague 2026](/uploads/ethprague-2026-migle-talk.png)
+![Migle Rakitaite presenting Decentralisation Theatre at ETHPrague 2026](/uploads/ethprague-2026-migle-talk.webp)
 
 #### The Decentralization Stack: Where Are We Still Lying to Ourselves?
 **Panel:** Migle Rakitaite (Swarm Foundation), Viktor Trón (Swarm Foundation), Václav Pavlín (Logos), Mario (Ethereum Foundation), Amir Taaki (DarkFi), Meinhard Benn (Freedom browser), Attila Gazso  ·  **10 May, 11:40 · Grégr Stage**  ·  [Watch](https://www.youtube.com/watch?v=7BgkLAr_ZYQ)
 
 A cross-stack panel asking the question most decks tiptoe around: what actually breaks if a single company disappears? Infrastructure builders from storage, compute, identity, and frontend sat down for an honest conversation about which parts of the stack are genuinely decentralized — and which parts everyone hopes nobody looks at too closely. No roadmaps. No token plugs.
 
-![The Decentralization Stack panel at ETHPrague 2026](/uploads/ethprague-2026-decentralization-panel.png)
+![The Decentralization Stack panel at ETHPrague 2026](/uploads/ethprague-2026-decentralization-panel.webp)
 
 ---
 
@@ -61,7 +61,7 @@ Swarm offered **four named bounties** spanning developer infrastructure, Ethereu
 
 The result: **nine projects took home Swarm prizes**, including four bounty winners, one track award, and four custom Swarm rewards handed out to teams whose work the Swarm team wanted to back beyond the named challenges.
 
-![Swarm bounty winners on stage at ETHPrague 2026](/uploads/ethprague-2026-hackathon.jpg)
+![Swarm bounty winners on stage at ETHPrague 2026](/uploads/ethprague-2026-hackathon.webp)
 
 ### Track and bounty winners
 

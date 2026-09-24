@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/devupdate0526.png"
-images = [ "/uploads/devupdate0526.png" ]
+banner = "/uploads/devupdate0526.webp"
+images = [ "/uploads/devupdate0526.webp" ]
 categories = [ "Development updates" ]
 date = 2026-06-05T00:00:00.000Z
 description = "May was a month of hardening, cleanup, and practical progress across the Swarm stack: Bee v2.8.0 shipped as a targeted security release, research moved closer to publishing the tokenomics roadmap, and tooling across Bee-JS, Swarm-CLI, Gateway, and Bee Factory saw usability updates..."

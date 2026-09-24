@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/devupdate-dec.png"
-images = [ "/uploads/devupdate-dec.png" ]
+banner = "/uploads/devupdate-dec.webp"
+images = [ "/uploads/devupdate-dec.webp" ]
 categories = [ "Development updates" ]
 date = 2025-01-05T00:01:00.000Z
 description = "December was an exciting month for the Swarm Network. The Bee 2.3 update doubled the reserve size and the odds of winning the redistribution game."

@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-july-2025"
-banner = "/uploads/sotn-july-25.jpg"
-images = [ "/uploads/sotn-july-25.jpg" ]
+banner = "/uploads/sotn-july-25.webp"
+images = [ "/uploads/sotn-july-25.webp" ]
 categories = [ "Development updates" ]
 date = 2025-08-11T00:00:00.000Z
 description = "July was a standout month for the Swarm network, delivering the highest increase in rewards we’ve seen in a long time. Total rewards, average payouts, and median wins all climbed sharply — and with fewer nodes actively staking, those who did participate enjoyed significantly larger individual payouts. "
@@ -38,7 +38,7 @@ This metric shows the total storage incentives rewards paid out across the entir
 | June     | 24,545                       |
 | July     | 37,249                       |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-July-2025.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-July-2025.webp)
 
 Total network rewards increased sharply from 24,545 xBZZ in June to 37,249 xBZZ in July, a rise of approximately 51.8%.
 
@@ -56,7 +56,7 @@ This metric is the median win amount for each win event, providing insight into 
 | June     | 7.38                     |
 | July     | 10.00                    |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-July-2025.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-July-2025.webp)
 
 Median win values rose from 7.38 xBZZ in June to 10.00 xBZZ in July, indicating a higher typical payout per win event.
 
@@ -73,7 +73,7 @@ This metric shows the average win amount for each win event, offering an underst
 | June     | 7.44                      |
 | July     | 11.07                     |
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-July-2025.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-July-2025.webp)
 
 Average win values climbed from 7.44 xBZZ in June to 11.07 xBZZ in July, suggesting an increased reward distribution for winning nodes.
 
@@ -91,7 +91,7 @@ This metric shows the average monthly earnings for an active staking node, with 
 | June     | 4.97                               |
 | July     | 10.79                              |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-July-2025.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-July-2025.webp)
 
 Average earnings per active staking node more than doubled from 4.97 xBZZ in June to 10.79 xBZZ in July.
 
@@ -108,7 +108,7 @@ This metric shows the total number of active staking nodes, defined as full node
 | June     | 4,934                      |
 | July     | 3,453                      |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-July-2025.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-July-2025.webp)
 
 The number of active staking nodes dropped from 4,934 in June to 3,453 in July, a decline of 30%.
 
@@ -125,7 +125,7 @@ This metric counts the total number of unique full nodes (as determined by uniqu
 | June     | 8,473                      |
 | July     | 9,753                      |
 
-![chart-Total-Reachable-Full-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-July-2025.png)
+![chart-Total-Reachable-Full-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-July-2025.webp)
 
 Reachable full nodes increased from 8,473 in June to 9,753 in July, a growth of about 15.1%.
 
@@ -143,7 +143,7 @@ This metric tracks the number of unique staking nodes that won the redistributio
 | June     | 2,197               |
 | July     | 1,806               |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-July-2025.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-July-2025.webp)
 
 The number of winning nodes fell from 2,197 in June to 1,806 in July, a decrease of 17.8%.
 

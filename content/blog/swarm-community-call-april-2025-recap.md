@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-24-april-recap"
-banner = "/uploads/SCC-0425.png"
-images = [ "/uploads/SCC-0425.png" ]
+banner = "/uploads/SCC-0425.webp"
+images = [ "/uploads/SCC-0425.webp" ]
 categories = [ "Events" ]
 date = 2025-05-04T00:00:00.000Z
 description = "April’s Swarm Community Call was full of exciting updates, collaborative plans, and a look at Swarm’s growing role in the decentralised ecosystem."

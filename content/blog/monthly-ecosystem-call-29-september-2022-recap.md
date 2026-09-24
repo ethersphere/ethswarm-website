@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/storage-incentives-ama.png"
-images = [ "/uploads/storage-incentives-ama.png" ]
+banner = "/uploads/storage-incentives-ama.webp"
+images = [ "/uploads/storage-incentives-ama.webp" ]
 categories = [ "Events" ]
 date = 2022-10-07T04:00:00.000Z
 description = "The September Monthly Ecosystem Call was dedicated to storage incentives — their upgrade roadmap, specific launch dates and their different features, such as the price oracle."

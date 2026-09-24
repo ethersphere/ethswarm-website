@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-30-may-recap"
-banner = "/uploads/SCC-May-recap1.png"
-images = [ "/uploads/SCC-May-recap1.png" ]
+banner = "/uploads/SCC-May-recap1.webp"
+images = [ "/uploads/SCC-May-recap1.webp" ]
 categories = [ "Events" ]
 date = 2024-06-03T00:00:00.000Z
 description = "With the recent release of Bee 2.1 came a refactored localstore that brings increased stability and performance and a lower level of chunk loss. "

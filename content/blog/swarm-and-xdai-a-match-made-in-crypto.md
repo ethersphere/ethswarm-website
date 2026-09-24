@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/1-3.png"
-images = [ "/uploads/1-3.png" ]
+banner = "/uploads/1-3.png.webp"
+images = [ "/uploads/1-3.png.webp" ]
 categories = [ "Tutorials" ]
 date = 2021-06-30T04:00:00.000Z
 description = "With the launch of its mainnet, Swarm has reached what is probably the most important milestone in its existence. The Ethereum mainnet, however, is very expensive for the sort of transactions Swarm Bee generates. So Swarm has opted to use xDAI as a scaling solution."
@@ -20,9 +20,9 @@ xDAI is an Ethereum Virtual Machine compatible blockchain. Unlike the Ethereum m
 
 On Swarm, nodes collaborate in storing and routing chunks of data, partially motivated by financial incentives. The two main mechanisms in Swarm are SWAP and postage stamps. SWAP (Swarm Accounting Protocol) ensures that nodes collaborate in uploading and downloading data. Nodes collaborate for free within a certain limit, but require a settlement by means of BZZ when one peer requests more than it provides. Postage stamps enable the efficient allocation of Swarm’s scarce storage space. They are created by locking up BZZ in a smart-contract and subsequently attached to chunks. This is a signal to let node operators know how much the persistence of the content is worth.
 
-![](/uploads/1-3.png)Needless to say, Bee nodes generate a lot of transactions. To make this efficient, cheap and scalable, Swarm has opted for xDAI as a sidechain. When a Bee running on the mainnet deploys a chequebook, this happens on xDAI. When node operators cash out cheques, they get xBZZ, the bridged version of the BZZ token. BZZ tokens can travel freely between the networks by using [OmniBridge](https://omni.xdaichain.com/bridge), a token bridge run by xDAI.
+![](/uploads/1-3.png.webp)Needless to say, Bee nodes generate a lot of transactions. To make this efficient, cheap and scalable, Swarm has opted for xDAI as a sidechain. When a Bee running on the mainnet deploys a chequebook, this happens on xDAI. When node operators cash out cheques, they get xBZZ, the bridged version of the BZZ token. BZZ tokens can travel freely between the networks by using [OmniBridge](https://omni.xdaichain.com/bridge), a token bridge run by xDAI.
 
-![](/uploads/2-3.png)
+![](/uploads/2-3.png.webp)
 
 Important to know: when a new node is started, it will need some xDAI to deploy the chequebook. By sending BZZ over OmniBridge, a tiny bit of xDAI is added to the account on the xDAI network. This xDAI can be used as gas to pay for the node’s chequebook deployment.
 

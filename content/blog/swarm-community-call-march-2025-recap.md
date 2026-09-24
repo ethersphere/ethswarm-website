@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-27-march-recap"
-banner = "/uploads/SCCrecap0325.jpg"
-images = [ "/uploads/SCCrecap0325.jpg" ]
+banner = "/uploads/SCCrecap0325.webp"
+images = [ "/uploads/SCCrecap0325.webp" ]
 categories = [ "Events" ]
 date = 2025-04-01T00:00:00.000Z
 description = "The March Swarm Community Call covered significant progress on network stability, multi-chain support, enhancements to node usability, and ease of node spin up."
@@ -56,18 +56,18 @@ Running a Swarm node is becoming more straightforward thanks to five major impro
 * Swarm classes (Properly typed utilities like `Reference`, `Topic`, `Identifier`, and `FeedIndex`) for enhanced Swarm operations
 
 
-![Swarm Types](/uploads/swarm-types.png)
+![Swarm Types](/uploads/swarm-types.webp)
 
 
 * Client-side chunking using the MerkleTree class for efficient chunk streaming in both  browsers andNode.js
 * Client-side stamping with the `Stamper`class, which allows pre-signed uploads via gateways
 
-![Client-side Stamping](/uploads/client-site-stamping.png)
+![Client-side Stamping](/uploads/client-site-stamping.webp)
 
 * Postage Batch developer experience enhancements: simplifying cost estimations, stamp creation and extension–without needing to deal with `amount` or `depth` complexities. New fields such as duration, size, and usage improve usability
 
 
-![Postage-Batch](/uploads/postage-batch.png)
+![Postage-Batch](/uploads/postage-batch.webp)
 
 
 

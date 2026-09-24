@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-august-2025"
-banner = "/uploads/sotn-august-25.jpg"
-images = [ "/uploads/sotn-august-25.jpg" ]
+banner = "/uploads/sotn-august-25.webp"
+images = [ "/uploads/sotn-august-25.webp" ]
 categories = [ "Development updates" ]
 date = 2025-09-15T00:00:00.000Z
 description = "August brought another month of strong performance for the Swarm network. Total rewards climbed to the highest level seen this year, and both median and average win values continued to rise, further improving payouts for node operators."
@@ -36,7 +36,7 @@ This metric shows the total storage incentives rewards paid out across the entir
 | July     | 37,249                       |
 | August   | 41,496                       |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-August-2025.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-August-2025.webp)
 
 Total network rewards rose from 37,249 xBZZ in July to 41,496 xBZZ in August, a gain of 11.4% and the highest level since March.
 
@@ -54,7 +54,7 @@ This metric is the median win amount for each win event, providing insight into 
 | July     | 10.00                    |
 | August   | 11.07                     |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-August-2025.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-August-2025.webp)
 
 Median win values increased from 10.00 xBZZ in July to 11.07 xBZZ in August, suggesting higher typical payouts per win event.
 
@@ -72,7 +72,7 @@ This metric shows the average win amount for each win event, offering an underst
 | July     | 11.07                     |
 | August   | 12.28                     |
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-August-2025.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-August-2025.webp)
 
 Average win values climbed from 11.07 xBZZ in July to 12.28 xBZZ in August, further increasing overall earnings potential for winning nodes.
 
@@ -90,7 +90,7 @@ This metric shows the average monthly earnings for an active staking node, with 
 | July     | 10.79                              |
 | August   | 11.33                              |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-August-2025.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-August-2025.webp)
 
 Average earnings per active staking node rose slightly from 10.79 xBZZ in July to 11.33 xBZZ in August, maintaining the strong gains seen the previous month.
 
@@ -108,7 +108,7 @@ This metric shows the total number of active staking nodes, defined as full node
 | July     | 3,453                      |
 | August   | 3,663                      |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-August-2025.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-August-2025.webp)
 
 The number of active staking nodes increased from 3,453 in July to 3,663 in August, a rebound of 6.1% after July’s sharp decline.
 
@@ -126,7 +126,7 @@ This metric counts the total number of unique full nodes (as determined by uniqu
 | July     | 9,753                      |
 | August   | 7,097                      |
 
-![chart-Total-Reachable-Full-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-August-2025.png)
+![chart-Total-Reachable-Full-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-August-2025.webp)
 
 Reachable full nodes dropped from 9,753 in July to 7,097 in August, a decline of 27.2%, pointing to reduced overall network reach.
 
@@ -144,7 +144,7 @@ This metric tracks the number of unique staking nodes that won the redistributio
 | July     | 1,806               |
 | August   | 1,738               |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-August-2025.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-August-2025.webp)
 
 The number of winning nodes fell slightly from 1,806 in July to 1,738 in August, a 3.8% decline.
 

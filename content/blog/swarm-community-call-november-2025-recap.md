@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-27-november-recap"
-banner = "/uploads/scc-recap1125.png"
-images = [ "/uploads/scc-recap1125.png" ]
+banner = "/uploads/scc-recap1125.webp"
+images = [ "/uploads/scc-recap1125.webp" ]
 categories = [ "Events" ]
 date = 2025-12-05T04:00:00.000Z
 description = "After opening with core development updates, the November Swarm Community Call focused on the fresh impressions from Devconnect Buenos Aires and a deep dive into Swarmonomics."

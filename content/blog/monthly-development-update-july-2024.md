@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/DevUpdate-july.jpeg"
-images = [ "/uploads/DevUpdate-july.jpeg" ]
+banner = "/uploads/DevUpdate-july.webp"
+images = [ "/uploads/DevUpdate-july.webp" ]
 categories = [ "Development updates" ]
 date = 2024-08-05T00:00:00.000Z
 description = "In July, the Bee Track has been diligently preparing for the Bee 2.2 release, with Access Control (ACT) development completed and neighbourhood hopping with transferrable stake in final testing."

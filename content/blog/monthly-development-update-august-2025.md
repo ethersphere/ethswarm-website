@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/082025-devupdate.jpg"
-images = [ "/uploads/082025-devupdate.jpg" ]
+banner = "/uploads/082025-devupdate.webp"
+images = [ "/uploads/082025-devupdate.webp" ]
 categories = [ "Development updates" ]
 date = 2025-09-05T00:00:00.000Z
 description = "The Bee team made steady progress on the WASM implementation contributions, a key part of assisting in the otherwise community driven development of Bee in the browser."

@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-november-2025"
-banner = "/uploads/sotn-november-25.jpg"
-images = [ "/uploads/sotn-november-25.jpg" ]
+banner = "/uploads/sotn-november-25.webp"
+images = [ "/uploads/sotn-november-25.webp" ]
 categories = [ "Development updates" ]
 date = 2025-12-23T00:00:00.000Z
 description = "November saw significant changes across several network metrics compared to the previous two months. Total rewards, win values, and average earnings per active node increased, while the number of active staking nodes, winning nodes, and reachable full nodes decreased. This report summarizes the observed values for rewards, participation, and geographic distribution during the month."
@@ -35,7 +35,7 @@ This metric shows the total storage incentive rewards paid out across the networ
 | October   | 28,337                       |
 |   November |         39,109             |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-November-2025.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-November-2025.webp)
 
 Total network rewards for November reached 39,109 xBZZ, an increase compared to October’s total of 28,337 xBZZ.
 
@@ -50,7 +50,7 @@ Total network rewards for November reached 39,109 xBZZ, an increase compared to 
 | October   | 8.10                     |
 | November  |        12.04              |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-November-2025.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-November-2025.webp)
 
 Median win values increased to 12.04 xBZZ in November, up from 8.10 xBZZ in October.
 
@@ -65,7 +65,7 @@ Median win values increased to 12.04 xBZZ in November, up from 8.10 xBZZ in Octo
 | October   | 8.34                      |
 |November   |       13.09               |
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-November-2025.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-November-2025.webp)
 
 Average win values rose to 13.09 xBZZ in November, compared to 8.34 xBZZ in October.
 
@@ -80,7 +80,7 @@ Average win values rose to 13.09 xBZZ in November, compared to 8.34 xBZZ in Octo
 | October   | 8.33                               |
 | November  |      19.40                |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-November-2025.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-November-2025.webp)
 
 Average total earnings per active staking node increased to 19.40 xBZZ in November, compared to 8.33 xBZZ in October.
 
@@ -95,7 +95,7 @@ Average total earnings per active staking node increased to 19.40 xBZZ in Novemb
 | October   | 3,400                      |
 | November  |      2,018                |
 
-![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-November-2025.png)
+![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-November-2025.webp)
 
 The total number of active staking nodes in November was 2,018, down from 3,400 in October.
 
@@ -110,7 +110,7 @@ The total number of active staking nodes in November was 2,018, down from 3,400 
 | October   | 7,071                      |
 |  November |   5,299                  |
 
-![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-November-2025.png)
+![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-November-2025.webp)
 
 Total reachable full nodes decreased to 5,299 in November, compared to 7,071 in October.
 
@@ -125,7 +125,7 @@ Total reachable full nodes decreased to 5,299 in November, compared to 7,071 in 
 | October   | 1,668               |
 | November  |         1,433             |
 
-![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-November-2025.png)
+![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-November-2025.webp)
 
 The number of winning nodes in November was 1,433, down from 1,668 in October.
 

@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/DREAM.jpg"
-images = [ "/uploads/DREAM.jpg" ]
+banner = "/uploads/DREAM.webp"
+images = [ "/uploads/DREAM.webp" ]
 categories = [ "Development updates" ]
 date = 2025-04-18T00:01:00.000Z
 description = "Swarm introduces an innovative solution called DREAM (Deletion by Revoking Encryption Access for Mutable resources), which tackles deletion not by physically erasing data, but by ensuring data becomes completely inaccessible once deleted."

@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/dev-update0326.jpg"
-images = [ "/uploads/dev-update0326.jpg" ]
+banner = "/uploads/dev-update0326.webp"
+images = [ "/uploads/dev-update0326.webp" ]
 categories = [ "Development updates" ]
 date = 2026-04-05T00:00:00.000Z
 description = "March focused on stabilizing the foundations laid in the 2.7 cycle while starting to reshape how protocol work gets done. Bee v2.7.1..."

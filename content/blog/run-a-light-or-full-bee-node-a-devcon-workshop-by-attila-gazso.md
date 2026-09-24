@@ -1,7 +1,7 @@
 +++
 slug = "run-a-light-or-full-bee-node-a-devcon-workshop-by-attila-gazsó"
-banner = "/uploads/run-a-node1.png"
-images = [ "/uploads/run-a-node1.png" ]
+banner = "/uploads/run-a-node1.webp"
+images = [ "/uploads/run-a-node1.webp" ]
 categories = [ "Tutorials" ]
 date = 2022-10-24T22:00:00.000Z
 description = "In this informative workshop recorded during Devcon VI, Bee product lead Attila Gazsó takes the audience through the process of setting up light and full Bee node. "
@@ -12,7 +12,7 @@ _template = "post"
 
 In this informative workshop recorded during Devcon VI, Bee product lead **Attila Gazsó** takes the audience through the process of setting up light and full Bee node. The workshop includes a brief introduction to different types of Bee nodes, the demonstration of how to install the Swarm Desktop dApp and how to run a full Bee node with a Q&A section at the end.
 
-![](/uploads/run-a-node2.png)
+![](/uploads/run-a-node2.webp)
 
 The entire workshop is available on the links below:
 

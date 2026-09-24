@@ -1,7 +1,7 @@
 +++
 slug = "why-interoperability-is-the-bedrock-of-digital-freedom"
-banner = "/uploads/8-THC.png"
-images = [ "/uploads/8-THC.png" ]
+banner = "/uploads/8-THC.webp"
+images = [ "/uploads/8-THC.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-10-04T00:00:01.000Z
 description = "The European Union is a remarkable project granting us many freedoms so convenient it’s all too easy to take them for granted. We can easily move our goods, our bucks, and ourselves between different countries within it. This freedom to move and provide services anywhere is the cornerstone of the democratic and open way of life and economy in Europe."
@@ -26,7 +26,7 @@ This article is part of [The Hivemaker's Code](https://toolkit.ethswarm.org/) se
 
 ## Why Interoperability is the Bedrock of Digital Freedom
 
-![pattern](/uploads/pattern1-8.png)
+![pattern](/uploads/pattern1-8.webp)
 
 The European Union is a remarkable project granting us many freedoms so convenient it’s all too easy to take them for granted. We can easily move our goods, our bucks, and ourselves between different countries within it. This freedom to move and provide services anywhere is the cornerstone of the democratic and open way of life and economy in Europe.
 
@@ -42,7 +42,7 @@ As you can see, data interoperability is deeply useful. But it is not just a mat
 
 ## Data Interoperability is Necessary for a Vital Web3
 
-![pattern](/uploads/pattern1-5.png)
+![pattern](/uploads/pattern1-5.webp)
 We already know that legal and technical data ownership is paramount to the mindset of a blockchain-based web – we have covered this aspect in our other articles.
 
 However, data ownership is only one side of the coin of safeguarding fully-fledged data sovereignty. We can distinguish between data ownership and data agency. While the first denotes the idea that you are the owner of your data, the second means that you can also decide what the user can do\_ \_with it. Hence, while you can have one without the other, the idea of a sovereign Web3 combines these two concepts.
@@ -59,7 +59,7 @@ We shall now delve into these three topics in more detail.
 
 ## 1. Usability
 
-![pattern](/uploads/pattern1-3.png)
+![pattern](/uploads/pattern1-3.webp)
 
 It is easy to see why interoperability is user-friendly. Just imagine how you can move your crypto assets freely between various DApps or entire blockchain ecosystems. Imagine a future blockchain metaverse in which you can move crypto art from one digital real estate to another.
 
@@ -81,7 +81,7 @@ A blockchain's interoperability features cannot satisfy its security, extensibil
 
 ## 2. Data Sovereignty
 
-![pattern](/uploads/pattern1-2.png)
+![pattern](/uploads/pattern1-2.webp)
 
 To promote data sovereignty, interoperability is essential to maintain control over personal data and is, therefore, as important as data ownership. Only when users are able to move their data freely and without restrictions can the benefits of data ownership be fully realized.
 
@@ -117,7 +117,7 @@ In a Web3 environment that delivers on its promise, interoperability is not an e
 
 ## 3. Knowledge Creation
 
-![pattern](/uploads/pattern1-1.png)
+![pattern](/uploads/pattern1-1.webp)
 
 One of the ways that interoperability is being standardized today is the so-called “[European Interoperability Framework](https://joinup.ec.europa.eu/collection/nifo-national-interoperability-framework-observatory/european-interoperability-framework-detail).” It does not only apply to digital ecosystems but to any kind of infrastructure that is not harmonized across the EU.
 
@@ -167,7 +167,7 @@ Interoperability not only vastly increases the usability of DApps and control ov
 
 ## Key insights
 
-![pattern](/uploads/pattern1-6.png)
+![pattern](/uploads/pattern1-6.webp)
 
 - Data interoperability increases the usability of blockchain applications by allowing data exchange across different platforms and ecosystems
 - Data interoperability—if done right—increases our control over personal data
@@ -177,7 +177,7 @@ Interoperability not only vastly increases the usability of DApps and control ov
 
 ## References
 
-![pattern](/uploads/pattern1-7.png)
+![pattern](/uploads/pattern1-7.webp)
 
 - Bhuptani, Arjun. 2022. “The Interoperability Trilemma.” Medium. February 28, 2022. https://blog.connext.network/the-interoperability-trilemma-657c2cf69f17.
 - “Blockchain Interoperability: Challenges & Opportunities | NGRAVE.” n.d. Accessed November 21, 2022. https://www.ngrave.io/en/blog/blockchain-interoperability-challenges-opportunities.

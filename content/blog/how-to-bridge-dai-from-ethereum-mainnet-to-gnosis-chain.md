@@ -1,7 +1,7 @@
 +++
 slug = "how-to-bridge-dai-to-gnosis"
-banner = "/uploads/mm.png"
-images = [ "/uploads/mm.png" ]
+banner = "/uploads/mm.webp"
+images = [ "/uploads/mm.webp" ]
 categories = [ "Tutorials" ]
 date = 2022-07-12T04:00:00.000Z
 description = " This tutorial will explain how to bridge MakerDAO DAI from Ethereum Mainnet to Gnosis Chain, using the Gnosis Chain bridge."
@@ -16,7 +16,7 @@ Before you begin, you need one of the crypto wallets shown below, Metamask being
 
 Before using crypto and wallets, please read this document on how to safely use this technology, noting that there is a risk of losing all funds in your wallet. Ethereum Foundation provides some good information and help with choosing a wallet with this [useful tool](https://ethereum.org/en/wallets/find-wallet/).
 
-![](/uploads/mm.png)
+![](/uploads/mm.webp)
 
 Step 1: Go to [https://bridge.gnosischain.com/](https://bridge.gnosischain.com/ "https://bridge.gnosischain.com/") Click ‘Connect Wallet’. Follow the prompts to connect your hot wallet.
 

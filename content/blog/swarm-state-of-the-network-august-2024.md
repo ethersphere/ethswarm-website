@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-august-2024"
-banner = "/uploads/full-moon.png"
-images = [ "/uploads/full-moon.png" ]
+banner = "/uploads/full-moon.webp"
+images = [ "/uploads/full-moon.webp" ]
 categories = [ "Development updates" ]
 date = 2024-09-11T00:00:00.000Z
 description = "This report provides an overview of the Swarm network's key metrics for August 2024, highlighting changes in network rewards, win values, node activity, and geographic distribution. By comparing these metrics to previous months, we can better understand the ongoing development of the network."
@@ -27,7 +27,7 @@ This metric shows the total rewards paid out across the entire network for each 
 | July      | 105,855                      |
 | August    | 62,093                       |
 
-![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-August-2024.png)
+![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-August-2024.webp)
 
 ### Commentary
 
@@ -48,7 +48,7 @@ This metric is the median win amount for each win event.
 | July      | 33.67                     |
 | August    | 12.48                     |
 
-![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-August-2024.png)
+![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-August-2024.webp)
 
 ### Commentary
 
@@ -69,7 +69,7 @@ This metric is the average win amount for each win event.
 | July      | 36.05                      |
 | August    | 19.44                      |
 
-![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-August-2024.png)
+![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-August-2024.webp)
 
 ### Commentary
 
@@ -90,7 +90,7 @@ This metric shows the average monthly earnings for an active staking node (with 
 | July      | 8.22                               |
 | August    | 8.27                               |
 
-![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-August-2024.png)
+![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-August-2024.webp)
 
 ### Commentary
 
@@ -111,7 +111,7 @@ This metric shows the total active staking nodes by month (as defined by unique 
 | July      | 12,871                     |
 | August    | 7,506                      |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-August-2024.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-August-2024.webp)
 
 ### Commentary
 
@@ -170,7 +170,7 @@ This metric shows the total number of active staking nodes across the top four c
 | July          | 8,539  | 1,828   | 2,395   | 1       | 83            | 25    |
 | August        | 5,406  | 886     | 1,157   | 1       | 40            | 16    |
 
-![Total Staking Nodes by Country](/uploads/Total-Active-Staking-Nodes-by-Country-August-2024.png)
+![Total Staking Nodes by Country](/uploads/Total-Active-Staking-Nodes-by-Country-August-2024.webp)
 
 ### Commentary
 

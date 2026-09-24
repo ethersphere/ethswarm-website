@@ -1,7 +1,7 @@
 +++
 slug = "swarm-unveils-a-partnership-with-digital-ocean"
-banner = "/uploads/swarm-do.png"
-images = [ "/uploads/swarm-do.png" ]
+banner = "/uploads/swarm-do.webp"
+images = [ "/uploads/swarm-do.webp" ]
 categories = [ "Ecosystem" ]
 date = 2024-05-20T00:00:01.000Z
 description = "The Swarm Foundation is excited to announce an exciting new partnership with Digital Ocean, marking a significant milestone in its journey to simplify and enhance decentralised storage accessibility. "

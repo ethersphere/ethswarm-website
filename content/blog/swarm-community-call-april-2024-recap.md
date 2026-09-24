@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-25-april-recap"
-banner = "/uploads/scc-april-recap.png"
-images = [ "/uploads/scc-april-recap.png" ]
+banner = "/uploads/scc-april-recap.webp"
+images = [ "/uploads/scc-april-recap.webp" ]
 categories = [ "Events" ]
 date = 2024-05-07T00:00:00.000Z
 description = "After intensive testing and development, the Bee team is on the brink of releasing Bee 2.1, focusing on critical updates to the local storage system. "

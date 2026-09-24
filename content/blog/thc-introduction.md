@@ -1,7 +1,7 @@
 +++
 slug = "the-hivemakers-code-introduction"
-banner = "/uploads/THC-introduction.png"
-images = [ "/uploads/THC-introduction.png" ]
+banner = "/uploads/THC-introduction.webp"
+images = [ "/uploads/THC-introduction.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-06-24T23:00:00.000Z
 description = "The document you’re about to read will help you create a living digital ecosystem. It’s divided into two parts."

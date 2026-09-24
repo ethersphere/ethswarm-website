@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/general-graphic-4.jpg"
-images = [ "/uploads/general-graphic-4.jpg" ]
+banner = "/uploads/general-graphic-4.webp"
+images = [ "/uploads/general-graphic-4.webp" ]
 categories = [ "Development updates" ]
 date = 2023-09-27T00:00:00.000Z
 description = "Swarm’s storage incentives rollout has been moving forward at a healthy pace over the last few months. After rollout of the staking system in phase 2, phase 3 will be focused on the storage rent oracle. The oracle lays the technical foundation for the final two phases of the storage incentives rollout, and is vital to the overall functioning of the system."

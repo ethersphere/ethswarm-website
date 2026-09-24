@@ -1,7 +1,7 @@
 +++
 slug = "bee-2-2-guide"
-banner = "/uploads/2-2-0-guide.png"
-images = [ "/uploads/2-2-0-guide.png" ]
+banner = "/uploads/2-2-0-guide.webp"
+images = [ "/uploads/2-2-0-guide.webp" ]
 categories = [ "Development updates" ]
 date = 2024-09-05T00:00:00.000Z
 description = "This node operator's guide contains step by step instructions for the requirements to upgrade your node to 2.2.0 as well as instructions for other new features such as neighborhood hopping and partial withdrawals. To learn more about all the new features included in the 2.2.0 release, check out the one week announcement article."

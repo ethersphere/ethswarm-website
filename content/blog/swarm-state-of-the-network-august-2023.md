@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-august"
-banner = "/uploads/state-of-network-blog.png"
-images = [ "/uploads/state-of-network-blog.png" ]
+banner = "/uploads/state-of-network-blog.webp"
+images = [ "/uploads/state-of-network-blog.webp" ]
 categories = [ "Development updates" ]
 date = 2023-09-13T00:00:00.000Z
 description = "This report provides an in-depth overview of the state of storage incentives on the Ethswarm network for the month of August. Detailed below are insights into monthly rewards in BZZ tokens, single node monthly earnings, median win values, average win values, monthly unique staking nodes, and the geographic distribution of nodes."

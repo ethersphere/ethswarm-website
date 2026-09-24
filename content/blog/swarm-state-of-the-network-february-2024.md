@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-february"
-banner = "/uploads/state-of-network-graphic-7-24.png"
-images = [ "/uploads/state-of-network-graphic-7-24.png" ]
+banner = "/uploads/state-of-network-graphic-7-24.webp"
+images = [ "/uploads/state-of-network-graphic-7-24.webp" ]
 categories = [ "Development updates" ]
 date = 2024-03-07T00:00:00.000Z
 description = "In the latest instalment of our ongoing series detailing the metrics of the Swarm network, we delve into data from February. This comprehensive overview provides the Swarm community with a clear picture of the network's performance, including key statistics such as total monthly rewards, median and average win values, monthly earnings for active staking nodes, and the geographical distribution of these nodes. February's data reveals the continuation of existing trends and subtle shifts in network activity, rewards distribution, and global participation. By examining these metrics, we aim to offer a thorough understanding of the Swarm network's current state and continuing evolution."
@@ -25,7 +25,7 @@ This metric shows the total rewards paid out across the entire network for each 
 | January   | 157,596                      |
 | February  | 152,974                      |
 
-![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-February.png)
+![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-February.webp)
 
 In February, a total of 152,974 xBZZ were issued in rewards to node operators. This represents a slight decrease from January's figure of 157,596 xBZZ, suggesting a minor adjustment in network activity.
 
@@ -42,7 +42,7 @@ This metric is the median win amount for each win event.
 | February  | 49.15                     |
 
 
-![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-February.png)
+![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-February.webp)
 
 February saw the median win value increase to 49.15 xBZZ, up from January's 47.43 xBZZ, indicating slightly higher reward values for winning nodes.
 
@@ -59,7 +59,7 @@ This metric is the average win amount for each win event.
 | February  | 54.42                      |
 
 
-![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-February.png)
+![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-February.webp)
 
 The average win value in February adjusted to 54.42 xBZZ, demonstrating an increase from January's 51.20 xBZZ.
 
@@ -75,7 +75,7 @@ This metric shows the average monthly earnings for an active staking node.
 | January   | 13.89                              |
 | February  | 13.21                              |
 
-![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-February.png)
+![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-February.webp)
 
 The average earnings per active staking node saw a slight decrease to 13.21 xBZZ in February from January's 13.89 xBZZ.
 
@@ -93,7 +93,7 @@ This metric shows the total active staking nodes by month.
 | February  | 11,576                     |
 
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-February.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-February.webp)
 
 The total number of active staking nodes slightly increased to 11,576 in February from January's 11,350.
 
@@ -112,7 +112,7 @@ This metric shows the total number of unique active staking nodes which have won
 
 February observed an increase in the total number of winning nodes to 2,814 from January's 2,474.
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-February.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-February.webp)
 
 
 ## Total Active Staking Nodes by Country
@@ -129,7 +129,7 @@ This metric shows the total number of active staking nodes across the top four c
 | January       | 6,696  | 1,937   | 1,769   | 701     | 181           | 66    |
 | February      | 6,787  | 1,958   | 1,952   | 688     | 116           | 75    |
 
-![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-February.png)
+![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-February.webp)
 
 The geographic distribution of active staking nodes in February showed subtle shifts, with slight increases in nodes from China and Germany and a notable increase in nodes from Finland. 
 

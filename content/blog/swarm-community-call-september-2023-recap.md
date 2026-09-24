@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-28-september-recap"
-banner = "/uploads/SCC-recap-sept.png"
-images = [ "/uploads/SCC-recap-sept.png" ]
+banner = "/uploads/SCC-recap-sept.webp"
+images = [ "/uploads/SCC-recap-sept.webp" ]
 categories = [ "Events" ]
 date = 2023-10-04T00:00:00.000Z
 description = "In the past month, the most notable release was Bee 1.17.4. It features an advanced Bee logging system for the pushsync and the retrieval protocols, vital components responsible for syncing chunks among nodes. Since this is a breaking change, all node operators should update to the latest version of Bee as soon as possible, if they haven't yet."

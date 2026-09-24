@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-october-2025"
-banner = "/uploads/sotn-october-25.jpg"
-images = [ "/uploads/sotn-october-25.jpg" ]
+banner = "/uploads/sotn-october-25.webp"
+images = [ "/uploads/sotn-october-25.webp" ]
 categories = [ "Development updates" ]
 date = 2025-11-17T00:00:00.000Z
 description = "October brought a month of steady performance across the Swarm network, with rewards, win values, and node participation settling into tight, predictable ranges. Following September’s normalization phase, operators saw stable incentives, balanced win distributions, and a consistent global node footprint."
@@ -35,7 +35,7 @@ This metric shows the total storage incentive rewards paid out across the networ
 | September | 28,162                       |
 | October   | 28,337                       |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-October-2025.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-October-2025.webp)
 
 Total rewards for October reached **28,337 xBZZ**, a slight increase from September. 
 
@@ -50,7 +50,7 @@ Total rewards for October reached **28,337 xBZZ**, a slight increase from Septem
 | September | 8.33                     |
 | October   | 8.10                     |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-September-2025.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-September-2025.webp)
 
 Median win values landed at **8.10 xBZZ**, holding closely to September’s level. 
 
@@ -65,7 +65,7 @@ Median win values landed at **8.10 xBZZ**, holding closely to September’s leve
 | September | 8.60                      |
 | October   | 8.34                      |
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-October-2025.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-October-2025.webp)
 
 Average win values followed the same stable pattern, coming in at **8.34 xBZZ**. 
 
@@ -80,7 +80,7 @@ Average win values followed the same stable pattern, coming in at **8.34 xBZZ**.
 | September | 7.73                               |
 | October   | 8.33                               |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-October-2025.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-October-2025.webp)
 
 Average earnings per active node rose to **8.33 xBZZ**, continuing a modest upward trend. 
 
@@ -95,7 +95,7 @@ Average earnings per active node rose to **8.33 xBZZ**, continuing a modest upwa
 | September | 3,643                      |
 | October   | 3,400                      |
 
-![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-October-2025.png)
+![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-October-2025.webp)
 
 Active staking nodes dipped to **3,400**, continuing the gentle downward trend since spring. 
 
@@ -110,7 +110,7 @@ Active staking nodes dipped to **3,400**, continuing the gentle downward trend s
 | September | 7,063                      |
 | October   | 7,071                      |
 
-![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-October-2025.png)
+![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-October-2025.webp)
 
 Reachable full nodes held steady at **7,071**, marking a second month of consistent connectivity across the network.
 
@@ -125,7 +125,7 @@ Reachable full nodes held steady at **7,071**, marking a second month of consist
 | September | 1,701               |
 | October   | 1,668               |
 
-![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-October-2025.png)
+![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-October-2025.webp)
 
 Winning nodes dipped slightly to **1,668**, consistent with the slow drift downward observed since midsummer. 
 

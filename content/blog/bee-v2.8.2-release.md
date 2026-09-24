@@ -1,7 +1,7 @@
 +++
 slug = "bee-2-8-2-release"
-banner = "/uploads/bee-2-8-2.png"
-images = [ "/uploads/bee-2-8-2.png" ]
+banner = "/uploads/bee-2-8-2.webp"
+images = [ "/uploads/bee-2-8-2.webp" ]
 categories = [ "Development updates" ]
 date = 2026-08-28T00:00:00.000Z
 description = "Bee v2.8.2 is a security-hardening release, focused on keeping nodes running when the data they receive is not what it claims to be. It is available now, and every node operator should upgrade."

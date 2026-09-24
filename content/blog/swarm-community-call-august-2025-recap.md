@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-28-august-recap"
-banner = "/uploads/SCC-recap0825.png"
-images = [ "/uploads/SCC-recap0825.png" ]
+banner = "/uploads/SCC-recap0825.webp"
+images = [ "/uploads/SCC-recap0825.webp" ]
 categories = [ "Events" ]
 date = 2025-09-04T00:00:00.000Z
 description = "The August 2025 Swarm Community Call covered progress in core development, looked ahead to the development roadmap, and wrapped up with a big-picture conversation about the shifting landscape of Web3 amid policy changes, privacy, and decentralised AI."

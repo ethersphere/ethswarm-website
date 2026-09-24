@@ -1,7 +1,7 @@
 +++
 slug = "announcing-fellowship-libraries-for-efficient-multimedia-delivery-social-networking"
-banner = "/uploads/sp-fellowship.png"
-images = [ "/uploads/sp-fellowship.png" ]
+banner = "/uploads/sp-fellowship.webp"
+images = [ "/uploads/sp-fellowship.webp" ]
 categories = [ "Ecosystem" ]
 date = 2024-11-08T00:00:00.000Z
 description = "Swarm fellowships are designed to support individuals and teams working on critical projects that help the Swarm network evolve and grow."

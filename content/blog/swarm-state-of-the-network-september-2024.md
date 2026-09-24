@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-september-2024"
-banner = "/uploads/state-of-network-graphic-7-24.png"
-images = [ "/uploads/state-of-network-graphic-7-24.png" ]
+banner = "/uploads/state-of-network-graphic-7-24.webp"
+images = [ "/uploads/state-of-network-graphic-7-24.webp" ]
 categories = [ "Development updates" ]
 date = 2024-09-11T00:00:00.000Z
 description = "A detailed analysis of the Swarm network's performance metrics for September 2024, including total rewards, node activity, and geographic distribution of staking nodes."
@@ -25,7 +25,7 @@ This metric shows the total xBZZ rewards distributed across the entire network f
 | August    |  62,093                      |
 | September |  99,124                      |
 
-![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-September-2024.png)
+![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-September-2024.webp)
 
 
 
@@ -44,7 +44,7 @@ This metric tracks the median value of win events, indicating the most typical r
 | August    | 12.48                     |
 | September | 30.05                     |
 
-![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-September-2024.png)
+![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-September-2024.webp)
 
 
 The median win values in September rebounded to 30.05 xBZZ after falling to 12.48 xBZZ in August, bringing values closer to earlier months.
@@ -63,7 +63,7 @@ This metric is the average win amount for each win event.
 | August    | 19.44                      |
 | September | 32.58                      |
 
-![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-September-2024.png)
+![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-September-2024.webp)
 
 
 September saw a significant increase in average win values, climbing from 19.44 xBZZ in August to 32.58 xBZZ. 
@@ -100,7 +100,7 @@ This metric shows the total number of active staking nodes, with "active node" d
 | August    | 7,506                      |
 | September | 5,667                      |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-September-2024.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-September-2024.webp)
 
 
 
@@ -153,7 +153,7 @@ This section provides a breakdown of active staking nodes by country, showing th
 | August        | 5,406  | 886     | 1,157   | 1       | 40            | 16    |
 | September     | 3,440  | 655     | 1,503   | 3       | N/A           | 66    |
 
-![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-September-2024.png)
+![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-September-2024.webp)
 
 
 

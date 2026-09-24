@@ -64,8 +64,8 @@ npm run check      # typecheck + lint + token check — run before every commit
   URL: `/blog/<year>/<slug or file name>/`. Drafts and future-dated posts are left out.
   Featured posts on /blog/ are set in `content/blog/_index.md`, same keys as the Hugo blog:
   `featured`, `featured_secondary_first`, `featured_secondary_second` = `"posts/<file>.md"`.
-  Images go to `public/uploads/`, which is git-ignored for now (local preview only;
-  how images are stored is not decided). `docs/blog-redirects.csv` maps every live
+  Images go to `public/uploads/` as WebP (quality 90, max 2400px wide), git-ignored for
+  now (local preview only; how images are stored is not decided). `docs/blog-redirects.csv` maps every live
   blog.ethswarm.org URL to its new path.
 
 ## Layout

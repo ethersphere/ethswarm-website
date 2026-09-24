@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/SCC-May-recap.png"
-images = [ "/uploads/SCC-May-recap.png" ]
+banner = "/uploads/SCC-May-recap.webp"
+images = [ "/uploads/SCC-May-recap.webp" ]
 categories = [ "Events" ]
 date = 2023-05-30T04:00:00.000Z
 description = "The May Swarm Community Call was inspiring and full of optimism: the Swarm network has been demonstrating remarkable performance for almost two weeks, maintaining a 0% error rate on uploads and downloads."

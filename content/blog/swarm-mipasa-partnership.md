@@ -1,7 +1,7 @@
 +++
 slug = "boundless-data-with-boundless-possibilities-swarm-partners-with-mipasa"
-banner = "/uploads/mipasa.png"
-images = [ "/uploads/mipasa.png" ]
+banner = "/uploads/mipasa.webp"
+images = [ "/uploads/mipasa.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-08-01T00:00:00.000Z
 description = "Free access to data and the ability to convert it into beneficial insights for further societal advancement form the bedrock of a flourishing community. Recognising this, Swarm Foundation has forged a partnership with Unbounded Network Foundation and MiPasa to streamline the flow of information, making data more readily accessible and easy to mould."

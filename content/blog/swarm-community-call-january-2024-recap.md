@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-25-january-recap"
-banner = "/uploads/SCC-jan-recap.png"
-images = [ "/uploads/SCC-jan-recap.png" ]
+banner = "/uploads/SCC-jan-recap.webp"
+images = [ "/uploads/SCC-jan-recap.webp" ]
 categories = [ "Events" ]
 date = 2024-01-30T00:00:00.000Z
 description = "The focus at the beginning of the new year was enhancing Swarm network’s performance. Significant efforts went into improving network connectivity and addressing various issues."

@@ -1,7 +1,7 @@
 +++
 slug = "cooperating-on-blockchain"
-banner = "/uploads/THC-cooperating-on-blockchain.png"
-images = [ "/uploads/THC-cooperating-on-blockchain.png" ]
+banner = "/uploads/THC-cooperating-on-blockchain.webp"
+images = [ "/uploads/THC-cooperating-on-blockchain.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-08-30T00:00:01.000Z
 description = "How do we deal with something that’s neither privately owned nor managed by authorities on our behalf? Something that everyone, as well as no one, owns. In other words, how do we manage “commons” so that their tragedy doesn't become a reality? "
@@ -24,7 +24,7 @@ This article is part of [The Hivemaker's Code](https://toolkit.ethswarm.org/) se
 
 ## How to Manage Commons in Digital Ecosystems?
 
-![pattern](/uploads/pattern3-0.png)
+![pattern](/uploads/pattern3-0.webp)
 
 **Authors: Oliver Lukitsch, Michal Matlon, Gregor Žavcer, Thomas Fundneider, Markus Peschl, Lena Müller-Naendrup**
 
@@ -46,13 +46,13 @@ The question remains. How can we cooperate sustainably in times of increasing di
 
 ## The Depletion of the Aral Sea: A Tragedy of Commons
 
-![pattern](/uploads/pattern3-1.png)
+![pattern](/uploads/pattern3-1.webp)
 
 Let's come back to the topic of the commons. The depletion of the Aral Sea, once the fourth-largest lake in the world, perfectly illustrates how a shared resource falls prey to a tragedy.
 
 Between the 1960s and 2018, the sea's surface decreased by over eighty percent, leaving behind a barren, toxic, and inhospitable desert. Millions of people and fish lost their home environment of 54 000 square kilometers of freshwater. The story of the Aral Sea is an environmental catastrophe, but even worse, it's a human-made one. And some might claim it’s a Tragedy of the Commons.
 
-![img](/uploads/blog3.png)
+![img](/uploads/blog3.webp)
 _Image: NASA Goddard Space Center, https://creativecommons.org/licenses/by/2.0/_
 
 The Aral Sea's freshwater has been used for fishery and agriculture by Kazakhstan and Uzbekistan farmers for centuries. Until the Soviet leaders initiated a five-year plan of water-intensive cotton farming in the desert of Uzbekistan, the lake provided a perfectly healthy ecosystem.
@@ -72,7 +72,7 @@ The symptoms of those three problems are so-called "free-riding individuals." Wh
 
 ## Ostrom's 8 Principles for Managing Commons
 
-![pattern](/uploads/pattern3-2.png)
+![pattern](/uploads/pattern3-2.webp)
 
 Hardin's Tragedy of the Commons can provide a simple explanation for all kinds of social dilemmas: traffic jams, overfishing of oceans, or dirty public toilets. Nevertheless, there are examples of successful, self-governed commons and collective management systems, like the [Acequias](https://lasacequias.org/) in New Mexico, sustainably managed by ordinary people for generations.
 
@@ -97,7 +97,7 @@ Ostrom's principles particularly highlight the need for communication within and
 
 ## Blockchain: A Contested Common  
 
-![pattern](/uploads/pattern3-3.png)
+![pattern](/uploads/pattern3-3.webp)
 So how do these principles translate into the digital world? We could say that the blockchain is a new kind of shared resource. One which might bear the potential to circumvent the tragedy of the commons by embodying principles similar to those Ostrom suggested.
 
 Generally, the blockchain constitutes a technological infrastructure for applications such as cryptocurrencies, decentralized data storage platforms, and smart contracts systems. Simply said, blockchains are continuously growing, immutable ledgers that contain information about transactions. As they are digital and online by nature, blockchains generally have three qualities:
@@ -110,7 +110,7 @@ In addition, they are run by a distributed verification system (like “mining�
 
 ## The Immunity of the Blockchain
 
-![pattern](/uploads/pattern3-4.png)
+![pattern](/uploads/pattern3-4.webp)
 
 The commons' biggest challenges surround their susceptibility to overuse due to lack of trust and complexity of communication in large-scale social systems. In contrast to other commons, blockchain-based commons, assuming infinite scalability, can be immune to these issues for multiple reasons.
 
@@ -124,7 +124,7 @@ Thus, applying blockchain technology to organize human cooperation might enable 
 
 ## Blockchains in Light of Ostrom's Principles
 
-![pattern](/uploads/pattern3-5.png)
+![pattern](/uploads/pattern3-5.webp)
 However, blockchain technology does not come with a risk-free recipe for commoning success. As Ostrom argued, the way a community cooperates depends on the nature of the shared resources and the conditions in which the community exists.
 
 Within the blockchain community, there is a distinction between "radical" and "incorporative" blockchain proponents. While the former group attempts to rethink society and believes that a collaborative network of trust can stamp out the tragedy of the commons, the latter wants to incorporate blockchain technology within the existing systems, like traditional banking and communication networks.
@@ -143,7 +143,7 @@ As we saw, overcoming the Tragedy of the Commons is not guaranteed. However, we 
 
 ## Key Insights
 
-![pattern](/uploads/pattern3-6.png)
+![pattern](/uploads/pattern3-6.webp)
 
 - Commons are widely shared resources susceptible to overuse by individuals.
 - Online networks create a new type of commons that needs to be managed.
@@ -153,7 +153,7 @@ As we saw, overcoming the Tragedy of the Commons is not guaranteed. However, we 
 
 ## References
 
-![pattern](/uploads/pattern3-8.png)
+![pattern](/uploads/pattern3-8.webp)
 Broodje, Jaap. 2020. “The Success of the Commons.” The Connectivist (blog). November 17, 2020. https://theconnectivist.wordpress.com/2020/11/17/the-success-of-the-commons/.
 
 Dao, David. 2018. “Decentralized Sustainability - Beyond the Tragedy of the Commons with Smart Contracts + AI.” Enlivening Edge (blog). September 21, 2018. https://enliveningedge.org/tools-practices/decentralized-sustainability-beyond-tragedy-commons-smart-contracts-ai/.

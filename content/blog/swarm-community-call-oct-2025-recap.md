@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-30-october-recap"
-banner = "/uploads/SCC-recap-1025.png"
-images = [ "/uploads/SCC-recap-1025.png" ]
+banner = "/uploads/SCC-recap-1025.webp"
+images = [ "/uploads/SCC-recap-1025.webp" ]
 categories = [ "Events" ]
 date = 2025-11-04T04:00:00.000Z
 description = "The October Swarm Community Call  delivered major updates on Bee v2.7, Devconnect plans, a live launch of Beeport, and a look at how AI can assist you in exploring and developing on top of Swarm."

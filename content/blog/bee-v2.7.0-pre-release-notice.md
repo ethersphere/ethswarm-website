@@ -1,7 +1,7 @@
 +++
 slug = "bee-2-7-0-release"
-banner = "/uploads/bee-2-7-0.jpg"
-images = [ "/uploads/bee-2-7-0.jpg" ]
+banner = "/uploads/bee-2-7-0.webp"
+images = [ "/uploads/bee-2-7-0.webp" ]
 categories = [ "Development updates" ]
 date = 2026-02-04T00:00:00.000Z
 description = "Bee 2.7.0 is now live. This release introduces support for AutoTLS and secure WebSocket connectivity, improves the flexibility of the networking layer with support for multiple underlay addresses, and includes targeted improvements to durability, reliability, and overall node stability."

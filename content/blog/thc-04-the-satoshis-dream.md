@@ -1,7 +1,7 @@
 +++
 slug = "the-satoshis-dream"
-banner = "/uploads/THC-the-satoshis-dream.png"
-images = [ "/uploads/THC-the-satoshis-dream.png" ]
+banner = "/uploads/THC-the-satoshis-dream.webp"
+images = [ "/uploads/THC-the-satoshis-dream.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-09-06T00:00:01.000Z
 description = "On February 11th, 2009, shortly after 10 p.m., a user with the pseudonym Satoshi Nakamoto wrote a post on the Peer to Peer Foundation forum. He announced that he had developed a new, decentralized online cash system. Satoshi’s idea was to remove trust from the process of paying.  "
@@ -24,7 +24,7 @@ This article is part of [The Hivemaker's Code](https://toolkit.ethswarm.org/) se
 
 ## Is Blockchain Really Zero-Trust?
 
-![pattern](/uploads/pattern4-0.png)
+![pattern](/uploads/pattern4-0.webp)
 
 **Authors: Oliver Lukitsch, Michal Matlon, Gregor Žavcer, Thomas Fundneider, Markus Peschl, Lena Müller-Naendrup**
 
@@ -40,7 +40,7 @@ Our whole human society is built on trust. We trust complete strangers to such a
 
 ## The Digital Trust
 
-![pattern](/uploads/pattern4-1.png)
+![pattern](/uploads/pattern4-1.webp)
 
 The topic of trust is central to social ecosystems and thus even more so to today’s digital ecosystems. Because they exist in a virtual world, they enable a huge social space with almost unfathomable possibilities for interaction. At the same time, however, precisely because they exist in the virtual world, they are extremely vulnerable. They are connected to a worldwide network - the Internet, accessible from any place, from New York to Ghana. This means that at any time, they can be attacked remotely, by hidden agents who can access and steal sensitive and valuable data.
 
@@ -56,7 +56,7 @@ Another popular argument says that trust can make you resistant to change your v
 
 ## To Trust or to Zero-Trust?
 
-![pattern](/uploads/pattern4-2.png)
+![pattern](/uploads/pattern4-2.webp)
 
 There are two approaches that makers of digital ecosystems can take towards solving the question of trust. On the one hand, they can embrace the risk that trust normally entails and take the so-called “trust-risk” approach. On the other hand, they can dispense with trust altogether, taking a “zero-trust approach”.
 
@@ -68,7 +68,7 @@ When looking at our future, can we still speak of trust at all? And who is it th
 
 ## Different Notions of Trust  
 
-![pattern](/uploads/pattern4-3.png)
+![pattern](/uploads/pattern4-3.webp)
 
 When talking about digital ecosystems, we can distinguish between two concepts of trust:
 
@@ -79,7 +79,7 @@ While we could say that even in the second case, there is always a person who we
 
 ## What is Needed to Trust Someone
 
-![pattern](/uploads/pattern4-4.png)
+![pattern](/uploads/pattern4-4.webp)
 
 Let’s dig a bit deeper and take a look at what is necessary for people to trust someone to behave a certain way.
 
@@ -101,7 +101,7 @@ How to reconcile both the enhanced reliability of a system with enabling trust b
 
 ## Technology Can’t Be Trusted (Literally)
 
-![pattern](/uploads/pattern4-5.png)
+![pattern](/uploads/pattern4-5.webp)
 Returning to Satoshi Nakamoto’s post from earlier and the events it spawned since it’s clear by now that blockchain is an ideal place to explore the question of trust in the digital world. Blockchain technology is often credited with making trust obsolete, but at the same time, some credit it with enabling, redirecting, or replacing trust. What is it then?
 
 The original Bitcoin Whitepaper describes blockchain as trust-free. It says that its users will not be reliant on having to trust someone. When transferring money over your regular bank account, you have to trust the employees of the bank to do all the work required. However, in the case of blockchain, which has already advanced since the creation of Bitcoin, users can create self-enforcing contracts that don’t depend on a man in the middle.
@@ -116,7 +116,7 @@ But how can we trust anyone if we lack any closer, contextual knowledge about th
 
 ## The Human Face of Blockchain
 
-![pattern](/uploads/pattern4-6.png)
+![pattern](/uploads/pattern4-6.webp)
 
 Our answer to the question of whether blockchain-based systems can be trustworthy will change depending on what part of the system we look at.
 
@@ -132,7 +132,7 @@ We need to distinguish between experts such as engineers and regular users of bl
 
 ## Trust in Blockchain is Trust in Experts
 
-![pattern](/uploads/pattern4-7.png)
+![pattern](/uploads/pattern4-7.webp)
 
 Since the 1970s, it has become an intellectual fashion to think differently about how our thoughts are infused with meaning. Hilary Putnam, a philosopher and computer scientist, coined the term “linguistic division of labor”. What happens in this division of labor?
 
@@ -148,7 +148,7 @@ This means that if we want to use the full potential of blockchain to improve th
 
 ## Can you Trust the Boundaries?
 
-![pattern](/uploads/pattern4-8.png)
+![pattern](/uploads/pattern4-8.webp)
 
 Another place where trust comes into play are the boundaries of the blockchain infrastructure. Practically speaking, people who engage with blockchain today are still interacting with many additional actors like regulators, centralized exchanges, or potential attackers.
 
@@ -164,7 +164,7 @@ Some proponents of Web3 envision a world without fiat currencies and therefore s
 
 ## What Drives and Prevents Trust in Blockchain Ecosystems?
 
-![pattern](/uploads/pattern4-9.png)
+![pattern](/uploads/pattern4-9.webp)
 
 So far, we talked about what trust means in the context of blockchain-based digital ecosystems. Now, let’s take a look at what needs to be done to enable and encourage trust while using this “trust-less” infrastructure.
 
@@ -194,7 +194,7 @@ A similar, yet desirable effect might be driven by blockchain technology. As the
 
 ## Trust and knowledge-sharing in the digital domain
 
-![pattern](/uploads/pattern4-10.png)
+![pattern](/uploads/pattern4-10.webp)
 
 To conclude, we believe that blockchain-based ecosystems must overcome a paradox to succeed.
 
@@ -208,7 +208,7 @@ Trust in a community is, therefore, an essential enabler for its growth and emer
 
 ## Key Insights
 
-![pattern](/uploads/pattern4-11.png)
+![pattern](/uploads/pattern4-11.webp)
 
 - In a digital ecosystem, trust is essential for its adoption by new users.
 - Trust is an enabler for knowledge sharing in organizations, which leads to more innovation.
@@ -219,7 +219,7 @@ Trust in a community is, therefore, an essential enabler for its growth and emer
 
 ## Essential References
 
-![pattern](/uploads/pattern4-12.png)
+![pattern](/uploads/pattern4-12.webp)
 
 Baier, Annette. 1986. “Trust and Antitrust.” Ethics 96 (2): 231–60.
 

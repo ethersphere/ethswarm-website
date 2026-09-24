@@ -1,7 +1,7 @@
 +++
 slug = "bee-2-8-1-release"
-banner = "/uploads/bee-2-8-1.png"
-images = [ "/uploads/bee-2-8-1.png" ]
+banner = "/uploads/bee-2-8-1.webp"
+images = [ "/uploads/bee-2-8-1.webp" ]
 categories = [ "Development updates" ]
 date = 2026-06-30T00:00:00.000Z
 description = "Bee v2.8.1 is a non-disruptive release focused on performance, data durability, and developer experience, with some operational cleanup. It brings faster chunk hashing, crash-safe local storage, reduced blockchain RPC traffic, and a step toward browser-based uploads."

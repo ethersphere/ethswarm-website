@@ -1,7 +1,7 @@
 +++
 draft = false
-banner = "/uploads/sotn-mar-26.jpg"
-images = [ "/uploads/sotn-mar-26.jpg" ]
+banner = "/uploads/sotn-mar-26.webp"
+images = [ "/uploads/sotn-mar-26.webp" ]
 categories = [ "Development updates" ]
 date = 2026-04-20T00:00:00.000Z
 description = "This report provides an overview of the Swarm network's key metrics for March 2026, including rewards, participation levels, and node distribution, and places them in context with recent monthly trends."
@@ -35,7 +35,7 @@ This metric shows the total storage incentive rewards paid out across the networ
 | February | 20,967 |
 | **March** | **16,450** |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-March-2026.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-March-2026.webp)
 
 Total network rewards in March were 16,450 xBZZ, down from 20,967 xBZZ in February.
 
@@ -51,7 +51,7 @@ Total network rewards in March were 16,450 xBZZ, down from 20,967 xBZZ in Februa
 | February | 6.72 |
 | **March** | **4.76** |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-March-2026.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-March-2026.webp)
 
 The median win value in March was 4.76 xBZZ, down from 6.72 xBZZ in February.
 
@@ -67,7 +67,7 @@ The median win value in March was 4.76 xBZZ, down from 6.72 xBZZ in February.
 | February | 6.78 |
 | **March** | **4.81** |
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-March-2026.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-March-2026.webp)
 
 The average win value in March was 4.81 xBZZ, down from 6.78 xBZZ in February.
 
@@ -83,7 +83,7 @@ The average win value in March was 4.81 xBZZ, down from 6.78 xBZZ in February.
 | February | 11.62 |
 | **March** | **9.08** |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-March-2026.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-March-2026.webp)
 
 Average earnings per active staking node in March were 9.08 xBZZ, down from 11.62 xBZZ in February.
 
@@ -99,7 +99,7 @@ Average earnings per active staking node in March were 9.08 xBZZ, down from 11.6
 | February | 1,804 |
 | **March** | **1,812** |
 
-![Total Active Staking Nodes vs. Month](/uploads/chart-Total-Active-Staking-Nodes-March-2026.png)
+![Total Active Staking Nodes vs. Month](/uploads/chart-Total-Active-Staking-Nodes-March-2026.webp)
 
 Total active staking nodes in March were 1,812, a slight increase from 1,804 in February.
 
@@ -115,7 +115,7 @@ Total active staking nodes in March were 1,812, a slight increase from 1,804 in 
 | February | 4,086 |
 | **March** | **4,089** |
 
-![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-March-2026.png)
+![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-March-2026.webp)
 
 Total reachable full nodes in March were 4,089, nearly unchanged from 4,086 in February.
 
@@ -131,7 +131,7 @@ Total reachable full nodes in March were 4,089, nearly unchanged from 4,086 in F
 | February | 1,427 |
 | **March** | **1,471** |
 
-![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-March-2026.png)
+![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-March-2026.webp)
 
 Total winning nodes in March were 1,471, up from 1,427 in February.
 

@@ -1,7 +1,7 @@
 +++
 draft = false
-banner = "/uploads/sotn-apr-26.jpg"
-images = [ "/uploads/sotn-apr-26.jpg" ]
+banner = "/uploads/sotn-apr-26.webp"
+images = [ "/uploads/sotn-apr-26.webp" ]
 categories = [ "Development updates" ]
 date = 2026-05-19T00:00:00.000Z
 description = "This report provides an overview of the Swarm network's key metrics for April 2026, including rewards, participation levels, and node distribution, and places them in context with recent monthly trends."
@@ -35,7 +35,7 @@ This metric shows the total storage incentive rewards paid out across the networ
 | March | 16,450 |
 | **April** | **12,265** |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-April-2026.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-April-2026.webp)
 
 Total network rewards in April were 12,265 xBZZ, down from 16,450 xBZZ in March.
 
@@ -51,7 +51,7 @@ Total network rewards in April were 12,265 xBZZ, down from 16,450 xBZZ in March.
 | March | 4.76 |
 | **April** | **3.72** |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-April-2026.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-April-2026.webp)
 
 The median win value in April was 3.72 xBZZ, down from 4.76 xBZZ in March.
 
@@ -67,7 +67,7 @@ The median win value in April was 3.72 xBZZ, down from 4.76 xBZZ in March.
 | March | 4.81 |
 | **April** | **3.74** |
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-April-2026.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-April-2026.webp)
 
 The average win value in April was 3.74 xBZZ, down from 4.81 xBZZ in March.
 
@@ -83,7 +83,7 @@ The average win value in April was 3.74 xBZZ, down from 4.81 xBZZ in March.
 | March | 9.08 |
 | **April** | **6.78** |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-April-2026.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-April-2026.webp)
 
 Average earnings per active staking node in April were 6.78 xBZZ, down from 9.08 xBZZ in March.
 
@@ -99,7 +99,7 @@ Average earnings per active staking node in April were 6.78 xBZZ, down from 9.08
 | March | 1,812 |
 | **April** | **1,808** |
 
-![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-April-2026.png)
+![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-April-2026.webp)
 
 The total number of active staking nodes in April was 1,808, a slight decrease from 1,812 in March.
 
@@ -115,7 +115,7 @@ The total number of active staking nodes in April was 1,808, a slight decrease f
 | March | 4,089 |
 | **April** | **4,098** |
 
-![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-April-2026.png)
+![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-April-2026.webp)
 
 Total reachable full nodes in April increased marginally to 4,098, up from 4,089 in March.
 
@@ -131,7 +131,7 @@ Total reachable full nodes in April increased marginally to 4,098, up from 4,089
 | March | 1,471 |
 | **April** | **1,434** |
 
-![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-April-2026.png)
+![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-April-2026.webp)
 
 The number of winning nodes in April was 1,434, down from 1,471 in March.
 

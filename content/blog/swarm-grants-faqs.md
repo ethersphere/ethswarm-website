@@ -1,7 +1,7 @@
 +++
 slug = "grants-faqs"
-banner = "/uploads/full-moon.png"
-images = [ "/uploads/full-moon.png" ]
+banner = "/uploads/full-moon.webp"
+images = [ "/uploads/full-moon.webp" ]
 categories = [ "Grants" ]
 date = 2023-10-20T00:00:01.000Z
 description = "As the grant program expands, welcoming new projects with each wave, here's a list of FAQs to assist in navigating the program. From applying for a grant to the payout date, find the information you need below."

@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-29-august-recap"
-banner = "/uploads/scc-recap-august-2024.jpg"
-images = [ "/uploads/scc-recap-august-2024.jpg" ]
+banner = "/uploads/scc-recap-august-2024.webp"
+images = [ "/uploads/scc-recap-august-2024.webp" ]
 categories = [ "Events" ]
 date = 2024-09-04T00:00:00.000Z
 description = "During the August call, Niki Papadatou took the audience through the new features that are packed in the upcoming Bee 2.2."

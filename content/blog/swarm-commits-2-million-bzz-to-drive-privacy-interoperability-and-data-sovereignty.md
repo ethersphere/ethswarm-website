@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/fdsw.png"
-images = [ "/uploads/fdsw.png" ]
+banner = "/uploads/fdsw.webp"
+images = [ "/uploads/fdsw.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-03-23T23:00:00.000Z
 description = "Following years of incubation, the Fair Data Society initiative graduated and moved onto an independent path. With this, Swarm Foundation has pledged 2 million BZZ in the coming 10 years, to champion support for layer 2 projects that empower digital freedom, privacy, and interoperability. The pledge was officially announced at the Fair Data Society graduation event, ‘New Day’ on March 21st 2023."
@@ -41,7 +41,7 @@ In summary, Swarm Foundation’s support for Fair Data Society is crucial in fos
 
 ## **What kind of projects are supported?**
 
-![](/uploads/screenshot-2023-03-24-at-10-05-58.png)
+![](/uploads/screenshot-2023-03-24-at-10-05-58.webp)
 
 _Twitter thread:_ [_https://twitter.com/FairDataSociety/status/1637544674561863683_](https://twitter.com/FairDataSociety/status/1637544674561863683 "https://twitter.com/FairDataSociety/status/1637544674561863683")
 
@@ -60,7 +60,7 @@ _Note: Swarm’s long term support is not limited to above projects and hopefull
 
 Swarm will disburse funds to Fair Data Society in 2 year installments over the course of the next ten years, similar to Bitcoin halvings.
 
-![](/uploads/screenshot-2023-03-24-at-09-28-32.png)
+![](/uploads/screenshot-2023-03-24-at-09-28-32.webp)
 
 Notes:
 

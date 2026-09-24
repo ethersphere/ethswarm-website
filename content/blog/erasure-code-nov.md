@@ -1,7 +1,7 @@
 +++
 slug = "erasure-coding-supercharges-swarm"
-banner = "/uploads/erasure-code.jpg"
-images = [ "/uploads/erasure-code.jpg" ]
+banner = "/uploads/erasure-code.webp"
+images = [ "/uploads/erasure-code.webp" ]
 categories = [ "Development updates" ]
 date = 2023-11-27T06:00:00.000Z
 description = "The Swarm research and development teams are thrilled to reveal that they are currently working on adding erasure coding (also referred to as erasure code or erasure encoding) to Swarm to increase the resilience of data stored on the Swarm network."
@@ -52,7 +52,7 @@ Let's take a look at an example of how this would work when storing an 8KB digit
 
 For this example, let's set our N value to 2 and our K value to 1. This means that we must take our 8KB image file and break it into 2 chunks (N), and add an additional 1 chunk (K). The source data are then shuffled across all 3 chunks along with the addition of the redundant data required for reconstructing the original data. Each chunk is encoded to be 1/2 (1/Nth) the size of the source data.
 
-![Erasure Code 01](/uploads/erasure-coding-01.png)
+![Erasure Code 01](/uploads/erasure-coding-01.webp)
 
 Now we store a total of 12KB of data and as long as we have any 2 out 3 encoded chunks, we can use those chunks to decode back to the original source file.
 
@@ -60,11 +60,11 @@ However, since we have only added an additional 1 (K) chunk, we can only tolerat
 
 We could instead for example change our K value to 4. In this case we are able to tolerate the loss 4 chunks rather than 1!
 
-![Erasure Code 02](/uploads/erasure-coding-02.png)
+![Erasure Code 02](/uploads/erasure-coding-02.webp)
 
 Note that it does not matter which chunks are erased as long as we still have at least 2 (N) chunks left. Up to 4 of any of the chunks can be erased and we are still able to reconstruct the original data. It is only when we have lost more than 4 (K) chunks that the original data is truly lost.
 
-![Erasure Code 03](/uploads/erasure-coding-03.png)
+![Erasure Code 03](/uploads/erasure-coding-03.webp)
 
 ## General Benefits of Erasure Coding
 
@@ -72,7 +72,7 @@ Note that it does not matter which chunks are erased as long as we still have at
 
 Erasure coding allows us to achieve the same or a greater degree of data protection than replication alone while requiring less disk space. Let's take a look at an example to see exactly why. Let's use an N=2, K=2 erasure coding scheme to protect an 8KB file:
 
-![Erasure Code 04](/uploads/erasure-coding-04.png)
+![Erasure Code 04](/uploads/erasure-coding-04.webp)
 
 In this example the original file is 8KB, the space on disk after encoding is 16KB, and we can tolerate the erasure of up to two chunks. With replication, if we wish to use the same amount of disk space, we can only store two copies of the original data, and only a single erasure can be tolerated.
 

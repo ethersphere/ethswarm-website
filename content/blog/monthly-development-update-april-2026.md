@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/devupdate-0526.png"
-images = [ "/uploads/devupdate-0526.png" ]
+banner = "/uploads/devupdate-0526.webp"
+images = [ "/uploads/devupdate-0526.webp" ]
 categories = [ "Development updates" ]
 date = 2026-05-05T00:00:00.000Z
 description = "April's development work focused on tightening the foundations: better performance, cleaner tooling, stronger reliability, and smoother user flows across..."

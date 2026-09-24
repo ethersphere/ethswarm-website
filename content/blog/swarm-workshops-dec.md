@@ -1,7 +1,7 @@
 +++
 slug = "swarm-workshops-permissionless-publishing"
-banner = "/uploads/swarm-workshops.png"
-images = [ "/uploads/swarm-workshops.png" ]
+banner = "/uploads/swarm-workshops.webp"
+images = [ "/uploads/swarm-workshops.webp" ]
 categories = [ "Events" ]
 date = 2023-11-21T00:00:00.000Z
 description = "The Swarm Foundation is excited to announce two upcoming workshops in December, designed to empower you as an independent, self-sovereign agent in the digital world. These workshops will delve into the realms of permissionless publishing and the establishment of private gateways to the decentralised Swarm network."
@@ -21,7 +21,7 @@ TLDR;
 
 ## Decentralise Your Blog: A Guide to Censorship-Resistant Blogging
 
-![pattern](/uploads/ws1.png)
+![pattern](/uploads/ws1.webp)
 **Date & Time:** 6 December, 15.00 CET
 
 **Location:** [Swarm Foundation Discord](https://discord.com/channels/799027393297514537/966664597186699304)
@@ -43,7 +43,7 @@ No programming skills needed. Options available for both GUI and CLI users, cate
 
 ## Hosting on Swarm: Setting Up a Private Swarm Gateway
 
-![pattern](/uploads/ws2.png)
+![pattern](/uploads/ws2.webp)
 **Date & Time:** 13 December, 15.00 CET
 
 **Location:** [Swarm Foundation Discord](https://discord.com/channels/799027393297514537/966664597186699304)

@@ -1,7 +1,7 @@
 +++
 slug = "monthly-development-update-november-2025"
-banner = "/uploads/DevUpdate-1125.png"
-images = [ "/uploads/DevUpdate-1125.png" ]
+banner = "/uploads/DevUpdate-1125.webp"
+images = [ "/uploads/DevUpdate-1125.webp" ]
 categories = [ "Development updates" ]
 date = 2025-12-05T00:00:00.000Z
 description = "November brought coordinated progress across Swarm’s protocol, research, tooling, and ecosystem layers. On the protocol side, the Bee 2.7 release candidate is now live on public testnet..."

@@ -1,7 +1,7 @@
 +++
 slug = "swarm-2.0"
-banner = "/uploads/swarm2-0r.png"
-images = [ "/uploads/swarm2-0r.png" ]
+banner = "/uploads/swarm2-0r.webp"
+images = [ "/uploads/swarm2-0r.webp" ]
 categories = [ "Events" ]
 date = 2023-11-20T00:00:00.000Z
 description = "Join us at an online event on 21 December, as the winter solstice marks the rebirth of the Sun, to launch the Swarm 2.0 era together"

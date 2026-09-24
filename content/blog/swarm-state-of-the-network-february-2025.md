@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-february-2025"
-banner = "/uploads/sotn-feb-25.jpg"
-images = [ "/uploads/sotn-feb-25.jpg" ]
+banner = "/uploads/sotn-feb-25.webp"
+images = [ "/uploads/sotn-feb-25.webp" ]
 categories = [ "Development updates" ]
 date = 2025-03-09T00:00:00.000Z
 description = "With February now complete, network trends indicate continued stabilization. While total rewards declined slightly, the rate of decrease remained moderate, suggesting incentive dynamics are nearing equilibrium. Corresponding to the drop in active nodes, the average earnings per node saw a slight increase."
@@ -41,7 +41,7 @@ This metric shows the total storage incentives rewards paid out across the entir
 | January   | 29,976                       |
 | February  | 27,350                       |
 
-![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-February-2025.png)
+![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-February-2025.webp)
 
 Total network rewards for February stood at 27,350 xBZZ, representing an 8.7% decrease from January’s 29,976 xBZZ. However with 28 days in February and 31 days in January, the average daily rewards are actually ***higher*** in February. 
 
@@ -58,7 +58,7 @@ This metric is the median win amount for each win event, providing insight into 
 | January   |  8.48                     |
 | February  |   8.54                            |
 
-![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-February-2025.png)
+![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-February-2025.webp)
 
 Median win values increased very slightly to 8.54 xBZZ, up 0.7% from January’s 8.48 xBZZ. This minor uptick indicates that the rewards per win event have stabilized, reducing the month-over-month volatility observed in previous months.
 
@@ -75,7 +75,7 @@ This metric shows the average win amount for each win event, offering an underst
 | January   |  9.13                      |
 | February  |   9.39                            |
 
-![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-February-2025.png)
+![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-February-2025.webp)
 
 Average win values rose to 9.39 xBZZ, marking a 2.8% increase from January’s 9.13 xBZZ. This increase, while modest, indicates that winning nodes may be receiving slightly higher rewards per event compared to the previous month.
 
@@ -92,7 +92,7 @@ This metric shows the average monthly earnings for an active staking node, with 
 | January   |  4.10                      |
 | February  |  4.19                            |
 
-![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-February-2025.png)
+![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-February-2025.webp)
 
 The average earnings per active staking node increased to 4.19 xBZZ, a 2.2% rise from January’s 4.10 xBZZ. This minor increase further indicates a stabilization in trends compared with the volatility of previous months.
 
@@ -109,7 +109,7 @@ This metric shows the total number of active staking nodes, defined as nodes tha
 | January   | 7,315                       |
 | February  | 6,532                             |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-February-2025.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-February-2025.webp)
 
 The number of active staking nodes declined to 6,532, a 10.7% decrease from January’s 7,315. This reduction may reflect an adjustment period as some node operators exit the network.
 
@@ -126,7 +126,7 @@ This metric counts the total number of unique full nodes (as determined by uniqu
 | January   | 12,240                       |
 | February  | 12,858                       |
 
-![chart-Total-Reachable-Full-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-February-2025.png)
+![chart-Total-Reachable-Full-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-February-2025.webp)
 
 Total reachable full nodes increased to 12,858, marking a 5.1% increase from January’s 12,240. This growth may suggest renewed interest in network participation or improved node uptime and connectivity. When viewed alongside the drop in total active staking nodes, it suggests an increase in altruistic full node operators who are sharing their disk space without participating in the storage incentives system.
 
@@ -143,7 +143,7 @@ This metric tracks the number of unique staking nodes that won the redistributio
 | January   | 2,547               |
 | February  | 2,203               |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-February-2025.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-February-2025.webp)
 
 The number of winning nodes declined to 2,203, down 13.5% from January’s 2,547. This decrease aligns with the overall reduction in active staking nodes.
 

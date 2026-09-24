@@ -1,7 +1,7 @@
 +++
 draft = false
-banner = "/uploads/sotn-jun-26.jpg"
-images = [ "/uploads/sotn-jun-26.jpg" ]
+banner = "/uploads/sotn-jun-26.webp"
+images = [ "/uploads/sotn-jun-26.webp" ]
 categories = [ "Development updates" ]
 date = 2026-07-15T00:00:00.000Z
 description = "This report provides an overview of the Swarm network's key metrics for June 2026, including rewards, participation levels, and node distribution, and places them in context with recent monthly trends."
@@ -35,7 +35,7 @@ This metric shows the total storage incentive rewards paid out across the networ
 | May | 14,384 |
 | **June** | **16,040** |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-June-2026.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-June-2026.webp)
 
 Total network rewards in June were 16,040 xBZZ, up from 14,384 xBZZ in May.
 
@@ -51,7 +51,7 @@ Total network rewards in June were 16,040 xBZZ, up from 14,384 xBZZ in May.
 | May | 4.15 |
 | **June** | **4.86** |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-June-2026.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-June-2026.webp)
 
 The median win value rose to 4.86 xBZZ in June, up from 4.15 xBZZ in May.
 
@@ -67,7 +67,7 @@ The median win value rose to 4.86 xBZZ in June, up from 4.15 xBZZ in May.
 | May | 4.26 |
 | **June** | **4.87** |
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-June-2026.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-June-2026.webp)
 
 The average win value rose to 4.87 xBZZ in June, up from 4.26 xBZZ in May.
 
@@ -83,7 +83,7 @@ The average win value rose to 4.87 xBZZ in June, up from 4.26 xBZZ in May.
 | May | 8.64 |
 | **June** | **9.73** |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-June-2026.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-June-2026.webp)
 
 Average total earnings per active staking node were 9.73 xBZZ in June, up from 8.64 xBZZ in May.
 
@@ -99,7 +99,7 @@ Average total earnings per active staking node were 9.73 xBZZ in June, up from 8
 | May | 1,665 |
 | **June** | **1,649** |
 
-![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-June-2026.png)
+![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-June-2026.webp)
 
 The number of active staking nodes edged down to 1,649 in June, from 1,665 in May.
 
@@ -115,7 +115,7 @@ The number of active staking nodes edged down to 1,649 in June, from 1,665 in Ma
 | May | 3,851 |
 | **June** | **3,693** |
 
-![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-June-2026.png)
+![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-June-2026.webp)
 
 Total reachable full nodes decreased to 3,693 in June, down from 3,851 in May.
 
@@ -131,7 +131,7 @@ Total reachable full nodes decreased to 3,693 in June, down from 3,851 in May.
 | May | 1,367 |
 | **June** | **1,388** |
 
-![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-June-2026.png)
+![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-June-2026.webp)
 
 The number of winning nodes rose to 1,388 in June, up from 1,367 in May.
 

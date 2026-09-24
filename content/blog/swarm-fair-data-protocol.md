@@ -1,7 +1,7 @@
 +++
 slug = "swarm-fair-data-protocol-from-data-silos-to-decentralised-control"
-banner = "/uploads/swarmFDP2.png"
-images = [ "/uploads/swarmFDP2.png" ]
+banner = "/uploads/swarmFDP2.webp"
+images = [ "/uploads/swarmFDP2.webp" ]
 categories = [ "Tutorials" ]
 date = 2024-11-28T00:00:00.000Z
 description = "Imagine a decentralised Dropbox, where all your files, documents and application data are stored securely and privately—only accessible to you"
@@ -16,7 +16,7 @@ Imagine a decentralised Dropbox, where all your files, documents and application
 
 **Explore the demo:**
 
-[![Swarm-FDS](/uploads/swarmFDP1.png)](https://www.youtube.com/watch?v=_9bypBE5kOM)
+[![Swarm-FDS](/uploads/swarmFDP1.webp)](https://www.youtube.com/watch?v=_9bypBE5kOM)
 
 
 ## Challenges of Traditional Data Storage Systems
@@ -49,7 +49,7 @@ Notes:
 * [Swarm Desktop App](https://desktop.ethswarm.org/): A one-click install application that allows you to run a Swarm light node and seamlessly access the network.
 * [Etherjot](https://www.etherjot.com/): Requires you to run a Swarm node, either light or full.
 
-[![Swarm-FDS](/uploads/swarmFDP1.png)](https://www.youtube.com/watch?v=_9bypBE5kOM)
+[![Swarm-FDS](/uploads/swarmFDP1.webp)](https://www.youtube.com/watch?v=_9bypBE5kOM)
 
 
 ## Join the Swarm Grant Programme: Shape the Future of Decentralised Data

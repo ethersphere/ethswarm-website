@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-june-2024"
-banner = "/uploads/ens_blog.jpeg"
-images = [ "/uploads/ens_blog.jpeg" ]
+banner = "/uploads/ens_blog.webp"
+images = [ "/uploads/ens_blog.webp" ]
 categories = [ "Development updates" ]
 date = 2024-07-05T00:00:00.000Z
 description = "This report provides a detailed analysis of various Swarm network metrics for June 2024, focusing on redistribution-related data. These metrics offer insights into total rewards, win values, earnings, node activity, and geographic distribution, helping to understand trends and performance variations over time."
@@ -27,7 +27,7 @@ This metric shows the total rewards paid out across the entire network for each 
 | May       | 109,209                      |
 | June      | 112,037                      |
 
-![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-June-2024.png)
+![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-June-2024.webp)
 
 ### Analysis
 
@@ -46,7 +46,7 @@ This metric is the median win amount for each win event.
 | May       | 32.65                     |
 | June      | 33.92                     |
 
-![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-June-2024.png)
+![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-June-2024.webp)
 
 ### Analysis
 
@@ -65,7 +65,7 @@ This metric is the average win amount for each win event.
 | May       | 36.56                      |
 | June      | 37.07                      |
 
-![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-June-2024.png)
+![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-June-2024.webp)
 
 ### Analysis
 
@@ -84,7 +84,7 @@ This metric shows the average monthly earnings for an active staking node (with 
 | May       | 10.66                               |
 | June      | 9.37                               |
 
-![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-June-2024.png)
+![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-June-2024.webp)
 
 ### Analysis
 There was a slight decrease in average total earnings per node in June from 10.66 xBZZ to 9.37 xBZZ per node, which is reflective of rewards being spread amongst a greater number of nodes due to the increase in active nodes this month. 
@@ -102,7 +102,7 @@ This metric shows the total active staking nodes by month (as defined by unique 
 | May       | 10,245                     |
 | June      | 11,950                     |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-June-2024.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-June-2024.webp)
 
 ### Analysis
 June saw a moderate increase in the number of total active staking nodes over May up from 10,245 to 11,950.
@@ -134,7 +134,7 @@ This metric shows the total number of unique active staking nodes which have won
 | May       | 2,554                |
 | June      | 2,680                |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-June-2024.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-June-2024.webp)
 
 ### Analysis
 The number of winning nodes increased slightly from January to February, increasing from 2,554 to 2,680 nodes.
@@ -152,7 +152,7 @@ This metric shows the total number of active staking nodes across the top four c
 | May           | 6,014  | 1,671   | 2,075   | 339   | 83            | 63    |
 | June          | 7,480  | 1,718   | 2,276   | 370     | 79            | 27    |
 
-![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-June-2024.png)
+![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-June-2024.webp)
 
 ### Analysis
 China saw the greatest increase in active nodes during June, followed by more modest increases from Germany, Finland, and the Unknown category. A decrease in active nodes was observed in the United States and Other categories. 

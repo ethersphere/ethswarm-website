@@ -29,7 +29,7 @@ This metric shows the total rewards paid out across the entire network for each 
 | November     | 148,617                      |
 | **December** | **159,865**                  |
 
-![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-December.png)
+![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-December.webp)
 
 In December, a record 159,865 xBZZ in rewards was issued to node operators, representing a moderate increase in network utilisation. This growth in winnings, fuelled by demand for data storage services, demonstrates a continuing trend of growth in network utilisation.
 
@@ -46,7 +46,7 @@ This metric is the median win amount for each win event.
 | November     | 46.83                    |
 | **December** | **48.06**                |
 
-![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-December.png)
+![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-December.webp)
 
 December saw a slight increase in the median win value to 48.06 xBZZ, demonstrating a consistent pattern in average reward size for win events.
 
@@ -63,7 +63,7 @@ This metric is the average win amount for each win event.
 | November     | 47.41                     |
 | **December** | **57.75**                 |
 
-![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-December.png)
+![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-December.webp)
 
 The average win value in December climbed to 57.75 xBZZ, reflecting an increase from November.
 
@@ -80,7 +80,7 @@ This metric shows the total nodes actively staking each month, as measured by wh
 | November     | 18,297                     |
 | **December** | **12,891**                 |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-December.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-December.webp)
 
 December saw a reduction in the number of active staking nodes to 12,891. See the section on staking nodes by country later in this article for a more detailed breakdown of the global changes in staking nodes.
 
@@ -97,7 +97,7 @@ This metric shows the average monthly earnings for a participating staking node.
 | November     | 8.12                               |
 | **December** | **12.40**                          |
 
-![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-December.png)
+![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-December.webp)
 
 December observed an increase in average earnings per active staking node to 12.40 xBZZ. This rise, amidst a decrease in the total number of nodes, is demonstrative of the network's economic model adapting in response to an increase in staking competition.
 
@@ -114,7 +114,7 @@ This metric shows the total number of unique active staking nodes which have won
 | November     | 2,787               |
 | **December** | **2,308**           |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-December.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-December.webp)
 
 While November marked a peak with 2,787 winning nodes, December saw a decrease to 2,308. This is reflective of the decrease in total staking nodes for this month.
 
@@ -131,7 +131,7 @@ This metric shows the total number of active staking nodes across various countr
 | November     | 14,270    | 1,976     | 1,531     | 113     | 344           | 63     |
 | **December** | **8,333** | **2,001** | **1,919** | **265** | **312**       | **61** |
 
-![Total Staking Nodes by Country](/uploads/Total-Active-Staking-Nodes-by-Country-December.png)
+![Total Staking Nodes by Country](/uploads/Total-Active-Staking-Nodes-by-Country-December.webp)
 
 In December, there was a notable reshuffling in the distribution of active staking nodes, with a significant reduction in China and smaller adjustments across other regions. This redistribution reflects the network's dynamic nature and continually evolving global footprint.
 

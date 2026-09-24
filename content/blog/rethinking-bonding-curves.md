@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/bc11.png"
-images = [ "/uploads/bc11.png" ]
+banner = "/uploads/bc11.webp"
+images = [ "/uploads/bc11.webp" ]
 categories = [ "Ecosystem" ]
 date = 2024-03-26T00:00:01.000Z
 description = "In a recent webinar Rethinking Bonding Curves, hosted by the Crypto Oracle, participants delved into the complex world of bonding curves."
@@ -35,9 +35,9 @@ Additionally, he also elaborated the open questions for collective exploration:
 
 
 
-![open-questions-1](/uploads/bc01.png)
+![open-questions-1](/uploads/bc01.webp)
 
-![open-questions-2](/uploads/bc02.png)
+![open-questions-2](/uploads/bc02.webp)
 
 
 
@@ -114,7 +114,7 @@ Another critical issue is the dampening effect on upward price movements. While 
 
 Moreover, he also emphasised the human component involved in  the complexity of understanding and interacting with bonding curves, which could pose a barrier to broader adoption. For participants accustomed to traditional market mechanisms, the leap to bonding curve-based systems can be daunting, potentially limiting the project's appeal to a wider audience.
 
-![strengths-weaknesses](/uploads/bc03.jpeg)
+![strengths-weaknesses](/uploads/bc03.webp)
 
 
 ### Conclusion

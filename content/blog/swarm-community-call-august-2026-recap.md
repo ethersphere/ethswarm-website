@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-27-august-recap"
-banner = "/uploads/SCC0826-recap.png"
-images = [ "/uploads/SCC0826-recap.png" ]
+banner = "/uploads/SCC0826-recap.webp"
+images = [ "/uploads/SCC0826-recap.webp" ]
 categories = [ "Events" ]
 date = 2026-09-02T00:00:00.000Z
 description = "August’s Swarm Community Call was streamed over Swarm itself for the first time. The call covered the security-focused Bee 2.8.2 release and the hardening work that follows it, introduced Etherchunk — a practical approach to reclaiming storage capacity on immutable storage — and took a close look at the streaming system that was delivering the broadcast, including a parallel test of an in-browser Swarm node."

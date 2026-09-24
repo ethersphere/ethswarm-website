@@ -1,7 +1,7 @@
 +++
 slug = "bee-2-5-0-pre-release"
-banner = "/uploads/bee-2-5-0-pre-release.jpg"
-images = [ "/uploads/bee-2-5-0-pre-release.jpg" ]
+banner = "/uploads/bee-2-5-0-pre-release.webp"
+images = [ "/uploads/bee-2-5-0-pre-release.webp" ]
 categories = [ "Development updates" ]
 date = 2025-02-27T00:00:00.000Z
 description = "We're excited to announce that Bee v2.5.0 will be released in less than two weeks on March 11th! This update focuses on improving Bee node performance, reducing operational costs, and enhancing network stability.  "

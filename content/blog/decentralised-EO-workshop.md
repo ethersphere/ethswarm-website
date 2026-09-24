@@ -1,7 +1,7 @@
 +++
 slug = "decentralize-earth-observation"
-banner = "/uploads/DEO.png"
-images = [ "/uploads/DEO.png" ]
+banner = "/uploads/DEO.webp"
+images = [ "/uploads/DEO.webp" ]
 categories = [ "Events" ]
 date = 2023-11-27T00:00:00.000Z
 description = "The Swarm Foundation, in collaboration with ESA Φ-lab, is excited to announce an upcoming workshop designed to foster groundbreaking collaborations between the Web3 and Earth Observation (EO) communities. "

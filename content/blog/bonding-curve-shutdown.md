@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/bcs.png"
-images = [ "/uploads/bcs.png" ]
+banner = "/uploads/bcs.webp"
+images = [ "/uploads/bcs.webp" ]
 categories = [ "Ecosystem" ]
 date = 2024-05-10T00:00:01.000Z
 description = "May marks a significant milestone in the evolution of the Swarm network: as of May 4th, 12:00 PM UTC, the Swarm bonding curve has been shut down following a community vote held on Snapshot."

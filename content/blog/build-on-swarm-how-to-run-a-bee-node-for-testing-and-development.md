@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/how-to-run-a-bee-node.png"
-images = [ "/uploads/how-to-run-a-bee-node.png" ]
+banner = "/uploads/how-to-run-a-bee-node.webp"
+images = [ "/uploads/how-to-run-a-bee-node.webp" ]
 categories = [ "Tutorials" ]
 date = 2023-04-11T22:00:00.000Z
 description = "Running a Bee node is essential for building decentralised applications on the Swarm network. However, as a developer, it is often convenient to work in an environment where interactions with the node/network can be tested rapidly and without putting the node’s storage data or the user’s tokens at risk."

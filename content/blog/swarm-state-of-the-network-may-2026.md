@@ -1,7 +1,7 @@
 +++
 draft = false
-banner = "/uploads/sotn-may-26.jpg"
-images = [ "/uploads/sotn-may-26.jpg" ]
+banner = "/uploads/sotn-may-26.webp"
+images = [ "/uploads/sotn-may-26.webp" ]
 categories = [ "Development updates" ]
 date = 2026-06-10T00:00:00.000Z
 description = "This report provides an overview of the Swarm network's key metrics for May 2026, including rewards, participation levels, and node distribution, and places them in context with recent monthly trends."
@@ -35,7 +35,7 @@ This metric shows the total storage incentive rewards paid out across the networ
 | April | 12,265 |
 | **May** | **14,384** |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-May-2026.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-May-2026.webp)
 
 Total network rewards in May were 14,384 xBZZ, up from 12,265 xBZZ in April.
 
@@ -51,7 +51,7 @@ Total network rewards in May were 14,384 xBZZ, up from 12,265 xBZZ in April.
 | April | 3.72 |
 | **May** | **4.15** |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-May-2026.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-May-2026.webp)
 
 The median win value in May was 4.15 xBZZ, up from 3.72 xBZZ in April.
 
@@ -67,7 +67,7 @@ The median win value in May was 4.15 xBZZ, up from 3.72 xBZZ in April.
 | April | 3.74 |
 | **May** | **4.26** |
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-May-2026.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-May-2026.webp)
 
 The average win value in May was 4.26 xBZZ, up from 3.74 xBZZ in April.
 
@@ -83,7 +83,7 @@ The average win value in May was 4.26 xBZZ, up from 3.74 xBZZ in April.
 | April | 6.78 |
 | **May** | **8.64** |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-May-2026.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-May-2026.webp)
 
 Average earnings per active staking node in May were 8.64 xBZZ, up from 6.78 xBZZ in April.
 
@@ -99,7 +99,7 @@ Average earnings per active staking node in May were 8.64 xBZZ, up from 6.78 xBZ
 | April | 1,808 |
 | **May** | **1,665** |
 
-![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-May-2026.png)
+![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-May-2026.webp)
 
 The number of active staking nodes in May was 1,665, down from 1,808 in April.
 
@@ -115,7 +115,7 @@ The number of active staking nodes in May was 1,665, down from 1,808 in April.
 | April | 4,098 |
 | **May** | **3,851** |
 
-![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-May-2026.png)
+![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-May-2026.webp)
 
 The number of reachable full nodes in May was 3,851, down from 4,098 in April.
 
@@ -131,7 +131,7 @@ The number of reachable full nodes in May was 3,851, down from 4,098 in April.
 | April | 1,434 |
 | **May** | **1,367** |
 
-![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-May-2026.png)
+![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-May-2026.webp)
 
 The number of winning staking nodes in May was 1,367, down from 1,434 in April.
 

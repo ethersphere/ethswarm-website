@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/dev-update-march.png"
-images = [ "/uploads/dev-update-march.png" ]
+banner = "/uploads/dev-update-march.webp"
+images = [ "/uploads/dev-update-march.webp" ]
 categories = [ "Development updates" ]
 date = 2024-04-05T00:00:00.000Z
 description = "March was a big month for Swarm. Bee 2.0 is out and 2.1 is already being drafted. Version 2.0 brought with it erasure codes, a new testing environment on Sepolia and a host of localstore fixes. "

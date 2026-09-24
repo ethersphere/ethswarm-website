@@ -11,12 +11,17 @@ Re-runnable until the switch: posts keep being written in the Hugo repo until th
   `slug` added where the live URL does not end in the file name. New URL rule:
   /blog/<year>/<slug or file name>/.
 - Copies content/_index.md (featured posts) unchanged to content/blog/_index.md.
-- Copies the /uploads/ images those posts reference into public/uploads/.
+- Copies the /uploads/ images those posts reference into public/uploads/, as WebP
+  (quality 90, at most 2400px wide; decided 24 Sep). GIF, SVG and WebP are copied as
+  they are, and so is any image whose WebP would be larger. Posts' image links are
+  rewritten to the new names.
 - Writes docs/blog-redirects.csv: live blog.ethswarm.org URL (and Hugo aliases) ->
   new URL, for the forwarding pages. The live URL is reproduced with Hugo's own rules (url field,
   then slug, then the title made into a path).
 """
 import csv
+import os
+from concurrent.futures import ProcessPoolExecutor
 import re
 import shutil
 import sys
@@ -32,10 +37,41 @@ UPLOADS = SRC / "static/uploads"
 OUT_POSTS = ROOT / "content/blog"
 OUT_UPLOADS = ROOT / "public/uploads"
 REDIRECTS = ROOT / "docs/blog-redirects.csv"
+MAX_WIDTH = 2400
+WEBP_QUALITY = 90
 OLD_BASE = "https://blog.ethswarm.org"
 
 FRONT = re.compile(r"\A\+\+\+\n(.*?)\n\+\+\+\n", re.S)
 UPLOAD_REF = re.compile(r"/uploads/[^\s\"')\]]+")
+
+
+def convert(rel: str) -> tuple[str, str]:
+    """Write one image to public/uploads; returns (old name, new name)."""
+    from PIL import Image
+
+    src = UPLOADS / rel
+    if src.suffix.lower() not in (".png", ".jpg", ".jpeg"):
+        dest = OUT_UPLOADS / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dest)
+        return rel, rel
+    new_rel = str(Path(rel).with_suffix(".webp"))
+    if (UPLOADS / new_rel).exists():  # an image of that name already exists as WebP
+        new_rel = str(Path(rel).with_suffix(Path(rel).suffix + ".webp"))
+    image = Image.open(src)
+    image.load()
+    if image.width > MAX_WIDTH:
+        image = image.resize((MAX_WIDTH, round(image.height * MAX_WIDTH / image.width)), Image.LANCZOS)
+    if image.mode not in ("RGB", "RGBA"):
+        image = image.convert("RGBA")
+    dest = OUT_UPLOADS / new_rel
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    image.save(dest, "WEBP", quality=WEBP_QUALITY, method=6)
+    if dest.stat().st_size >= src.stat().st_size:  # WebP not smaller: keep the original
+        dest.unlink()
+        shutil.copy2(src, OUT_UPLOADS / rel)
+        return rel, rel
+    return rel, new_rel
 
 
 def hugo_path(title: str) -> str:
@@ -118,18 +154,25 @@ def main() -> None:
             for alias in meta.get("aliases", []):
                 rows.append((OLD_BASE + quote("/" + alias.strip("/") + "/", safe="/#"), new_path, name))
 
-    for rel in sorted(images):
-        dest = OUT_UPLOADS / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(UPLOADS / rel, dest)
+    # Images: start from an empty folder so renamed files do not linger.
+    shutil.rmtree(OUT_UPLOADS, ignore_errors=True)
+    OUT_UPLOADS.mkdir(parents=True)
+    with ProcessPoolExecutor(max_workers=os.cpu_count()) as pool:
+        renamed = dict(pool.map(convert, sorted(images)))
+    for post in OUT_POSTS.glob("*.md"):
+        text = post.read_text(encoding="utf-8")
+        new = UPLOAD_REF.sub(lambda m: "/uploads/" + renamed.get(m.group(0)[len("/uploads/"):], m.group(0)[len("/uploads/"):]), text)
+        if new != text:
+            post.write_text(new, encoding="utf-8")
 
     with REDIRECTS.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["old_url", "new_path", "file"])
         writer.writerows(sorted(rows))
 
-    size = sum((OUT_UPLOADS / r).stat().st_size for r in images) / 1e6
-    print(f"posts: {len([p for p in OUT_POSTS.glob('*.md') if not p.name.startswith('_')])}  images: {len(images)} ({size:.0f} MB)  redirects: {len(rows)}")
+    original = sum((UPLOADS / r).stat().st_size for r in images) / 1e6
+    size = sum((OUT_UPLOADS / r).stat().st_size for r in renamed.values()) / 1e6
+    print(f"posts: {len([p for p in OUT_POSTS.glob('*.md') if not p.name.startswith('_')])}  images: {len(images)} ({original:.0f} MB -> {size:.0f} MB)  redirects: {len(rows)}")
     if missing_images:
         print(f"referenced but missing in the Hugo repo ({len(missing_images)}):")
         for rel in sorted(missing_images):

@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/devupdate-nov22.png"
-images = [ "/uploads/devupdate-nov22.png" ]
+banner = "/uploads/devupdate-nov22.webp"
+images = [ "/uploads/devupdate-nov22.webp" ]
 categories = [ "Development updates" ]
 date = 2022-12-04T23:00:00.000Z
 description = "The Bee Track team have been busy throughout November, continuously improving the deployment and testing process to improve its efficiency. They have recently cleaned out and fixed issues on their testnet and are now working on having new testnets — beta, public, and internal."

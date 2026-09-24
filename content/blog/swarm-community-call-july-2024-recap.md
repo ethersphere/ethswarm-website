@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-25-july-recap"
-banner = "/uploads/swarm-community-call-july-2024-recap.jpg"
-images = [ "/uploads/swarm-community-call-july-2024-recap.jpg" ]
+banner = "/uploads/swarm-community-call-july-2024-recap.webp"
+images = [ "/uploads/swarm-community-call-july-2024-recap.webp" ]
 categories = [ "Events" ]
 date = 2024-07-30T00:00:00.000Z
 description = "July’s Swarm Community Call brought exciting updates on node operator incentives and usability, multi-chain support plans and community-developed optimised chunk production for compact usage of postage buckets."

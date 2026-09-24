@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/onwards.png"
-images = [ "/uploads/onwards.png" ]
+banner = "/uploads/onwards.webp"
+images = [ "/uploads/onwards.webp" ]
 categories = [ "Events" ]
 date = 2022-06-16T04:00:00.000Z
 description = "Everything is ready for the Onwards, Swarm! event on 21 June 2022. Tune in to the YouTube livestream at 16:00 CET for the latest updates on the Swarm network."

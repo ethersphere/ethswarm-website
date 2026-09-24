@@ -1,6 +1,6 @@
 +++
 slug = "context-protocol-integrates-the-swarm-network"
-banner = "/uploads/context.png"
+banner = "/uploads/context.webp"
 categories = [ "Ecosystem" ]
 date = 2024-01-25T13:00:01.000Z
 description = "Context Protocol is a Web3 Semantic Layer and, as the first step of this partnership, it will integrate its storage infrastructure with the Swarm Network. "

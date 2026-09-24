@@ -1,7 +1,7 @@
 +++
 slug = "the-swarm-foundation-announces-groundbreaking-decentralised-eo-manifesto"
-banner = "/uploads/DEO-manifesto.png"
-images = [ "/uploads/DEO-manifesto.png" ]
+banner = "/uploads/DEO-manifesto.webp"
+images = [ "/uploads/DEO-manifesto.webp" ]
 categories = [ "Ecosystem" ]
 date = 2024-01-11T00:00:00.000Z
 description = "The Swarm Foundation, in collaboration with ESA Φ-lab, is excited to announce an upcoming workshop designed to foster groundbreaking collaborations between the Web3 and Earth Observation (EO) communities. "

@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-december-2024"
-banner = "/uploads/sotn-december-2024.png"
-images = [ "/uploads/sotn-december-2024.png" ]
+banner = "/uploads/sotn-december-2024.webp"
+images = [ "/uploads/sotn-december-2024.webp" ]
 categories = [ "Development updates" ]
 date = 2025-01-20T00:00:00.000Z
 description = "As 2024 came to an end, the network demonstrated a range of trends reflecting seasonal and structural shifts. December data shows notable declines across key metrics compared to November and earlier months, with some metrics stabilizing after sharper fluctuations earlier in the year. These insights provide a deeper understanding of network performance, participation, and reward distribution dynamics."

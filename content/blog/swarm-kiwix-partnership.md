@@ -1,7 +1,7 @@
 +++
 slug = "beyond-wikipedia-swarm-and-kiwix-boost-access-to-free-knowledge"
-banner = "/uploads/kiwix-partner.png"
-images = [ "/uploads/kiwix-partner.png" ]
+banner = "/uploads/kiwix-partner.webp"
+images = [ "/uploads/kiwix-partner.webp" ]
 categories = [ "Ecosystem" ]
 date = 2023-08-02T13:00:00.000Z
 description = "The Swarm Foundation is proud to announce the second phase of its partnership with Kiwix, an offline data storer, marking another decisive step in creating a thriving and value-driven ecosystem. Kiwix and the Swarm Foundation initially partnered in 2022 to bring an offline copy of Wikipedia on the Swarm Network."

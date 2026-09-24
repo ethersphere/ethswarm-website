@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/devupdate-sep.png"
-images = [ "/uploads/devupdate-sep.png" ]
+banner = "/uploads/devupdate-sep.webp"
+images = [ "/uploads/devupdate-sep.webp" ]
 categories = [ "Development updates" ]
 date = 2024-10-05T00:01:00.000Z
 description = "September was an important month for Swarm. SWIP-21 has been finalised and now it's time for the Bee and Research Track to go into development and find a suitable technical solution for its implementation."

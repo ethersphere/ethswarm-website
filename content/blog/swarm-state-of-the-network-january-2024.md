@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-january"
-banner = "/uploads/full-moon.png"
-images = [ "/uploads/full-moon.png" ]
+banner = "/uploads/full-moon.webp"
+images = [ "/uploads/full-moon.webp" ]
 categories = [ "Development updates" ]
 date = 2024-02-06T00:00:00.000Z
 description = "In our latest monthly report, we examine the performance of the Swarm network for January, continuing our ongoing analysis of the network's dynamics. This month, we again report on key metrics such as total network rewards, win values, active staking nodes, and geographic distribution of nodes to understand the network's current state and emerging trends."
@@ -25,7 +25,7 @@ This metric shows the total rewards paid out across the entire network for each 
 | December  | 159,865                      |
 | January   | 157,596                      |
 
-![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-January.png)
+![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-January.webp)
 
 In January, the Swarm network distributed a total of 157,596 xBZZ in rewards to its node operators. This slight decrease from December's record of 159,865 xBZZ perhaps indicates a stabilisation in network utilisation after the recent growth spurts. This metric remains a critical indicator of the network's health and its capacity to incentivise participation.
 
@@ -41,7 +41,7 @@ This metric is the median win amount for each win event.
 | December  | 48.06                     |
 | January   | 47.43                     |
 
-![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-January.png)
+![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-January.webp)
 
 The median win value experienced a very slight decrease to 47.43 xBZZ in January from 48.06 xBZZ in December, falling into the range of values from recent months.
 
@@ -57,7 +57,7 @@ This metric is the average win amount for each win event.
 | December  | 57.75                      |
 | January   | 51.20                       |
 
-![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-January.png)
+![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-January.webp)
 
 January saw the average win value adjust to 51.20 xBZZ, down from 57.75 xBZZ in December.
 
@@ -73,7 +73,7 @@ This metric shows the average monthly earnings for an active staking node.
 | December  | 12.40                              |
 | January   | 13.89                              |
 
-![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-January.png)
+![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-January.webp)
 The average earnings per active staking node increased to 13.89 xBZZ in January. This rise, against a backdrop of a slight decrease in the total number of active staking nodes, illustrates the network's dynamic self-adjusting economic model.
 
 ## Total Active Staking Nodes by Month
@@ -89,7 +89,7 @@ This metric shows the total active staking nodes by month. "Active nodes" are no
 | December  | 12,891                      |
 | January   | 11,350                      |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-January.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-January.webp)
 
 January's active staking nodes decreased to 11,350 from December's 12,891. This reduction possibly indicates tighter competition among node operators.
 
@@ -106,7 +106,7 @@ This metric shows the total number of unique active staking nodes which have won
 | December  | 2,308                |
 | January   | 2,474                |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-January.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-January.webp)
 
 The total number of unique active staking nodes that won at least once rose to 2,474 in January from 2,308 in December.
 
@@ -124,7 +124,7 @@ This metric shows the total number of active staking nodes across the top four c
 | December      | 8,333  | 2,001   | 1,919   | 265     | 312           | 61    |
 | January       | 6,696  | 1,937   | 1,769   | 701     | 181           | 66    |
 
-![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-January.png)
+![Total Staking Nodes by Country.png](/uploads/Total-Active-Staking-Nodes-by-Country-January.webp)
 
 January showed a slight reshuffling in the geographic distribution of active staking nodes, with a decrease in nodes from China and adjustments in other regions.
 

@@ -1,7 +1,7 @@
 +++
 slug = "storage-incentives-when-what-and-how.-an-ethberlin-meetup-recap."
-banner = "/uploads/ethberlin.jpeg"
-images = [ "/uploads/ethberlin.jpeg" ]
+banner = "/uploads/ethberlin.webp"
+images = [ "/uploads/ethberlin.webp" ]
 categories = [ "Events" ]
 date = 2022-09-22T04:00:00.000Z
 description = "On 14 September 2022 the Swarm Foundation hosted a meetup titled “Storage incentives: The missing piece to make blockchains complete”. The event took place during EthBerlin at the famous c-bas"
@@ -18,7 +18,7 @@ The news that Swarm is preparing a major upgrade to the network started a buzz i
 
 The venue couldn’t be more fitting. It has witnessed the birth of the German Pirate Party and it provides shelter for regular meetings of the local Wikipedia chapter. Now, it was privy to what could possibly be a new chapter in the global blockchain story — the revealing of the Swarm network upgrade roadmap. So when the crowd settled in nice and comfortable, it was time to get down to business.
 
-![](/uploads/ethberlin-gregor.jpeg)
+![](/uploads/ethberlin-gregor.webp)
 
 Striving for positive social impact
 
@@ -57,7 +57,7 @@ To round off his presentation, Gregor recapped the plans for the future:
 
 Next under the spotlight was **Daniel A. Nagy**. Coincidentally or not, his signature Swarm-orange shirt played right into the c-base’s theme of orange arches that made the venue feel tailor-made for Swarm and its fans.
 
-![](/uploads/ethberlin-swarm.jpeg)
+![](/uploads/ethberlin-swarm.webp)
 
 Daniel began with a simple question: why do we need decentralised storage at all?
 

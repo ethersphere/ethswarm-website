@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/DevUpdate0225.jpg"
-images = [ "/uploads/DevUpdate0225.jpg" ]
+banner = "/uploads/DevUpdate0225.webp"
+images = [ "/uploads/DevUpdate0225.webp" ]
 categories = [ "Development updates" ]
 date = 2025-03-05T00:01:00.000Z
 description = "In February, the Bee Track invested significant effort into improving the performance and efficiency of Bee, with teams working on version 2.5."

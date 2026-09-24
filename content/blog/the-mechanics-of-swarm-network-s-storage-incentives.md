@@ -1,7 +1,7 @@
 +++
 slug = "the-mechanics-of-swarm-networks-storage-incentives"
-banner = "/uploads/incentives.png"
-images = [ "/uploads/incentives.png" ]
+banner = "/uploads/incentives.webp"
+images = [ "/uploads/incentives.webp" ]
 categories = [ "Development updates" ]
 date = 2022-11-22T23:00:00.000Z
 description = "An economically self-sustaining mechanism to gather storage operators."
@@ -32,7 +32,7 @@ In the Swarm network, content is uploaded and downloaded in small (at most 4 kB)
 
 When uploading a chunk, the uploader needs to sign each chunk together with the batch ID and some other metadata using the private key. This signature and the metadata together are called “postage stamps”, because of the analogy with mail. Postage stamps are evidence of payment affixed to the content to be stored. Upon completing the on-chain transaction of purchasing a batch, the batch balance is equal to the amount that was paid.
 
-![](/uploads/stamp_batch.png)
+![](/uploads/stamp_batch.webp)
 
 Postage stamps are the unit for payments, gathered in a batch
 
@@ -55,7 +55,7 @@ In order to participate in redistribution, storers need to do the following:
 
 Amongst the nodes that agree with the correct result, one is chosen — with a probability in proportion to their stake — as the winner. The winner must execute an on-chain transaction claiming their reward, which is the entire pot of storage rent paid since the previous round, or even more, if the previous pot has not been claimed at that time.
 
-![](/uploads/1-2.png)
+![](/uploads/1-2.png.webp)
 
 The process of storage fees redistribution
 

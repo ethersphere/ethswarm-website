@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/devupdate-dec22.png"
-images = [ "/uploads/devupdate-dec22.png" ]
+banner = "/uploads/devupdate-dec22.webp"
+images = [ "/uploads/devupdate-dec22.webp" ]
 categories = [ "Development updates" ]
 date = 2023-01-04T23:00:00.000Z
 description = """

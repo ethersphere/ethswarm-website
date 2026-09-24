@@ -19,7 +19,7 @@ Our best bet, according to him, is to increase productivity and lower entry barr
 
 He continued by explaining what constitutes global and free data markets. In his opinion, the digital footprint of economic interaction is data exchange.
 
-![](/uploads/0_edwao8ducgjgqw4b-1.png)
+![](/uploads/0_edwao8ducgjgqw4b-1.webp)
 
 In order to make decentralised Ubers and Airbnbs, different aspects of data exchange need to work. If we can increase the efficiency of the data exchange, we can improve the efficiency of global markets and increase prosperity, he believes. Data exchange is crucial in supporting economic activities
 
@@ -36,7 +36,7 @@ These data exchanges are based on the four “i”s:
 - Incentivisation is crucial for these data-exchanging systems to remain self-sustaining by balancing the supply and demand side of the equation.
 - Impartiality provides an unbiased infrastructure.
 
-![](/uploads/0_uwxouloczrwowrc8.png)
+![](/uploads/0_uwxouloczrwowrc8.webp)
 
 According to Viktor, we can expect a gradual transition to Web3 in certain dimensions of the economy, such as **finance**, **media** and in **supplying goods and services**. This trend is already visible in, for example, finance with the rise of the DeFi sector. Developers should consider these sectors when developing new software and think about what should be done first (for example, develop a decentralised Dropbox first before moving on to Facebook).
 

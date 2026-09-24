@@ -1,7 +1,7 @@
 +++
 draft = false
-banner = "/uploads/sotn-aug-26.jpg"
-images = [ "/uploads/sotn-aug-26.jpg" ]
+banner = "/uploads/sotn-aug-26.webp"
+images = [ "/uploads/sotn-aug-26.webp" ]
 categories = [ "Development updates" ]
 date = 2026-09-10T00:00:00.000Z
 description = "This report provides an overview of the Swarm network's key metrics for August 2026, including rewards, participation levels, and node distribution, and places them in context with recent monthly trends."
@@ -35,7 +35,7 @@ This metric shows the total storage incentive rewards paid out across the networ
 | July | 18,359 |
 | **August** | **20,891** |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-August-2026.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-August-2026.webp)
 
 Total network rewards in August were 20,891 xBZZ, up from 18,359 xBZZ in July, marking a fourth consecutive monthly increase since the April low.
 
@@ -51,7 +51,7 @@ Total network rewards in August were 20,891 xBZZ, up from 18,359 xBZZ in July, m
 | July | 5.41 |
 | **August** | **6.04** |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-August-2026.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-August-2026.webp)
 
 The median win value rose to 6.04 xBZZ in August from 5.41 xBZZ in July.
 
@@ -67,7 +67,7 @@ The median win value rose to 6.04 xBZZ in August from 5.41 xBZZ in July.
 | July | 5.44 |
 | **August** | **6.23** |
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-August-2026.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-August-2026.webp)
 
 The average win value rose to 6.23 xBZZ in August from 5.44 xBZZ in July, remaining close to the median.
 
@@ -83,7 +83,7 @@ The average win value rose to 6.23 xBZZ in August from 5.44 xBZZ in July, remain
 | July | 11.14 |
 | **August** | **12.78** |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-August-2026.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-August-2026.webp)
 
 Average earnings per active staking node were 12.78 xBZZ in August, up from 11.14 xBZZ in July and the highest level in the period shown.
 
@@ -99,7 +99,7 @@ Average earnings per active staking node were 12.78 xBZZ in August, up from 11.1
 | July | 1,648 |
 | **August** | **1,635** |
 
-![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-August-2026.png)
+![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-August-2026.webp)
 
 The number of active staking nodes was 1,635 in August, down slightly from 1,648 in July.
 
@@ -115,7 +115,7 @@ The number of active staking nodes was 1,635 in August, down slightly from 1,648
 | July | 3,739 |
 | **August** | **3,728** |
 
-![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-August-2026.png)
+![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-August-2026.webp)
 
 Total reachable full nodes were 3,728 in August, down from 3,739 in July.
 
@@ -131,7 +131,7 @@ Total reachable full nodes were 3,728 in August, down from 3,739 in July.
 | July | 1,351 |
 | **August** | **1,337** |
 
-![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-August-2026.png)
+![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-August-2026.webp)
 
 The number of nodes winning at least once fell to 1,337 in August from 1,351 in July.
 

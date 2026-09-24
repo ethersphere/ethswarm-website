@@ -1,7 +1,7 @@
 +++
 slug = "announcing-bee-2.0-pioneering-next-gen-decentralised-storage"
-banner = "/uploads/2.0-release.png"
-images = [ "/uploads/2.0-release.png" ]
+banner = "/uploads/2.0-release.webp"
+images = [ "/uploads/2.0-release.webp" ]
 categories = [ "Development updates" ]
 date = 2024-03-15T00:00:00.000Z
 description = "With just a week left until the launch of Bee 2.0 on March 26th, now is a time of great anticipation for the Swarm community and decentralised storage enthusiasts around the globe. This release is not just an update; it signifies a major leap forward in our journey towards creating a more fair, censorship-resistant, and user-driven internet."

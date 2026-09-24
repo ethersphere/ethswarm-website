@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-april"
-banner = "/uploads/full-moon.png"
-images = [ "/uploads/full-moon.png" ]
+banner = "/uploads/full-moon.webp"
+images = [ "/uploads/full-moon.webp" ]
 categories = [ "Development updates" ]
 date = 2024-05-06T00:00:00.000Z
 description = "The April state of the network report offers insights into the continuing evolution of the Swarm network, showcasing adjustments across various metrics. Despite fluctuations in rewards, April saw sustained engagement from node operators, reflecting participant resilience. "
@@ -25,7 +25,7 @@ This metric shows the total rewards paid out across the entire network for each 
 | March     | 104,657                      |
 | April     | 76,024                       |
 
-![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-April.png)
+![chart-Total-Network-Monthly-Rewards](/uploads/chart-Total-Network-Monthly-Rewards-April.webp)
 
 The total rewards paid out across the entire network decreased in April, amounting to 76,024 xBZZ. 
 
@@ -41,7 +41,7 @@ This metric is the median win amount for each win event.
 | March     | 27.43                     |
 | April     | 22.27                     |
 
-![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-April.png)
+![chart-Monthly-Median-Win-Values](/uploads/chart-Monthly-Median-Win-Values-April.webp)
 
 April saw a decrease in the median win values from to 22.27 xBZZ.
 
@@ -58,7 +58,7 @@ This metric is the average win amount for each win event.
 | March     | 34.96                      |
 | April     | 25.43                      |
 
-![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-April.png)
+![chart-Monthly-Average-Win-Values](/uploads/chart-Monthly-Average-Win-Values-April.webp)
 
 Similarly, the average win values experienced a decline to 25.43 xBZZ in April
 
@@ -75,7 +75,7 @@ This metric shows the average monthly earnings for an active staking node (with 
 | March     | 7.71                               |
 | April     | 5.64                               |
 
-![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-April.png)
+![chart-Avg-Total-Earnings-per-Node](/uploads/chart-Avg-Total-Earnings-per-Node-April.webp)
 
 The average monthly earnings for active staking nodes decreased to 5.64 xBZZ in April.
 
@@ -93,7 +93,7 @@ This metric shows the total active staking nodes by month.
 | April     | 13,486                     |
 
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-April.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-April.webp)
 
 The total number of active staking nodes remained relatively stable at 13,486 in April, indicating sustained participation in network staking activities.
 
@@ -110,7 +110,7 @@ This metric shows the total number of unique active staking nodes which have won
 | March     | 2,413                |
 | April     | 2,486               |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-April.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-April.webp)
 
 April recorded a slight increase in the total number of unique winning nodes to 2,486, showcasing continued engagement among staking participants.
 
@@ -128,7 +128,7 @@ This metric shows the total number of active staking nodes across the top four c
 | March         | 7,785  | 1,953   | 2,232   | 1,408   | 91            | 102   |
 | April         | 7,249 |  1,912   | 2,291   | 1,851   | 92            | 91    |
 
-![Total Staking Nodes by Country](/uploads/Total-Active-Staking-Nodes-by-Country-April.png)
+![Total Staking Nodes by Country](/uploads/Total-Active-Staking-Nodes-by-Country-April.webp)
 
 The geographic distribution of active staking nodes in April reflected similar trends as the previous month, with minor changes in node counts across different categories. China, Germany, and Other saw slight decreases while Finland slightly increased, and there was a notable increase in the Unknown category, with United States having almost no change.
 

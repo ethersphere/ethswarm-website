@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/general-graphic-3.jpg"
-images = [ "/uploads/general-graphic-3.jpg" ]
+banner = "/uploads/general-graphic-3.webp"
+images = [ "/uploads/general-graphic-3.webp" ]
 categories = [ "Development updates" ]
 date = 2023-09-26T00:00:00.000Z
 description = "The Bee client is a powerful piece of software which has been developed to realise the vision of unstoppable decentralised Web3 storage described in the Swarm Whitepaper and The Book of Swarm. Alongside the development of the Bee client is an ecosystem of tools and apps which are being developed to make it easier for developers and content creators to work with Bee. "
@@ -15,7 +15,7 @@ The Bee client is a powerful piece of software which has been developed to reali
 
 [Bee JS](https://github.com/ethersphere/bee-js) is a Javascript library which makes it easy for developers to connect their applications to Swarm’s decentralised storage network. Rather than interacting directly with Bee’s HTTP API, devs simply need to add Bee JS to their app to get instant access to a range of commonly used methods (downloadFile, uploadFile, etc.). See the [Bee JS docs](bee-js.ethswarm.org/) for details.
 
-![](/uploads/swarm-tools-01.png)
+![](/uploads/swarm-tools-01.webp)
 
 ### Bee JS Updates:
 
@@ -58,7 +58,7 @@ The Bee client is a powerful piece of software which has been developed to reali
 
 ### Bee Dashboard Updates
 
-![](/uploads/swarm-tools-02.png)
+![](/uploads/swarm-tools-02.webp)
 
 - Added features to top up and dilute (increase depth in order to increase amount of data which can be stored) existing stamps.
 - Added tooltip to explain the `mutability` option.
@@ -85,7 +85,7 @@ Replacing $PK with your private key and $JSON_RPC with your JSON-RPC endpoint.
 
 It also makes it easy to publish any static website you have generated using familiar static website tools such as Hugo or Jekyll.
 
-![](/uploads/swarm-tools-03.jpg)
+![](/uploads/swarm-tools-03.webp)
 
 _Etherjot default template_
 

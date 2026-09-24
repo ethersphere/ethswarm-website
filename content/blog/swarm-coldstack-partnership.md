@@ -1,7 +1,7 @@
 +++
 slug = "swarm-unveils-partnership-with-coldstack"
-banner = "/uploads/coldstack.png"
-images = [ "/uploads/coldstack.png" ]
+banner = "/uploads/coldstack.webp"
+images = [ "/uploads/coldstack.webp" ]
 categories = [ "Ecosystem" ]
 date = 2024-01-18T00:00:01.000Z
 description = "Partnering with ColdStack, we're merging our strengths to amplify the impact of decentralised technologies in the Web3 ecosystem."

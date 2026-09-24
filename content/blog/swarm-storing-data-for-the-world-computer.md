@@ -58,7 +58,7 @@ All of the above and more shows that people around the world are getting real be
 
 So, this answers the question of whether the idea of the world computer itself is obsolete. What about the relevance of the analogy of a computer made up of several parts? To answer this, we first need to understand how the world computer works.
 
-![](/uploads/storing2.jpeg)
+![](/uploads/storing2.webp)
 
 In essence, the world computer works just like any other computer. **It processes software commands and instructions.** The difference from a regular computer is twofold. The first is that with Ethereum’s world computer **computation happens on a global scale**. Thousands of individual computers running Ethereum clients (so-called nodes) connect to each other to create a network, which executes commands.
 
@@ -88,4 +88,4 @@ According to him, once it is feature-complete, Swarm will be directly usable for
 
 **Swarm is the missing piece that will make the world computer a truly decentralised and unstoppable machine. Just as it was meant to be from the very start.**
 
-![](/uploads/storing3.png)
+![](/uploads/storing3.webp)

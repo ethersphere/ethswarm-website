@@ -1,7 +1,7 @@
 +++
 slug = "monthly-development-update-october-2025"
-banner = "/uploads/DevUpdate-1025.png"
-images = [ "/uploads/DevUpdate-1025.png" ]
+banner = "/uploads/DevUpdate-1025.webp"
+images = [ "/uploads/DevUpdate-1025.webp" ]
 categories = [ "Development updates" ]
 date = 2025-11-05T00:00:00.000Z
 description = "This month’s efforts continued to concentrate on delivering the Bee v2.7 release, now in its final testing phase. The work brings several significant improvements..."

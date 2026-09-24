@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-28-march-recap"
-banner = "/uploads/scc-march-recap.png"
-images = [ "/uploads/scc-march-recap.png" ]
+banner = "/uploads/scc-march-recap.webp"
+images = [ "/uploads/scc-march-recap.webp" ]
 categories = [ "Events" ]
 date = 2024-04-04T00:00:00.000Z
 description = "The February call started with an overview of the latest updates to the Swarm network. As highlighted by Niki Papadatou, node operators now have access to a local scanning tool via an API endpoint."

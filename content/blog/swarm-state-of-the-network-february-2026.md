@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-february-2026"
-banner = "/uploads/sotn-feb-26.jpg"
-images = [ "/uploads/sotn-feb-26.jpg" ]
+banner = "/uploads/sotn-feb-26.webp"
+images = [ "/uploads/sotn-feb-26.webp" ]
 categories = [ "Development updates" ]
 date = 2026-03-22T00:00:00.000Z
 description = "This report provides an overview of the Swarm network's key metrics for February 2026, including rewards, participation levels, and node distribution, and places them in context with recent monthly trends."
@@ -35,7 +35,7 @@ This metric shows the total storage incentive rewards paid out across the networ
 | January   | 31,172                       |
 | February  | **20,967**                   |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-February-2026.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-February-2026.webp)
 
 Total network rewards in February were 20,967 xBZZ, down from 31,172 xBZZ in January.
 
@@ -51,7 +51,7 @@ Total network rewards in February were 20,967 xBZZ, down from 31,172 xBZZ in Jan
 | January   | 9.21                     |
 | February  | **6.72**                 |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-February-2026.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-February-2026.webp)
 
 The median win value in February was 6.72 xBZZ, down from 9.21 xBZZ in January.
 
@@ -67,7 +67,7 @@ The median win value in February was 6.72 xBZZ, down from 9.21 xBZZ in January.
 | January   | 9.25                      |
 | February  | **6.78**                  |
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-February-2026.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-February-2026.webp)
 
 Average win values decreased to 6.78 xBZZ in February from 9.25 xBZZ in January.
 
@@ -83,7 +83,7 @@ Average win values decreased to 6.78 xBZZ in February from 9.25 xBZZ in January.
 | January   | 16.07                              |
 | February  | **11.63**                          |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-February-2026.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-February-2026.webp)
 
 Average earnings per active staking node in February were approximately 11.63 xBZZ, down from January's 16.07 xBZZ.
 
@@ -99,7 +99,7 @@ Average earnings per active staking node in February were approximately 11.63 xB
 | January   | 1,939                      |
 | February  | **1,803**                  |
 
-![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-February-2026.png)
+![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-February-2026.webp)
 
 The total number of active staking nodes decreased to 1,803 in February, down from 1,939 in January.
 
@@ -115,7 +115,7 @@ The total number of active staking nodes decreased to 1,803 in February, down fr
 | January   | 4,270                      |
 | February  | **4,086**                  |
 
-![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-February-2026.png)
+![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-February-2026.webp)
 
 Total reachable full nodes declined to 4,086 in February, down from 4,270 in January.
 
@@ -131,7 +131,7 @@ Total reachable full nodes declined to 4,086 in February, down from 4,270 in Jan
 | January   | 1,456               |
 | February  | **1,427**           |
 
-![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-February-2026.png)
+![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-February-2026.webp)
 
 The number of winning nodes in February was 1,427, down from 1,456 in January.
 

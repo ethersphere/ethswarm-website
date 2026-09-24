@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/092025-devupdate.jpg"
-images = [ "/uploads/092025-devupdate.jpg" ]
+banner = "/uploads/092025-devupdate.webp"
+images = [ "/uploads/092025-devupdate.webp" ]
 categories = [ "Development updates" ]
 date = 2025-10-05T00:00:00.000Z
 description = "Bee 2.7 is close to having all release items finalized, with a strong mix of performance improvements and new features. The research track is benchmarking different scenarios in the ongoing research into Swarm’s incentive systems..."

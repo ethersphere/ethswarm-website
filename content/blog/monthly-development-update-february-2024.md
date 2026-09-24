@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/dev-update-february.png"
-images = [ "/uploads/dev-update-february.png" ]
+banner = "/uploads/dev-update-february.webp"
+images = [ "/uploads/dev-update-february.webp" ]
 categories = [ "Development updates" ]
 date = 2024-03-05T00:00:00.000Z
 description = "In February, the Bee Track team focused on preparing for the imminent Swarm 2.0 release, which promises substantial enhancements, including best-in-class redundancy via erasure codes."

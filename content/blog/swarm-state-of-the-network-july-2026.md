@@ -1,7 +1,7 @@
 +++
 draft = false
-banner = "/uploads/sotn-jul-26.jpg"
-images = [ "/uploads/sotn-jul-26.jpg" ]
+banner = "/uploads/sotn-jul-26.webp"
+images = [ "/uploads/sotn-jul-26.webp" ]
 categories = [ "Development updates" ]
 date = 2026-08-17T00:00:00.000Z
 description = "This report provides an overview of the Swarm network's key metrics for July 2026, including rewards, participation levels, and node distribution, and places them in context with recent monthly trends."
@@ -35,7 +35,7 @@ This metric shows the total storage incentive rewards paid out across the networ
 | June | 16,040 |
 | **July** | **18,359** |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-July-2026.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-July-2026.webp)
 
 Total network rewards in July were 18,359 xBZZ, up from 16,040 xBZZ in June, marking a third consecutive monthly increase since the April low.
 
@@ -51,7 +51,7 @@ Total network rewards in July were 18,359 xBZZ, up from 16,040 xBZZ in June, mar
 | June | 4.86 |
 | **July** | **5.41** |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-July-2026.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-July-2026.webp)
 
 The median win value rose to 5.41 xBZZ in July from 4.86 xBZZ in June.
 
@@ -67,7 +67,7 @@ The median win value rose to 5.41 xBZZ in July from 4.86 xBZZ in June.
 | June | 4.87 |
 | **July** | **5.44** |
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-July-2026.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-July-2026.webp)
 
 The average win value rose to 5.44 xBZZ in July from 4.87 xBZZ in June, remaining close to the median.
 
@@ -83,7 +83,7 @@ The average win value rose to 5.44 xBZZ in July from 4.87 xBZZ in June, remainin
 | June | 9.73 |
 | **July** | **11.14** |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-July-2026.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-July-2026.webp)
 
 Average earnings per active staking node were 11.14 xBZZ in July, up from 9.73 xBZZ in June and the highest since February.
 
@@ -99,7 +99,7 @@ Average earnings per active staking node were 11.14 xBZZ in July, up from 9.73 x
 | June | 1,649 |
 | **July** | **1,648** |
 
-![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-July-2026.png)
+![Total Active Staking Nodes (xBZZ) vs. Month](/uploads/chart-Total-Active-Staking-Nodes-July-2026.webp)
 
 The number of active staking nodes was 1,648 in July, effectively unchanged from 1,649 in June.
 
@@ -115,7 +115,7 @@ The number of active staking nodes was 1,648 in July, effectively unchanged from
 | June | 3,693 |
 | **July** | **3,739** |
 
-![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-July-2026.png)
+![Total Reachable Full Nodes vs. Month](/uploads/chart-Total-Reachable-Full-Nodes-July-2026.webp)
 
 Total reachable full nodes were 3,739 in July, up from 3,693 in June, the first increase since April.
 
@@ -131,7 +131,7 @@ Total reachable full nodes were 3,739 in July, up from 3,693 in June, the first 
 | June | 1,388 |
 | **July** | **1,351** |
 
-![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-July-2026.png)
+![Number of Winning Staking Nodes by Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-July-2026.webp)
 
 The number of nodes winning at least once fell to 1,351 in July from 1,388 in June.
 

@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-26-march-recap"
-banner = "/uploads/scc-0326-recap.png"
-images = [ "/uploads/scc-0326-recap.png" ]
+banner = "/uploads/scc-0326-recap.webp"
+images = [ "/uploads/scc-0326-recap.webp" ]
 categories = [ "Events" ]
 date = 2026-04-02T00:00:00.000Z
 description = "March’s Swarm Community Call widened the lens beyond pure client updates: we introduced Koss as Swarm’s new Community Lead, shared a short preview of upcoming workshops and conference presence**, then moved into the Bee 2.7.1 patch release debrief..."

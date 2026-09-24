@@ -1,7 +1,7 @@
 +++
 slug = "state-of-the-network-march-2025"
-banner = "/uploads/sotn-march-25.jpg"
-images = [ "/uploads/sotn-march-25.jpg" ]
+banner = "/uploads/sotn-march-25.webp"
+images = [ "/uploads/sotn-march-25.webp" ]
 categories = [ "Development updates" ]
 date = 2025-04-07T00:00:00.000Z
 description = "March data shows a notable change in network metrics, with total-network rewards increasing significantly compared to February, marking the first such increase in the last several months. This shift occurs alongside a continued decrease in active staking nodes. The combination of increased total rewards and fewer active nodes has resulted in significantly higher per-node rewards this month compared to recent months."
@@ -37,7 +37,7 @@ This metric shows the total storage incentives rewards paid out across the entir
 | February  | 27,350                       |
 | March     | 39,853                       |
 
-![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-March-2025.png)
+![Total Network Rewards (xBZZ) vs. Month](/uploads/chart-Total-Network-Monthly-Rewards-March-2025.webp)
 
 Total network rewards increased to 39,853 xBZZ, up from February's 27,350 xBZZ. This is the first significant increase after five consecutive months of declining rewards.
 
@@ -54,7 +54,7 @@ This metric is the median win amount for each win event, providing insight into 
 | February  | 8.54                      |
 | March     | 11.73                     |
 
-![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-March-2025.png)
+![Median Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Median-Win-Values-March-2025.webp)
 
 Median win values increased to 11.73 xBZZ, up from February's 8.54 xBZZ. 
 
@@ -71,7 +71,7 @@ This metric shows the average win amount for each win event, offering an underst
 | February  | 9.39                       |
 | March     | 12.21                      |
 
-![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-March-2025.png)
+![Average Win Values (xBZZ) vs. Month](/uploads/chart-Monthly-Average-Win-Values-March-2025.webp)
 
 Average win values rose to 12.21 xBZZ, a significant increase from February's 9.39 xBZZ. 
 
@@ -88,7 +88,7 @@ This metric shows the average monthly earnings for an active staking node, with 
 | February  | 4.19                               |
 | March     | 7.02                               |
 
-![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-March-2025.png)
+![Avg Total Earnings per Node (xBZZ) vs. Month](/uploads/chart-Avg-Total-Earnings-per-Node-March-2025.webp)
 
 The average earnings per active staking node increased to 7.02 xBZZ, a large increase from the previous month's average of 4.19 xBZZ. 
 
@@ -105,7 +105,7 @@ This metric shows the total number of active staking nodes, defined as nodes tha
 | February  | 6,532                      |
 | March     | 5,676                      |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-March-2025.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Active-Staking-Nodes-March-2025.webp)
 
 The number of active staking nodes declined to 5,676, a decline from February's total of 6,532. This continues the downward trend observed since December.
 
@@ -122,7 +122,7 @@ This metric counts the total number of unique full nodes (as determined by uniqu
 | February  | 12,858                     |
 | March     | 13,481                     |
 
-![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-March-2025.png)
+![chart-Total-Active-Staking-Nodes](/uploads/chart-Total-Reachable-Full-Nodes-March-2025.webp)
 
 Total reachable full nodes increased to 13,481, increasing from February's 12,858. This growth occurred while active staking nodes decreased, indicating that there is a significant population of full nodes which are not actively participating in the redistribution game.
 
@@ -139,7 +139,7 @@ This metric tracks the number of unique staking nodes that won the redistributio
 | February  | 2,203               |
 | March     | 2,253               |
 
-![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-March-2025.png)
+![chart-Number-of-Winning-Staking-Nodes-by-Month](/uploads/chart-Number-of-Winning-Staking-Nodes-by-Month-March-2025.webp)
 
 The number of winning nodes increased slightly to 2,253, up slightly from February's 2,203.
 
