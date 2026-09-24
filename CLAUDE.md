@@ -90,10 +90,13 @@ npm run check      # typecheck + lint + token check — run before every commit
 
 ## Branches
 
-- **`staging`** — all work lands here. Every push deploys to Vercel for review.
-- **`main`** — only Gasper merges `staging` into `main` once it is final; CI then publishes
-  `main` to Swarm (set up by ops).
-- Never commit or push to `main` directly.
+- **`feat/<topic>`** — all work happens on a feature branch, committed locally.
+- **`staging`** — when a feature is ready for review, it is merged into `staging` and pushed,
+  **only with Gasper's OK**. Every push runs CI and deploys (Vercel review + Swarm staging
+  feed), so small in-between changes stay on the feature branch.
+- **`main`** — once Andrea confirms `staging` is OK, Gasper merges `staging` into `main`;
+  CI then publishes `main` (Vercel production + Swarm).
+- Never commit to `staging` or `main` directly, and never push without asking.
 
 ## Commits
 
