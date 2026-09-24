@@ -51,6 +51,14 @@ npm run check      # typecheck + lint + token check — run before every commit
   standalone `swarm-release-catalog` page, with the 2026-09 accuracy review applied
   (ethersphere/DevRel#923). Repo keys match the review spreadsheet: `bee`, `bee-js`,
   `swarm-cli`.
+- `content/faqs.json` — every FAQ, written once. Each lists the `pages` it appears on;
+  `<FaqSection page="/…" />` shows the ones for that page. Answers are paragraphs of plain
+  text with `[label](https://…)` links. Seeded from spindle `knowledge/faq.md`.
+- `content/where-to-go-next.json` — per page, exactly 4 destination cards (`href` +
+  one-sentence `reason`). Card names come from the menu (`data/navigation.ts`), so a
+  destination must be in the menu and built.
+- Both are checked at build time: unknown pages, missing fields or planned destinations
+  fail the build.
 
 ## Layout
 

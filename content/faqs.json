@@ -1,0 +1,58 @@
+[
+  {
+    "id": "join-the-network",
+    "question": "How can I become part of the Swarm network?",
+    "answer": [
+      "Run a Bee node. Bee is the peer-to-peer client that connects you to other nodes around the world.",
+      "An ultra-light node downloads data only. A light node uploads and downloads. A full node stores and forwards data for others and can earn incentives."
+    ],
+    "pages": [
+      "/run-a-node"
+    ]
+  },
+  {
+    "id": "node-types",
+    "question": "What are the differences between Bee node types?",
+    "answer": [
+      "An ultra-light node can download but not store data, and becomes a light node once its wallet is topped up. A light node can upload and download files and send PSS messages. Neither earns incentives.",
+      "A full node stores and forwards data for other nodes and is eligible for storage and bandwidth incentives. It requires staking xBZZ and meeting the [hardware requirements](https://docs.ethswarm.org/docs/bee/installation/quick-start)."
+    ],
+    "pages": [
+      "/run-a-node",
+      "/desktop"
+    ]
+  },
+  {
+    "id": "easiest-light-node",
+    "question": "What is the easiest way to run an ultra-light or light node?",
+    "answer": [
+      "Swarm Desktop. It starts a Bee node in ultra-light mode by default, on most laptops and desktops, and can be turned on or off without corrupting the node's state."
+    ],
+    "pages": [
+      "/desktop",
+      "/run-a-node"
+    ]
+  },
+  {
+    "id": "what-is-bzz",
+    "question": "What is BZZ?",
+    "answer": [
+      "BZZ is Swarm's native token, first issued on Ethereum and bridged to Gnosis Chain, where it is called xBZZ. It pays for storage and data relay on the network and compensates the node operators who provide them.",
+      "PLUR is the smallest unit of xBZZ: 1 PLUR = 1e-16 xBZZ."
+    ],
+    "pages": [
+      "/tokenomics"
+    ]
+  },
+  {
+    "id": "bee-docs",
+    "question": "Where can I find the Bee documentation?",
+    "answer": [
+      "The [Bee documentation](https://docs.ethswarm.org/docs/) covers installation, configuration and the API. Research papers and specifications are at [papers.ethswarm.org](https://papers.ethswarm.org/)."
+    ],
+    "pages": [
+      "/developer-hub",
+      "/release-catalog"
+    ]
+  }
+]

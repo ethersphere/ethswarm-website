@@ -1,0 +1,10 @@
+{
+  "/release-catalog": {
+    "cards": [
+      { "href": "/developer-hub", "reason": "Tools, SDKs and guides for building on the releases listed here." },
+      { "href": "/run-a-node", "reason": "Put the latest bee release to work and contribute storage." },
+      { "href": "https://docs.ethswarm.org/", "reason": "Upgrade notes and API details for every version." },
+      { "href": "/desktop", "reason": "The easiest way to try Swarm without the command line." }
+    ]
+  }
+}
