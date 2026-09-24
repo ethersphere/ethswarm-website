@@ -10,7 +10,7 @@ const ALLOWED = new Set(["styles/tokens.css"]);
 const EXTENSIONS = /\.(tsx?|jsx?|css)$/;
 const COLOUR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\(/g;
 const OWN_COLUMN = /\bmx-auto\b[^"'`]*\bmax-w-|\bmax-w-[^"'`]*\bmx-auto\b/g;
-const WIDTH_COMPONENTS = new Set(["components/layout/Container.tsx", "components/layout/Frame.tsx"]);
+const WIDTH_COMPONENTS = new Set(["components/layout/Container.tsx"]);
 
 function* files(dir) {
   let entries;

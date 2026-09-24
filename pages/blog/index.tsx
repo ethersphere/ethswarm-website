@@ -6,7 +6,6 @@ import { Pagination } from "@/components/blog/Pagination";
 import { Banner, PostCard } from "@/components/blog/PostCard";
 import { PostMeta, postDate } from "@/components/blog/meta";
 import { Container } from "@/components/layout/Container";
-import { Frame } from "@/components/layout/Frame";
 import { listPosts } from "@/lib/blog/load";
 import { LATEST_FIRST_PAGE, latestPageCount } from "@/lib/blog/pages";
 import type { PostSummary } from "@/lib/blog/types";
@@ -44,18 +43,12 @@ export default function BlogIndex({ featured, row, pair, devUpdates, more, pages
       </Head>
       <BlogHeader active={null} />
 
-      {/* Featured post: the banner at its own 16:9 proportions (never cropped), up to the
-          1440px frame width, with the card directly under it. The wireframe overlays the
-          card on the banner, but the real banners carry their own title there (decided
-          24 Sep: card below). */}
-      <section>
-        <div className="bg-text-primary">
-          <Frame>
-            <Banner src={featured.banner} />
-          </Frame>
-        </div>
-        <Container>
-          <article className="group relative max-w-lg bg-surface p-6">
+      {/* Featured post: the banner in the content column, with the card over its lower left
+          (Gasper's reference, 24 Sep). On small screens the card sits under the image. */}
+      <Container className="pt-2">
+        <article className="group relative overflow-hidden rounded-md bg-text-primary">
+          <Banner src={featured.banner} />
+          <div className="relative bg-surface p-6 lg:absolute lg:bottom-8 lg:left-8 lg:max-w-xl lg:rounded-md lg:p-8">
             <h2 className="type-h2 font-semibold text-text-primary group-hover:underline">
               <Link href={featured.path} className="after:absolute after:inset-0">
                 {featured.title}
@@ -63,9 +56,9 @@ export default function BlogIndex({ featured, row, pair, devUpdates, more, pages
             </h2>
             <p className="type-body mt-3 line-clamp-3 text-text-secondary">{featured.excerpt}</p>
             <PostMeta post={featured} className="mt-4" />
-          </article>
-        </Container>
-      </section>
+          </div>
+        </article>
+      </Container>
 
       <Container className="py-16">
         <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">

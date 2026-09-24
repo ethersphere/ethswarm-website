@@ -70,8 +70,7 @@ npm run check      # typecheck + lint + token check — run before every commit
 
 - **One content column.** Every section's content sits in `<Container>` (1160px, the
   column the logo and the search box line up with in Figma). Never set a page-level
-  max-width of your own; backgrounds can run full width, content cannot. Full-bleed media
-  uses `<Frame>` (capped at the 1440px wireframe frame).
+  max-width of your own; backgrounds can run full width, content cannot.
 
 ## Branches
 
