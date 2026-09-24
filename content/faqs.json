@@ -51,8 +51,7 @@
       "The [Bee documentation](https://docs.ethswarm.org/docs/) covers installation, configuration and the API. Research papers and specifications are at [papers.ethswarm.org](https://papers.ethswarm.org/)."
     ],
     "pages": [
-      "/developer-hub",
-      "/release-catalog"
+      "/developer-hub"
     ]
   }
 ]
