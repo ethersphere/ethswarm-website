@@ -36,6 +36,8 @@ const textStyles = [
   ["type-caption", "Caption"],
   ["type-date-numeral", "22"],
   ["type-voice-line", "A voice line, set in Spectral italic."],
+  ["type-link", "Link"],
+  ["type-link-small", "Link small"],
 ];
 
 export default function Home() {

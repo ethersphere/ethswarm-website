@@ -48,7 +48,7 @@
 
 /*
  * Text styles, one utility per Figma text style: `type-h1`, `type-body`, …
- * Sizes are Figma px / 16. Figma letter spacing is in percent, so 10 → 0.1em.
+ * Sizes are Figma px / 16. Values checked against the sticker sheet's Typography table.
  */
 @utility type-h1 {
   font-family: var(--font-sans);
@@ -105,7 +105,7 @@
   font-weight: 500;
   font-size: 0.8125rem;
   line-height: 1.7;
-  letter-spacing: 0.04em;
+  letter-spacing: 4px;
 }
 
 @utility type-label {
@@ -136,4 +136,20 @@
   font-weight: 400;
   font-size: 1.1875rem;
   line-height: 1.5;
+}
+
+@utility type-link {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: var(--color-accent);
+}
+
+@utility type-link-small {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--color-accent);
 }
