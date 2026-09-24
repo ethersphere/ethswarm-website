@@ -6,9 +6,9 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { marked } from "marked";
+import { Marked } from "marked";
 import { parse as parseToml } from "smol-toml";
-import { CATEGORIES, type CategoryName, type Post, type PostSummary } from "./types";
+import { CATEGORIES, type CategoryName, type Post, type PostSummary, type TocEntry } from "./types";
 
 const DIR = join(process.cwd(), "content/blog");
 const FRONT = /^\+\+\+\n([\s\S]*?)\n\+\+\+\n/;
@@ -101,9 +101,44 @@ export function listPosts(): PostSummary[] {
   return all().map((p) => p.summary);
 }
 
+function headingId(text: string, used: Set<string>): string {
+  const base = text.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "section";
+  let id = base;
+  for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+  used.add(id);
+  return id;
+}
+
+/* Markdown to HTML, giving h2/h3 ids and collecting them for "Jump to" (as the Hugo blog did). */
+function render(markdown: string): { html: string; toc: TocEntry[] } {
+  const toc: TocEntry[] = [];
+  const used = new Set<string>();
+  const md = new Marked({
+    renderer: {
+      heading({ tokens, depth }) {
+        const inner = this.parser.parseInline(tokens);
+        const text = inner.replace(/<[^>]+>/g, "").trim();
+        const id = headingId(text, used);
+        if (depth === 2 || depth === 3) toc.push({ id, text, level: depth });
+        return `<h${depth} id="${id}">${inner}</h${depth}>\n`;
+      },
+    },
+  });
+  return { html: md.parse(shortcodes(markdown), { async: false }) as string, toc };
+}
+
+/* "Read more": posts sharing the first category, closest in date (like Hugo's related content). */
+function relatedTo(post: PostSummary): PostSummary[] {
+  const time = Date.parse(post.date);
+  return listPosts()
+    .filter((p) => p.path !== post.path && (post.categories.length === 0 || p.categories.includes(post.categories[0])))
+    .sort((a, b) => Math.abs(Date.parse(a.date) - time) - Math.abs(Date.parse(b.date) - time))
+    .slice(0, 4);
+}
+
 export function getPost(path: string): Post | undefined {
   const found = all().find((p) => p.summary.path === path);
   if (!found) return undefined;
-  const html = marked.parse(shortcodes(found.body), { async: false }) as string;
-  return { ...found.summary, description: found.description, html };
+  const { html, toc } = render(found.body);
+  return { ...found.summary, description: found.description, html, toc, related: relatedTo(found.summary) };
 }

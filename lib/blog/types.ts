@@ -20,7 +20,9 @@ export type PostSummary = {
   path: string;
 };
 
-export type Post = PostSummary & { html: string; description: string };
+export type TocEntry = { id: string; text: string; level: 2 | 3 };
+
+export type Post = PostSummary & { html: string; description: string; toc: TocEntry[]; related: PostSummary[] };
 
 export function categorySlug(name: CategoryName): string {
   return CATEGORIES.find((c) => c.name === name)!.slug;

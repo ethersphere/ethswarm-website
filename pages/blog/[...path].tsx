@@ -3,11 +3,16 @@ import Head from "next/head";
 import { BlogHeader } from "@/components/blog/BlogHeader";
 import { Pagination } from "@/components/blog/Pagination";
 import { PostCard } from "@/components/blog/PostCard";
-import { PostMeta } from "@/components/blog/meta";
+import Link from "next/link";
+import { Pill } from "@/components/blog/meta";
+import { ShareLinks } from "@/components/blog/ShareLinks";
 import { Container } from "@/components/layout/Container";
 import { getPost, listPosts } from "@/lib/blog/load";
 import { gridPage, gridPageCount, latestPage, latestPageCount } from "@/lib/blog/pages";
-import { CATEGORIES, type Post, type PostSummary } from "@/lib/blog/types";
+import { CATEGORIES, categorySlug, type Post, type PostSummary } from "@/lib/blog/types";
+
+const longDateFormat = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const longDate = (iso: string) => longDateFormat.format(new Date(iso));
 
 /*
  * Every blog URL except /blog/ itself:
@@ -85,7 +90,13 @@ function ListPage({ title, active, base, page, pages, posts }: ListProps) {
   );
 }
 
+/*
+ * Post page. No wireframe yet, so it follows the current blog's structure (24 Sep):
+ * date | category + title, full-width banner, sticky sidebar (Jump to, Published in,
+ * Share to) next to the body, then "Read more" with related posts.
+ */
 function PostPage({ post }: { post: Post }) {
+  const label = "type-card-title font-semibold text-text-muted";
   return (
     <>
       <Head>
@@ -95,11 +106,78 @@ function PostPage({ post }: { post: Post }) {
       </Head>
       <Container className="py-16">
         <article>
-          <PostMeta post={post} />
-          <h1 className="type-h1 mt-4 max-w-3xl text-text-primary">{post.title}</h1>
-          {post.banner && <img src={post.banner} alt="" className="mt-10 w-full max-w-4xl rounded-md" />}
-          <div className="post-body mt-10 max-w-[42.5rem]" dangerouslySetInnerHTML={{ __html: post.html }} />
+          <header className="grid gap-6 lg:grid-cols-12">
+            <time dateTime={post.date} className="type-body-small text-text-muted lg:col-span-3">
+              {longDate(post.date)}
+            </time>
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap gap-2">
+                <Pill tone="blog">Foundation</Pill>
+                {post.categories.map((c) => (
+                  <Link key={c} href={`/blog/${categorySlug(c)}/`}>
+                    <Pill>{c}</Pill>
+                  </Link>
+                ))}
+              </div>
+              <h1 className="type-h1 mt-4 text-text-primary">{post.title}</h1>
+            </div>
+          </header>
+
+          {post.banner && <img src={post.banner} alt="" className="mt-12 aspect-video w-full rounded-md object-cover" />}
+
+          <div className="mt-12 grid gap-10 lg:grid-cols-12">
+            <aside className="lg:col-span-3">
+              <div className="space-y-10 lg:sticky lg:top-24">
+                {post.toc.length > 0 && (
+                  <nav aria-label="Jump to" className="hidden lg:block">
+                    <p className={label}>Jump to</p>
+                    <ul className="mt-3 space-y-2">
+                      {post.toc.map((h) => (
+                        <li key={h.id} className={h.level === 3 ? "pl-3" : undefined}>
+                          <a href={`#${h.id}`} className="type-body-small text-text-secondary underline underline-offset-2 hover:text-accent">
+                            {h.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                )}
+                {post.categories.length > 0 && (
+                  <div>
+                    <p className={label}>Published in</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {post.categories.map((c) => (
+                        <Link key={c} href={`/blog/${categorySlug(c)}/`}>
+                          <Pill>{c}</Pill>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <div>
+                  <p className={label}>Share to</p>
+                  <div className="mt-3">
+                    <ShareLinks path={post.path} />
+                  </div>
+                </div>
+              </div>
+            </aside>
+            <div className="post-body lg:col-span-7" dangerouslySetInnerHTML={{ __html: post.html }} />
+          </div>
         </article>
+
+        {post.related.length > 0 && (
+          <section aria-labelledby="read-more" className="mt-24">
+            <h2 id="read-more" className="type-h2 text-text-primary">
+              Read more
+            </h2>
+            <div className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+              {post.related.map((p) => (
+                <PostCard key={p.path} post={p} />
+              ))}
+            </div>
+          </section>
+        )}
       </Container>
     </>
   );
