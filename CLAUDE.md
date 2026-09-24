@@ -25,6 +25,10 @@ npm run check      # typecheck + lint + token check — run before every commit
 - **Swarm path limit.** The Swarm upload rejects file paths over 100 characters.
   `npm run build` checks it (`scripts/check-out-paths.mjs`); the build ID is fixed to `b`
   and blog URL endings are at most 70 characters to stay under it.
+- **Known limitation (fix after Devcon):** the site only works when served at a root
+  (swarm.eth.limo, *.bzz.link, the domain), not through a node or gateway path
+  (`localhost:1633/bzz/<hash>/`): paths are absolute. Same as the current site. Don't add
+  workarounds piecemeal; it is planned as one piece of work.
 - **Static only.** `output: "export"`: no API routes, no server-side rendering at request
   time, no Next image optimization, no middleware. Everything must work as plain files.
 - **Keep a future Swarm version possible.** Swarm serves the site from a sub-path; avoid
