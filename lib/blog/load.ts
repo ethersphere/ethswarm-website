@@ -78,10 +78,13 @@ function parseFile(file: string): Parsed | null {
   };
 }
 
+// Cached for a production build only: the dev server must always see the current files
+// (content/blog is rewritten by the import script while it runs).
+const CACHE = process.env.NODE_ENV === "production";
 let cache: Parsed[] | null = null;
 
 function all(): Parsed[] {
-  if (!cache) {
+  if (!cache || !CACHE) {
     const parsed = readdirSync(DIR)
       .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
       .map(parseFile)
