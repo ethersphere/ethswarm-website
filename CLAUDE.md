@@ -1,0 +1,45 @@
+# CLAUDE.md
+
+Guidance for Claude Code (claude.ai/code) in this repository.
+
+## Project
+
+The new ethswarm.org: Swarm Foundation's website, redesigned and rebranded. Launch
+22 October 2026 (Devcon). Built on the same foundation as the current site
+(`ethersphere/ethswarm-nextjs`): Next.js Pages Router, React, TypeScript, Tailwind 4,
+statically exported so it can be served from Swarm.
+
+Design source: Figma file `Z8nkUZAiAYxtj3Vpr5Pnc5` (Lo-fi wireframes page). Design
+instructions arrive as comments in that file.
+
+## Commands
+
+```bash
+npm run dev        # dev server at http://localhost:3000
+npm run build      # static export to /out
+npm run check      # typecheck + lint — run before every commit
+```
+
+## Hard rules
+
+- **Static only.** `output: "export"`: no API routes, no server-side rendering at request
+  time, no Next image optimization, no middleware. Everything must work as plain files.
+- **Keep a future Swarm version possible.** Swarm serves the site from a sub-path; avoid
+  anything that makes that harder (hard-coded absolute URLs to our own pages, server
+  redirects).
+- **Tokens only.** Colours, fonts and type sizes are defined in `styles/tokens.css` and
+  nowhere else. Components use the token classes (`bg-bg`, `text-accent`, …).
+- **Live data never lies.** Figures fetched in the browser show a fixed-size placeholder
+  while loading, a dash and an "unavailable" state on failure, time out after 8 s, and the
+  page still reads correctly with JavaScript off. Never show a made-up or stale number.
+- **Content written once.** Anything shown on more than one page (projects, use cases,
+  FAQs) lives in one file and is referenced, never copied.
+- **Analytics off by default.** Matomo loads only when `NEXT_PUBLIC_MATOMO_SITE_ID` is set.
+  Only the live build sets it (site 4); previews and local builds must not.
+- **Never write to the `swarm-homepage` feed.** Publishing to Swarm is handled by ops.
+- **Packages:** check any new dependency before installing; pin exact versions.
+
+## Commits
+
+- No `Co-Authored-By` trailer.
+- Before committing UI changes, check the page at 1280, 1024 and 768 px wide.

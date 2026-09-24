@@ -1,0 +1,15 @@
+/*
+ * Design tokens — the only place colours, fonts and type sizes are defined.
+ * Values come from the Figma file (Z8nkUZAiAYxtj3Vpr5Pnc5). Until they are pulled in,
+ * these are neutral placeholders so the build has something to render.
+ */
+@theme {
+  --color-bg: #0d1216;
+  --color-surface: #1f2831;
+  --color-text: #f6f7f9;
+  --color-text-muted: #9ca3af;
+  --color-accent: #ff7a00;
+
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+}
