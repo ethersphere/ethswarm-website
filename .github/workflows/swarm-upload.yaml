@@ -1,0 +1,68 @@
+name: Swarm Upload
+
+# Publishes the static export to Swarm. Until the launch cutover this only
+# uploads and prints the hash: no feed is written, and it must never write the
+# live `swarm-homepage` feed. The feed topic and the cutover step are agreed
+# with ops before launch (infra_tasks#100).
+on:
+  push:
+    branches:
+      - staging
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swarm-upload-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, Linux, bee]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          # setup-node >=6.5.0 probes `npm --version` to auto-detect the package
+          # manager. That probe hangs on our self-hosted runners.
+          package-manager-cache: false
+
+      - name: Install
+        run: npm ci
+
+      - name: Check
+        run: npm run check
+
+      # NEXT_PUBLIC_MATOMO_SITE_ID stays unset until the build that goes live.
+      - name: Build
+        run: npm run build
+
+      - name: Upload to Swarm
+        uses: ethersphere/swarm-actions/upload-dir@3b70cb9979d0c00ad958a9db44e408f26a60e3ce # v2.0.3
+        id: upload
+        with:
+          dir: ./out
+          index-document: index.html
+          error-document: 404.html
+          postage-batch-id: ${{ secrets.PRIVATE_POSTAGE_BATCH_ID }}
+          bee-url: ${{ secrets.PRIVATE_BEE_URL }}
+          timeout: 300000
+          deferred: false
+          headers: |
+            authorization: ${{ secrets.PRIVATE_API_TOKEN }}
+
+      - uses: ethersphere/swarm-actions/reference-to-cid@3b70cb9979d0c00ad958a9db44e408f26a60e3ce # v2.0.3
+        id: cid
+        with:
+          reference: ${{ steps.upload.outputs.reference }}
+
+      - name: Summary
+        run: |
+          {
+            echo "### Swarm upload (${GITHUB_REF_NAME})"
+            echo "- Reference: \`${{ steps.upload.outputs.reference }}\`"
+            echo "- bzz.link: https://${{ steps.cid.outputs.cid }}.bzz.link"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
