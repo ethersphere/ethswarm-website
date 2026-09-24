@@ -54,11 +54,10 @@ npm run check      # typecheck + lint + token check — run before every commit
 - `content/faqs.json` — every FAQ, written once. Each lists the `pages` it appears on;
   `<FaqSection page="/…" />` shows the ones for that page. Answers are paragraphs of plain
   text with `[label](https://…)` links. Seeded from spindle `knowledge/faq.md`.
-- `content/where-to-go-next.json` — per page, exactly 4 destination cards (`href` +
-  one-sentence `reason`). Card names come from the menu (`data/navigation.ts`), so a
-  destination must be in the menu and built.
-- Both are checked at build time: unknown pages, missing fields or planned destinations
-  fail the build.
+- `content/where-to-go-next.json` — per page: title, optional description, background
+  `tone`, and exactly 4 cards (`label`, `href`, `text`, `link`), transcribed from that
+  page's wireframe. Only pages whose wireframe has the section get an entry.
+- Both are checked at build time: unknown pages or missing fields fail the build.
 
 ## Layout
 

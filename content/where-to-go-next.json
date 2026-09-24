@@ -1,1 +1,245 @@
-{}
+{
+  "/vision": {
+    "title": "The vision is part of the picture",
+    "description": "Swarm is a live network. Understand how it works, contribute to it, see what's being built on it — or start building today.",
+    "tone": "surface",
+    "cards": [
+      {
+        "label": "Inside Swarm",
+        "href": "/inside-swarm",
+        "text": "Swarm's answer to centralization is an architecture, not a policy. See how content addressing, storage and incentives work together.",
+        "link": "Explore the architecture"
+      },
+      {
+        "label": "Collaborations",
+        "href": "/collaborations",
+        "text": "Decentralized video, censorship-resistant publishing, AI agent storage. See what teams have in production today.",
+        "link": "See who's building"
+      },
+      {
+        "label": "Blog",
+        "href": "https://blog.ethswarm.org/",
+        "text": "XXX",
+        "link": "Read the network updates"
+      },
+      {
+        "label": "Developer Hub",
+        "href": "/developer-hub",
+        "text": "Tools, libraries, working examples, and a grant programme for builders who want support getting something shipped.",
+        "link": "Start building"
+      }
+    ]
+  },
+  "/inside-swarm": {
+    "title": "The architecture is one part of the picture",
+    "description": "Understand how it works, contribute to it, see what's being built on it — or start building today.",
+    "tone": "page",
+    "cards": [
+      {
+        "label": "Run a Node",
+        "href": "/run-a-node",
+        "text": "Running a node is the most direct way to take part - store chunks, relay data, and earn xBZZ through the redistribution game.",
+        "link": "Contribute to the network"
+      },
+      {
+        "label": "Collaborations",
+        "href": "/collaborations",
+        "text": "Real teams are building on the architecture you just read about. See what is in production, what is in progress, and who is behind it.",
+        "link": "See who's building"
+      },
+      {
+        "label": "Developer Hub",
+        "href": "/developer-hub",
+        "text": "The tools are ready: Bee-js, swarm-cli, Feeds, ACT and PSS. Where you go from understanding the architecture to building on it.",
+        "link": "Start building"
+      },
+      {
+        "label": "Tokenomics",
+        "href": "/tokenomics",
+        "text": "How postage stamps are priced, how the redistribution game works, and what drives node rewards - the incentive layer in full.",
+        "link": "Understand the economics"
+      }
+    ]
+  },
+  "/tokenomics": {
+    "title": "Tokenomics is one part of the picture",
+    "tone": "page",
+    "cards": [
+      {
+        "label": "Run a Node",
+        "href": "/run-a-node",
+        "text": "The incentives play out differently in practice. Hardware, honest economics, and a reference setup from someone running nodes.",
+        "link": "Run a node"
+      },
+      {
+        "label": "Collaborations",
+        "href": "/collaborations",
+        "text": "Fellows, grantees and ecosystem partners building on Swarm - the projects creating the storage demand behind the reward pool.",
+        "link": "Collaborations"
+      },
+      {
+        "label": "Research Hub",
+        "href": "/research-hub",
+        "text": "Active research on incentive redesign, price dynamics and protocol evolution, including the open questions flagged here.",
+        "link": "Research Hub"
+      },
+      {
+        "label": "Inside Swarm",
+        "href": "/inside-swarm",
+        "text": "How chunk storage, neighborhood routing and the incentive layer fit together - the architecture behind these economics.",
+        "link": "Inside Swarm"
+      }
+    ]
+  },
+  "/collaborations": {
+    "title": "The network is what its users make it",
+    "description": "Involvement looks different for everyone. Whether you have a project idea, an established product, or just want to stay close to what's being built — there's a place to start.",
+    "tone": "page",
+    "cards": [
+      {
+        "label": "Developer Hub",
+        "href": "/developer-hub",
+        "text": "The tools these teams build with - Bee-JS, ACT, Feeds, swarm-cli - documented, with working examples to start from.",
+        "link": "Start building"
+      },
+      {
+        "label": "Grants",
+        "href": "/grants",
+        "text": "Have a project that belongs here? The grants programme is open year-round - no minimum team size, no geographic restriction.",
+        "link": "Apply for a grant"
+      },
+      {
+        "label": "Tokenomics",
+        "href": "/tokenomics",
+        "text": "Curious how the economics actually work? The Tokenomics page breaks down the model that keeps the ecosystem running.",
+        "link": "Understand the economics"
+      },
+      {
+        "label": "Events",
+        "href": "/events",
+        "text": "Monthly Community Calls, the annual Swarm Summit, and a steady presence at conferences. Come find the team in person.",
+        "link": "See upcoming events"
+      }
+    ]
+  },
+  "/developer-hub": {
+    "title": "Tools are one part of the picture",
+    "tone": "surface",
+    "cards": [
+      {
+        "label": "Collaborations",
+        "href": "/collaborations",
+        "text": "See who is building on Swarm right now, grouped by what they solve - streaming, agent memory, identity, data provenance.",
+        "link": "See who's building"
+      },
+      {
+        "label": "Research Hub",
+        "href": "/research-hub",
+        "text": "Where the protocol primitives on this page came from, what is still open, and what the research is heading toward next.",
+        "link": "Understand the protocol"
+      },
+      {
+        "label": "Grants",
+        "href": "/grants",
+        "text": "Funding for projects that push Swarm's capabilities further - open year-round, no minimum team size, no deadlines.",
+        "link": "Learn about grants"
+      },
+      {
+        "label": "Discord",
+        "href": "https://discord.ethswarm.org",
+        "text": "The #develop-on-swarm channel, where developers building right now ask questions and compare notes with the team.",
+        "link": "Join the Discord"
+      }
+    ]
+  },
+  "/run-a-node": {
+    "title": "Node operators are one part of the picture",
+    "tone": "page",
+    "cards": [
+      {
+        "label": "Documentation",
+        "href": "https://docs.ethswarm.org/",
+        "text": "The setup guide and configuration reference - everything you need to get your first node running, when you are ready to start.",
+        "link": "Visit the docs"
+      },
+      {
+        "label": "Tokenomics",
+        "href": "/tokenomics",
+        "text": "How postage stamps fund the reward pool, how the redistribution game pays out, and what drives the value of BZZ over time.",
+        "link": "Understand the economics"
+      },
+      {
+        "label": "Inside Swarm",
+        "href": "/inside-swarm",
+        "text": "Chunk storage, neighborhood routing, incentive design. For operators who want to understand what they are running, not just how.",
+        "link": "Understand the architecture"
+      },
+      {
+        "label": "Developer Hub",
+        "href": "/developer-hub",
+        "text": "The network needs applications as well as nodes. See what gets built on the infrastructure you are contributing to.",
+        "link": "Start building"
+      }
+    ]
+  },
+  "/research-hub": {
+    "title": "Research is one part of the picture",
+    "tone": "page",
+    "cards": [
+      {
+        "label": "Inside Swarm",
+        "href": "/inside-swarm",
+        "text": "How the research here translates into a working network. The protocol architecture, explained in non-academic terms.",
+        "link": "Understand the architecture"
+      },
+      {
+        "label": "Tokenomics",
+        "href": "/tokenomics",
+        "text": "The incentive mechanisms in practical terms - how they work, what they cost, and what they pay out.",
+        "link": "Understand the economics"
+      },
+      {
+        "label": "Collaborations",
+        "href": "/collaborations",
+        "text": "Shtuka Research is one example. The wider ecosystem is teams building, researching and experimenting on Swarm.",
+        "link": "See who's involved"
+      },
+      {
+        "label": "Developer Hub",
+        "href": "/developer-hub",
+        "text": "The primitives being researched are also the tools you build with - where protocol depth becomes working code.",
+        "link": "Start building"
+      }
+    ]
+  },
+  "/grants": {
+    "title": "Grants are one part of the picture",
+    "tone": "page",
+    "cards": [
+      {
+        "label": "Developer Hub",
+        "href": "/developer-hub",
+        "text": "dApps, tools, libraries, APIs and clients - the practical starting point for anyone building a grant-funded project.",
+        "link": "Explore the full stack"
+      },
+      {
+        "label": "Inside Swarm",
+        "href": "/inside-swarm",
+        "text": "How the network works under the hood. Proposals that show technical understanding of chunks, routing and incentives stand out.",
+        "link": "Understand the architecture"
+      },
+      {
+        "label": "Research Hub",
+        "href": "/research-hub",
+        "text": "Active research tracks and open problems - a signal for where grant-funded work would have the most impact right now.",
+        "link": "See what's being researched"
+      },
+      {
+        "label": "Collaborations",
+        "href": "/collaborations",
+        "text": "Fellows, grantees, ecosystem partners and independent builders - what the network looks like in practice.",
+        "link": "Go to Collaborations"
+      }
+    ]
+  }
+}

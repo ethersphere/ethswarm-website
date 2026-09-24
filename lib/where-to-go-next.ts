@@ -1,30 +1,41 @@
 /*
- * Each page picks its "Where to go next" destinations in content/where-to-go-next.json.
- * Card names come from the menu, so they cannot drift. Checked at build time.
+ * "Where to go next" per page, transcribed from each page's wireframe into
+ * content/where-to-go-next.json. Checked at build time.
  */
 import raw from "@/content/where-to-go-next.json";
-import { findDestination, knownPages } from "@/lib/routes";
+import { knownPages } from "@/lib/routes";
 
-export type NextCard = { href: string; name: string; reason: string; external: boolean };
-export type NextSteps = { description?: string; cards: NextCard[] };
+export type NextCard = { label: string; href: string; text: string; link: string; external: boolean };
+/** "page": page-bg section with white cards. "surface": white section with page-bg cards. */
+export type NextSteps = { title: string; description?: string; tone: "page" | "surface"; cards: NextCard[] };
 
-type RawEntry = { description?: unknown; cards?: { href?: unknown; reason?: unknown }[] };
+type RawCard = { label?: unknown; href?: unknown; text?: unknown; link?: unknown };
+type RawEntry = { title?: unknown; description?: unknown; tone?: unknown; cards?: RawCard[] };
+
+const isText = (value: unknown): value is string => typeof value === "string" && value.trim() !== "";
 
 function check(entries: Record<string, RawEntry>): Record<string, NextSteps> {
   const out: Record<string, NextSteps> = {};
   for (const [page, entry] of Object.entries(entries)) {
     const where = `content/where-to-go-next.json "${page}"`;
     if (!knownPages.has(page)) throw new Error(`${where}: unknown page`);
+    if (!isText(entry.title)) throw new Error(`${where}: missing title`);
+    if (entry.description !== undefined && !isText(entry.description)) throw new Error(`${where}: empty description`);
+    if (entry.tone !== "page" && entry.tone !== "surface") throw new Error(`${where}: tone must be "page" or "surface"`);
     if (!Array.isArray(entry.cards) || entry.cards.length !== 4) throw new Error(`${where}: needs exactly 4 cards`);
+
     out[page] = {
-      description: typeof entry.description === "string" ? entry.description : undefined,
+      title: entry.title,
+      description: entry.description as string | undefined,
+      tone: entry.tone,
       cards: entry.cards.map((card, i) => {
-        const destination = typeof card.href === "string" ? findDestination(card.href) : undefined;
-        if (!destination) throw new Error(`${where} card ${i}: "${String(card.href)}" is not in the menu`);
-        if (destination.planned) throw new Error(`${where} card ${i}: "${destination.name}" is not built yet`);
-        if (destination.href === page) throw new Error(`${where} card ${i}: a page cannot point to itself`);
-        if (typeof card.reason !== "string" || !card.reason.trim()) throw new Error(`${where} card ${i}: missing reason`);
-        return { href: destination.href, name: destination.name, reason: card.reason, external: Boolean(destination.external) };
+        const at = `${where} card ${i}`;
+        if (!isText(card.label) || !isText(card.text) || !isText(card.link)) throw new Error(`${at}: needs label, text and link`);
+        if (!isText(card.href)) throw new Error(`${at}: missing href`);
+        const external = /^https:\/\//.test(card.href);
+        if (!external && !knownPages.has(card.href)) throw new Error(`${at}: unknown page "${card.href}"`);
+        if (card.href === page) throw new Error(`${at}: a page cannot point to itself`);
+        return { label: card.label, href: card.href, text: card.text, link: card.link, external };
       }),
     };
   }
