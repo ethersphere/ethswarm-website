@@ -73,7 +73,7 @@ export function SiteHeader() {
           </Link>
 
           {/* Desktop */}
-          <nav aria-label="Main" className="ml-8 hidden lg:block xl:ml-10">
+          <nav aria-label="Main" className="mr-8 ml-8 hidden lg:block xl:ml-10">
             <ul className="flex items-center gap-7 whitespace-nowrap xl:gap-10">
               {navigation.map((group) => (
                 <li key={group.label}>
@@ -99,7 +99,7 @@ export function SiteHeader() {
               ))}
             </ul>
           </nav>
-          <SearchField className="ml-auto hidden h-8 w-full max-w-[26.3125rem] min-w-40 lg:ml-8 lg:flex" />
+          <SearchField className="ml-auto hidden h-8 w-full max-w-[26.3125rem] min-w-40 lg:flex" />
 
           {/* Mobile */}
           <button

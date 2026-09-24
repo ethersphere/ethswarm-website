@@ -1,0 +1,2563 @@
+[
+  {
+    "repo": "swarm-cli",
+    "version": "v3.6.0",
+    "date": "2026-09-02",
+    "bullets": [
+      "Trigger re-release of 3.5.0"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.6.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v3.5.0",
+    "date": "2026-08-26",
+    "bullets": [
+      "Move reupload command to root level",
+      "Add stamp rename command",
+      "Erasure coding can be turned off at upload"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.5.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v3.4.0",
+    "date": "2026-07-08",
+    "bullets": [
+      "Trigger release of bee-js update"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.4.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v3.3.0",
+    "date": "2026-06-05",
+    "bullets": [
+      "Improve access control user experience",
+      "Modify access list command and introduce access show",
+      "Prompt for stamp, when not provided for access init"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.3.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v3.2.0",
+    "date": "2026-06-02",
+    "bullets": [
+      "Add neighborhood doubling related info warnings",
+      "Add qr option for upload command",
+      "Allow to omit stamp when bee url is a gateway"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.2.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v3.1.0",
+    "date": "2026-05-14",
+    "bullets": [
+      "Show time data at stamp expiration",
+      "Show warning when new swarm-cli version is available",
+      "Use amount argument and unit option for stake deposit"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.1.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v3.0.0",
+    "date": "2026-05-04",
+    "bullets": [
+      "Add unit flag for cheque deposit and withdraw",
+      "Add upload history enable, disable and status commands",
+      "Implement upload history"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.0.0",
+    "breaking": true,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.37.0",
+    "date": "2025-12-17",
+    "bullets": [
+      "Rename utility get-bee command to quickstart"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.37.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.36.1",
+    "date": "2025-11-07",
+    "bullets": [
+      "Stream manifest download"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.36.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.36.0",
+    "date": "2025-10-01",
+    "bullets": [
+      "Add price to status",
+      "Do not error out in status when swap is disabled"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.36.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.35.0",
+    "date": "2025-08-11",
+    "bullets": [
+      "Display manifest root metadata"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.35.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.34.0",
+    "date": "2025-07-31",
+    "bullets": [
+      "Bump get-bee to download bee v2.6.0",
+      "Allow buying stamps in dev mode",
+      "Decrypt encrypted file during download"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.34.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.33.0",
+    "date": "2025-07-03",
+    "bullets": [
+      "Improve gateway checks"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.33.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.32.0",
+    "date": "2025-07-02",
+    "bullets": [
+      "Add stake command group",
+      "Add wallet command group",
+      "Handle out of balance during postage batch creation"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.32.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.31.0",
+    "date": "2025-06-23",
+    "bullets": [
+      "Add rchash command",
+      "Add reserve information to status",
+      "Allow specifying bzz as staking unit"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.31.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.30.0",
+    "date": "2025-06-14",
+    "bullets": [
+      "Use wrapped feed"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.30.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.29.0",
+    "date": "2025-06-05",
+    "bullets": [
+      "Print current path for upload and timeout",
+      "Handle epipe on stdout and stderr silently"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.29.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.28.1",
+    "date": "2025-06-02",
+    "bullets": [
+      "Change order of status checks so chainsync comes earlier"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.28.1",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.28.0",
+    "date": "2025-05-07",
+    "bullets": [
+      "Update to new batch effective utilization table"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.28.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.27.0",
+    "date": "2025-04-24",
+    "bullets": [
+      "Add command to create external batch"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.27.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.26.1",
+    "date": "2025-04-01",
+    "bullets": [
+      "Apply axios vulnerability fix"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.26.1",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.26.0",
+    "date": "2025-03-25",
+    "bullets": [
+      "Add cid command"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.26.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.25.0",
+    "date": "2025-03-18",
+    "bullets": [
+      "Upgrade bee-js to 9.0.3",
+      "Act download"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.25.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.24.0",
+    "date": "2025-03-12",
+    "bullets": [
+      "Add act commands"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.24.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.23.0",
+    "date": "2025-03-10",
+    "bullets": [
+      "Add stamp extend command",
+      "Update get-bee to fetch bee 2.4.0"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.23.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.22.0",
+    "date": "2024-12-09",
+    "bullets": [
+      "Add chainsync info to status command"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.22.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.21.0",
+    "date": "2024-12-09",
+    "bullets": [
+      "Improve onboarding flow"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.21.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.20.0",
+    "date": "2024-12-08",
+    "bullets": [
+      "Optionally deploy config in get-bee command"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.20.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.19.0",
+    "date": "2024-12-05",
+    "bullets": [
+      "Add stamp create, utility get-bee and utility redeem commands"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.19.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.18.0",
+    "date": "2024-11-02",
+    "bullets": [
+      "Upgrade to bee-js 8.3"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.18.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.17.0",
+    "date": "2024-10-03",
+    "bullets": [
+      "Update to bee-js 8.1.0"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.17.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.16.0",
+    "date": "2024-09-17",
+    "bullets": [
+      "Add verbose hint to stamp list command"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.16.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.15.0",
+    "date": "2024-09-17",
+    "bullets": [
+      "Upgrade to bee-js 8",
+      "Handle missing chequebook in addresses command"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.15.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.14.0",
+    "date": "2024-09-11",
+    "bullets": [
+      "Allow setting default stamp with stamp env",
+      "Update to bee-js 7.1.2"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.14.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.13.1",
+    "date": "2024-08-08",
+    "bullets": [
+      "Support identity in feed print"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.13.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.13.0",
+    "date": "2024-06-26",
+    "bullets": [
+      "Print feed update references",
+      "Do not require stamp for feed print"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.13.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.12.0",
+    "date": "2024-06-26",
+    "bullets": [
+      "Add cheque withdraw-all command",
+      "Disambiguate xdai and xbzz values",
+      "Improve stamp capacity listing"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.12.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.11.0",
+    "date": "2024-06-18",
+    "bullets": [
+      "Upgrade bee-js to 7.0.3"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.11.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.10.0",
+    "date": "2024-06-03",
+    "bullets": [
+      "Merge api"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.10.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.9.0",
+    "date": "2024-04-15",
+    "bullets": [
+      "Add redundancy options"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.9.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.8.0",
+    "date": "2024-02-08",
+    "bullets": [
+      "Speed up manifest sync",
+      "Upgrade to bee-js 6.7.2"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.8.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.7.0",
+    "date": "2023-11-30",
+    "bullets": [
+      "Add all manifest commands"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.7.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.6.0",
+    "date": "2023-11-13",
+    "bullets": [
+      "Upgrade to bee-js 6.5.1"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.6.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.5.1",
+    "date": "2023-08-31",
+    "bullets": [
+      "Track sync progress on uploads"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.5.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.5.0",
+    "date": "2023-08-30",
+    "bullets": [
+      "Add hash command",
+      "Estimate stamp cost, capacity and ttl",
+      "Print less in dev mode in status command"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.5.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.4.1",
+    "date": "2023-08-30",
+    "bullets": [
+      "Remove duplicate property from status command"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.4.1",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.4.0",
+    "date": "2023-08-14",
+    "bullets": [
+      "Add utility lock and unlock commands",
+      "Show stamp mutability"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.4.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.3.0",
+    "date": "2023-08-12",
+    "bullets": [
+      "Add redistribution state to status",
+      "Add staking support",
+      "Add stamp capacity"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.3.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.2.0",
+    "date": "2023-05-11",
+    "bullets": [
+      "Upgrade to latest bee-js"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.2.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.1.0",
+    "date": "2023-03-29",
+    "bullets": [
+      "Add streaming upload for single files"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.1.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.0.1",
+    "date": "2023-03-28",
+    "bullets": [
+      "Fix stamp invalid date error"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.0.1",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v2.0.0",
+    "date": "2023-03-16",
+    "bullets": [
+      "Drop node 12 support",
+      "Upgrade bee-js to support bee 1.13",
+      "Change \"supported version\" to \"tested with\""
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.0.0",
+    "breaking": true,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v1.12.0",
+    "date": "2022-08-31",
+    "bullets": [
+      "Add top level balance command",
+      "Calculate and show stamp cost",
+      "Display stamp expiration date"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.12.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v1.11.0",
+    "date": "2022-04-14",
+    "bullets": [
+      "Add top level --yes option",
+      "Display stamp label",
+      "Update to bee-js 3.3.4 version"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.11.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v1.10.0",
+    "date": "2022-02-04",
+    "bullets": [
+      "Add identity show command",
+      "Add identity rename command",
+      "Improve identity command workflows"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.10.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v1.9.0",
+    "date": "2021-12-21",
+    "bullets": [
+      "Add feed download",
+      "Add node info to status command",
+      "Bzz.link support"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.9.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v1.8.0",
+    "date": "2021-11-26",
+    "bullets": [
+      "Add bee 1.4.0 compatibility and upgrade to bee-js 3.0.0"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.8.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v1.7.0",
+    "date": "2021-11-18",
+    "bullets": [
+      "Add --stdin option to upload command",
+      "Add --hide-usage option to stamp list command",
+      "Add --header global option"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.7.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v1.6.0",
+    "date": "2021-11-04",
+    "bullets": [
+      "Add top level download command",
+      "Display number of updates in feed print command",
+      "Print curl commands in distinct color"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.6.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v1.5.0",
+    "date": "2021-10-15",
+    "bullets": [
+      "Add bee 1.2.0 and bee-js 2.1.0 compatibility",
+      "Add content-type flag and mime detection",
+      "Add dilute and topup stamp commands"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.5.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v1.4.0",
+    "date": "2021-09-29",
+    "bullets": [
+      "Add manifest commands",
+      "Improve error logging and troubleshooting",
+      "Print bee api urls in status command"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.4.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v1.3.0",
+    "date": "2021-08-25",
+    "bullets": [
+      "Add bee 1.1.0 compatibility",
+      "Add immutable flag to stamp buy command",
+      "Enforce explicit debug api when normal api is provided"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.3.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v1.2.0",
+    "date": "2021-07-21",
+    "bullets": [
+      "Add --curl global option",
+      "Add auto-completion system",
+      "Add spinner to feed operations"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.2.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v1.1.0",
+    "date": "2021-07-05",
+    "bullets": [
+      "Switch to streaming upload in case of single files",
+      "Add --encrypt to upload",
+      "Add --drop-name to upload"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.1.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "swarm-cli",
+    "version": "v1.0.0",
+    "date": "2021-06-22",
+    "bullets": [
+      "Add addresses command",
+      "Add new stamp properties",
+      "Add filter, sort and limit to stamp list"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.0.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v13.0.0",
+    "date": "2026-08-25",
+    "bullets": [
+      "Methods split into separate namespaces (bee.data.upload, bee.stamp.getAll, …)",
+      "Swarm primitives extracted to the new core SDK; Bee-JS consumes it",
+      "Codemods published for migration"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v13.0.0",
+    "breaking": true,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v12.3.1",
+    "date": "2026-07-07",
+    "bullets": [
+      "Update openapi and bee version"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v12.3.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v12.3.0",
+    "date": "2026-07-07",
+    "bullets": [
+      "Add function for getting a specific global batch",
+      "Add minimumValidityBlocks to chainstate response",
+      "Add postage batch label update endpoint"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v12.3.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v12.2.2",
+    "date": "2026-06-10",
+    "bullets": [
+      "Remove BeeDev class, use bee-factory instead"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v12.2.2",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v12.2.1",
+    "date": "2026-05-19",
+    "bullets": [
+      "ExtendStorage should throw sensible error when it is no-op"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v12.2.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v12.2.0",
+    "date": "2026-05-18",
+    "bullets": [
+      "Handle long filenames in tar"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v12.2.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v12.1.0",
+    "date": "2026-04-27",
+    "bullets": [
+      "Add toFloat and fromFloat to BZZ and DAI classes",
+      "Use depth over postageBatchId in calculateTopUpForBzz"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v12.1.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v12.0.0",
+    "date": "2026-04-20",
+    "bullets": [
+      "Update axios to v1.15.x to receive security fixes"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v12.0.0",
+    "breaking": true,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v11.2.0",
+    "date": "2026-04-20",
+    "bullets": [
+      "Add utility method to calculate topup amount based on bzz input"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v11.2.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v11.1.1",
+    "date": "2026-02-20",
+    "bullets": [
+      "Replace uint8array body"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v11.1.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v11.1.0",
+    "date": "2026-02-16",
+    "bullets": [
+      "Add AbortController support for cancelling uploads"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v11.1.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v11.0.0",
+    "date": "2026-02-10",
+    "bullets": [
+      "Update to bee v2.7.0 api",
+      "Expose convertEnvelopeToMarshaledStamp and UploadProgress type"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v11.0.0",
+    "breaking": true,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v10.4.0",
+    "date": "2026-01-16",
+    "bullets": [
+      "Add utils function to map postage batch"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.4.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v10.3.0",
+    "date": "2026-01-15",
+    "bullets": [
+      "Improve soc developer api",
+      "Retain existing amount in extendStorage"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.3.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v10.2.0",
+    "date": "2026-01-06",
+    "bullets": [
+      "Add recursive ACT support for mantaray structures"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.2.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v10.1.2",
+    "date": "2026-01-05",
+    "bullets": [
+      "Do not allow decreasing depth in getExtensionCost",
+      "Release 10.1.2"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.1.2",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v10.1.1",
+    "date": "2025-10-08",
+    "bullets": [
+      "Allow fetching stamps with custom effective size calculations"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.1.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v10.1.0",
+    "date": "2025-10-02",
+    "bullets": [
+      "Add helpers to parse Size and Duration from string"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.1.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v10.0.1",
+    "date": "2025-09-30",
+    "bullets": [
+      "Add fallback in bytes ctor when class information is lost"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.0.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v10.0.0",
+    "date": "2025-08-25",
+    "bullets": [
+      "Add required onClose handler for pss and gsoc",
+      "Add erasure code and encryption parameters to storage methods",
+      "Add generic extend storage method"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.0.0",
+    "breaking": true,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.8.1",
+    "date": "2025-08-11",
+    "bullets": [
+      "Fix reference length bug in manifest unmarshalling"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.8.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.8.0",
+    "date": "2025-08-11",
+    "bullets": [
+      "Add debug package"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.8.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.7.1",
+    "date": "2025-08-11",
+    "bullets": [
+      "Allow setting index and error document in streamDirectory"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.7.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.7.0",
+    "date": "2025-08-04",
+    "bullets": [
+      "Add isWarmingUp flag to getStatus"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.7.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.6.1",
+    "date": "2025-07-30",
+    "bullets": [
+      "Allow unmarshaling encrypted manifests"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.6.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.6.0",
+    "date": "2025-07-03",
+    "bullets": [
+      "Add isGateway method"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.6.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.5.0",
+    "date": "2025-06-25",
+    "bullets": [
+      "Add withdrawable stake related methods",
+      "Add withdrawal to external wallets"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.5.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.4.1",
+    "date": "2025-06-24",
+    "bullets": [
+      "Fix property merging when request body is a large buffer"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.4.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.4.0",
+    "date": "2025-05-29",
+    "bullets": [
+      "Add represent convenience function to data classes"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.4.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.3.0",
+    "date": "2025-05-12",
+    "bullets": [
+      "Add rchash method"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.3.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.2.1",
+    "date": "2025-05-08",
+    "bullets": [
+      "Rename get batch methods"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.2.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.2.0",
+    "date": "2025-05-07",
+    "bullets": [
+      "Update effective batch thresholds"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.2.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.1.2",
+    "date": "2025-05-07",
+    "bullets": [
+      "Fix minimum postage batch amount being off by one"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.1.2",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.1.1",
+    "date": "2025-04-17",
+    "bullets": [
+      "Handle case when manifest fork fully contains the new path"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.1.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.1.0",
+    "date": "2025-04-01",
+    "bullets": [
+      "Add network option, require explicit block time",
+      "Apply axios vulnerability fix"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.1.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.0.3",
+    "date": "2025-03-17",
+    "bullets": [
+      "Add missing feedIndexNext fields",
+      "Update return type of Span.fromBigInt"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.0.3",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.0.2",
+    "date": "2025-03-11",
+    "bullets": [
+      "Do not discard actHistoryAddress header for uploads"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.0.2",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.0.1",
+    "date": "2025-03-10",
+    "bullets": [
+      "Fail Reference.isValid for odd-length hex strings"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.0.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v9.0.0",
+    "date": "2025-03-10",
+    "bullets": [
+      "Rework library for better developer experience",
+      "Wrong JSDoc links"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.0.0",
+    "breaking": true,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v8.3.1",
+    "date": "2024-11-06",
+    "bullets": [
+      "Set tar header size"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v8.3.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v8.3.0",
+    "date": "2024-10-24",
+    "bullets": [
+      "Add gateway constant",
+      "Add support for custom http and https agents",
+      "Do not wrap array in data object"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v8.3.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v8.2.0",
+    "date": "2024-10-24",
+    "bullets": [
+      "Add envelope endpoint",
+      "Add head bytes endpoint",
+      "Add null_topic and null_stamp"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v8.2.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v8.1.0",
+    "date": "2024-10-03",
+    "bullets": [
+      "Harden internals",
+      "Handle null pinnings as empty list"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v8.1.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v8.0.2",
+    "date": "2024-09-16",
+    "bullets": [
+      "Handle bad request in feed index lookup"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v8.0.2",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v8.0.1",
+    "date": "2024-09-16",
+    "bullets": [
+      "Allow collection items with zero size"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v8.0.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v8.0.0",
+    "date": "2024-09-13",
+    "bullets": [
+      "Add act"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v8.0.0",
+    "breaking": true,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v7.1.2",
+    "date": "2024-09-10",
+    "bullets": [
+      "Fix tar padding"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.1.2",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v7.1.1",
+    "date": "2024-08-08",
+    "bullets": [
+      "Correct jsdocs links"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.1.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v7.1.0",
+    "date": "2024-07-17",
+    "bullets": [
+      "Add capitalizeAddressERC55 function"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.1.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v7.0.4",
+    "date": "2024-07-17",
+    "bullets": [
+      "Add chaintip field"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.0.4",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v7.0.3",
+    "date": "2024-06-18",
+    "bullets": [
+      "Ignore errors while waiting for stamp"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.0.3",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v7.0.2",
+    "date": "2024-06-17",
+    "bullets": [
+      "Allow falsy feed index"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.0.2",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v7.0.1",
+    "date": "2024-06-17",
+    "bullets": [
+      "Floor update feed timestamp"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.0.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v7.0.0",
+    "date": "2024-06-02",
+    "bullets": [
+      "Merge api"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.0.0",
+    "breaking": true,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.9.1",
+    "date": "2024-04-24",
+    "bullets": [
+      "Add index param to feed writer"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.9.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.9.0",
+    "date": "2024-03-27",
+    "bullets": [
+      "Add redundancy options and utils"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.9.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.8.1",
+    "date": "2024-03-13",
+    "bullets": [
+      "Add types under exports"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.8.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.8.0",
+    "date": "2024-03-12",
+    "bullets": [
+      "Upgrade axios"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.8.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.7.4",
+    "date": "2024-02-27",
+    "bullets": [
+      "Do not dispose arraybuffer in browser"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.7.4",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.7.3",
+    "date": "2024-02-08",
+    "bullets": [
+      "Increase wait for usable time"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.7.3",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.7.2",
+    "date": "2024-01-17",
+    "bullets": [
+      "Change feed index type to index"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.7.2",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.7.1",
+    "date": "2024-01-17",
+    "bullets": [
+      "Allow feed index to be 0 when downloading",
+      "Wait for stamp in edge cases"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.7.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.7.0",
+    "date": "2023-12-04",
+    "bullets": [
+      "Add stamp effective byte util",
+      "Expose stamp effective volume util"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.7.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.6.0",
+    "date": "2023-11-28",
+    "bullets": [
+      "Add reverse functions for depth and amount",
+      "Re-introduce BeeResponseError"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.6.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.5.1",
+    "date": "2023-11-13",
+    "bullets": [
+      "Enable unlimited uploads"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.5.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.5.0",
+    "date": "2023-11-05",
+    "bullets": [
+      "Add global batches endpoint"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.5.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.4.1",
+    "date": "2023-10-31",
+    "bullets": [
+      "Use compatible axios"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.4.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.4.0",
+    "date": "2023-08-31",
+    "bullets": [
+      "Add debug status endpoint",
+      "Update to new tag type"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.4.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.3.0",
+    "date": "2023-08-30",
+    "bullets": [
+      "Add stamp utils"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.3.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.2.0",
+    "date": "2023-08-03",
+    "bullets": [
+      "Add new redistribution state properties"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.2.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.1.0",
+    "date": "2023-08-01",
+    "bullets": [
+      "Add http adapter option to bee and bee debug"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.1.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v6.0.0",
+    "date": "2023-05-22",
+    "bullets": [
+      "Adds streaming upload support for single files",
+      "Fixes a segmentation fault when running tests",
+      "Fixes incompatibilities between Node versions 16, 18 and 19"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.0.0",
+    "breaking": true,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v5.2.0",
+    "date": "2023-02-20",
+    "bullets": [
+      "Add redistribution state endpoint"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v5.2.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v5.1.2",
+    "date": "2023-02-03",
+    "bullets": [
+      "Update Ky HTTP library and restructure its usage to keep CommonJS backward compatibility"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v5.1.2",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v5.1.1",
+    "date": "2022-12-21",
+    "bullets": [
+      "Backward compatibility for wallet ep",
+      "Staking ep url change"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v5.1.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v5.1.0",
+    "date": "2022-11-11",
+    "bullets": [
+      "Add readiness endpoint",
+      "Staking endpoint support"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v5.1.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v5.0.0",
+    "date": "2022-07-28",
+    "bullets": [
+      "Removed interfaces DebugPostageBatch, NodesInfo",
+      "cid property of UploadResultWithCid is now a function",
+      "Enabled by default waiting for new postage batches to be usable"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v5.0.0",
+    "breaking": true,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v4.1.1",
+    "date": "2022-05-26",
+    "bullets": [
+      "Move sleep to have all code in src"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v4.1.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v4.1.0",
+    "date": "2022-05-26",
+    "bullets": [
+      "Cids support",
+      "Expose underlying undici error messages",
+      "Support for waiting on stamp to be usable"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v4.1.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v4.0.0",
+    "date": "2022-05-19",
+    "bullets": [
+      "Updated getReserveState() interface based on Bee 1.6.0",
+      "Ens support for download methods",
+      "Fetch specific feed index update"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v4.0.0",
+    "breaking": true,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v3.3.4",
+    "date": "2022-04-12",
+    "bullets": [
+      "Nodeinfo interface",
+      "Remove browser blob polyfill for service workers support"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.3.4",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v3.3.3",
+    "date": "2022-03-25",
+    "bullets": [
+      "Relax es version requirements"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.3.3",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v3.3.2",
+    "date": "2022-03-21",
+    "bullets": [
+      "Add cross-env to devDeps",
+      "Add ultra light bee mode",
+      "Replace deprecated type DebugPostageBatch with PostageBatch"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.3.2",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v3.3.1",
+    "date": "2022-02-16",
+    "bullets": [
+      "Patch release for issues introduced by the ESM hybrid build",
+      "Utils.readableWebToNode() now requires a stream polyfill in browsers",
+      "readable-stream made optional; js suffix added to ESM imports; minified browser bundle published"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.3.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v3.3.0",
+    "date": "2022-02-10",
+    "bullets": [
+      "isSupportedVersion() renamed to isSupportedExactVersion(); old name deprecated",
+      "isSupportedMainApiVersion() and isSupportedDebugApiVersion() added"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.3.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v3.2.0",
+    "date": "2022-01-25",
+    "bullets": [
+      "DebugPostageBatch renamed to PostageBatch",
+      "NodesInfo renamed to NodeInfo",
+      "Direct upload support"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.2.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v3.1.0",
+    "date": "2021-12-10",
+    "bullets": [
+      "Exposing chunk functionality",
+      "Node endpoint support",
+      "Stamp usage utility function"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.1.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v3.0.0",
+    "date": "2021-11-25",
+    "bullets": [
+      "Dropping postage stamps methods from Bee class",
+      "Openapi versions in /health endpoint and methods"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.0.0",
+    "breaking": true,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v2.1.1",
+    "date": "2021-11-08",
+    "bullets": [
+      "Sourcemap",
+      "Readable-stream should be dependency",
+      "Limit scope of files published to npm"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v2.1.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v2.1.0",
+    "date": "2021-10-13",
+    "bullets": [
+      "Increased max pss target limit",
+      "Is reference retrievable support",
+      "Topup and dilute batch methods"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v2.1.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v2.0.0",
+    "date": "2021-09-23",
+    "bullets": [
+      "Requests reported with User-Agent: bee-js/<version>",
+      "Utils.setDefaultHeaders() removed in favor of instance option",
+      "Utils.hooks.* removed in favor of onRequest / onResponse instance options"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v2.0.0",
+    "breaking": true,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v1.2.1",
+    "date": "2021-08-27",
+    "bullets": [
+      "Bee 1.1.0 version reporting workaround"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v1.2.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v1.2.0",
+    "date": "2021-08-24",
+    "bullets": [
+      "List pending transactions",
+      "Rebroadcast already created (pending) transaction",
+      "Cancel a pending transaction"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v1.2.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v1.1.1",
+    "date": "2021-07-21",
+    "bullets": [
+      "Provide all request headers"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v1.1.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v1.1.0",
+    "date": "2021-07-20",
+    "bullets": [
+      "Hooks system",
+      "New tags endpoints"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v1.1.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v1.0.0",
+    "date": "2021-06-22",
+    "bullets": [
+      "Release 1.0.0 - bumps supported Bee version to 1.0.0 (mainnet launch)"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v1.0.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.8.2",
+    "date": "2026-08-26",
+    "bullets": [
+      "Security hardening: malformed peer messages, corrupted local state, and misbehaving RPC providers can no longer crash the node",
+      "Tracing moved from Jaeger/OpenTracing to OpenTelemetry (OTLP)",
+      "Tighter data-directory permissions; recovered panics are logged"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.8.2",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.8.1",
+    "date": "2026-07-07",
+    "bullets": [
+      "SIMD-accelerated chunk hashing",
+      "Client-side stamping over WebSocket",
+      "Reduced blockchain RPC traffic"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.8.1",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.8.0",
+    "date": "2026-05-26",
+    "bullets": [
+      "Stronger peer address records",
+      "Optional on-chain chequebook check",
+      "Caps on peer address lists"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.8.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.7.1",
+    "date": "2026-03-23",
+    "bullets": [
+      "P2P: Fresh connection timeout per underlay address",
+      "P2P: Transport-aware address selection and filtering",
+      "P2P: Update peer address on reconnect and optimize reacher"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.7.1",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.7.0",
+    "date": "2026-02-10",
+    "bullets": [
+      "Nodes can now advertise multiple underlay addresses",
+      "Added AutoTLS support for secure WebSocket connections",
+      "Both feed versions race together automatically"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.7.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.6.0",
+    "date": "2025-07-22",
+    "bullets": [
+      "Handshake protocol bumped to v14.0.0",
+      "Import batches from postage events snapshot file",
+      "Nodes rely on kademlia peer stabilization to determine readiness"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.6.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.5.0",
+    "date": "2025-03-11",
+    "bullets": [
+      "Added a new profiling tool method under /debug/fgprof",
+      "Fixed an issue with the chunk streams API where tag stats were not updated",
+      "Fixed a stewardship iterator bug"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.5.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.4.0",
+    "date": "2025-01-22",
+    "bullets": [
+      "Dedicated to the memory of ldeffenb, who recently passed away",
+      "Fixed a bug where pushsync requests would get stuck"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.4.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.3.2",
+    "date": "2024-12-24",
+    "bullets": [
+      "Fixes a bug where ultra-light nodes were unable to start due to chequebook related rule changes"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.3.2",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.3.1",
+    "date": "2024-12-13",
+    "bullets": [
+      "Fixes a bug where feeds uploaded prior to v2.3.0 were not retrievable"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.3.1",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.3.0",
+    "date": "2024-12-04",
+    "bullets": [
+      "Allow user to specify the retrieval redundancy level in download headers",
+      "Reserve size doubling allows participation in multiple sister neighborhoods",
+      "Added status/neighborhoods endpoint"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.3.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.2.0",
+    "date": "2024-09-12",
+    "bullets": [
+      "Added the last synced block to the status endpoint",
+      "ACT feature",
+      "Added the ability to carry the stake to new neighborhoods and withdraw part of the stake"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.2.0",
+    "breaking": true,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.1.0",
+    "date": "2024-05-28",
+    "bullets": [
+      "New redistribution contract controls the freezing limit",
+      "Fixed an error when uploading the same file with pinning multiple times",
+      "Fixed a data race in the reserve sampler"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.1.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.0.1",
+    "date": "2024-04-25",
+    "bullets": [
+      "Update libp2p to latest version, fixing a memory leak"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.0.1",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.0.0",
+    "date": "2024-03-26",
+    "bullets": [
+      "Uploads may now be equipped with erasure coding",
+      "Added endpoint to obtain content type and length via /bzz with HEAD",
+      "Sepolia testnet migration"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.0.0",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.18.2",
+    "date": "2023-12-14",
+    "bullets": [
+      "Fixed a panic when running compact with an empty db",
+      "Puller historical syncing rate limited to 500 chunks/second",
+      "Puller sync intervals reset to sync missing chunks"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.18.2",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.18.1",
+    "date": "2023-12-07",
+    "bullets": [
+      "Patch release that properly resets the batchstore"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.18.1",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.18.0",
+    "date": "2023-12-06",
+    "bullets": [
+      "Delivery of the last phase of storage incentives",
+      "Introduction of a command that lists all chunk hashes for a file",
+      "Swarm cache header added to several API endpoints"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.18.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.17.6",
+    "date": "2023-11-09",
+    "bullets": [
+      "Fixed a bug where parallel uploads can cause a race condition",
+      "New DB cmd validates chunks in the chunkstore",
+      "Added multiplexing to the retrieval protocol"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.17.6",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.17.5",
+    "date": "2023-10-16",
+    "bullets": [
+      "Fixed a bug where a node can get stuck syncing",
+      "New localstore compaction command",
+      "New logging guideline for contributors"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.17.5",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.17.4",
+    "date": "2023-09-21",
+    "bullets": [
+      "Pullsync intervals reset when peer's localstore epoch timestamp changes",
+      "Fixed issue passing a \"0\" parameter in the API",
+      "Fixed cachestore context cancellation bug"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.17.4",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.17.3",
+    "date": "2023-08-31",
+    "bullets": [
+      "Fixed a mutex bug in the localstore migration step",
+      "Fixed a light node panic bug",
+      "Fixed a localstore leak"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.17.3",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.17.2",
+    "date": "2023-08-10",
+    "bullets": [
+      "Added isHealthy to redistributionstate",
+      "Simplify batch expiration and unreserve interaction",
+      "Simplify cache handling"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.17.2",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.17.1",
+    "date": "2023-08-04",
+    "bullets": [
+      "Patch release on top of the 1.17.0 release"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.17.1",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.17.0",
+    "date": "2023-08-04",
+    "bullets": [
+      "Support multiple stamps on chunks",
+      "Stewardship PUT endpoint allows configuring a stamp for re-upload",
+      "/tags endpoint consolidated on the main API"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.17.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.16.1",
+    "date": "2023-05-19",
+    "bullets": [
+      "Fixed a panic in the salud service"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.16.1",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.16.0",
+    "date": "2023-05-17",
+    "bullets": [
+      "Status protocol now includes peer reachability and batch commitment",
+      "Fixed last played round field in redistribution state endpoint",
+      "Loosened pushsync protocol requirements"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.16.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.15.0",
+    "date": "2023-05-01",
+    "bullets": [
+      "Pushsync forwarding nodes multiplex the chunk to multiple storer nodes",
+      "Blocklist endpoint correctly displays mode and reason",
+      "Storage radius decrease threshold increased back to 50%"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.15.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.14.1",
+    "date": "2023-04-19",
+    "bullets": [
+      "Fix inaccurate active-node count reported to Swarm Scanner",
+      "Light nodes are no longer rejected by peers with a full topology bin"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.14.1",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.14.0",
+    "date": "2023-04-11",
+    "bullets": [
+      "Handshake protocol bumped for new redistribution contract",
+      "New global \"sticky\" skiplist for the retrieval protocol",
+      "New debugging \"status\" protocol for peer storage radius/reserve"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.14.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.13.0",
+    "date": "2023-03-06",
+    "bullets": [
+      "Skip the redistribution game on insufficient funds",
+      "Redistribution endpoint panic fix",
+      "Disallow unknown parameters in config"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.13.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.12.0",
+    "date": "2023-02-16",
+    "bullets": [
+      "Puller also syncs proximity order bin with peers outside neighborhood",
+      "Rewrote the retrieval protocol",
+      "Increased pullsync request batch size"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.12.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.11.1",
+    "date": "2023-01-20",
+    "bullets": [
+      "Ignore errors that are not fatal on the residual migration"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.11.1",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.11.0",
+    "date": "2023-01-19",
+    "bullets": [
+      "Node interruptible while waiting for NAT initialization",
+      "Batch synchronization can be gracefully suspended on interrupt",
+      "Removed old overlay mining logic"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.11.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.10.0",
+    "date": "2022-12-20",
+    "bullets": [
+      "Rewrite of the puller and pullsync package",
+      "localstore package heavily refactored",
+      "Wallet endpoint fields renamed, new wallet address field"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.10.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.9.0",
+    "date": "2022-10-17",
+    "bullets": [
+      "Second phase of the storage incentives",
+      "Deprecated the gateway mode",
+      "Mined or new overlays preserved on db nuke"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.9.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.8.2",
+    "date": "2022-09-23",
+    "bullets": [
+      "New accurate reserve size calculation for depthmonitor"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.8.2",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.8.1",
+    "date": "2022-09-15",
+    "bullets": [
+      "Postage stamp contract address update and batchstore reset",
+      "Set stamp expired field to false if batch exists in batchstore"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.8.1",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.8.0",
+    "date": "2022-09-13",
+    "bullets": [
+      "Postage contract update makes batches redistributable",
+      "Overlay address calculation change",
+      "Depth Monitor dynamically adjusts storage depth"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.8.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.7.0",
+    "date": "2022-07-24",
+    "bullets": [
+      "Rolled back library updates from the previous release",
+      "Improve postage snapshot bootstrapper reliability",
+      "Add support for OPTIONS method on API endpoints"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.7.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.6.3",
+    "date": "2022-07-20",
+    "bullets": [
+      "Fix high CPU consumption of Bee nodes on mainnet",
+      "Update to go 1.18",
+      "Retry push sync when overdraft peer might be closest"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.6.3",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.6.2",
+    "date": "2022-06-29",
+    "bullets": [
+      "Improve kademlia saturation peers count calculation",
+      "Increase kademlia bit suffix length to improve bin population",
+      "Make postage snapshot bootstrapper more resilient"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.6.2",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.6.1",
+    "date": "2022-06-01",
+    "bullets": [
+      "Segment inclusion Merkle proofs added",
+      "Logging reduced on startup during bootstrapping",
+      "Peer connection attempt skipped if peer already blocklisted"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.6.1",
+    "breaking": false,
+    "audience": "Everyone"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.6.0",
+    "date": "2022-05-13",
+    "bullets": [
+      "Global pinning discontinued",
+      "Nodes connect to mainnet by default",
+      "Chain syncing errors again result in 24h blocking"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.6.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.5.1",
+    "date": "2022-04-07",
+    "bullets": [
+      "Hotfix release over v1.5.0"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.5.1",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.5.0",
+    "date": "2022-03-21",
+    "bullets": [
+      "Major changes to how the bee node stores data locally",
+      "Allow duplicate handshakes",
+      "Stamps endpoint amount value OpenAPI specification"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.5.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.4.3",
+    "date": "2022-02-08",
+    "bullets": [
+      "Fix chainsync stream leak",
+      "Revert libp2p update and increase config limits"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.4.3",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.4.2",
+    "date": "2022-02-08",
+    "bullets": [
+      "Increase kademlia minimum neighborhood size",
+      "Avoid peer pruning while peer is blocklisted",
+      "Refine chainsyncer logic to be less aggressive"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.4.2",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.4.1",
+    "date": "2021-12-08",
+    "bullets": [
+      "Time-based settlements enforce 10% of observed mainnet performance for light nodes",
+      "Bee node creates Eth V3 compatible key by default",
+      "Kademlia balancing improved"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.4.1",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.4.0",
+    "date": "2021-11-24",
+    "bullets": [
+      "Only nodes reachable from public CIDRs used for core protocols",
+      "Deprecated /stamps endpoints on normal API removed",
+      "Node waits up to ten minutes before forcing restart on stalled blockchain"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.4.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.3.0",
+    "date": "2021-10-27",
+    "bullets": [
+      "Chainsync protocol blocks peers on different block hash",
+      "Removed support for QUIC protocol",
+      "Removed dead code from bitvector package"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.3.0",
+    "breaking": true,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.2.0",
+    "date": "2021-10-07",
+    "bullets": [
+      "Avoid advertising private CIDR underlays to public network",
+      "Kademlia periodically pings peers, blocklists non-responders",
+      "Pushsync continues forwarding if replication fails"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.2.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.1.0",
+    "date": "2021-08-23",
+    "bullets": [
+      "Renamed log field traceid to traceID",
+      "Standalone mode phased out in favor of dev mode",
+      "PATCH under /bzz endpoint moved to stewardship endpoint"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.1.0",
+    "breaking": true,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee",
+    "version": "v1.0.0",
+    "date": "2021-06-21",
+    "bullets": [
+      "The mainnet will become operational",
+      "Goerli testnet reset",
+      "BZZ token addresses deployed"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v1.0.0",
+    "breaking": true,
+    "audience": "Everyone"
+  }
+]

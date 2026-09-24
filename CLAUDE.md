@@ -44,6 +44,14 @@ npm run check      # typecheck + lint + token check — run before every commit
 - **Never write to the `swarm-homepage` feed.** Publishing to Swarm is handled by ops.
 - **Packages:** check any new dependency before installing; pin exact versions.
 
+## Content
+
+- `content/releases.json` — the Release Catalog (bee, bee-js, swarm-cli). Checked at build
+  time by `lib/releases/load.ts`; a bad entry fails the build. Carried over from the
+  standalone `swarm-release-catalog` page, with the 2026-09 accuracy review applied
+  (ethersphere/DevRel#923). Repo keys match the review spreadsheet: `bee`, `bee-js`,
+  `swarm-cli`.
+
 ## Commits
 
 - No `Co-Authored-By` trailer.
