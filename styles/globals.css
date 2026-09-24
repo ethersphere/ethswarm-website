@@ -1,8 +1,9 @@
 @import "tailwindcss";
+@import "./fonts.css";
 @import "./tokens.css";
 
-body {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
+@layer base {
+  body {
+    @apply bg-page-bg text-text-primary type-body;
+  }
 }
