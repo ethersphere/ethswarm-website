@@ -13,8 +13,7 @@ export type SocialName = "Discord" | "Twitter/X" | "LinkedIn" | "Reddit" | "YouT
 export const community: { name: SocialName; href: string }[] = [
   { name: "Discord", href: "https://discord.ethswarm.org" },
   { name: "Twitter/X", href: "https://x.com/ethswarm" },
-  // TODO: confirm the LinkedIn URL — the current site does not link LinkedIn.
-  { name: "LinkedIn", href: "https://www.linkedin.com/company/swarm-foundation/" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/ethereum-swarm" },
   { name: "Reddit", href: "https://www.reddit.com/r/ethswarm/" },
   { name: "YouTube", href: "https://www.youtube.com/@ethswarm" },
 ];
