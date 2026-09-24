@@ -46,7 +46,7 @@ export default function Home() {
       <Head>
         <title>Swarm</title>
       </Head>
-      <main className="mx-auto max-w-5xl px-4 py-16">
+      <div className="mx-auto max-w-5xl px-4 py-16">
         <h1 className="type-h1">Design tokens</h1>
         <p className="mt-2 text-text-secondary">
           From the Figma sticker sheet. Temporary page — replaced by Home.
@@ -74,7 +74,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </main>
+      </div>
     </>
   );
 }
