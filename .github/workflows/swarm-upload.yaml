@@ -1,9 +1,9 @@
 name: Swarm Upload
 
-# Publishes the static export to Swarm. Until the launch cutover this only
-# uploads and prints the hash: no feed is written, and it must never write the
-# live `swarm-homepage` feed. The feed topic and the cutover step are agreed
-# with ops before launch (infra_tasks#100).
+# Publishes the static export to Swarm and updates a per-branch feed, so each
+# branch has one stable link: ethswarm-website-staging and ethswarm-website-main.
+# It must never write the live `swarm-homepage` feed; switching to it is part
+# of the launch cutover agreed with ops (infra_tasks#100).
 on:
   push:
     branches:
@@ -54,15 +54,29 @@ jobs:
           headers: |
             authorization: ${{ secrets.PRIVATE_API_TOKEN }}
 
+      - name: Write feed
+        uses: ethersphere/swarm-actions/write-feed@3b70cb9979d0c00ad958a9db44e408f26a60e3ce # v2.0.3
+        id: feed
+        with:
+          reference: ${{ steps.upload.outputs.reference }}
+          topic: ethswarm-website-${{ github.ref_name }}
+          postage-batch-id: ${{ secrets.PRIVATE_POSTAGE_BATCH_ID }}
+          bee-url: ${{ secrets.PRIVATE_BEE_URL }}
+          signer: ${{ secrets.PRIVATE_SIGNER }}
+          headers: |
+            authorization: ${{ secrets.PRIVATE_API_TOKEN }}
+
       - uses: ethersphere/swarm-actions/reference-to-cid@3b70cb9979d0c00ad958a9db44e408f26a60e3ce # v2.0.3
         id: cid
         with:
-          reference: ${{ steps.upload.outputs.reference }}
+          reference: ${{ steps.feed.outputs.manifest }}
 
       - name: Summary
         run: |
           {
             echo "### Swarm upload (${GITHUB_REF_NAME})"
-            echo "- Reference: \`${{ steps.upload.outputs.reference }}\`"
-            echo "- bzz.link: https://${{ steps.cid.outputs.cid }}.bzz.link"
+            echo "- Content reference: \`${{ steps.upload.outputs.reference }}\`"
+            echo "- Feed topic: \`ethswarm-website-${GITHUB_REF_NAME}\`"
+            echo "- Feed manifest: \`${{ steps.feed.outputs.manifest }}\`"
+            echo "- Stable link: https://${{ steps.cid.outputs.cid }}.bzz.link"
           } | tee -a "$GITHUB_STEP_SUMMARY"
