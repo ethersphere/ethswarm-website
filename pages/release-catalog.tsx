@@ -2,6 +2,7 @@ import type { GetStaticProps } from "next";
 import Head from "next/head";
 import { Container } from "@/components/layout/Container";
 import { ReleaseCatalog } from "@/components/release-catalog/ReleaseCatalog";
+import { WhereToGoNext } from "@/components/sections/WhereToGoNext";
 import { loadReleases } from "@/lib/releases/load";
 import type { Release } from "@/lib/releases/types";
 
@@ -37,6 +38,8 @@ export default function ReleaseCatalogPage({ releases }: Props) {
           <ReleaseCatalog releases={releases} />
         </div>
       </Container>
+      {/* Placeholder from the sticker sheet until the wireframe specifies destinations. */}
+      <WhereToGoNext page="/release-catalog" />
     </>
   );
 }

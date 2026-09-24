@@ -23,7 +23,7 @@ export function WhereToGoNext({ page }: { page: string }) {
         {steps.description && <p className="type-body mt-2 text-text-secondary">{steps.description}</p>}
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.cards.map((card) => {
+          {steps.cards.map((card, i) => {
             const label = (
               <>
                 {card.link}
@@ -34,7 +34,7 @@ export function WhereToGoNext({ page }: { page: string }) {
             const linkClass = "type-link-small mt-auto pt-6 after:absolute after:inset-0 group-hover:underline";
             return (
               <li
-                key={card.href}
+                key={card.href ?? i}
                 className={cn(
                   "group relative flex flex-col rounded-md border border-border p-6 hover:border-border-strong lg:min-h-[16.875rem]",
                   onPage ? "bg-surface" : "bg-page-bg",
@@ -43,7 +43,9 @@ export function WhereToGoNext({ page }: { page: string }) {
                 <p className="type-label text-text-muted uppercase">{card.label}</p>
                 <hr className="mt-4 border-border" />
                 <p className="type-body-small mt-4 text-text-secondary">{card.text}</p>
-                {card.external ? (
+                {!card.href ? (
+                  <span className="type-link-small mt-auto pt-6">{card.link}</span>
+                ) : card.external ? (
                   <a href={card.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
                     {label}
                   </a>

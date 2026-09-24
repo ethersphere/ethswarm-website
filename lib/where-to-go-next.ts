@@ -5,12 +5,14 @@
 import raw from "@/content/where-to-go-next.json";
 import { knownPages } from "@/lib/routes";
 
-export type NextCard = { label: string; href: string; text: string; link: string; external: boolean };
+/** No href: a placeholder card from the sticker sheet, shown without a link. */
+export type NextCard = { label: string; href?: string; text: string; link: string; external: boolean };
 /** "page": page-bg section with white cards. "surface": white section with page-bg cards. */
 export type NextSteps = { title: string; description?: string; tone: "page" | "surface"; cards: NextCard[] };
 
 type RawCard = { label?: unknown; href?: unknown; text?: unknown; link?: unknown };
-type RawEntry = { title?: unknown; description?: unknown; tone?: unknown; cards?: RawCard[] };
+/** placeholder: true — the sticker-sheet placeholder, used until the wireframe specifies cards. */
+type RawEntry = { title?: unknown; description?: unknown; tone?: unknown; placeholder?: unknown; cards?: RawCard[] };
 
 const isText = (value: unknown): value is string => typeof value === "string" && value.trim() !== "";
 
@@ -31,6 +33,9 @@ function check(entries: Record<string, RawEntry>): Record<string, NextSteps> {
       cards: entry.cards.map((card, i) => {
         const at = `${where} card ${i}`;
         if (!isText(card.label) || !isText(card.text) || !isText(card.link)) throw new Error(`${at}: needs label, text and link`);
+        if (entry.placeholder === true && card.href === undefined) {
+          return { label: card.label, text: card.text, link: card.link, external: false };
+        }
         if (!isText(card.href)) throw new Error(`${at}: missing href`);
         const external = /^https:\/\//.test(card.href);
         if (!external && !knownPages.has(card.href)) throw new Error(`${at}: unknown page "${card.href}"`);

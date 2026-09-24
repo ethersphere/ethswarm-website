@@ -1,4 +1,31 @@
 {
+  "/release-catalog": {
+    "title": "This page is one part of the picture",
+    "tone": "page",
+    "placeholder": true,
+    "cards": [
+      {
+        "label": "Destination",
+        "text": "One sentence on why this page is the next useful thing to read.",
+        "link": "Go to this page"
+      },
+      {
+        "label": "Destination",
+        "text": "One sentence on why this page is the next useful thing to read.",
+        "link": "Go to this page"
+      },
+      {
+        "label": "Destination",
+        "text": "One sentence on why this page is the next useful thing to read.",
+        "link": "Go to this page"
+      },
+      {
+        "label": "Destination",
+        "text": "One sentence on why this page is the next useful thing to read.",
+        "link": "Go to this page"
+      }
+    ]
+  },
   "/vision": {
     "title": "The vision is part of the picture",
     "description": "Swarm is a live network. Understand how it works, contribute to it, see what's being built on it — or start building today.",
