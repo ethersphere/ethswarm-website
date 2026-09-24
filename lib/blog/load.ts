@@ -42,7 +42,7 @@ function plainText(markdown: string): string {
     .trim();
 }
 
-type Parsed = { summary: PostSummary; body: string; description: string };
+type Parsed = { file: string; summary: PostSummary; body: string; description: string };
 
 function parseFile(file: string): Parsed | null {
   const where = `content/blog/${file}`;
@@ -71,6 +71,7 @@ function parseFile(file: string): Parsed | null {
   const banner = typeof meta.banner === "string" && meta.banner.trim() ? meta.banner.trim() : null;
 
   return {
+    file,
     summary: { title: meta.title.trim(), date: date.toISOString(), excerpt, banner, categories, path: `/blog/${date.getUTCFullYear()}/${slug}/` },
     body,
     description,
@@ -82,7 +83,7 @@ let cache: Parsed[] | null = null;
 function all(): Parsed[] {
   if (!cache) {
     const parsed = readdirSync(DIR)
-      .filter((f) => f.endsWith(".md"))
+      .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
       .map(parseFile)
       .filter((p): p is Parsed => p !== null)
       .sort((a, b) => b.summary.date.localeCompare(a.summary.date));
@@ -94,6 +95,29 @@ function all(): Parsed[] {
     cache = parsed;
   }
   return cache;
+}
+
+export type HomeSelection = { featured: PostSummary; secondary: [PostSummary, PostSummary] };
+
+/*
+ * Featured posts for /blog/, set in content/blog/_index.md exactly as on the Hugo blog:
+ * featured, featured_secondary_first, featured_secondary_second = "posts/<file>.md".
+ * A missing or unpublished file fails the build.
+ */
+export function homeSelection(): HomeSelection {
+  const text = readFileSync(join(DIR, "_index.md"), "utf8").replace(/^\n+/, "");
+  const match = text.match(FRONT);
+  if (!match) throw new Error("content/blog/_index.md: missing +++ front matter");
+  const meta = parseToml(match[1]) as Record<string, unknown>;
+  const pick = (key: string): PostSummary => {
+    const value = meta[key];
+    if (typeof value !== "string") throw new Error(`content/blog/_index.md: missing ${key}`);
+    const file = value.replace(/^posts\//, "");
+    const post = all().find((p) => p.file === file);
+    if (!post) throw new Error(`content/blog/_index.md: ${key} = "${value}" is not a published post`);
+    return post.summary;
+  };
+  return { featured: pick("featured"), secondary: [pick("featured_secondary_first"), pick("featured_secondary_second")] };
 }
 
 /** Newest first. */

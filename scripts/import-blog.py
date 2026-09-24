@@ -10,6 +10,7 @@ Re-runnable until the switch: posts keep being written in the Hugo repo until th
   leading blank lines removed, Hugo-only `url` / `aliases` lines dropped, and a
   `slug` added where the live URL does not end in the file name. New URL rule:
   /blog/<year>/<slug or file name>/.
+- Copies content/_index.md (featured posts) unchanged to content/blog/_index.md.
 - Copies the /uploads/ images those posts reference into public/uploads/.
 - Writes docs/blog-redirects.csv: live blog.ethswarm.org URL (and Hugo aliases) ->
   new URL, for the forwarding pages. The live URL is reproduced with Hugo's own rules (url field,
@@ -56,6 +57,9 @@ def main() -> None:
     REDIRECTS.parent.mkdir(parents=True, exist_ok=True)
     for old in OUT_POSTS.glob("*.md"):
         old.unlink()
+
+    # The blog home's settings (featured posts), unchanged: same keys, same values.
+    shutil.copy2(SRC / "content/_index.md", OUT_POSTS / "_index.md")
 
     used_urls: dict[str, str] = {}
     rows, missing_images, images = [], set(), set()
@@ -125,7 +129,7 @@ def main() -> None:
         writer.writerows(sorted(rows))
 
     size = sum((OUT_UPLOADS / r).stat().st_size for r in images) / 1e6
-    print(f"posts: {len(list(OUT_POSTS.glob('*.md')))}  images: {len(images)} ({size:.0f} MB)  redirects: {len(rows)}")
+    print(f"posts: {len([p for p in OUT_POSTS.glob('*.md') if not p.name.startswith('_')])}  images: {len(images)} ({size:.0f} MB)  redirects: {len(rows)}")
     if missing_images:
         print(f"referenced but missing in the Hugo repo ({len(missing_images)}):")
         for rel in sorted(missing_images):

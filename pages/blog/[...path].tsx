@@ -7,8 +7,8 @@ import Link from "next/link";
 import { Pill } from "@/components/blog/meta";
 import { ShareLinks } from "@/components/blog/ShareLinks";
 import { Container } from "@/components/layout/Container";
-import { getPost, listPosts } from "@/lib/blog/load";
-import { gridPage, gridPageCount, latestPage, latestPageCount } from "@/lib/blog/pages";
+import { getPost, homeSelection, listPosts } from "@/lib/blog/load";
+import { gridPage, gridPageCount, latestFirstPage, latestPage, latestPageCount, latestRest } from "@/lib/blog/pages";
 import { CATEGORIES, categorySlug, type Post, type PostSummary } from "@/lib/blog/types";
 
 const longDateFormat = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -24,10 +24,16 @@ type ListProps = { kind: "list"; title: string; active: string | null; base: str
 type PostProps = { kind: "post"; post: Post };
 type Props = ListProps | PostProps;
 
+function latestRestPosts(posts: PostSummary[]): PostSummary[] {
+  const { featured, secondary } = homeSelection();
+  return latestRest(posts, latestFirstPage(posts, featured, secondary));
+}
+
 export const getStaticPaths: GetStaticPaths = async () => {
   const posts = listPosts();
+  const rest = latestRestPosts(posts);
   const paths: string[][] = posts.map((p) => p.path.split("/").filter(Boolean).slice(1));
-  for (let n = 2; n <= latestPageCount(posts.length); n++) paths.push(["page", String(n)]);
+  for (let n = 2; n <= latestPageCount(rest.length); n++) paths.push(["page", String(n)]);
   for (const c of CATEGORIES) {
     const count = posts.filter((p) => p.categories.includes(c.name)).length;
     paths.push([c.slug]);
@@ -46,8 +52,9 @@ export const getStaticProps: GetStaticProps<Props, { path: string[] }> = async (
   }
   if (path[0] === "page") {
     const page = Number(path[1]);
+    const rest = latestRestPosts(posts);
     return {
-      props: { kind: "list", title: "Swarm news", active: null, base: "/blog/", page, pages: latestPageCount(posts.length), posts: latestPage(posts, page) },
+      props: { kind: "list", title: "Swarm news", active: null, base: "/blog/", page, pages: latestPageCount(rest.length), posts: latestPage(rest, page) },
     };
   }
   const category = CATEGORIES.find((c) => c.slug === path[0]);

@@ -6,8 +6,8 @@ import { Pagination } from "@/components/blog/Pagination";
 import { Banner, PostCard } from "@/components/blog/PostCard";
 import { PostMeta, postDate } from "@/components/blog/meta";
 import { Container } from "@/components/layout/Container";
-import { listPosts } from "@/lib/blog/load";
-import { LATEST_FIRST_PAGE, latestPageCount } from "@/lib/blog/pages";
+import { homeSelection, listPosts } from "@/lib/blog/load";
+import { latestFirstPage, latestPageCount, latestRest } from "@/lib/blog/pages";
 import type { PostSummary } from "@/lib/blog/types";
 
 type Props = {
@@ -21,16 +21,9 @@ type Props = {
 
 export const getStaticProps: GetStaticProps<Props> = async () => {
   const posts = listPosts();
-  return {
-    props: {
-      featured: posts[0],
-      row: posts.slice(1, 5),
-      pair: posts.slice(5, 7),
-      devUpdates: posts.filter((p) => p.categories.includes("Development updates")).slice(0, 4),
-      more: posts.slice(7, LATEST_FIRST_PAGE),
-      pages: latestPageCount(posts.length),
-    },
-  };
+  const { featured, secondary } = homeSelection();
+  const first = latestFirstPage(posts, featured, secondary);
+  return { props: { ...first, pages: latestPageCount(latestRest(posts, first).length) } };
 };
 
 /* The blog's first page, laid out as the "Swarm News" wireframe. */
