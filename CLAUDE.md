@@ -65,6 +65,12 @@ npm run check      # typecheck + lint + token check — run before every commit
   column the logo and the search box line up with in Figma). Never set a page-level
   max-width of your own; backgrounds can run full width, content cannot.
 
+## Branches
+
+- **`staging`** — all work lands here. Ops builds CI and Swarm publishing on top of it.
+- **`main`** — only Gasper merges `staging` into `main`, when it is ready to release.
+- Never commit or push to `main` directly.
+
 ## Commits
 
 - No `Co-Authored-By` trailer.
