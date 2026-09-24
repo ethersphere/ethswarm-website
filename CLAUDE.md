@@ -67,8 +67,9 @@ npm run check      # typecheck + lint + token check — run before every commit
 
 ## Branches
 
-- **`staging`** — all work lands here. Ops builds CI and Swarm publishing on top of it.
-- **`main`** — only Gasper merges `staging` into `main`, when it is ready to release.
+- **`staging`** — all work lands here. Every push deploys to Vercel for review.
+- **`main`** — only Gasper merges `staging` into `main` once it is final; CI then publishes
+  `main` to Swarm (set up by ops).
 - Never commit or push to `main` directly.
 
 ## Commits
