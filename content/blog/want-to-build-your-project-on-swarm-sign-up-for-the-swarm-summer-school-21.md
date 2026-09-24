@@ -1,4 +1,5 @@
 +++
+slug = "want-to-build-your-project-on-swarm-sign-up-for-the-swarm-summer"
 banner = ""
 images = [ "" ]
 categories = [ ]

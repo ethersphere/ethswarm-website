@@ -1,4 +1,5 @@
 +++
+slug = "how-to-publish-a-website-on-swarm-using-the-swarm-desktop-app-a-step"
 banner = "/uploads/how-to_website.webp"
 images = [ "/uploads/how-to_website.webp" ]
 categories = [ "Tutorials" ]

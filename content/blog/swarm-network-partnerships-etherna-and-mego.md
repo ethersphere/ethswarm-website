@@ -1,5 +1,5 @@
 +++
-slug = "swarm-network-paves-the-way-for-event-evolution-partnerships-with-streameth-etherna-and-mego"
+slug = "swarm-network-paves-the-way-for-event-evolution-partnerships-with"
 banner = "/uploads/swarm-partnerships.webp"
 images = [ "/uploads/swarm-partnerships.webp" ]
 categories = [ "Ecosystem" ]

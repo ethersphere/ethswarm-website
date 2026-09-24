@@ -1,5 +1,5 @@
 +++
-slug = "hello-this-is-swarm.-a-short-introduction.-rinke-hendriksens-ethcc-talk"
+slug = "hello-this-is-swarm.-a-short-introduction.-rinke-hendriksens-ethcc"
 banner = "/uploads/1-4.webp"
 images = [ "/uploads/1-4.webp" ]
 categories = [ "Events" ]

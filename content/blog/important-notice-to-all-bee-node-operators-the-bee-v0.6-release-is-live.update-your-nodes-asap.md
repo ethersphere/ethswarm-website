@@ -1,5 +1,5 @@
 +++
-slug = "important-notice-to-all-bee-node-operators-the-bee-v0.6-release-is-live.-update-your-nodes-asap"
+slug = "important-notice-to-all-bee-node-operators-the-bee-v0.6-release-is"
 banner = ""
 images = [ "" ]
 categories = [ "Development updates" ]

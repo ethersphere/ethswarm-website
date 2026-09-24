@@ -1,5 +1,5 @@
 +++
-slug = "important-update-swarms-bzzaar-is-about-to-open.-update-your-nodes-asap."
+slug = "important-update-swarms-bzzaar-is-about-to-open.-update-your-nodes"
 banner = ""
 images = [ "" ]
 categories = [ "Development updates" ]

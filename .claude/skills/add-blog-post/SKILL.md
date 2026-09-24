@@ -35,6 +35,8 @@ Work on the `staging` branch. Commit locally; **push only when Gasper says so**.
   (e.g. `swarm-community-call-24-september-recap.md`).
 - URL: `/blog/<year>/<file-name>/`. For a different URL ending, add `slug = "…"`.
 - Check no post already uses that year + name: `ls content/blog | grep <file-name>`.
+- Keep the URL ending (file name, or `slug`) **at most 70 characters**: longer paths break
+  the Swarm upload, and `npm run build` fails on them.
 
 ### 2. Front matter (TOML, between `+++` lines)
 

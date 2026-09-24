@@ -8,7 +8,8 @@ Re-runnable until the switch: posts keep being written in the Hugo repo until th
 
 - Copies content/foundation/posts/*.md to content/blog/, text unchanged except:
   leading blank lines removed, Hugo-only `url` / `aliases` lines dropped, and a
-  `slug` added where the live URL does not end in the file name. New URL rule:
+  `slug` added where the live URL does not end in the file name (URL endings longer than
+  70 characters are shortened, for Swarm's path limit). New URL rule:
   /blog/<year>/<slug or file name>/.
 - Copies content/_index.md (featured posts) unchanged to content/blog/_index.md.
 - Copies the /uploads/ images those posts reference into public/uploads/, as WebP
@@ -41,6 +42,10 @@ REDIRECTS = ROOT / "docs/blog-redirects.csv"
 MAX_WIDTH = 2400
 WEBP_QUALITY = 90
 OLD_BASE = "https://blog.ethswarm.org"
+# Longest URL ending that keeps every built file path within Swarm's 100-character limit
+# (_next/data/b/blog/<year>/<slug>.json), with a 2-character margin. Longer ones are
+# cut at a word boundary.
+MAX_SLUG = 70
 
 FRONT = re.compile(r"\A\+\+\+\n(.*?)\n\+\+\+\n", re.S)
 UPLOAD_REF = re.compile(r"/uploads/[^\s\"')\]]+")
@@ -126,6 +131,8 @@ def main() -> None:
 
         # New slug: the old last segment, cleaned of characters that break URLs.
         slug = old_path.rstrip("/").split("/")[-1].replace("#", "")
+        if len(slug) > MAX_SLUG:
+            slug = slug[:MAX_SLUG].rsplit("-", 1)[0].rstrip("-.")
         if f"{year}/{slug}" in used_urls:  # two posts shared one old URL
             slug = name
         used_urls[f"{year}/{slug}"] = name
