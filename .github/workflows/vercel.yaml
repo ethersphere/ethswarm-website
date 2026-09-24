@@ -1,0 +1,63 @@
+name: Vercel
+
+# Deploys to Vercel from CI instead of the Vercel Git integration (disabled in
+# vercel.json). The repo is private, and on the Pro plan Vercel refuses to
+# build commits whose author is not a member of the Vercel team. Deploying
+# with a team token avoids needing a paid seat for every contributor.
+#
+#   main    -> production  (ethswarm-website.vercel.app, www.ethswarm.org at launch)
+#   staging -> staging     (ethswarm-website-staging.vercel.app)
+#   PRs     -> preview     (URL in the job summary)
+on:
+  push:
+    branches:
+      - staging
+      - main
+  pull_request:
+    branches:
+      - staging
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  VERCEL_TELEMETRY_DISABLED: "1"
+
+jobs:
+  deploy:
+    # Secrets are not available to PRs from forks.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Pick target
+        id: target
+        run: |
+          case "${{ github.event_name }}:${{ github.ref_name }}" in
+            push:main)    echo "args=--prod" >> "$GITHUB_OUTPUT" ;;
+            push:staging) echo "args=--target=staging" >> "$GITHUB_OUTPUT" ;;
+            *)            echo "args=" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      # Builds remotely on Vercel with the project settings and the target
+      # environment's variables (e.g. Matomo only in production).
+      - name: Deploy
+        id: deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          url=$(npx --yes vercel@59.26.0 deploy ${{ steps.target.outputs.args }} --yes --token "$VERCEL_TOKEN")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Summary
+        run: |
+          echo "### Vercel (${{ github.event_name }} ${{ github.head_ref || github.ref_name }})" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Deployment: ${{ steps.deploy.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"
