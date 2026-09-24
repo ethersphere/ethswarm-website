@@ -1,0 +1,10 @@
+#!/bin/sh
+# Compress new blog images before each commit and stage what that changed.
+# Installed by `npm install` (package.json "prepare" sets core.hooksPath).
+changed=$(node scripts/images.mjs --changed-files) || exit 1
+if [ -n "$changed" ]; then
+  printf '%s\n' "$changed" | xargs git add --
+fi
+# Stage the new WebP files and removed originals (no-op while public/uploads is git-ignored).
+git add -A public/uploads >/dev/null 2>&1 || true
+exit 0

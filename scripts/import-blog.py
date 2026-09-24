@@ -24,6 +24,7 @@ import os
 from concurrent.futures import ProcessPoolExecutor
 import re
 import shutil
+import subprocess
 import sys
 import tomllib
 import unicodedata
@@ -170,8 +171,11 @@ def main() -> None:
         writer.writerow(["old_url", "new_path", "file"])
         writer.writerows(sorted(rows))
 
+    # Same rules as for new images (e.g. scales down WebP that arrived oversized).
+    subprocess.run(["node", "scripts/images.mjs"], cwd=ROOT, check=True)
+
     original = sum((UPLOADS / r).stat().st_size for r in images) / 1e6
-    size = sum((OUT_UPLOADS / r).stat().st_size for r in renamed.values()) / 1e6
+    size = sum(p.stat().st_size for p in OUT_UPLOADS.rglob("*") if p.is_file()) / 1e6
     print(f"posts: {len([p for p in OUT_POSTS.glob('*.md') if not p.name.startswith('_')])}  images: {len(images)} ({original:.0f} MB -> {size:.0f} MB)  redirects: {len(rows)}")
     if missing_images:
         print(f"referenced but missing in the Hugo repo ({len(missing_images)}):")

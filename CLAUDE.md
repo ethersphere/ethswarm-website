@@ -65,7 +65,12 @@ npm run check      # typecheck + lint + token check — run before every commit
   Featured posts on /blog/ are set in `content/blog/_index.md`, same keys as the Hugo blog:
   `featured`, `featured_secondary_first`, `featured_secondary_second` = `"posts/<file>.md"`.
   Images go to `public/uploads/` as WebP (quality 90, max 2400px wide), git-ignored for
-  now (local preview only; how images are stored is not decided). `docs/blog-redirects.csv` maps every live
+  now (local preview only; how images are stored is not decided).
+- **New blog images:** add them full size to `public/uploads/` and link them as usual
+  (`/uploads/name.png`). The pre-commit hook (installed by `npm install`) runs
+  `npm run images`, which converts PNG/JPG over 300 KB or wider than 2400px to WebP and
+  updates the links; run it by hand any time. `npm run check` fails on any image over
+  500 KB (PNG/JPG) or wider than 2400px. Rules live in `scripts/image-rules.mjs`. `docs/blog-redirects.csv` maps every live
   blog.ethswarm.org URL to its new path.
 
 ## Layout
