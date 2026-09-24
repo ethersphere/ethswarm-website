@@ -59,6 +59,13 @@ npm run check      # typecheck + lint + token check — run before every commit
   page's wireframe. Only pages whose wireframe has the section get an entry.
 - Both are checked at build time: unknown pages or missing fields fail the build.
 
+- `content/blog/` — the Foundation blog posts (Markdown, TOML front matter between `+++`),
+  imported from `ethersphere/ethswarm-blog-hugo` with `python3 scripts/import-blog.py`.
+  URL: `/blog/<year>/<slug or file name>/`. Drafts and future-dated posts are left out.
+  Images go to `public/uploads/`, which is git-ignored for now (local preview only;
+  how images are stored is not decided). `docs/blog-redirects.csv` maps every live
+  blog.ethswarm.org URL to its new path.
+
 ## Layout
 
 - **One content column.** Every section's content sits in `<Container>` (1160px, the

@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""
+Import the Foundation blog from ethersphere/ethswarm-blog-hugo into this site.
+
+Re-runnable until the switch: posts keep being written in the Hugo repo until then.
+
+    python3 scripts/import-blog.py [path-to-ethswarm-blog-hugo]
+
+- Copies content/foundation/posts/*.md to content/blog/, text unchanged except:
+  leading blank lines removed, Hugo-only `url` / `aliases` lines dropped, and a
+  `slug` added where the live URL does not end in the file name. New URL rule:
+  /blog/<year>/<slug or file name>/.
+- Copies the /uploads/ images those posts reference into public/uploads/.
+- Writes docs/blog-redirects.csv: live blog.ethswarm.org URL (and Hugo aliases) ->
+  new URL, for the forwarding pages. The live URL is reproduced with Hugo's own rules (url field,
+  then slug, then the title made into a path).
+"""
+import csv
+import re
+import shutil
+import sys
+import tomllib
+import unicodedata
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / "ethswarm-blog-hugo")
+POSTS = SRC / "content/foundation/posts"
+UPLOADS = SRC / "static/uploads"
+OUT_POSTS = ROOT / "content/blog"
+OUT_UPLOADS = ROOT / "public/uploads"
+REDIRECTS = ROOT / "docs/blog-redirects.csv"
+OLD_BASE = "https://blog.ethswarm.org"
+
+FRONT = re.compile(r"\A\+\+\+\n(.*?)\n\+\+\+\n", re.S)
+UPLOAD_REF = re.compile(r"/uploads/[^\s\"')\]]+")
+
+
+def hugo_path(title: str) -> str:
+    """Hugo's title -> path segment: spaces to dashes, drop punctuation, collapse dashes, lower-case."""
+    out = []
+    for ch in title.strip():
+        if ch.isspace():
+            out.append("-")
+        elif ch.isalnum() or ch in "._-~#" or unicodedata.category(ch).startswith("M"):
+            out.append(ch)
+    return re.sub(r"-{2,}", "-", "".join(out)).lower()
+
+
+def main() -> None:
+    if not POSTS.is_dir():
+        sys.exit(f"Not found: {POSTS}")
+    OUT_POSTS.mkdir(parents=True, exist_ok=True)
+    OUT_UPLOADS.mkdir(parents=True, exist_ok=True)
+    REDIRECTS.parent.mkdir(parents=True, exist_ok=True)
+    for old in OUT_POSTS.glob("*.md"):
+        old.unlink()
+
+    used_urls: dict[str, str] = {}
+    rows, missing_images, images = [], set(), set()
+
+    # A file whose name matches its URL goes first, so it keeps that URL if two posts
+    # shared one on the old blog; the other then falls back to its own file name.
+    def url_first(src: Path) -> tuple[bool, str]:
+        return (src.stem.endswith(tuple(f"-{n}" for n in range(1, 10))), src.name)
+
+    for src in sorted(POSTS.glob("*.md"), key=url_first):
+        text = src.read_text(encoding="utf-8").lstrip("\n")
+        m = FRONT.match(text)
+        if not m:
+            sys.exit(f"{src.name}: no +++ front matter")
+        front, body = m.group(1), text[m.end():]
+        meta = tomllib.loads(front)
+        name = src.stem
+        year = meta["date"].year
+
+        # The URL the post has on blog.ethswarm.org today (Hugo's rules).
+        if "url" in meta:
+            old_path = "/" + meta["url"].strip("/") + "/"
+        else:
+            segment = meta.get("slug") or hugo_path(meta["title"])
+            old_path = f"/foundation/{year}/{segment}/"
+        old_path = old_path.lower() if "slug" in meta else old_path
+
+        # New slug: the old last segment, cleaned of characters that break URLs.
+        slug = old_path.rstrip("/").split("/")[-1].replace("#", "")
+        if f"{year}/{slug}" in used_urls:  # two posts shared one old URL
+            slug = name
+        used_urls[f"{year}/{slug}"] = name
+
+        # Drop Hugo-only keys (including multi-line arrays); slug is re-added below.
+        lines, skipping = [], False
+        for line in front.split("\n"):
+            if skipping:
+                skipping = "]" not in line
+                continue
+            if re.match(r"^(url|aliases|slug)\s*=", line):
+                skipping = line.count("[") > line.count("]")
+                continue
+            lines.append(line)
+        if slug != name:
+            lines.insert(0, f'slug = "{slug}"')
+        (OUT_POSTS / src.name).write_text("+++\n" + "\n".join(lines) + "\n+++\n" + body, encoding="utf-8")
+
+        for ref in UPLOAD_REF.findall(front + body):
+            rel = ref[len("/uploads/"):]
+            (images if (UPLOADS / rel).is_file() else missing_images).add(rel)
+
+        if not meta.get("draft"):
+            new_path = f"/blog/{year}/{slug}/"
+            rows.append((OLD_BASE + quote(old_path, safe="/#"), new_path, name))
+            # Hugo aliases are older URLs that still work on the live blog.
+            for alias in meta.get("aliases", []):
+                rows.append((OLD_BASE + quote("/" + alias.strip("/") + "/", safe="/#"), new_path, name))
+
+    for rel in sorted(images):
+        dest = OUT_UPLOADS / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(UPLOADS / rel, dest)
+
+    with REDIRECTS.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["old_url", "new_path", "file"])
+        writer.writerows(sorted(rows))
+
+    size = sum((OUT_UPLOADS / r).stat().st_size for r in images) / 1e6
+    print(f"posts: {len(list(OUT_POSTS.glob('*.md')))}  images: {len(images)} ({size:.0f} MB)  redirects: {len(rows)}")
+    if missing_images:
+        print(f"referenced but missing in the Hugo repo ({len(missing_images)}):")
+        for rel in sorted(missing_images):
+            print("  /uploads/" + rel)
+
+
+if __name__ == "__main__":
+    main()

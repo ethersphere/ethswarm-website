@@ -15,3 +15,6 @@ next-env.d.ts
 .DS_Store
 *.pem
 npm-debug.log*
+
+# Blog images: local only for now (recreated by scripts/import-blog.py)
+/public/uploads/

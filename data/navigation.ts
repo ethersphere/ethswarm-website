@@ -68,7 +68,7 @@ export const navigation: NavGroup[] = [
     label: "Reading Room",
     description: "News, docs, papers, and media",
     items: [
-      { name: "Blog", description: "News and updates from the ecosystem", href: "https://blog.ethswarm.org/", external: true },
+      { name: "Blog", description: "News and updates from the ecosystem", href: "/blog" },
       { name: "Docs", description: "Official Swarm documentation", href: "https://docs.ethswarm.org/", external: true },
       { name: "Papers", description: "Swarm's formalized research output", href: "/papers", planned: true },
       { name: "Media Archive", description: "Browse our videos, articles, and publications", href: "/media-archive", planned: true },
