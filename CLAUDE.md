@@ -52,6 +52,12 @@ npm run check      # typecheck + lint + token check — run before every commit
   (ethersphere/DevRel#923). Repo keys match the review spreadsheet: `bee`, `bee-js`,
   `swarm-cli`.
 
+## Layout
+
+- **One content column.** Every section's content sits in `<Container>` (1160px, the
+  column the logo and the search box line up with in Figma). Never set a page-level
+  max-width of your own; backgrounds can run full width, content cannot.
+
 ## Commits
 
 - No `Co-Authored-By` trailer.

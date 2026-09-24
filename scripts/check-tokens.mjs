@@ -1,5 +1,7 @@
-// Fails if a colour is hard-coded anywhere except styles/tokens.css.
-// Colours belong in the token file so a design change is a one-file edit.
+// Fails if a colour is hard-coded anywhere except styles/tokens.css, or if a page
+// sets its own centred content width instead of using <Container>.
+// Colours belong in the token file so a design change is a one-file edit, and one
+// content column keeps every page aligned with the nav.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
@@ -7,6 +9,8 @@ const ROOTS = ["pages", "components", "lib", "hooks", "utils", "styles"];
 const ALLOWED = new Set(["styles/tokens.css"]);
 const EXTENSIONS = /\.(tsx?|jsx?|css)$/;
 const COLOUR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\(/g;
+const OWN_COLUMN = /\bmx-auto\b[^"'`]*\bmax-w-|\bmax-w-[^"'`]*\bmx-auto\b/g;
+const CONTAINER = "components/layout/Container.tsx";
 
 function* files(dir) {
   let entries;
@@ -33,12 +37,16 @@ for (const root of ROOTS) {
         for (const match of line.matchAll(COLOUR)) {
           problems.push(`${file}:${i + 1}  ${match[0]}  →  use a token from styles/tokens.css`);
         }
+        if (file !== CONTAINER && OWN_COLUMN.test(line)) {
+          problems.push(`${file}:${i + 1}  centred max-width  →  use <Container> for the content column`);
+        }
+        OWN_COLUMN.lastIndex = 0;
       });
   }
 }
 
 if (problems.length) {
-  console.error(`Hard-coded colours found:\n${problems.join("\n")}`);
+  console.error(`Design rule problems:\n${problems.join("\n")}`);
   process.exit(1);
 }
-console.log("Tokens: no hard-coded colours.");
+console.log("Design rules: no hard-coded colours, one content column.");
