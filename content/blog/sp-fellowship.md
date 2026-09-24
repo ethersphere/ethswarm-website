@@ -1,5 +1,5 @@
 +++
-slug = "announcing-fellowship-libraries-for-efficient-multimedia-delivery-social-networking"
+slug = "announcing-fellowship-libraries-for-efficient-multimedia-delivery"
 banner = "/uploads/sp-fellowship.webp"
 images = [ "/uploads/sp-fellowship.webp" ]
 categories = [ "Ecosystem" ]

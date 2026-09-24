@@ -1,4 +1,5 @@
 +++
+slug = "swarm-commits-2-million-bzz-to-drive-privacy-interoperability-and"
 banner = "/uploads/fdsw.webp"
 images = [ "/uploads/fdsw.webp" ]
 categories = [ "Ecosystem" ]

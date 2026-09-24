@@ -22,6 +22,9 @@ npm run check      # typecheck + lint + token check — run before every commit
 
 ## Hard rules
 
+- **Swarm path limit.** The Swarm upload rejects file paths over 100 characters.
+  `npm run build` checks it (`scripts/check-out-paths.mjs`); the build ID is fixed to `b`
+  and blog URL endings are at most 70 characters to stay under it.
 - **Static only.** `output: "export"`: no API routes, no server-side rendering at request
   time, no Next image optimization, no middleware. Everything must work as plain files.
 - **Keep a future Swarm version possible.** Swarm serves the site from a sub-path; avoid

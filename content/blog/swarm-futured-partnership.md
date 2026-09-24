@@ -1,5 +1,5 @@
 +++
-slug = "swarm-foundation-partners-with-futured-in-the-national-accelerator-network"
+slug = "swarm-foundation-partners-with-futured-in-the-national-accelerator"
 banner = "/uploads/futurED-partner.webp"
 images = [ "/uploads/futurED-partner.webp" ]
 categories = [ "Ecosystem" ]

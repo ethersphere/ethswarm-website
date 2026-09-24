@@ -1,5 +1,5 @@
 +++
-slug = "your-voice-matters-how-to-vote-in-the-swarm-bonding-curve-community-vote"
+slug = "your-voice-matters-how-to-vote-in-the-swarm-bonding-curve-community"
 banner = "/uploads/bc1111.webp"
 images = [ "/uploads/bc1111.webp" ]
 categories = [ "Ecosystem" ]

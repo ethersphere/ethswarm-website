@@ -1,5 +1,5 @@
 +++
-slug = "postage-stamp-price-increases-as-swarm-network-reaches-milestone-of-self-sustainability"
+slug = "postage-stamp-price-increases-as-swarm-network-reaches-milestone-of"
 banner = "/uploads/postage-stamp-img.webp"
 images = [ "/uploads/postage-stamp-img.webp" ]
 categories = [ "Development updates" ]

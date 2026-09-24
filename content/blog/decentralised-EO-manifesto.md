@@ -1,5 +1,5 @@
 +++
-slug = "the-swarm-foundation-announces-groundbreaking-decentralised-eo-manifesto"
+slug = "the-swarm-foundation-announces-groundbreaking-decentralised-eo"
 banner = "/uploads/DEO-manifesto.webp"
 images = [ "/uploads/DEO-manifesto.webp" ]
 categories = [ "Ecosystem" ]

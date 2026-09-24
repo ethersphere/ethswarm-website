@@ -1,5 +1,5 @@
 +++
-slug = "swarm-accelerator-2026-hackdays-eleven-projects-one-decentralized-stack"
+slug = "swarm-accelerator-2026-hackdays-eleven-projects-one-decentralized"
 banner = "/uploads/hackdays-2026-hero.webp"
 images = [ "/uploads/hackdays-2026-hero.webp" ]
 categories = [ "Events" ]
