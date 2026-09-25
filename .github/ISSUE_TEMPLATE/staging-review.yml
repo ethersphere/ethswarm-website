@@ -1,0 +1,33 @@
+name: Staging review
+description: A new version is on staging and needs review before it goes to main.
+title: "[Review] "
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **How this works**
+        1. Tick each item once you've reviewed it on staging.
+        2. For anything that should change, open a feedback issue
+           (https://github.com/ethersphere/ethswarm-website/issues/new?template=staging-feedback.yml)
+           and write "Part of #<this issue's number>" in it.
+        3. Approved = every item ticked and no blocking feedback issue open. Then it goes to main.
+
+        Staging: https://ethswarm-website-staging.vercel.app · https://bah5acgzaquthtpcczce2kj2ksnouqzcj2zh3pboertfeapjhhcyvbp6j22la.bzz.link
+
+  - type: textarea
+    id: items
+    attributes:
+      label: What to review
+      description: One line per page or change, with its staging link.
+      value: |
+        - [ ] Page: https://ethswarm-website-staging.vercel.app/… (what changed)
+        - [ ] Page: https://ethswarm-website-staging.vercel.app/… (what changed)
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes for reviewers
+      description: Optional. Anything to look at closely, or known gaps.
