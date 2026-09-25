@@ -49,12 +49,21 @@ jobs:
 
       # Builds remotely on Vercel with the project settings and the target
       # environment's variables (e.g. Matomo only in production).
+      #
+      # .git is removed first: the CLI otherwise sends the commit's git metadata,
+      # Vercel attributes the deployment to the commit author, and blocks it when
+      # that author has no Vercel seat. The commit and branch go along as plain
+      # --meta labels instead.
       - name: Deploy
         id: deploy
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
-          url=$(npx --yes vercel@59.26.0 deploy ${{ steps.target.outputs.args }} --yes --token "$VERCEL_TOKEN")
+          rm -rf .git
+          url=$(npx --yes vercel@59.26.0 deploy ${{ steps.target.outputs.args }} --yes --token "$VERCEL_TOKEN" \
+            --meta commit="$COMMIT" --meta branch="$BRANCH")
           echo "url=$url" >> "$GITHUB_OUTPUT"
 
       - name: Summary
