@@ -1,6 +1,7 @@
 // Checks that the built site works wherever it is served from: at a root
 // (ethswarm.org, *.bzz.link, *.eth.limo) AND under a path such as
-// localhost:1633/bzz/<hash>/ (a Swarm node or path gateway).
+// localhost:1633/bzz/<hash>/ (a Swarm node or path gateway), with or without the
+// trailing slash on a page address.
 //
 // For every page in out/, every href/src/srcset and CSS url() is resolved the way a
 // browser would, once per mount. A reference that escapes the mount (an absolute
@@ -27,12 +28,15 @@ function pagePath(file) {
   return rel.endsWith("index.html") ? rel.slice(0, -"index.html".length) : rel;
 }
 
-/** Does a site-relative path exist in out/? Mirrors how Bee resolves folders. */
+/**
+ * Does a site-relative path exist in out/? Mirrors how Bee resolves it: "x/" → x/index.html,
+ * "x" → the file x or x.html. (A node redirects "x" to "x/"; gateways like *.bzz.link don't.)
+ */
 function exists(sitePath) {
   const clean = decodeURIComponent(sitePath.split("#")[0].split("?")[0]);
   const target = join(OUT, clean);
   if (clean === "" || clean.endsWith("/")) return existsSync(join(target, "index.html"));
-  return existsSync(target) || existsSync(`${target}.html`) || existsSync(join(target, "index.html"));
+  return (existsSync(target) && statSync(target).isFile()) || existsSync(`${target}.html`);
 }
 
 function refsIn(text, isCss) {
@@ -77,6 +81,8 @@ for (const file of files) {
         continue;
       }
       if (!url.pathname.startsWith(mount)) note(failures, `${where}: escapes the mount (absolute path)`);
+      else if (mount === "/" && isPage(url.pathname) && !url.pathname.endsWith("/") && !url.pathname.endsWith(".html"))
+        note(failures, "page link without trailing slash (use lib/site-path.ts)");
       else if (!exists(url.pathname.slice(mount.length))) {
         if (isPage(url.pathname)) note(warnings, `${where}: page not built yet (or broken link in content)`);
         else if (url.pathname.slice(mount.length).startsWith("uploads/")) note(warnings, "image missing in post content");
@@ -84,6 +90,14 @@ for (const file of files) {
       }
     }
   }
+}
+
+// Every folder page needs its no-slash copy (scripts/relativize-build.mjs), so "/blog"
+// works on gateways that don't redirect it to "/blog/".
+for (const file of walk(OUT)) {
+  const rel = relative(OUT, file).split("\\").join("/");
+  if (rel.endsWith("/index.html") && rel !== "404/index.html" && !existsSync(join(OUT, `${rel.slice(0, -"/index.html".length)}.html`)))
+    failures.set("folder page without its no-slash copy", [...(failures.get("folder page without its no-slash copy") ?? []), rel]);
 }
 
 for (const [kind, list] of warnings) {

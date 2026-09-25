@@ -7,9 +7,14 @@
 // leading slash, and its script loader is told the same through the
 // TURBOPACK_CHUNK_BASE_PATH override it reads.
 //
+// Each folder page (blog/index.html) also gets a twin file (blog.html) with its own <base>:
+// Bee serves "blog.html" for "/blog", so an address typed or linked WITHOUT the trailing
+// slash works on gateways that don't redirect it (*.bzz.link). Our own links always carry
+// the slash (lib/site-path.ts).
+//
 // 404.html is served by Swarm for ANY unknown path, so its depth is unknown: it works out
 // the site root from the address at runtime instead.
-import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const OUT = "out";
@@ -29,8 +34,14 @@ function* walk(dir) {
   }
 }
 
+const baseFor = (rel) => {
+  const depth = rel.split("/").length - 1; // "blog/events/index.html" → 2
+  return depth ? "../".repeat(depth) : "./";
+};
+
 let pages = 0;
-for (const file of walk(OUT)) {
+let twins = 0;
+for (const file of [...walk(OUT)]) {
   const rel = relative(OUT, file).split("\\").join("/");
   let html = readFileSync(file, "utf8");
   if (html.includes("TURBOPACK_CHUNK_BASE_PATH")) continue; // already processed
@@ -44,12 +55,18 @@ for (const file of walk(OUT)) {
   if (rel === "404.html") {
     head = `<script>${RUNTIME_BASE}${CHUNK_BASE}</script>`;
   } else {
-    const depth = rel.split("/").length - 1; // "blog/events/index.html" → 2
-    head = `<base href="${depth ? "../".repeat(depth) : "./"}"><script>${CHUNK_BASE}</script>`;
+    head = `<base href="${baseFor(rel)}"><script>${CHUNK_BASE}</script>`;
   }
   if (!/<head>/.test(html)) throw new Error(`${rel}: no <head>`);
-  html = html.replace("<head>", `<head>${head}`);
-  writeFileSync(file, html);
+  writeFileSync(file, html.replace("<head>", `<head>${head}`));
   pages++;
+
+  if (rel.endsWith("/index.html") && rel !== "404/index.html") { // 404.html is the error page
+    const twin = `${rel.slice(0, -"/index.html".length)}.html`; // "blog/events.html"
+    if (existsSync(join(OUT, twin))) throw new Error(`${twin} already exists`);
+    const twinHead = `<base href="${baseFor(twin)}"><script>${CHUNK_BASE}</script>`;
+    writeFileSync(join(OUT, twin), html.replace("<head>", `<head>${twinHead}`));
+    twins++;
+  }
 }
-console.log(`Relative paths: ${pages} pages get a <base> at the site root.`);
+console.log(`Relative paths: ${pages} pages get a <base> at the site root, ${twins} also a no-slash copy.`);

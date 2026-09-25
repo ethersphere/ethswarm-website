@@ -8,6 +8,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Marked } from "marked";
 import { parse as parseToml } from "smol-toml";
+import { sitePath } from "@/lib/site-path";
 import { CATEGORIES, type CategoryName, type Post, type PostSummary, type TocEntry } from "./types";
 
 const DIR = join(process.cwd(), "content/blog");
@@ -152,9 +153,8 @@ function render(markdown: string): { html: string; toc: TocEntry[] } {
     },
   });
   const html = (md.parse(shortcodes(markdown), { async: false }) as string)
-    // Site paths without their leading slash: every page has <base href> at the site root,
-    // so they work under a Swarm node or gateway path too (scripts/relativize-build.mjs).
-    .replace(/\s(src|href)="\/(?!\/)/g, ' $1="');
+    // Site paths written to work under a Swarm node or gateway path too (lib/site-path.ts).
+    .replace(/\s(src|href)="(\/(?!\/)[^"]*)"/g, (_, attr: string, path: string) => ` ${attr}="${sitePath(path)}"`);
   return { html, toc };
 }
 
