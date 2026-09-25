@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Container } from "@/components/layout/Container";
 import { CATEGORIES } from "@/lib/blog/types";
 import { cn } from "@/utils/cn";

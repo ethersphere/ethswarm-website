@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { cn } from "@/utils/cn";
 
 /** Numbered pages. `base` is the list's first page, e.g. /blog/ or /blog/events/. */

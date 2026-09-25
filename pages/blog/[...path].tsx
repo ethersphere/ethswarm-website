@@ -3,7 +3,7 @@ import Head from "next/head";
 import { BlogHeader } from "@/components/blog/BlogHeader";
 import { Pagination } from "@/components/blog/Pagination";
 import { PostCard } from "@/components/blog/PostCard";
-import Link from "next/link";
+import Link, { sitePath } from "@/components/Link";
 import { Pill } from "@/components/blog/meta";
 import { ShareLinks } from "@/components/blog/ShareLinks";
 import { Container } from "@/components/layout/Container";
@@ -130,7 +130,7 @@ function PostPage({ post }: { post: Post }) {
             </div>
           </header>
 
-          {post.banner && <img src={post.banner} alt="" className="mt-12 aspect-video w-full rounded-md object-cover" />}
+          {post.banner && <img src={sitePath(post.banner)} alt="" className="mt-12 aspect-video w-full rounded-md object-cover" />}
 
           <div className="mt-12 grid gap-10 lg:grid-cols-12">
             <aside className="lg:col-span-3">
@@ -141,7 +141,7 @@ function PostPage({ post }: { post: Post }) {
                     <ul className="mt-3 space-y-2">
                       {post.toc.map((h) => (
                         <li key={h.id} className={h.level === 3 ? "pl-3" : undefined}>
-                          <a href={`#${h.id}`} className="type-body-small text-text-secondary underline underline-offset-2 hover:text-accent">
+                          <a href={sitePath(`${post.path}#${h.id}`)} className="type-body-small text-text-secondary underline underline-offset-2 hover:text-accent">
                             {h.text}
                           </a>
                         </li>

@@ -1,3 +1,4 @@
+import { sitePath } from "@/components/Link";
 import { REPO_INFO, REPOS, type Release, type Repo } from "@/lib/releases/types";
 import { cn } from "@/utils/cn";
 import { ReleaseCard } from "./ReleaseCard";
@@ -38,7 +39,7 @@ export function MobileList({ releases, years, visible, term, repo, onRepoChange 
           {years.map((year) => (
             <a
               key={year}
-              href={`#releases-${year}`}
+              href={sitePath(`/release-catalog/#releases-${year}`)}
               className="type-caption shrink-0 rounded-sm border border-border-strong bg-surface px-2.5 py-1.5 text-text-secondary tabular-nums"
             >
               {year}

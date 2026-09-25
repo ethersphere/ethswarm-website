@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useRouter } from "next/router";
 import { useEffect, useRef } from "react";
 import { navigation } from "@/data/navigation";

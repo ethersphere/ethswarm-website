@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link, { sitePath } from "@/components/Link";
 import type { PostSummary } from "@/lib/blog/types";
 import { cn } from "@/utils/cn";
 import { PostMeta } from "./meta";
@@ -6,7 +6,7 @@ import { PostMeta } from "./meta";
 export function Banner({ src, className }: { src: string | null; className?: string }) {
   return (
     <div className={cn("aspect-video overflow-hidden bg-surface-2", className)}>
-      {src && <img src={src} alt="" loading="lazy" decoding="async" className="size-full object-cover" />}
+      {src && <img src={sitePath(src)} alt="" loading="lazy" decoding="async" className="size-full object-cover" />}
     </div>
   );
 }

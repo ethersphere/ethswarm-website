@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Container } from "@/components/layout/Container";
 import { nextStepsFor } from "@/lib/where-to-go-next";
 import { cn } from "@/utils/cn";

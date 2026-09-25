@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Fragment } from "react";
 import type { ComponentType, SVGProps } from "react";
 import { community, foundationLinks, mission, newsletter, privacyHref, type SocialName } from "@/data/footer";
