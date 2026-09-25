@@ -25,15 +25,10 @@ npm run check      # typecheck + lint + token check — run before every commit
 - **Swarm path limit.** The Swarm upload rejects file paths over 100 characters.
   `npm run build` checks it (`scripts/check-out-paths.mjs`); the build ID is fixed to `b`
   and blog URL endings are at most 70 characters to stay under it.
-- **Known limitation (fix after Devcon):** the site only works when served at a root
-  (swarm.eth.limo, *.bzz.link, the domain), not through a node or gateway path
-  (`localhost:1633/bzz/<hash>/`): paths are absolute. Same as the current site. Don't add
-  workarounds piecemeal; it is planned as one piece of work.
 - **Static only.** `output: "export"`: no API routes, no server-side rendering at request
   time, no Next image optimization, no middleware. Everything must work as plain files.
-- **Keep a future Swarm version possible.** Swarm serves the site from a sub-path; avoid
-  anything that makes that harder (hard-coded absolute URLs to our own pages, server
-  redirects).
+- **Works at any path.** The site must work at a root and under `/bzz/<hash>/`; see
+  "Links and paths" below. `npm run build` fails otherwise.
 - **Tokens only.** Colours, fonts and type styles are defined in `styles/tokens.css` and
   nowhere else (`npm run check` fails on a hard-coded colour). Token names match the Figma
   variables exactly: `bg-page-bg`, `text-text-secondary`, `border-border`, `bg-accent`, …
@@ -82,6 +77,50 @@ npm run check      # typecheck + lint + token check — run before every commit
   500 KB (PNG/JPG) or wider than 2400px. Rules live in `scripts/image-rules.mjs`. `docs/blog-redirects.csv` maps every live
   blog.ethswarm.org URL to its new path.
 
+## Links and paths
+
+The site works wherever it is served from: at a root (ethswarm.org, Vercel,
+`*.bzz.link`, `*.eth.limo`) **and** under a Swarm node or gateway path
+(`localhost:1633/bzz/<hash>/`, `bzz.limo/bzz/<hash>/`). `npm run build` enforces it
+(`scripts/check-paths-anywhere.mjs`), so a mistake fails the build, not the review.
+
+How it works: after `next build`, `scripts/relativize-build.mjs` gives every page a
+`<base href>` pointing at the site root (`../../` on `/blog/events/`), drops the leading
+slash from Next's `/_next/…` tags, and writes a no-slash copy of each page (`blog.html`
+next to `blog/index.html`), because `*.bzz.link` doesn't redirect `/blog` to `/blog/`.
+The 404 page works out the site root at runtime. Vercel serves the same `out/` folder as
+a static site (`vercel.json`), so Vercel and Swarm get identical files.
+
+Rules:
+- **Internal links:** always `import Link from "@/components/Link"`, written as a site
+  path: `<Link href="/release-catalog/">`. Never `next/link` (client routing uses
+  absolute paths) and never a raw `<a href="/…">`.
+- **Anything else pointing at our own files or pages** (`<img src>`, a banner, a URL built
+  in code): wrap it in `sitePath()` from `@/components/Link`, e.g.
+  `sitePath("/uploads/x.webp")`. It drops the leading slash and adds the trailing slash
+  to page paths.
+- **Fragment links carry their page:** `sitePath(`/release-catalog/#releases-${year}`)`,
+  never a bare `#id`. With `<base>` at the site root, a bare `#id` jumps to the home page.
+- **CSS:** reference files relative to the CSS file, as `styles/fonts.css` does; never
+  `url(/…)`.
+- **Post content** (markdown): write `/uploads/…` and `/blog/…` as usual;
+  `lib/blog/load.ts` rewrites them.
+- **Don't use** client-side navigation (`router.push`), full URLs to our own pages
+  (`https://ethswarm.org/…` inside the site), or server redirects.
+
+## Adding a page
+
+1. Build it from its Figma wireframe (the wireframes are the only source).
+2. Create `pages/<name>/index.tsx` (or `pages/<name>.tsx`; `trailingSlash` builds both as
+   `<name>/index.html`). Keep URL segments short: file paths must stay under 100
+   characters.
+3. Use `@/components/Link` and `sitePath()` for every internal link and file (above).
+4. `npm run build` must pass: it checks paths at a root and under `/bzz/<hash>/`. The
+   "page not built yet" warning for this page disappears once it exists.
+5. Check it in the browser at 1280, 1024 and 768 px, and under a node or gateway path if it
+   adds anything path-related (scripts, fonts, fetched files).
+6. Add the page to the browser tests (once they exist) so every deploy checks it.
+
 ## Layout
 
 - **One content column.** Every section's content sits in `<Container>` (1160px, the
@@ -97,6 +136,9 @@ npm run check      # typecheck + lint + token check — run before every commit
 - **`main`** — once Andrea confirms `staging` is OK, Gasper merges `staging` into `main`;
   CI then publishes `main` (Vercel production + Swarm).
 - Never commit to `staging` or `main` directly, and never push without asking.
+- **Preview without touching staging:** push the feature branch and open a draft PR into
+  `staging`. CI checks it and Vercel builds a preview; staging and the Swarm feed stay
+  unchanged until the PR is merged.
 
 ## Commits
 

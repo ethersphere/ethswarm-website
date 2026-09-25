@@ -138,7 +138,7 @@ function headingId(text: string, used: Set<string>): string {
 }
 
 /* Markdown to HTML, giving h2/h3 ids and collecting them for "Jump to" (as the Hugo blog did). */
-function render(markdown: string): { html: string; toc: TocEntry[] } {
+function render(markdown: string, path: string): { html: string; toc: TocEntry[] } {
   const toc: TocEntry[] = [];
   const used = new Set<string>();
   const md = new Marked({
@@ -154,7 +154,9 @@ function render(markdown: string): { html: string; toc: TocEntry[] } {
   });
   const html = (md.parse(shortcodes(markdown), { async: false }) as string)
     // Site paths written to work under a Swarm node or gateway path too (lib/site-path.ts).
-    .replace(/\s(src|href)="(\/(?!\/)[^"]*)"/g, (_, attr: string, path: string) => ` ${attr}="${sitePath(path)}"`);
+    .replace(/\s(src|href)="(\/(?!\/)[^"]*)"/g, (_, attr: string, target: string) => ` ${attr}="${sitePath(target)}"`)
+    // A bare "#id" would resolve against <base> (the site root): give it the post's path.
+    .replace(/\shref="(#[^"]+)"/g, (_, hash: string) => ` href="${sitePath(`${path}${hash}`)}"`);
   return { html, toc };
 }
 
@@ -170,6 +172,6 @@ function relatedTo(post: PostSummary): PostSummary[] {
 export function getPost(path: string): Post | undefined {
   const found = all().find((p) => p.summary.path === path);
   if (!found) return undefined;
-  const { html, toc } = render(found.body);
+  const { html, toc } = render(found.body, found.summary.path);
   return { ...found.summary, description: found.description, html, toc, related: relatedTo(found.summary) };
 }
