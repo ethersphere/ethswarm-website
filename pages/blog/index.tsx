@@ -1,6 +1,6 @@
 import type { GetStaticProps } from "next";
 import Head from "next/head";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { BlogHeader } from "@/components/blog/BlogHeader";
 import { Pagination } from "@/components/blog/Pagination";
 import { Banner, PostCard } from "@/components/blog/PostCard";

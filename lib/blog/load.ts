@@ -151,7 +151,11 @@ function render(markdown: string): { html: string; toc: TocEntry[] } {
       },
     },
   });
-  return { html: md.parse(shortcodes(markdown), { async: false }) as string, toc };
+  const html = (md.parse(shortcodes(markdown), { async: false }) as string)
+    // Site paths without their leading slash: every page has <base href> at the site root,
+    // so they work under a Swarm node or gateway path too (scripts/relativize-build.mjs).
+    .replace(/\s(src|href)="\/(?!\/)/g, ' $1="');
+  return { html, toc };
 }
 
 /* "Read more": posts sharing the first category, closest in date (like Hugo's related content). */

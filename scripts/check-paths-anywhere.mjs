@@ -41,7 +41,7 @@ function refsIn(text, isCss) {
     for (const m of text.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) refs.push(m[1]);
     return refs;
   }
-  for (const m of text.matchAll(/\s(?:href|src)="([^"]+)"/g)) refs.push(m[1]);
+  for (const m of text.matchAll(/<(?!base\b)[a-z][^>]*?\s(?:href|src)="([^"]+)"/g)) refs.push(m[1]);
   for (const m of text.matchAll(/\ssrcset="([^"]+)"/g)) for (const part of m[1].split(",")) refs.push(part.trim().split(/\s+/)[0]);
   return refs;
 }
@@ -60,7 +60,11 @@ for (const file of files) {
   const text = readFileSync(file, "utf8");
   const refs = [...new Set(refsIn(text, isCss))].filter((r) => !skip(r));
   for (const mount of MOUNTS) {
-    const base = new URL(mount + pagePath(file), ORIGIN);
+    const pageUrl = new URL(mount + pagePath(file), ORIGIN);
+    // Resolve against <base href> as a browser does. 404.html sets its base at runtime
+    // to the site root (it is served for any unknown path), so use the mount itself.
+    const baseHref = isCss ? null : text.match(/<base href="([^"]+)"/)?.[1];
+    const base = file.endsWith(`${OUT}/404.html`) ? new URL(mount, ORIGIN) : baseHref ? new URL(baseHref, pageUrl) : pageUrl;
     for (const ref of refs) {
       checked++;
       const url = new URL(ref, base);
@@ -68,7 +72,7 @@ for (const file of files) {
       const note = (map, kind) => map.set(kind, [...(map.get(kind) ?? []), `${relative(OUT, file)} → ${ref}`]);
       // Content bugs carried over from the old blog: a bare domain written without https://,
       // or an image the old blog is missing too. Real, but not a Swarm path problem.
-      if (/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(ref) && !ref.includes("/_next/")) {
+      if (/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(ref) && !/\.(png|jpe?g|webp|gif|svg|ico|css|js|html|json|woff2?)$/i.test(ref)) {
         note(warnings, "broken link in post content (domain without https://)");
         continue;
       }

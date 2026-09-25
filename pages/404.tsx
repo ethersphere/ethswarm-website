@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { Container } from "@/components/layout/Container";
-import Link from "next/link";
+import Link from "@/components/Link";
 
 export default function NotFound() {
   return (
