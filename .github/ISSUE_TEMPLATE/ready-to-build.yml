@@ -1,0 +1,57 @@
+name: Ready to build
+description: A page (or part of one) is designed and cleared to build. One issue per page.
+title: "[Build] "
+labels: ["ready to build"]
+body:
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page
+      options:
+        - Home
+        - Vision
+        - Inside Swarm
+        - Tokenomics
+        - Collaborations
+        - Events
+        - Desktop App
+        - Beeport
+        - Developer Hub
+        - Run a Node
+        - Roadmap
+        - Release Catalog
+        - Research Hub
+        - Grants & Funding
+        - Blog
+        - Papers
+        - Media Archive
+        - Swarm Foundation (About + Jobs)
+        - Shared part (menu, footer, section…)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: figma
+    attributes:
+      label: Figma link
+      description: Link to the frame that is ready (right-click the frame → Copy link).
+    validations:
+      required: true
+
+  - type: dropdown
+    id: copy
+    attributes:
+      label: Is the text final?
+      options:
+        - Yes, final
+        - Partly (placeholders marked in Figma)
+        - No, build the layout, text follows
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional. Anything not visible in the frame (behaviour, links, what to skip for now).
