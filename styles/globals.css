@@ -36,6 +36,16 @@
 }
 
 /*
+ * Andrea's crop of the dot field behind the Release Catalog header, its falloff baked
+ * into the image. Referenced from CSS so it resolves in dev, in the build and at any path.
+ */
+@layer components {
+  .dot-field {
+    background-image: url("./images/dot-field.png");
+  }
+}
+
+/*
  * The Release Catalog's upgrade-check panel: a raised surface, lit along its top edge
  * and fading down its left, with a bottom line overhanging to the left and a trim mark
  * at the top right. From Andrea's design/release-catalog.html (.since-panel).
