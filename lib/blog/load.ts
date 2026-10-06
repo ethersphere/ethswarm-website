@@ -129,6 +129,19 @@ export function listPosts(): PostSummary[] {
   return all().map((p) => p.summary);
 }
 
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0" };
+
+/** Heading HTML to plain text for "Jump to": React escapes it again, so entities must go. */
+function decodeEntities(html: string): string {
+  return html.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (match, code: string) => {
+    if (code[0] === "#") {
+      const n = code[1] === "x" || code[1] === "X" ? parseInt(code.slice(2), 16) : Number(code.slice(1));
+      return Number.isFinite(n) ? String.fromCodePoint(n) : match;
+    }
+    return ENTITIES[code.toLowerCase()] ?? match;
+  });
+}
+
 function headingId(text: string, used: Set<string>): string {
   const base = text.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "section";
   let id = base;
@@ -147,7 +160,7 @@ function render(markdown: string): { html: string; toc: TocEntry[] } {
         const inner = this.parser.parseInline(tokens);
         const text = inner.replace(/<[^>]+>/g, "").trim();
         const id = headingId(text, used);
-        if (depth === 2 || depth === 3) toc.push({ id, text, level: depth });
+        if (depth === 2 || depth === 3) toc.push({ id, text: decodeEntities(text), level: depth });
         return `<h${depth} id="${id}">${inner}</h${depth}>\n`;
       },
     },
