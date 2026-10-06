@@ -13,6 +13,29 @@
 }
 
 /*
+ * Main menu, dark (Figma 7363:533, "nav / dark"): a soft light line under the hovered,
+ * open or current item, and a black band that dims the page under an open dropdown.
+ */
+@layer components {
+  .nav-indicator {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-text-primary) 55%, transparent) 15%,
+      color-mix(in srgb, var(--color-text-primary) 55%, transparent) 85%,
+      transparent
+    );
+  }
+  .nav-dim {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg-page) 50%, transparent) 84%,
+      transparent
+    );
+  }
+}
+
+/*
  * The Release Catalog's upgrade-check panel: a raised surface, lit along its top edge
  * and fading down its left, with a bottom line overhanging to the left and a trim mark
  * at the top right. From Andrea's design/release-catalog.html (.since-panel).

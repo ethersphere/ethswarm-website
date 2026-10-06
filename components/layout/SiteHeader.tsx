@@ -1,26 +1,67 @@
 import Link from "@/components/Link";
 import { useRouter } from "next/router";
 import { useEffect, useRef } from "react";
-import { navigation } from "@/data/navigation";
-import { ChevronDownIcon, ChevronRightIcon, CloseIcon, Logo, MenuIcon } from "@/components/icons";
+import { navigation, type NavGroup, type NavItem } from "@/data/navigation";
+import { ChevronDownIcon, ChevronRightIcon, CloseIcon, Logo, MenuIcon, SearchIcon } from "@/components/icons";
 import { Container } from "@/components/layout/Container";
 import { NavLink } from "@/components/layout/NavLink";
 import { SearchField } from "@/components/layout/SearchField";
+import { cn } from "@/utils/cn";
 
 /*
- * Main navigation, from the Figma "main nav" component and its dropdown states.
+ * Main navigation, the dark "nav / dark" component (Figma 7363:533, as used on the Release
+ * Catalog hi-fi frame 7348:4496): states Default, Hover, Current and <group> open.
  *
  * Built on <details>/<summary>, so every menu opens as soon as the HTML arrives, before
  * (or without) JavaScript — on Swarm the scripts can take ~10 s on a first visit. The
  * `name` attribute keeps only one dropdown open. JavaScript only adds: close on outside
  * click, Escape and page change, and no page scrolling behind the mobile menu.
  *
- * Desktop (lg+): 56px bar; each dropdown's list sits under its own label, on a full-width
- * white panel. Below lg: a menu button opens a full-screen panel with collapsible groups.
+ * Desktop (lg+): 36px bar. A dropdown has no panel of its own: its links sit under the
+ * label, over a black band that dims the page. Below lg (no dark design yet): a menu
+ * button opens a full-screen panel with collapsible groups.
  */
+/** The page belongs to this item (its path, or a page under it). */
+function isCurrentItem(item: NavItem, path: string) {
+  if (item.external || item.planned) return false;
+  const href = item.href.replace(/\/$/, "");
+  return path === href || path.startsWith(`${href}/`);
+}
+
+function isCurrentGroup(group: NavGroup, path: string) {
+  if (group.href) return isCurrentItem({ name: group.label, description: "", href: group.href }, path);
+  return (group.items ?? []).some((item) => isCurrentItem(item, path));
+}
+
+/* A dropdown entry: the name only, in the nav style; brighter on hover and when current. */
+function DropdownLink({ item, current }: { item: NavItem; current: boolean }) {
+  const classes = cn("type-nav block py-2", current ? "text-text-primary" : "text-text-secondary hover:text-text-primary");
+  if (item.planned) {
+    return (
+      <span className={cn(classes, "opacity-60")} title="Coming soon">
+        {item.name}
+      </span>
+    );
+  }
+  if (item.external) {
+    return (
+      <a href={item.href} className={classes} target="_blank" rel="noopener noreferrer">
+        {item.name}
+      </a>
+    );
+  }
+  return (
+    <Link href={item.href} className={classes} aria-current={current ? "page" : undefined}>
+      {item.name}
+    </Link>
+  );
+}
+
 export function SiteHeader() {
   const router = useRouter();
   const headerRef = useRef<HTMLElement>(null);
+  // The path without the query or fragment, and without a trailing slash.
+  const path = router.asPath.split(/[?#]/)[0].replace(/\/$/, "");
 
   useEffect(() => {
     const header = headerRef.current;
@@ -54,45 +95,66 @@ export function SiteHeader() {
   }, [router.events]);
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 border-b border-line-default bg-bg-surface">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-line-default bg-bg-page">
       <Container>
-        <div className="flex h-14 items-center">
+        <div className="flex h-14 items-center lg:h-[35px]">
           <Link href="/" aria-label="Swarm home" className="shrink-0 text-logo-rest hover:text-logo-hover">
-            <Logo className="h-[25px] w-24" />
+            <Logo className="h-[25px] w-24 lg:h-[19px] lg:w-18" />
           </Link>
 
           {/* Desktop */}
-          <nav aria-label="Main" className="mr-8 ml-8 hidden self-stretch lg:block xl:ml-10">
-            <ul className="flex h-full items-center gap-7 whitespace-nowrap xl:gap-10">
-              {navigation.map((group) => (
-                <li key={group.label} className="relative flex h-full items-center">
-                  {group.items ? (
-                    <details name="main-nav" className="group">
-                      <summary className="type-body-small cursor-pointer list-none text-text-primary group-open:font-medium hover:text-accent-default [&::-webkit-details-marker]:hidden">
-                        {group.label}
-                      </summary>
-                      {/* The list sits under its label; the shadow paints the full-width panel behind it. */}
-                      <div className="absolute top-full left-0 w-90 bg-bg-surface pt-8 pb-4 [box-shadow:0_0_0_100vmax_var(--color-bg-surface),0_1px_0_100vmax_var(--color-line-default)] [clip-path:inset(0_-100vmax_-1px_-100vmax)]">
-                        <p className="type-body-small whitespace-normal text-text-muted">{group.description}</p>
-                        <ul className="mt-2 whitespace-normal">
+          <nav aria-label="Main" className="ml-14 hidden self-stretch lg:block">
+            <ul className="flex h-full items-center gap-7 whitespace-nowrap">
+              {navigation.map((group) => {
+                const current = isCurrentGroup(group, path);
+                const label = cn(
+                  "type-nav cursor-pointer list-none transition-colors hover:text-text-primary",
+                  current ? "text-text-primary" : "text-text-secondary",
+                );
+                return (
+                  <li key={group.label} className="group/item relative flex h-full items-center">
+                    {group.items ? (
+                      <details name="main-nav" className="group">
+                        <summary className={cn(label, "group-open:text-text-primary [&::-webkit-details-marker]:hidden")}>
+                          {group.label}
+                        </summary>
+                        <div aria-hidden="true" className="nav-dim fixed inset-x-0 top-9 h-63" />
+                        <ul className="absolute top-full -left-6 flex w-70 flex-col gap-1 px-6 pt-4 pb-18 whitespace-normal">
                           {group.items.map((item) => (
-                            <li key={item.name} className="border-b border-line-default last:border-b-0">
-                              <NavLink item={item} />
+                            <li key={item.name}>
+                              <DropdownLink item={item} current={isCurrentItem(item, path)} />
                             </li>
                           ))}
                         </ul>
-                      </div>
-                    </details>
-                  ) : (
-                    <Link href={group.href!} className="type-body-small text-text-primary hover:text-accent-default">
-                      {group.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
+                      </details>
+                    ) : (
+                      <Link href={group.href!} className={label}>
+                        {group.label}
+                      </Link>
+                    )}
+                    {/* The light line under the hovered, open or current item. */}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "nav-indicator absolute -inset-x-2 -bottom-px h-px opacity-0 transition-opacity group-hover/item:opacity-100 group-has-[details[open]]/item:opacity-100",
+                        current && "opacity-100",
+                      )}
+                    />
+                  </li>
+                );
+              })}
             </ul>
           </nav>
-          <SearchField className="ml-auto hidden h-8 w-full max-w-[26.3125rem] min-w-40 lg:flex" />
+          <label className="ml-auto hidden w-50 items-center gap-1 py-0.5 pr-3 pl-2 lg:flex">
+            <SearchIcon className="size-5 shrink-0 text-text-secondary" />
+            <span className="sr-only">Search</span>
+            {/* TODO: search scope is not decided yet (see HANDOVER). The field is visual only. */}
+            <input
+              type="search"
+              placeholder="Search"
+              className="type-nav w-full bg-transparent text-text-primary outline-none placeholder:text-text-secondary"
+            />
+          </label>
 
           {/* Mobile */}
           <details data-mobile-menu className="group/menu ml-auto lg:hidden">
@@ -101,7 +163,7 @@ export function SiteHeader() {
               <MenuIcon className="size-6 group-open/menu:hidden" />
               <CloseIcon className="hidden size-6 group-open/menu:block" />
             </summary>
-            <div className="fixed inset-x-0 top-14 bottom-0 overflow-y-auto bg-bg-surface">
+            <div className="fixed inset-x-0 top-14 bottom-0 overflow-y-auto bg-bg-page">
               <div className="px-4 pt-3 pb-24">
                 <SearchField className="h-10" />
                 <ul className="mt-2">

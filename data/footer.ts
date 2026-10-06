@@ -4,7 +4,7 @@ export const mission =
   "Swarm provides censorship resistant storage and communication infrastructure for a sovereign digital society.";
 
 export const foundationLinks = [
-  { name: "About the Foundation", href: "/foundation" },
+  { name: "Swarm Foundation", href: "/foundation" },
   { name: "Jobs", href: "/jobs" },
 ];
 
