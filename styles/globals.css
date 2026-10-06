@@ -15,6 +15,9 @@
 /*
  * Main menu, dark (Figma 7363:533, "nav / dark"): a soft light line under the hovered,
  * open or current item, and a black band that dims the page under an open dropdown.
+ * Figma's band is 50% black, drawn over an empty background; over a real page the text
+ * behind shows through the menu names, so it is 90% here until Andrea decides
+ * (open question, 6 Oct).
  */
 @layer components {
   .nav-indicator {
@@ -29,7 +32,7 @@
   .nav-dim {
     background: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--color-bg-page) 50%, transparent) 84%,
+      color-mix(in srgb, var(--color-bg-page) 90%, transparent) 84%,
       transparent
     );
   }

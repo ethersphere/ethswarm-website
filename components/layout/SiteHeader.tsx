@@ -35,7 +35,7 @@ function isCurrentGroup(group: NavGroup, path: string) {
 
 /* A dropdown entry: the name only, in the nav style; brighter on hover and when current. */
 function DropdownLink({ item, current }: { item: NavItem; current: boolean }) {
-  const classes = cn("type-nav block py-2", current ? "text-text-primary" : "text-text-secondary hover:text-text-primary");
+  const classes = cn("type-nav block py-2 outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary", current ? "text-text-primary" : "text-text-secondary hover:text-text-primary");
   if (item.planned) {
     return (
       <span className={cn(classes, "opacity-60")} title="Coming soon">
@@ -108,7 +108,7 @@ export function SiteHeader() {
               {navigation.map((group) => {
                 const current = isCurrentGroup(group, path);
                 const label = cn(
-                  "type-nav cursor-pointer list-none transition-colors hover:text-text-primary",
+                  "type-nav cursor-pointer list-none transition-colors hover:text-text-primary outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary",
                   current ? "text-text-primary" : "text-text-secondary",
                 );
                 return (
@@ -158,7 +158,7 @@ export function SiteHeader() {
 
           {/* Mobile */}
           <details data-mobile-menu className="group/menu ml-auto lg:hidden">
-            <summary className="cursor-pointer list-none text-text-primary [&::-webkit-details-marker]:hidden">
+            <summary className="cursor-pointer list-none text-text-primary outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary [&::-webkit-details-marker]:hidden">
               <span className="sr-only">Menu</span>
               <MenuIcon className="size-6 group-open/menu:hidden" />
               <CloseIcon className="hidden size-6 group-open/menu:block" />
@@ -178,7 +178,7 @@ export function SiteHeader() {
                       <li key={group.label} className="border-b border-line-default last:border-b-0">
                         {group.items ? (
                           <details name="mobile-nav" className="group/group">
-                            <summary className="flex cursor-pointer list-none items-center gap-4 py-3.5 [&::-webkit-details-marker]:hidden">
+                            <summary className="flex cursor-pointer list-none items-center gap-4 py-3.5 outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary [&::-webkit-details-marker]:hidden">
                               {heading}
                               <ChevronDownIcon className="size-4 text-text-muted group-open/group:rotate-180" />
                             </summary>
