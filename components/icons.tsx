@@ -65,7 +65,7 @@ export function MeterIcon(props: IconProps) {
 }
 
 type LogoProps = SVGProps<SVGSVGElement> & {
-  /** Class for the hexagon mark, e.g. "text-accent" in the footer. */
+  /** Class for the hexagon mark, to colour it apart from the wordmark. */
   markClassName?: string;
 };
 

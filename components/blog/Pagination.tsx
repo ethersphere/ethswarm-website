@@ -8,7 +8,7 @@ export function Pagination({ base, page, pages }: { base: string; page: number; 
   return (
     <nav aria-label="Pages" className="mt-16 flex flex-wrap items-center gap-2">
       {page > 1 && (
-        <Link href={href(page - 1)} className="type-link-small mr-2 hover:underline">
+        <Link href={href(page - 1)} className="type-body-small mr-2 text-accent-default hover:underline">
           ← Newer
         </Link>
       )}
@@ -19,14 +19,14 @@ export function Pagination({ base, page, pages }: { base: string; page: number; 
           aria-current={n === page ? "page" : undefined}
           className={cn(
             "type-body-small flex size-9 items-center justify-center rounded-md tabular-nums",
-            n === page ? "bg-text-primary text-surface" : "text-text-primary hover:bg-surface-2",
+            n === page ? "bg-text-primary text-bg-surface" : "text-text-primary hover:bg-bg-surface-hover",
           )}
         >
           {n}
         </Link>
       ))}
       {page < pages && (
-        <Link href={href(page + 1)} className="type-link-small ml-2 hover:underline">
+        <Link href={href(page + 1)} className="type-body-small ml-2 text-accent-default hover:underline">
           Older →
         </Link>
       )}

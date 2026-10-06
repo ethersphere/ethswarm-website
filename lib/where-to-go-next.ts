@@ -7,7 +7,7 @@ import { knownPages } from "@/lib/routes";
 
 /** No href: a placeholder card from the sticker sheet, shown without a link. */
 export type NextCard = { label: string; href?: string; text: string; link: string; external: boolean };
-/** "page": page-bg section with white cards. "surface": white section with page-bg cards. */
+/** "page": bg-page section with bg-surface cards. "surface": bg-surface section with bg-page cards. */
 export type NextSteps = { title: string; description?: string; tone: "page" | "surface"; cards: NextCard[] };
 
 type RawCard = { label?: unknown; href?: unknown; text?: unknown; link?: unknown };

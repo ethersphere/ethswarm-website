@@ -54,10 +54,10 @@ export function SiteHeader() {
   }, [router.events]);
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 border-b border-border bg-surface">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-line-default bg-bg-surface">
       <Container>
         <div className="flex h-14 items-center">
-          <Link href="/" aria-label="Swarm home" className="shrink-0 text-text-primary">
+          <Link href="/" aria-label="Swarm home" className="shrink-0 text-logo-rest hover:text-logo-hover">
             <Logo className="h-[25px] w-24" />
           </Link>
 
@@ -68,15 +68,15 @@ export function SiteHeader() {
                 <li key={group.label} className="relative flex h-full items-center">
                   {group.items ? (
                     <details name="main-nav" className="group">
-                      <summary className="type-body-small cursor-pointer list-none text-text-primary group-open:font-medium hover:text-accent [&::-webkit-details-marker]:hidden">
+                      <summary className="type-body-small cursor-pointer list-none text-text-primary group-open:font-medium hover:text-accent-default [&::-webkit-details-marker]:hidden">
                         {group.label}
                       </summary>
                       {/* The list sits under its label; the shadow paints the full-width panel behind it. */}
-                      <div className="absolute top-full left-0 w-90 bg-surface pt-8 pb-4 [box-shadow:0_0_0_100vmax_var(--color-surface),0_1px_0_100vmax_var(--color-border)] [clip-path:inset(0_-100vmax_-1px_-100vmax)]">
+                      <div className="absolute top-full left-0 w-90 bg-bg-surface pt-8 pb-4 [box-shadow:0_0_0_100vmax_var(--color-bg-surface),0_1px_0_100vmax_var(--color-line-default)] [clip-path:inset(0_-100vmax_-1px_-100vmax)]">
                         <p className="type-body-small whitespace-normal text-text-muted">{group.description}</p>
                         <ul className="mt-2 whitespace-normal">
                           {group.items.map((item) => (
-                            <li key={item.name} className="border-b border-border last:border-b-0">
+                            <li key={item.name} className="border-b border-line-default last:border-b-0">
                               <NavLink item={item} />
                             </li>
                           ))}
@@ -84,7 +84,7 @@ export function SiteHeader() {
                       </div>
                     </details>
                   ) : (
-                    <Link href={group.href!} className="type-body-small text-text-primary hover:text-accent">
+                    <Link href={group.href!} className="type-body-small text-text-primary hover:text-accent-default">
                       {group.label}
                     </Link>
                   )}
@@ -101,28 +101,28 @@ export function SiteHeader() {
               <MenuIcon className="size-6 group-open/menu:hidden" />
               <CloseIcon className="hidden size-6 group-open/menu:block" />
             </summary>
-            <div className="fixed inset-x-0 top-14 bottom-0 overflow-y-auto bg-surface">
+            <div className="fixed inset-x-0 top-14 bottom-0 overflow-y-auto bg-bg-surface">
               <div className="px-4 pt-3 pb-24">
                 <SearchField className="h-10" />
                 <ul className="mt-2">
                   {navigation.map((group) => {
                     const heading = (
                       <span className="min-w-0 flex-1">
-                        <span className="type-card-title block text-text-primary">{group.label}</span>
+                        <span className="type-action block text-text-primary">{group.label}</span>
                         <span className="type-body-small block text-text-secondary">{group.description}</span>
                       </span>
                     );
                     return (
-                      <li key={group.label} className="border-b border-border last:border-b-0">
+                      <li key={group.label} className="border-b border-line-default last:border-b-0">
                         {group.items ? (
                           <details name="mobile-nav" className="group/group">
                             <summary className="flex cursor-pointer list-none items-center gap-4 py-3.5 [&::-webkit-details-marker]:hidden">
                               {heading}
                               <ChevronDownIcon className="size-4 text-text-muted group-open/group:rotate-180" />
                             </summary>
-                            <ul className="mb-3 rounded-lg bg-page-bg px-3">
+                            <ul className="mb-3 rounded-lg bg-bg-page px-3">
                               {group.items.map((item) => (
-                                <li key={item.name} className="border-b border-border last:border-b-0">
+                                <li key={item.name} className="border-b border-line-default last:border-b-0">
                                   <NavLink item={item} />
                                 </li>
                               ))}

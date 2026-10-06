@@ -12,7 +12,7 @@ export function NavLink({ item, className, onNavigate }: { item: NavItem; classN
   const body: ReactNode = (
     <>
       <span className="min-w-0 flex-1">
-        <span className="type-card-title block text-text-primary group-hover:text-accent">{item.name}</span>
+        <span className="type-action block text-text-primary group-hover:text-accent-default">{item.name}</span>
         <span className="type-body-small block text-text-secondary">{item.description}</span>
       </span>
       {!item.planned && <ChevronRightIcon className="size-4 shrink-0 text-text-muted" />}

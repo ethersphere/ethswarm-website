@@ -9,7 +9,7 @@ export function InlineLinks({ text }: { text: string }) {
         const link = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
         if (!link) return <Fragment key={i}>{part}</Fragment>;
         return (
-          <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+          <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer" className="text-accent-default hover:underline">
             {link[1]}
           </a>
         );

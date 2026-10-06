@@ -41,7 +41,7 @@ export default function BlogIndex({ featured, row, pair, devUpdates, more, pages
       <Container className="pt-2">
         <article className="group relative overflow-hidden rounded-md bg-text-primary">
           <Banner src={featured.banner} />
-          <div className="relative bg-surface p-6 lg:absolute lg:bottom-8 lg:left-8 lg:max-w-xl lg:rounded-md lg:p-8">
+          <div className="relative bg-bg-surface p-6 lg:absolute lg:bottom-8 lg:left-8 lg:max-w-xl lg:rounded-md lg:p-8">
             <h2 className="type-h2 font-semibold text-text-primary group-hover:underline">
               <Link href={featured.path} className="after:absolute after:inset-0">
                 {featured.title}
@@ -67,7 +67,7 @@ export default function BlogIndex({ featured, row, pair, devUpdates, more, pages
       </Container>
 
       {/* "Swarm Development updates" band. */}
-      <section className="bg-placeholder-filter">
+      <section className="bg-bg-read">
         <Container className="py-16">
           <h2 className="type-h2 font-semibold text-text-primary">
             Swarm{" "}

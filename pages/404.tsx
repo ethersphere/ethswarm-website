@@ -9,9 +9,9 @@ export default function NotFound() {
         <title>Page not found · Swarm</title>
       </Head>
       <Container className="py-24">
-        <h1 className="text-4xl font-semibold">Page not found</h1>
+        <h1 className="type-h1 text-text-primary">Page not found</h1>
         <p className="mt-4">
-          <Link href="/" className="text-accent underline">
+          <Link href="/" className="text-accent-default underline">
             Back to the home page
           </Link>
         </p>

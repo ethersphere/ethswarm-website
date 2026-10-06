@@ -24,24 +24,24 @@ function Dot() {
 
 /*
  * Footer, from the Figma "Footer_full width" component. Two variants differ only in
- * background: "surface" (white, default) and "page" (page-bg) — pick whichever
+ * background: "surface" (bg-surface, default) and "page" (bg-page) — pick whichever
  * contrasts with the section above it.
  */
 export function SiteFooter({ tone = "surface" }: { tone?: "surface" | "page" }) {
   const events = upcomingEvents();
 
   return (
-    <footer className={cn(tone === "surface" ? "bg-surface" : "bg-page-bg")}>
+    <footer className={cn(tone === "surface" ? "bg-bg-surface" : "bg-bg-page")}>
       <Container className="pt-16 pb-5 lg:pt-25">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[39fr_26fr_34fr_17fr] lg:gap-0">
           <div>
-            <Logo className="h-7 w-27 text-text-primary" markClassName="text-accent" />
+            <Logo className="h-7 w-27 text-logo-rest" />
             <p className="type-body-small mt-2 max-w-72 text-text-secondary">{mission}</p>
             <p className="type-body-small mt-6 flex items-center gap-2.5 text-text-secondary">
               {foundationLinks.map((link, i) => (
                 <Fragment key={link.href}>
                   {i > 0 && <Dot />}
-                  <Link href={link.href} className="hover:text-accent">
+                  <Link href={link.href} className="hover:text-accent-default">
                     {link.name}
                   </Link>
                 </Fragment>
@@ -54,7 +54,7 @@ export function SiteFooter({ tone = "surface" }: { tone?: "surface" | "page" }) 
             <ul className="mt-5 space-y-2">
               {events.map((event) => (
                 <li key={event.href + event.start} className="type-body-small">
-                  <a href={event.href} className="block text-text-secondary hover:text-accent">
+                  <a href={event.href} className="block text-text-secondary hover:text-accent-default">
                     {event.title}
                   </a>
                   <time dateTime={event.start} className="block text-text-muted">
@@ -69,7 +69,7 @@ export function SiteFooter({ tone = "surface" }: { tone?: "surface" | "page" }) 
           <div>
             <h2 className="type-label text-text-muted">NEWSLETTER</h2>
             <form method="post" action={newsletter.action} className="mt-3 max-w-[15.625rem]">
-              <label className="flex h-10 items-center rounded-md border border-border-strong bg-surface pr-3 pl-2">
+              <label className="flex h-10 items-center rounded-md border border-line-strong bg-bg-surface pr-3 pl-2">
                 <span className="sr-only">Email address</span>
                 <input
                   type="email"
@@ -78,7 +78,7 @@ export function SiteFooter({ tone = "surface" }: { tone?: "surface" | "page" }) 
                   placeholder="Your email address"
                   className="type-body-small w-full bg-transparent text-text-primary outline-none placeholder:text-text-muted"
                 />
-                <button type="submit" aria-label="Subscribe" className="type-body-small text-text-secondary hover:text-accent">
+                <button type="submit" aria-label="Subscribe" className="type-body-small text-text-secondary hover:text-accent-default">
                   →
                 </button>
               </label>
@@ -104,7 +104,7 @@ export function SiteFooter({ tone = "surface" }: { tone?: "surface" | "page" }) 
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="type-body-small flex items-center gap-3.5 text-text-secondary hover:text-accent"
+                      className="type-body-small flex items-center gap-3.5 text-text-secondary hover:text-accent-default"
                     >
                       <Icon className="size-5" />
                       {name}
@@ -119,7 +119,7 @@ export function SiteFooter({ tone = "surface" }: { tone?: "surface" | "page" }) 
         <p className="type-caption mt-12 flex flex-wrap items-center gap-3.5 text-text-muted lg:pl-[33.62%]">
           <span>Swarm Foundation, {buildYear}</span>
           <Dot />
-          <Link href={privacyHref} className="hover:text-accent">
+          <Link href={privacyHref} className="hover:text-accent-default">
             Privacy Policy
           </Link>
           <Dot />

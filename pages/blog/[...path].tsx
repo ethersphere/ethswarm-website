@@ -103,7 +103,7 @@ function ListPage({ title, active, base, page, pages, posts }: ListProps) {
  * Share to) next to the body, then "Read more" with related posts.
  */
 function PostPage({ post }: { post: Post }) {
-  const label = "type-card-title font-semibold text-text-muted";
+  const label = "type-action text-text-muted";
   return (
     <>
       <Head>
@@ -141,7 +141,7 @@ function PostPage({ post }: { post: Post }) {
                     <ul className="mt-3 space-y-2">
                       {post.toc.map((h) => (
                         <li key={h.id} className={h.level === 3 ? "pl-3" : undefined}>
-                          <a href={sitePath(`${post.path}#${h.id}`)} className="type-body-small text-text-secondary underline underline-offset-2 hover:text-accent">
+                          <a href={sitePath(`${post.path}#${h.id}`)} className="type-body-small text-text-secondary underline underline-offset-2 hover:text-accent-default">
                             {h.text}
                           </a>
                         </li>

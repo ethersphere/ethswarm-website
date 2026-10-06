@@ -18,7 +18,7 @@ export function MobileList({ releases, years, visible, term, repo, onRepoChange 
 
   return (
     <div className="sm:hidden">
-      <div className="sticky top-14 z-10 -mx-4 space-y-2 border-b border-border bg-page-bg px-4 py-3">
+      <div className="sticky top-14 z-10 -mx-4 space-y-2 border-b border-line-default bg-bg-page px-4 py-3">
         <div className="flex gap-2" role="group" aria-label="Project">
           {REPOS.map((r) => (
             <button
@@ -28,7 +28,7 @@ export function MobileList({ releases, years, visible, term, repo, onRepoChange 
               onClick={() => onRepoChange(repo === r ? null : r)}
               className={cn(
                 "type-caption rounded-sm border px-2.5 py-1.5",
-                repo === r ? "border-text-primary bg-text-primary text-surface" : "border-border-strong bg-surface text-text-secondary",
+                repo === r ? "border-text-primary bg-text-primary text-bg-surface" : "border-line-strong bg-bg-surface text-text-secondary",
               )}
             >
               {REPO_INFO[r].label}
@@ -40,7 +40,7 @@ export function MobileList({ releases, years, visible, term, repo, onRepoChange 
             <a
               key={year}
               href={sitePath(`/release-catalog/#releases-${year}`)}
-              className="type-caption shrink-0 rounded-sm border border-border-strong bg-surface px-2.5 py-1.5 text-text-secondary tabular-nums"
+              className="type-caption shrink-0 rounded-sm border border-line-strong bg-bg-surface px-2.5 py-1.5 text-text-secondary tabular-nums"
             >
               {year}
             </a>

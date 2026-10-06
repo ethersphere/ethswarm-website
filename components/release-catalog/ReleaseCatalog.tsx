@@ -68,7 +68,7 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
   return (
     <div>
       <div className="flex flex-wrap items-center gap-3">
-        <label className="flex h-10 min-w-0 flex-1 basis-80 items-center gap-2 rounded-md border border-border-strong bg-surface px-3">
+        <label className="flex h-10 min-w-0 flex-1 basis-80 items-center gap-2 rounded-md border border-line-strong bg-bg-surface px-3">
           <SearchIcon className="size-4 shrink-0 text-text-muted" />
           <span className="sr-only">Search releases</span>
           <input
@@ -87,8 +87,8 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
           className={cn(
             "type-body-small h-10 rounded-md border px-4",
             filters.breakingOnly
-              ? "border-text-primary bg-text-primary text-surface"
-              : "border-border-strong bg-surface text-text-primary hover:border-text-muted",
+              ? "border-text-primary bg-text-primary text-bg-surface"
+              : "border-line-strong bg-bg-surface text-text-primary hover:border-text-muted",
           )}
         >
           Breaking only
@@ -109,7 +109,7 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
 
       <div className="mt-8">
         {visible.size === 0 && (
-          <p className="type-body mb-6 rounded-md border border-border bg-surface p-4 text-text-secondary">
+          <p className="type-body mb-6 rounded-md border border-line-default bg-bg-surface p-4 text-text-secondary">
             No releases match. Try a different word, or clear the filters.
           </p>
         )}

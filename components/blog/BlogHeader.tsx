@@ -7,7 +7,7 @@ import { cn } from "@/utils/cn";
 export function BlogHeader({ active }: { active: string | null }) {
   const tabs = [{ name: "Latest", href: "/blog/", slug: null }, ...CATEGORIES.map((c) => ({ name: c.name, href: `/blog/${c.slug}/`, slug: c.slug }))];
   return (
-    <section className="bg-page-bg">
+    <section className="bg-bg-page">
       <Container className="pt-16 pb-8">
         <h1 className="type-h2 max-w-xl text-text-primary">Swarm news. An open-source, censorship-resistant blog hosted on Swarm.</h1>
         <nav aria-label="Blog categories" className="mt-6">
@@ -21,7 +21,7 @@ export function BlogHeader({ active }: { active: string | null }) {
                     aria-current={current ? "page" : undefined}
                     className={cn(
                       "type-body-small block rounded-md px-3 py-1.5",
-                      current ? "bg-text-primary text-surface" : "text-text-primary hover:bg-surface-2",
+                      current ? "bg-text-primary text-bg-surface" : "text-text-primary hover:bg-bg-surface-hover",
                     )}
                   >
                     {tab.name}

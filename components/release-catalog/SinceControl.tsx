@@ -6,7 +6,7 @@ import { formatReleaseDate } from "./ReleaseCard";
 import type { SinceFilter } from "./filters";
 
 const selectClass =
-  "type-body-small h-10 appearance-none rounded-md border border-border-strong bg-surface pr-9 pl-3 text-text-primary";
+  "type-body-small h-10 appearance-none rounded-md border border-line-strong bg-bg-surface pr-9 pl-3 text-text-primary";
 
 function Select({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
   return (
@@ -54,20 +54,20 @@ export function SinceControl({
 
   if (since && summary) {
     return (
-      <div className="rounded-md border border-border bg-surface p-4">
+      <div className="rounded-md border border-line-default bg-bg-surface p-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <p className="type-body-small text-text-primary">
             {summary.from} → latest {REPO_INFO[since.repo].label} · {summary.count} release{summary.count === 1 ? "" : "s"} since
-            {summary.breaking > 0 && <span className="text-accent-pressed"> · {summary.breaking} breaking</span>}
+            {summary.breaking > 0 && <span className="text-text-primary"> · {summary.breaking} breaking</span>}
           </p>
-          <button type="button" onClick={onClear} className="type-link-small hover:underline">
+          <button type="button" onClick={onClear} className="type-body-small text-accent-default hover:underline">
             Clear ✕
           </button>
         </div>
         {summary.topics.length > 0 && (
           <ul className="mt-3 flex flex-wrap gap-2">
             {summary.topics.map(([topic, count]) => (
-              <li key={topic} className="type-caption rounded-sm bg-placeholder-topic px-2 py-1 text-text-secondary">
+              <li key={topic} className="type-caption rounded-sm border border-line-default px-2 py-1 text-text-secondary">
                 {topic}: <span className="text-text-primary">{count}</span>
               </li>
             ))}
@@ -83,14 +83,14 @@ export function SinceControl({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="type-body-small flex h-10 items-center gap-2 rounded-md border border-border-strong bg-surface px-4 text-text-primary hover:border-text-muted"
+        className="type-body-small flex h-10 items-center gap-2 rounded-md border border-line-strong bg-bg-surface px-4 text-text-primary hover:border-text-muted"
       >
         What&apos;s changed since your version?
         <ChevronDownIcon className={open ? "size-4 rotate-180 text-text-muted" : "size-4 text-text-muted"} />
       </button>
       {open && (
         <form
-          className="mt-3 flex flex-wrap items-end gap-3 rounded-md border border-border bg-surface p-4"
+          className="mt-3 flex flex-wrap items-end gap-3 rounded-md border border-line-default bg-bg-surface p-4"
           onSubmit={(e) => {
             e.preventDefault();
             if (version) {
@@ -121,7 +121,7 @@ export function SinceControl({
               </option>
             ))}
           </Select>
-          <button type="submit" className="type-body-small h-10 rounded-md bg-accent px-4 font-medium text-text-on-accent hover:bg-accent-hover active:bg-accent-pressed">
+          <button type="submit" className="type-body-small h-10 rounded-md bg-accent-default px-4 font-medium text-text-on-accent hover:bg-accent-hover active:bg-accent-pressed">
             Show changes
           </button>
         </form>

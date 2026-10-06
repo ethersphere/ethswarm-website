@@ -17,7 +17,7 @@ export function Pill({ children, tone = "category" }: { children: React.ReactNod
     <span
       className={cn(
         "type-caption rounded-sm px-2 py-0.5 text-text-secondary",
-        tone === "blog" ? "bg-placeholder-filter" : "bg-surface-2",
+        tone === "blog" ? "bg-bg-read" : "bg-bg-read",
       )}
     >
       {children}

@@ -35,9 +35,11 @@ npm run check      # typecheck + lint + token check — run before every commit
   anything that makes that harder (hard-coded absolute URLs to our own pages, server
   redirects).
 - **Tokens only.** Colours, fonts and type styles are defined in `styles/tokens.css` and
-  nowhere else (`npm run check` fails on a hard-coded colour). Token names match the Figma
-  variables exactly: `bg-page-bg`, `text-text-secondary`, `border-border`, `bg-accent`, …
-  Each Figma text style is one utility: `type-h1`, `type-body`, `type-label`, …
+  nowhere else (`npm run check` fails on a hard-coded colour). Token names are the Figma
+  role names of the dark design system (node 7363:533) with `/` written as `-`:
+  `bg/page` → `bg-bg-page`, `text/secondary` → `text-text-secondary`,
+  `line/default` → `border-line-default`, `accent/default` → `text-accent-default`, …
+  Each Figma text style is one utility: `type-h1`, `type-body`, `type-label`, `type-action`, …
   Tailwind's default palette is switched off, so `text-gray-500` and friends do nothing.
 - **Fonts are self-hosted** in `styles/fonts/` (declared in `styles/fonts.css`). Never load
   fonts from Google or another CDN.

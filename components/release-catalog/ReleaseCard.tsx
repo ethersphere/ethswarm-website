@@ -9,18 +9,18 @@ export function formatReleaseDate(date: string) {
 
 export function BreakingPill() {
   return (
-    <span className="type-caption rounded-sm bg-placeholder-status-active px-1.5 py-0.5 text-accent-pressed">Breaking</span>
+    <span className="type-caption tracking-[0.0375rem] text-text-secondary uppercase">Breaking</span>
   );
 }
 
 export function ReleaseCard({ release, term, showRepo = false }: { release: Release; term: string; showRepo?: boolean }) {
   return (
-    <article className="rounded-md border border-border bg-surface p-4">
+    <article className="rounded-md border border-line-default bg-bg-surface p-4">
       {showRepo && (
         <p className="type-label mb-2 text-text-muted">{REPO_INFO[release.repo].label.toUpperCase()}</p>
       )}
       <h3 className="flex flex-wrap items-center gap-2">
-        <span className="type-card-title text-text-primary">
+        <span className="type-action text-text-primary">
           <Highlight text={release.version} term={term} />
         </span>
         {release.breaking && <BreakingPill />}
@@ -35,7 +35,7 @@ export function ReleaseCard({ release, term, showRepo = false }: { release: Rele
           </li>
         ))}
       </ul>
-      <a href={release.link} target="_blank" rel="noopener noreferrer" className="type-link-small mt-2 inline-block hover:underline">
+      <a href={release.link} target="_blank" rel="noopener noreferrer" className="type-body-small mt-2 text-accent-default inline-block hover:underline">
         GitHub →
       </a>
     </article>

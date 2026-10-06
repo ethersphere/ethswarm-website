@@ -26,7 +26,7 @@ export function ShareLinks({ path }: { path: string }) {
         <button type="button" onClick={copy} aria-label="Copy link" className={link}>
           <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
             <circle cx="12" cy="12" r="11" fill="currentColor" />
-            <path d="M11.3 12.7c-1-1-1-2.55 0-3.55l1.4-1.4c1-1 2.55-1 3.55 0s1 2.55 0 3.55L15 12.5M12.7 11.3c1 1 1 2.55 0 3.55l-1.4 1.4c-1 1-2.55 1-3.55 0s-1-2.55 0-3.55L9 11.5" fill="none" stroke="var(--color-surface)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M11.3 12.7c-1-1-1-2.55 0-3.55l1.4-1.4c1-1 2.55-1 3.55 0s1 2.55 0 3.55L15 12.5M12.7 11.3c1 1 1 2.55 0 3.55l-1.4 1.4c-1 1-2.55 1-3.55 0s-1-2.55 0-3.55L9 11.5" fill="none" stroke="var(--color-bg-surface)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
         <span role="status" className="type-caption absolute top-7 left-0 whitespace-nowrap text-text-muted">

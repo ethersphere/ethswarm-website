@@ -5,7 +5,7 @@ import { PostMeta } from "./meta";
 
 export function Banner({ src, className }: { src: string | null; className?: string }) {
   return (
-    <div className={cn("aspect-video overflow-hidden bg-surface-2", className)}>
+    <div className={cn("aspect-video overflow-hidden bg-bg-read", className)}>
       {src && <img src={sitePath(src)} alt="" loading="lazy" decoding="async" className="size-full object-cover" />}
     </div>
   );

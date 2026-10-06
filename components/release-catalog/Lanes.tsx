@@ -75,14 +75,14 @@ export function Lanes({ releases, years, visible, term, focusRepo }: LanesProps)
 
   return (
     <div className="hidden sm:block">
-      <div className="grid grid-cols-[3.5rem_repeat(3,minmax(0,1fr))] gap-x-4 border-b border-border pb-3">
+      <div className="grid grid-cols-[3.5rem_repeat(3,minmax(0,1fr))] gap-x-4 border-b border-line-default pb-3">
         <span />
         {REPOS.map((repo) => {
           const total = releases.filter((r) => r.repo === repo).length;
           const shown = releases.filter((r) => r.repo === repo && visible.has(r)).length;
           return (
             <p key={repo} className={cn("flex items-baseline gap-2", focusRepo && focusRepo !== repo && "opacity-40")}>
-              <span className="type-card-title text-text-primary">{REPO_INFO[repo].label}</span>
+              <span className="type-action text-text-primary">{REPO_INFO[repo].label}</span>
               <span className="type-caption text-text-muted">{REPO_INFO[repo].description}</span>
               <span className="type-caption ml-auto text-text-muted tabular-nums">
                 {shown === total ? total : `${shown}/${total}`}
@@ -94,7 +94,7 @@ export function Lanes({ releases, years, visible, term, focusRepo }: LanesProps)
 
       <div className="grid h-160 grid-cols-[3.5rem_repeat(3,minmax(0,1fr))] gap-x-4">
         <nav aria-label="Jump to year" className="relative pt-4">
-          <span aria-hidden="true" className="absolute top-6 bottom-0 left-[3px] w-px bg-border" />
+          <span aria-hidden="true" className="absolute top-6 bottom-0 left-[3px] w-px bg-line-default" />
           <ul className="space-y-2">
             {years.map((year) => (
               <li key={year}>
@@ -103,12 +103,12 @@ export function Lanes({ releases, years, visible, term, focusRepo }: LanesProps)
                   onClick={() => jumpTo(year)}
                   className={cn(
                     "type-caption relative flex items-center gap-2 tabular-nums hover:text-text-primary",
-                    currentYear === year ? "font-medium text-accent" : "text-text-muted",
+                    currentYear === year ? "font-medium text-text-primary" : "text-text-muted",
                   )}
                 >
                   <span
                     aria-hidden="true"
-                    className={cn("size-[7px] rounded-full", currentYear === year ? "scale-125 bg-accent" : "bg-border-strong")}
+                    className={cn("size-[7px] rounded-full", currentYear === year ? "scale-125 bg-text-primary" : "bg-line-strong")}
                   />
                   {year}
                 </button>
