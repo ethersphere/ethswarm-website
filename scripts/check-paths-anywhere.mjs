@@ -50,6 +50,8 @@ function refsIn(text, isCss) {
   return refs;
 }
 
+// A bare "#id" resolves against <base> (the site root), not the page: it must carry its page.
+const bareFragments = [];
 const skip = (ref) => /^(#|mailto:|tel:|data:|javascript:)/.test(ref) || (/^[a-z]+:\/\//i.test(ref) && !ref.startsWith(ORIGIN)) || ref.startsWith("//");
 
 const files = [...walk(OUT)].filter((f) => f.endsWith(".html") || f.endsWith(".css"));
@@ -62,7 +64,10 @@ let checked = 0;
 for (const file of files) {
   const isCss = file.endsWith(".css");
   const text = readFileSync(file, "utf8");
-  const refs = [...new Set(refsIn(text, isCss))].filter((r) => !skip(r));
+  const all = [...new Set(refsIn(text, isCss))];
+  if (!isCss && /<base href=/.test(text) || file.endsWith(`${OUT}/404.html`))
+    for (const r of all) if (/^#./.test(r)) bareFragments.push(`${relative(OUT, file)} → ${r}`);
+  const refs = all.filter((r) => !skip(r));
   for (const mount of MOUNTS) {
     const pageUrl = new URL(mount + pagePath(file), ORIGIN);
     // Resolve against <base href> as a browser does. 404.html sets its base at runtime
@@ -99,6 +104,8 @@ for (const file of walk(OUT)) {
   if (rel.endsWith("/index.html") && rel !== "404/index.html" && !existsSync(join(OUT, `${rel.slice(0, -"/index.html".length)}.html`)))
     failures.set("folder page without its no-slash copy", [...(failures.get("folder page without its no-slash copy") ?? []), rel]);
 }
+
+if (bareFragments.length) failures.set("bare #fragment link (use sitePath(\"/page/#id\"))", bareFragments);
 
 for (const [kind, list] of warnings) {
   const unique = [...new Set(list.map((l) => l.split(" → ")[1]))];
