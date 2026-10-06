@@ -20,8 +20,8 @@ export function BlogHeader({ active }: { active: string | null }) {
                     href={tab.href}
                     aria-current={current ? "page" : undefined}
                     className={cn(
-                      "type-body-small block rounded-md px-3 py-1.5",
-                      current ? "bg-text-primary text-bg-surface" : "text-text-primary hover:bg-bg-surface-hover",
+                      "type-body-small block border px-3 py-1.5 transition-colors",
+                      current ? "border-light-edge bg-bg-surface text-text-primary" : "border-transparent text-text-secondary hover:border-line-default hover:text-text-primary",
                     )}
                   >
                     {tab.name}

@@ -16,7 +16,7 @@ export function PostCard({ post, size = "small" }: { post: PostSummary; size?: "
   return (
     <article className="group relative flex flex-col">
       <Banner src={post.banner} />
-      <h3 className={cn("mt-4 font-semibold text-text-primary group-hover:underline", size === "large" ? "type-h2" : "type-h3", "line-clamp-2")}>
+      <h3 className={cn("mt-4 text-text-primary group-hover:underline", size === "large" ? "type-h2" : "type-h3", "line-clamp-2")}>
         <Link href={post.path} className="after:absolute after:inset-0">
           {post.title}
         </Link>

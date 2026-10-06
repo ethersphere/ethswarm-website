@@ -18,8 +18,8 @@ export function Pagination({ base, page, pages }: { base: string; page: number; 
           href={href(n)}
           aria-current={n === page ? "page" : undefined}
           className={cn(
-            "type-body-small flex size-9 items-center justify-center rounded-md tabular-nums",
-            n === page ? "bg-text-primary text-bg-surface" : "text-text-primary hover:bg-bg-surface-hover",
+            "type-body-small flex size-9 items-center justify-center border tabular-nums transition-colors",
+            n === page ? "border-light-edge bg-bg-surface text-text-primary" : "border-transparent text-text-secondary hover:border-line-default hover:text-text-primary",
           )}
         >
           {n}

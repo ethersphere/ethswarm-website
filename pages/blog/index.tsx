@@ -42,7 +42,7 @@ export default function BlogIndex({ featured, row, pair, devUpdates, more, pages
         <article className="group relative overflow-hidden rounded-md bg-text-primary">
           <Banner src={featured.banner} />
           <div className="relative bg-bg-surface p-6 lg:absolute lg:bottom-8 lg:left-8 lg:max-w-xl lg:rounded-md lg:p-8">
-            <h2 className="type-h2 font-semibold text-text-primary group-hover:underline">
+            <h2 className="type-h2 text-text-primary group-hover:underline">
               <Link href={featured.path} className="after:absolute after:inset-0">
                 {featured.title}
               </Link>
@@ -69,7 +69,7 @@ export default function BlogIndex({ featured, row, pair, devUpdates, more, pages
       {/* "Swarm Development updates" band. */}
       <section className="bg-bg-read">
         <Container className="py-16">
-          <h2 className="type-h2 font-semibold text-text-primary">
+          <h2 className="type-h2 text-text-primary">
             Swarm{" "}
             <Link href="/blog/development-updates/" className="underline underline-offset-4">
               Development updates
@@ -78,7 +78,7 @@ export default function BlogIndex({ featured, row, pair, devUpdates, more, pages
           <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {devUpdates.map((p) => (
               <article key={p.path} className="group relative">
-                <h3 className="type-h3 font-semibold text-text-primary group-hover:underline">
+                <h3 className="type-h3 text-text-primary group-hover:underline">
                   <Link href={p.path} className="after:absolute after:inset-0">
                     {p.title}
                   </Link>
