@@ -7,12 +7,12 @@ import type { SinceFilter } from "./filters";
 /* Native selects, dressed as the design's trigger: square, a line border, mono text. */
 function Select({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
   return (
-    <label className="relative">
+    <label className="relative w-full sm:w-auto">
       <span className="sr-only">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="type-label-value h-9 min-w-35 cursor-pointer appearance-none border border-line-default bg-transparent pr-8 pl-3 text-text-primary transition-colors hover:border-line-strong"
+        className="type-label-value h-9 w-full min-w-35 cursor-pointer appearance-none border border-line-default bg-transparent pr-8 pl-3 text-text-primary transition-colors hover:border-line-strong"
       >
         {children}
       </select>
@@ -47,13 +47,13 @@ export function SinceControl({
   }, [releases, since]);
 
   return (
-    <section aria-labelledby="upgrade-check" className="upgrade-panel mt-12 p-6 sm:p-8">
-      <p className="type-label mb-2 text-text-secondary">Upgrade check</p>
+    <section aria-labelledby="upgrade-check" className="upgrade-panel mt-8 p-6 sm:mt-12 sm:p-8">
+      <p className="type-label mb-2 hidden text-text-secondary sm:block">Upgrade check</p>
       <h2 id="upgrade-check" className="type-h3 mb-2 text-text-primary">
         What’s changed since your version?
       </h2>
-      <p className="type-body-small mb-6 text-text-secondary">
-        Pick the release you’re running and see everything that’s shipped since.
+      <p className="type-body-small mb-3 text-text-secondary sm:mb-6">
+        Pick the release you’re running<span className="hidden sm:inline"> and see everything that’s shipped since</span>.
       </p>
       <form
         className="flex flex-wrap items-center gap-3"

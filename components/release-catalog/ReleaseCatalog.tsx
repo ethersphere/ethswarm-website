@@ -13,6 +13,14 @@ import { SinceControl } from "./SinceControl";
  */
 const subscribeToNothing = () => () => {};
 
+// Below 640px the design shortens the search placeholder; the server renders the long one.
+const PHONE = "(max-width: 639px)";
+const subscribeToPhone = (onChange: () => void) => {
+  const query = window.matchMedia(PHONE);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+
 export function ReleaseCatalog({ releases }: { releases: Release[] }) {
   // A shared link's filters come from the URL; the server renders the unfiltered view.
   const search = useSyncExternalStore(subscribeToNothing, () => window.location.search, () => "");
@@ -21,6 +29,7 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
   const [chosen, setChosen] = useState<Filters | null>(null);
   const filters = chosen ?? urlFilters;
   const searchRef = useRef<HTMLInputElement>(null);
+  const phone = useSyncExternalStore(subscribeToPhone, () => window.matchMedia(PHONE).matches, () => false);
 
   const years = useMemo(() => [...new Set(releases.map((r) => r.date.slice(0, 4)))].sort().reverse(), [releases]);
 
@@ -29,11 +38,6 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
     [releases, filters.since],
   );
   const visible = useMemo(() => new Set(releases.filter((r) => matches(r, filters, sinceSet))), [releases, filters, sinceSet]);
-  // The mobile repo tabs filter only the merged list; desktop lanes stay whole.
-  const visibleMobile = useMemo(
-    () => new Set([...visible].filter((r) => !filters.repo || r.repo === filters.repo)),
-    [visible, filters.repo],
-  );
 
   // Keep the URL in sync so any view can be shared as a link.
   useEffect(() => {
@@ -68,8 +72,8 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
   return (
     <div>
       {/* Pinned under the site header while the lanes scroll past (desktop). */}
-      <div className="mt-9 flex flex-wrap items-center gap-3 border-b border-line-default bg-bg-page py-3 sm:sticky sm:top-14 sm:z-30 sm:pr-4">
-        <label className="flex h-9 w-142 max-w-full items-center gap-2 border border-line-default px-3 transition-colors focus-within:border-light-edge">
+      <div className="mt-8 flex flex-wrap items-center gap-3 border-b border-line-default bg-bg-page pb-3 sm:sticky sm:top-14 sm:z-30 sm:mt-12 sm:pt-3 sm:pr-4">
+        <label className="flex h-9 w-142 max-w-full items-center gap-2 border border-line-default bg-bg-page px-3 transition-colors focus-within:border-light-edge">
           <SearchIcon className="size-5 shrink-0 text-text-secondary opacity-75" />
           <span className="sr-only">Search releases</span>
           <input
@@ -77,8 +81,8 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
             type="search"
             value={filters.query}
             onChange={(e) => update({ query: e.target.value })}
-            placeholder="search releases, e.g. 'stake' or 'encrypt'… (press / to focus)"
-            className="type-label-value w-full bg-transparent font-normal text-text-primary outline-none placeholder:text-text-muted"
+            placeholder={phone ? "search releases" : "search releases, e.g. 'stake' or 'encrypt'… (press / to focus)"}
+            className="type-label-value w-full bg-transparent text-text-primary outline-none placeholder:text-text-muted"
           />
         </label>
         <button
@@ -87,7 +91,7 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
           title="Show only confirmed breaking changes"
           onClick={() => update({ breakingOnly: !filters.breakingOnly })}
           className={cn(
-            "type-label-value inline-flex h-6 items-center border px-2 font-normal whitespace-nowrap transition-colors sm:ml-auto",
+            "type-caption inline-flex h-6 items-center border bg-bg-page px-2 whitespace-nowrap transition-colors sm:ml-auto",
             filters.breakingOnly
               ? "border-light-edge text-text-primary"
               : "border-line-default text-text-secondary hover:border-line-strong hover:text-text-primary",
@@ -110,14 +114,7 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
       />
 
       <Lanes releases={releases} years={years} visible={visible} term={filters.query.trim()} focusRepo={filters.since?.repo ?? null} />
-      <MobileList
-        releases={releases}
-        years={years}
-        visible={visibleMobile}
-        term={filters.query.trim()}
-        repo={filters.repo}
-        onRepoChange={(repo) => update({ repo })}
-      />
+      <MobileList releases={releases} years={years} visible={visible} term={filters.query.trim()} />
       {visible.size === 0 && <p className="type-body-small py-15 text-center text-text-secondary">No entries match that search.</p>}
     </div>
   );

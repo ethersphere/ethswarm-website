@@ -1,25 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { sitePath } from "@/components/Link";
-import { REPO_INFO, REPOS, type Release, type Repo } from "@/lib/releases/types";
+import type { Release } from "@/lib/releases/types";
 import { cn } from "@/utils/cn";
 import { ReleaseCard } from "./ReleaseCard";
-import { REPO_STYLE } from "./repo-style";
 
 type MobileListProps = {
   releases: Release[];
   years: string[];
   visible: Set<Release>;
   term: string;
-  repo: Repo | null;
-  onRepoChange: (repo: Repo | null) => void;
 };
 
 /*
- * Below 640px the three lanes merge into one chronological list. The repo tabs filter it
- * (tap the active one again to show all); the year pills stay pinned under the header
- * and follow the scroll position.
+ * Below 640px the three lanes merge into one chronological list (Figma 7348:4816). The year
+ * pills stay pinned under the header and follow the scroll position.
  */
-export function MobileList({ releases, years, visible, term, repo, onRepoChange }: MobileListProps) {
+export function MobileList({ releases, years, visible, term }: MobileListProps) {
   const shown = releases.filter((r) => visible.has(r));
   const pillsRef = useRef<HTMLDivElement>(null);
   const [currentYear, setCurrentYear] = useState(years[0]);
@@ -57,28 +53,10 @@ export function MobileList({ releases, years, visible, term, repo, onRepoChange 
   }, [currentYear]);
 
   return (
-    <div className="sm:hidden">
-      <div className="mt-12 flex border-b border-line-default" role="group" aria-label="Project">
-        {REPOS.map((r) => (
-          <button
-            key={r}
-            type="button"
-            aria-pressed={repo === r}
-            onClick={() => onRepoChange(repo === r ? null : r)}
-            className={cn(
-              "type-action -mb-px flex-1 border-b-2 px-4 pt-2.5 pb-[9px] text-left transition-opacity",
-              REPO_STYLE[r].text,
-              repo === r ? cn("opacity-100", REPO_STYLE[r].border) : "border-transparent opacity-50 hover:opacity-80",
-            )}
-          >
-            {REPO_INFO[r].label}
-          </button>
-        ))}
-      </div>
-
+    <div className="mt-6 sm:hidden">
       <div
         ref={pillsRef}
-        className="sticky top-14 z-10 -mx-4 overflow-x-auto border-b border-line-default bg-bg-page px-4 py-2.5 whitespace-nowrap [scrollbar-width:none]"
+        className="sticky top-14 z-10 -mx-4 overflow-x-auto bg-bg-page px-4 py-2.5 whitespace-nowrap [scrollbar-width:none]"
       >
         {years.map((year) => (
           <a
@@ -86,8 +64,8 @@ export function MobileList({ releases, years, visible, term, repo, onRepoChange 
             data-pill={year}
             href={sitePath(`/release-catalog/#releases-${year}`)}
             className={cn(
-              "type-label-value mr-2 inline-block border px-[13px] py-1.5 transition-colors",
-              currentYear === year ? "border-light-edge text-text-primary" : "border-line-default text-text-muted",
+              "type-caption mr-2 inline-block border px-2 py-1 transition-colors",
+              currentYear === year ? "border-light-edge bg-bg-surface text-text-primary" : "border-line-default text-text-secondary",
             )}
           >
             {year}
@@ -95,7 +73,7 @@ export function MobileList({ releases, years, visible, term, repo, onRepoChange 
         ))}
       </div>
 
-      <div className="mt-1 pt-4">
+      <div className="mt-2.5">
         {shown.map((release, i) => {
           const year = release.date.slice(0, 4);
           const marker = i === 0 || shown[i - 1].date.slice(0, 4) !== year;
