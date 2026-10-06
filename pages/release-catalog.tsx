@@ -1,6 +1,7 @@
 import type { GetStaticProps } from "next";
 import Head from "next/head";
 import { Container } from "@/components/layout/Container";
+import { sitePath } from "@/components/Link";
 import { ReleaseCatalog } from "@/components/release-catalog/ReleaseCatalog";
 import { WhereToGoNext } from "@/components/sections/WhereToGoNext";
 import { loadReleases } from "@/lib/releases/load";
@@ -12,13 +13,8 @@ export const getStaticProps: GetStaticProps<Props> = async () => ({
   props: { releases: loadReleases() },
 });
 
-const monthYear = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
-
+/* Layout and behaviour follow Andrea's finished design, design/release-catalog.html. */
 export default function ReleaseCatalogPage({ releases }: Props) {
-  const oldest = releases[releases.length - 1];
-  const newest = releases[0];
-  const span = `${monthYear.format(new Date(oldest.date))} – ${monthYear.format(new Date(newest.date))}`;
-
   return (
     <>
       <Head>
@@ -28,15 +24,18 @@ export default function ReleaseCatalogPage({ releases }: Props) {
           content="Every release of bee, bee-js and swarm-cli in one place: search, breaking changes, and what changed since your version."
         />
       </Head>
-      <Container className="py-16">
-        <p className="type-label text-text-muted">SWARM DEVELOPMENT HISTORY</p>
-        <h1 className="type-h1 mt-3 text-text-primary">Release Catalog</h1>
-        <p className="type-body mt-3 max-w-2xl text-text-secondary">
-          Every release of bee, bee-js and swarm-cli: {releases.length} releases, {span}.
-        </p>
-        <div className="mt-10">
-          <ReleaseCatalog releases={releases} />
-        </div>
+      <Container className="pb-16">
+        <header className="relative pt-10 sm:pt-16">
+          {/* Andrea's crop of the dot field, its falloff baked into the image. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 -top-14 h-45 sm:-top-11 bg-cover bg-right-top bg-no-repeat sm:h-66 sm:bg-[length:968px_264px]"
+            style={{ backgroundImage: `url(${sitePath("/images/dot-field.png")})` }}
+          />
+          <p className="type-label relative mb-2 text-green-name">Swarm development history</p>
+          <h1 className="type-h1 relative text-text-primary">Release catalog</h1>
+        </header>
+        <ReleaseCatalog releases={releases} />
       </Container>
       {/* Placeholder from the sticker sheet until the wireframe specifies destinations. */}
       <WhereToGoNext page="/release-catalog" />

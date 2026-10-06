@@ -67,62 +67,58 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-3">
-        <label className="flex h-10 min-w-0 flex-1 basis-80 items-center gap-2 rounded-md border border-line-strong bg-bg-surface px-3">
-          <SearchIcon className="size-4 shrink-0 text-text-muted" />
+      {/* Pinned under the site header while the lanes scroll past (desktop). */}
+      <div className="mt-9 flex flex-wrap items-center gap-3 border-b border-line-default bg-bg-page py-3 sm:sticky sm:top-14 sm:z-30 sm:pr-4">
+        <label className="flex h-9 w-142 max-w-full items-center gap-2 border border-line-default px-3 transition-colors focus-within:border-light-edge">
+          <SearchIcon className="size-5 shrink-0 text-text-secondary opacity-75" />
           <span className="sr-only">Search releases</span>
           <input
             ref={searchRef}
             type="search"
             value={filters.query}
             onChange={(e) => update({ query: e.target.value })}
-            placeholder="Search releases, e.g. “stake” or “encrypt” — press / to focus"
-            className="type-body-small w-full bg-transparent text-text-primary outline-none placeholder:text-text-muted"
+            placeholder="search releases, e.g. 'stake' or 'encrypt'… (press / to focus)"
+            className="type-label-value w-full bg-transparent font-normal text-text-primary outline-none placeholder:text-text-muted"
           />
         </label>
         <button
           type="button"
           aria-pressed={filters.breakingOnly}
+          title="Show only confirmed breaking changes"
           onClick={() => update({ breakingOnly: !filters.breakingOnly })}
           className={cn(
-            "type-body-small h-10 rounded-md border px-4",
+            "type-label-value inline-flex h-6 items-center border px-2 font-normal whitespace-nowrap transition-colors sm:ml-auto",
             filters.breakingOnly
-              ? "border-text-primary bg-text-primary text-bg-surface"
-              : "border-line-strong bg-bg-surface text-text-primary hover:border-text-muted",
+              ? "border-light-edge text-text-primary"
+              : "border-line-default text-text-secondary hover:border-line-strong hover:text-text-primary",
           )}
         >
           Breaking only
         </button>
-        <p className="type-caption text-text-muted tabular-nums" aria-live="polite">
-          {visible.size} / {releases.length} releases
+        <p className="type-caption whitespace-nowrap text-text-muted tabular-nums" aria-live="polite">
+          {visible.size} / {releases.length} entries
         </p>
       </div>
 
-      <div className="mt-4">
-        <SinceControl
-          releases={releases}
-          since={filters.since}
-          onApply={(since) => update({ since })}
-          onClear={() => update({ since: null })}
-        />
-      </div>
+      <SinceControl
+        // A shared link's version fills the selects once the URL has been read.
+        key={filters.since ? `${filters.since.repo}@${filters.since.version}` : "none"}
+        releases={releases}
+        since={filters.since}
+        onApply={(since) => update({ since })}
+        onClear={() => update({ since: null })}
+      />
 
-      <div className="mt-8">
-        {visible.size === 0 && (
-          <p className="type-body mb-6 rounded-md border border-line-default bg-bg-surface p-4 text-text-secondary">
-            No releases match. Try a different word, or clear the filters.
-          </p>
-        )}
-        <Lanes releases={releases} years={years} visible={visible} term={filters.query.trim()} focusRepo={filters.since?.repo ?? null} />
-        <MobileList
-          releases={releases}
-          years={years}
-          visible={visibleMobile}
-          term={filters.query.trim()}
-          repo={filters.repo}
-          onRepoChange={(repo) => update({ repo })}
-        />
-      </div>
+      <Lanes releases={releases} years={years} visible={visible} term={filters.query.trim()} focusRepo={filters.since?.repo ?? null} />
+      <MobileList
+        releases={releases}
+        years={years}
+        visible={visibleMobile}
+        term={filters.query.trim()}
+        repo={filters.repo}
+        onRepoChange={(repo) => update({ repo })}
+      />
+      {visible.size === 0 && <p className="type-body-small py-15 text-center text-text-secondary">No entries match that search.</p>}
     </div>
   );
 }

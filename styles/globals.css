@@ -3,8 +3,51 @@
 @import "./tokens.css";
 
 @layer base {
+  :root {
+    /* Native controls (selects, scrollbars) in their dark form, to match the design. */
+    color-scheme: dark;
+  }
   body {
     @apply bg-bg-page text-text-primary type-body;
+  }
+}
+
+/*
+ * The Release Catalog's upgrade-check panel: a raised surface, lit along its top edge
+ * and fading down its left, with a bottom line overhanging to the left and a trim mark
+ * at the top right. From Andrea's design/release-catalog.html (.since-panel).
+ */
+@layer components {
+  .upgrade-panel {
+    position: relative;
+    background:
+      linear-gradient(90deg, var(--color-line-default), var(--color-light-edge)) 100% 0 / 82% 1px no-repeat,
+      linear-gradient(180deg, var(--color-line-default), transparent) 0 100% / 1px 75% no-repeat,
+      linear-gradient(
+        135deg,
+        transparent 0%,
+        color-mix(in srgb, var(--color-bg-surface) 94%, transparent) 24%,
+        color-mix(in srgb, var(--color-bg-surface) 94%, transparent) 80%,
+        color-mix(in srgb, var(--color-bg-surface) 65%, transparent) 100%
+      );
+  }
+  .upgrade-panel::before {
+    content: "";
+    position: absolute;
+    left: -20px;
+    bottom: 0;
+    width: 65%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-line-default));
+  }
+  .upgrade-panel::after {
+    content: "";
+    position: absolute;
+    right: -11px;
+    top: 0;
+    width: 14px;
+    height: 1px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--color-light-edge) 60%, transparent), var(--color-light-edge));
   }
 }
 

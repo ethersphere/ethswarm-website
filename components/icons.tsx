@@ -113,3 +113,12 @@ export function CloseIcon(props: IconProps) {
     </svg>
   );
 }
+
+/** Opens elsewhere: the link marker on a release card. */
+export function ExternalLinkIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M6.668 2.667H4a1.333 1.333 0 0 0-1.333 1.333v8A1.333 1.333 0 0 0 4 13.333h8A1.333 1.333 0 0 0 13.335 12V9.334M8 8l5.335-5.333M10 2.667h3.335V6" />
+    </svg>
+  );
+}
