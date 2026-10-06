@@ -2,7 +2,6 @@ import type { GetStaticProps } from "next";
 import Head from "next/head";
 import { Container } from "@/components/layout/Container";
 import { ReleaseCatalog } from "@/components/release-catalog/ReleaseCatalog";
-import { WhereToGoNext } from "@/components/sections/WhereToGoNext";
 import { loadReleases } from "@/lib/releases/load";
 import type { Release } from "@/lib/releases/types";
 
@@ -23,7 +22,7 @@ export default function ReleaseCatalogPage({ releases }: Props) {
           content="Every release of bee, bee-js and swarm-cli in one place: search, breaking changes, and what changed since your version."
         />
       </Head>
-      <Container className="pb-16">
+      <Container className="pb-20">
         <header className="relative pt-6 sm:pt-30">
           <div
             aria-hidden="true"
@@ -34,8 +33,6 @@ export default function ReleaseCatalogPage({ releases }: Props) {
         </header>
         <ReleaseCatalog releases={releases} />
       </Container>
-      {/* Placeholder from the sticker sheet until the wireframe specifies destinations. */}
-      <WhereToGoNext page="/release-catalog" />
     </>
   );
 }
