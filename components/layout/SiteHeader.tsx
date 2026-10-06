@@ -69,8 +69,14 @@ export function SiteHeader() {
     const all = () => Array.from(header.querySelectorAll<HTMLDetailsElement>("details[open]"));
     const closeAll = () => all().forEach((d) => (d.open = false));
 
+    // Outside the header, or on the band that dims the page under an open dropdown
+    // (Figma: "click outside to close"), which belongs to the header.
+    // Closing a dropdown during a mousedown inside it froze Chrome, so a band click
+    // closes it on the next frame, after the event is done.
     const onClick = (event: MouseEvent) => {
-      if (!header.contains(event.target as Node)) closeAll();
+      const target = event.target as Element;
+      if (!header.contains(target)) closeAll();
+      else if (target.closest("[data-nav-dim]")) requestAnimationFrame(closeAll);
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeAll();
@@ -118,7 +124,7 @@ export function SiteHeader() {
                         <summary className={cn(label, "group-open:text-text-primary [&::-webkit-details-marker]:hidden")}>
                           {group.label}
                         </summary>
-                        <div aria-hidden="true" className="nav-dim fixed inset-x-0 top-9 h-63" />
+                        <div aria-hidden="true" data-nav-dim className="nav-dim fixed inset-x-0 top-9 h-63" />
                         <ul className="absolute top-full -left-6 flex w-70 flex-col gap-1 px-6 pt-4 pb-18 whitespace-normal">
                           {group.items.map((item) => (
                             <li key={item.name}>
