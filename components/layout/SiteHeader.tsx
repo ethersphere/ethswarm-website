@@ -175,10 +175,7 @@ export function SiteHeader() {
                 <ul className="mt-2">
                   {navigation.map((group) => {
                     const heading = (
-                      <span className="min-w-0 flex-1">
-                        <span className="type-action block text-text-primary">{group.label}</span>
-                        <span className="type-body-small block text-text-secondary">{group.description}</span>
-                      </span>
+                      <span className="type-action min-w-0 flex-1 text-text-primary">{group.label}</span>
                     );
                     return (
                       <li key={group.label} className="border-b border-line-default last:border-b-0">

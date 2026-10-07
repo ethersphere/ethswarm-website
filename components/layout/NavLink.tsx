@@ -5,16 +5,13 @@ import { ChevronRightIcon } from "@/components/icons";
 import { cn } from "@/utils/cn";
 
 /*
- * One menu entry: name, one-line description, chevron. Shared by the desktop
- * dropdown and the mobile menu. Planned pages render as plain text.
+ * One phone-menu entry: the name and a chevron, no summary (as on desktop; Andrea, #8).
+ * Planned pages render as plain text.
  */
 export function NavLink({ item, className, onNavigate }: { item: NavItem; className?: string; onNavigate?: () => void }) {
   const body: ReactNode = (
     <>
-      <span className="min-w-0 flex-1">
-        <span className="type-action block text-text-primary group-hover:text-accent-default">{item.name}</span>
-        <span className="type-body-small block text-text-secondary">{item.description}</span>
-      </span>
+      <span className="type-action min-w-0 flex-1 text-text-primary group-hover:text-accent-default">{item.name}</span>
       {!item.planned && <ChevronRightIcon className="size-4 shrink-0 text-text-muted" />}
     </>
   );
