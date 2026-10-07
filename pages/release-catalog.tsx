@@ -22,17 +22,21 @@ export default function ReleaseCatalogPage({ releases }: Props) {
           content="Every release of bee, bee-js and swarm-cli in one place: search, breaking changes, and what changed since your version."
         />
       </Head>
-      <Container className="pb-20">
-        <header className="relative pt-6 sm:pt-30">
-          <div
-            aria-hidden="true"
-            className="dot-field pointer-events-none absolute top-0 right-0 h-[170px] w-[300px] bg-cover bg-right-top bg-no-repeat sm:top-3 sm:left-0 sm:h-66 sm:w-auto sm:bg-[length:968px_264px]"
-          />
-          <p className="type-label relative mb-2 text-green-name">Swarm development history</p>
-          <h1 className="type-h1 relative text-text-primary">Release catalog</h1>
-        </header>
-        <ReleaseCatalog releases={releases} />
-      </Container>
+      {/* The page-standard hero (Figma 7348:4496, 7 Oct): the dot field runs full bleed
+          and the heading sits 240px under the menu, so an open dropdown clears it. */}
+      <div className="relative">
+        <div
+          aria-hidden="true"
+          className="dot-field pointer-events-none absolute top-0 right-0 h-[170px] w-[300px] bg-cover bg-right-top bg-no-repeat sm:top-9 sm:left-0 sm:h-[341px] sm:w-auto sm:bg-center"
+        />
+        <Container className="pb-20">
+          <header className="relative pt-6 sm:pt-60">
+            <p className="type-label mb-2 text-green-name">Swarm development history</p>
+            <h1 className="type-h1 text-text-primary">Release Catalog</h1>
+          </header>
+          <ReleaseCatalog releases={releases} />
+        </Container>
+      </div>
     </>
   );
 }

@@ -1,25 +1,8 @@
 import { useMemo, useState } from "react";
-import { ChevronDownIcon } from "@/components/icons";
 import { REPO_INFO, REPOS, isRepo, releasesSince, type Release, type Repo } from "@/lib/releases/types";
+import { DarkSelect } from "./DarkSelect";
 import { formatReleaseDate } from "./ReleaseCard";
 import type { SinceFilter } from "./filters";
-
-/* Native selects, dressed as the design's trigger: square, a line border, mono text. */
-function Select({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
-  return (
-    <label className="relative w-full sm:w-auto">
-      <span className="sr-only">{label}</span>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="type-label-value h-9 w-full min-w-35 cursor-pointer appearance-none border border-line-default bg-transparent pr-8 pl-3 text-text-primary transition-colors hover:border-line-strong"
-      >
-        {children}
-      </select>
-      <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-text-secondary" />
-    </label>
-  );
-}
 
 /*
  * Upgrade check: "What's changed since your version?" Always open. Pick a project and the
@@ -62,28 +45,24 @@ export function SinceControl({
           if (version) onApply({ repo, version });
         }}
       >
-        <Select
+        <DarkSelect
           label="Project"
           value={repo}
+          options={REPOS.map((r) => ({ value: r, label: REPO_INFO[r].label }))}
           onChange={(value) => {
             if (!isRepo(value)) return;
             setRepo(value);
             setVersion(releases.find((r) => r.repo === value)?.version ?? "");
           }}
-        >
-          {REPOS.map((r) => (
-            <option key={r} value={r}>
-              {REPO_INFO[r].label}
-            </option>
-          ))}
-        </Select>
-        <Select label="Version you run" value={version} onChange={setVersion}>
-          {versions.map((r) => (
-            <option key={r.version} value={r.version}>
-              {r.version} — {formatReleaseDate(r.date)}
-            </option>
-          ))}
-        </Select>
+          className="w-full sm:w-auto"
+        />
+        <DarkSelect
+          label="Version you run"
+          value={version}
+          options={versions.map((r) => ({ value: r.version, label: `${r.version} — ${formatReleaseDate(r.date)}` }))}
+          onChange={setVersion}
+          className="w-full sm:w-auto"
+        />
         <button
           type="submit"
           className="type-action inline-flex h-9 items-center border border-line-default bg-bg-surface px-5 text-accent-default transition-colors hover:bg-bg-surface-hover hover:text-accent-hover active:text-accent-pressed"
