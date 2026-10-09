@@ -73,6 +73,54 @@
 }
 
 /*
+ * Section artwork (Grants frame 7558:2097), each a 2x export with a 1x copy for ordinary
+ * screens, as with .dot-field above. The shading over them is separate shapes.
+ */
+@layer components {
+  .art-grants-hero { background-image: url("./images/grants-hero.webp"); }
+  .art-dots-glance { background-image: url("./images/dot-field-glance.webp"); }
+  .art-dots-next { background-image: url("./images/dot-field-next.webp"); }
+  .art-dots-funded { background-image: url("./images/dot-field-funded.webp"); }
+  @media (min-resolution: 1.5dppx) {
+    .art-grants-hero { background-image: url("./images/grants-hero-2x.webp"); }
+    .art-dots-glance { background-image: url("./images/dot-field-glance-2x.webp"); }
+    .art-dots-next { background-image: url("./images/dot-field-next-2x.webp"); }
+    .art-dots-funded { background-image: url("./images/dot-field-funded-2x.webp"); }
+  }
+}
+
+/*
+ * The upright companion of .horizon-rule (Figma "stroke — vertical (tapering)",
+ * 7558:2174): brightest just under its top, thinning to a point at the bottom.
+ */
+@layer components {
+  .vertical-rule {
+    width: 1.5px;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-horizon) 95%, transparent) 5%,
+      color-mix(in srgb, var(--color-light-horizon) 30%, transparent) 55%,
+      transparent
+    );
+  }
+}
+
+/* The raised surface of "Card / Information" (7560:791); its edges are drawn by InfoCard. */
+@layer components {
+  .info-card-surface {
+    background: linear-gradient(
+      147.1deg,
+      transparent 0%,
+      color-mix(in srgb, var(--color-bg-surface) 94%, transparent) 24%,
+      color-mix(in srgb, var(--color-bg-surface) 94%, transparent) 80%,
+      color-mix(in srgb, var(--color-bg-surface) 65%, transparent) 100%
+    );
+  }
+}
+
+/*
  * The Release Catalog's upgrade-check panel: a raised surface, lit along its top edge
  * and fading down its left, with a bottom line overhanging to the left and a trim mark
  * at the top right. From Andrea's design/release-catalog.html (.since-panel).

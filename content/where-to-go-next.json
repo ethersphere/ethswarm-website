@@ -220,25 +220,25 @@
         "label": "Developer Hub",
         "href": "/developer-hub",
         "text": "dApps, tools, libraries, APIs and clients - the practical starting point for anyone building a grant-funded project.",
-        "link": "Explore the full stack"
+        "link": "Scope your stack"
       },
       {
         "label": "Inside Swarm",
         "href": "/inside-swarm",
         "text": "How the network works under the hood. Proposals that show technical understanding of chunks, routing and incentives stand out.",
-        "link": "Understand the architecture"
+        "link": "Do your homework first"
       },
       {
         "label": "Research Hub",
         "href": "/research-hub",
         "text": "Active research tracks and open problems - a signal for where grant-funded work would have the most impact right now.",
-        "link": "See what's being researched"
+        "link": "Find the open problems"
       },
       {
         "label": "Collaborations",
         "href": "/collaborations",
         "text": "Fellows, grantees, ecosystem partners and independent builders - what the network looks like in practice.",
-        "link": "Go to Collaborations"
+        "link": "Meet the rest of the swarm"
       }
     ]
   }
