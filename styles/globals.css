@@ -38,12 +38,37 @@
 }
 
 /*
- * Andrea's crop of the dot field behind the Release Catalog header, its falloff baked
- * into the image. Referenced from CSS so it resolves in dev, in the build and at any path.
+ * The dot field behind the Release Catalog header (Figma 7511:149, 8 Oct): Andrea's 2x
+ * export (2880x784, shown at 1440x392) plus a 1x copy for ordinary screens. Referenced
+ * from CSS so it resolves in dev, in the build and at any path. The shading over it is
+ * separate shapes, in HeroDotField.
  */
 @layer components {
   .dot-field {
-    background-image: url("./images/dot-field.png");
+    background-image: url("./images/dot-field.webp");
+  }
+  /* A media query, not image-set(): the build only rewrites a plain url(). */
+  @media (min-resolution: 1.5dppx) {
+    .dot-field {
+      background-image: url("./images/dot-field-2x.webp");
+    }
+  }
+}
+
+/*
+ * The rule above the footer (Figma "stroke — horizon (tapering)", 7514:149): it fades in
+ * from the left and thickens from nothing to 1.5px at the right edge.
+ */
+@layer components {
+  .horizon-rule {
+    height: 1.5px;
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-horizon) 35%, transparent) 50%,
+      color-mix(in srgb, var(--color-light-horizon) 95%, transparent)
+    );
   }
 }
 

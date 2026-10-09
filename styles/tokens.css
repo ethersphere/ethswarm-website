@@ -29,6 +29,8 @@
   --color-line-strong: #6f7872;
   --color-light-edge: #979e7c;
   --color-line-hover: var(--color-line-default);
+  /* The tapering rule above the footer. A plain value in Figma (7514:149), not a role yet. */
+  --color-light-horizon: #d2d9d4;
 
   /* ---- text: emphasis is brightness and weight, never hue ---- */
   --color-text-primary: #f2f2f2;
