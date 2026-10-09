@@ -73,7 +73,7 @@
 }
 
 /*
- * Section artwork (Grants frame 7558:2097), each a 2x export with a 1x copy for ordinary
+ * Section artwork (Grants frame 7558:2097, Collaborations frame 7523:2789), each a 2x export with a 1x copy for ordinary
  * screens, as with .dot-field above. The shading over them is separate shapes.
  */
 @layer components {
@@ -81,11 +81,15 @@
   .art-dots-glance { background-image: url("./images/dot-field-glance.webp"); }
   .art-dots-next { background-image: url("./images/dot-field-next.webp"); }
   .art-dots-funded { background-image: url("./images/dot-field-funded.webp"); }
+  .art-collaborations-hero { background-image: url("./images/collaborations-hero.webp"); }
+  .art-dots-month { background-image: url("./images/dot-field-month.webp"); }
   @media (min-resolution: 1.5dppx) {
     .art-grants-hero { background-image: url("./images/grants-hero-2x.webp"); }
     .art-dots-glance { background-image: url("./images/dot-field-glance-2x.webp"); }
     .art-dots-next { background-image: url("./images/dot-field-next-2x.webp"); }
     .art-dots-funded { background-image: url("./images/dot-field-funded-2x.webp"); }
+    .art-collaborations-hero { background-image: url("./images/collaborations-hero-2x.webp"); }
+    .art-dots-month { background-image: url("./images/dot-field-month-2x.webp"); }
   }
 }
 
@@ -107,16 +111,41 @@
   }
 }
 
-/* The raised surface of "Card / Information" (7560:791); its edges are drawn by InfoCard. */
+/*
+ * The raised surface of "Card / Information" (7560:791, 7535:669), lit from corner to
+ * corner whatever the card's size; its edges are drawn by InfoCard. The shadow is the
+ * one the monthly card casts on the dot field.
+ */
 @layer components {
   .info-card-surface {
     background: linear-gradient(
-      147.1deg,
+      to bottom right,
       transparent 0%,
       color-mix(in srgb, var(--color-bg-surface) 94%, transparent) 24%,
       color-mix(in srgb, var(--color-bg-surface) 94%, transparent) 80%,
       color-mix(in srgb, var(--color-bg-surface) 65%, transparent) 100%
     );
+  }
+  .info-card-shadow {
+    filter: drop-shadow(0 24px 40px color-mix(in srgb, var(--color-bg-page) 85%, transparent));
+  }
+}
+
+/* A category panel sliding in when its tab is chosen ("Projects by use case"). */
+@layer components {
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateX(2.5rem);
+    }
+  }
+  .panel-in {
+    animation: panel-in 0.3s ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel-in {
+      animation: none;
+    }
   }
 }
 

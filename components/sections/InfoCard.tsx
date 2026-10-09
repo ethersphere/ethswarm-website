@@ -11,13 +11,13 @@ function Trim({ className, light }: { className: string; light: string }) {
 }
 
 /*
- * "Card / Information — surface and edge" (Figma 7560:791): the raised surface, lit along
+ * "Card / Information — surface and edge" (Figma 7560:791, 7535:669): the raised surface, lit along
  * its top and right edges, fading down its left, with a bottom line overhanging to the
  * left and four trim marks off two corners.
  */
-export function InfoCard({ className, children }: { className?: string; children: ReactNode }) {
+export function InfoCard({ className, shadow, children }: { className?: string; shadow?: boolean; children: ReactNode }) {
   return (
-    <div className={cn("info-card-surface relative", className)}>
+    <div className={cn("info-card-surface relative", shadow && "info-card-shadow", className)}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <span className="absolute top-0 right-0 h-px w-[82%] bg-linear-to-r from-line-default to-light-edge" />
         <span className="absolute top-[130px] bottom-[15px] left-0 w-px bg-linear-to-b from-line-default to-transparent" />

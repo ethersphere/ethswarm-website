@@ -1,10 +1,8 @@
 import { useId } from "react";
 import { Cta } from "@/components/Cta";
 import { Container } from "@/components/layout/Container";
+import { FadeStops, OvalStops, SPOT } from "@/components/sections/shade";
 import { DISCORD_INVITE } from "@/data/grants";
-
-/* A soft fade, as Figma draws it: eleven stops easing between clear and solid. */
-const EASE = [0, 0.028, 0.104, 0.216, 0.352, 0.5, 0.648, 0.784, 0.896, 0.972, 1];
 
 /*
  * The hero artwork (Figma 7558:2098) with the soft dark shapes that sit on top of it
@@ -22,14 +20,10 @@ function HeroArt() {
       <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
         <defs>
           <linearGradient id={`${id}top`} x1="0" y1="0" x2="0" y2="1">
-            {EASE.map((clear, i) => (
-              <stop key={i} offset={i / 10} stopColor="currentColor" stopOpacity={1 - clear} />
-            ))}
+            <FadeStops to="start" />
           </linearGradient>
           <linearGradient id={`${id}bottom`} x1="0" y1="0" x2="0" y2="1">
-            {EASE.map((solid, i) => (
-              <stop key={i} offset={i / 10} stopColor="currentColor" stopOpacity={solid} />
-            ))}
+            <FadeStops to="end" />
           </linearGradient>
           <radialGradient id={`${id}text`}>
             <stop offset="0" stopColor="currentColor" />
@@ -40,15 +34,7 @@ function HeroArt() {
             <stop offset="1" stopColor="currentColor" stopOpacity="0" />
           </radialGradient>
           <radialGradient id={`${id}spot`}>
-            <stop offset="0" stopColor="currentColor" />
-            <stop offset="0.537218" stopColor="currentColor" />
-            <stop offset="0.606635" stopColor="currentColor" stopOpacity="0.939" />
-            <stop offset="0.676053" stopColor="currentColor" stopOpacity="0.784" />
-            <stop offset="0.74547" stopColor="currentColor" stopOpacity="0.575" />
-            <stop offset="0.814887" stopColor="currentColor" stopOpacity="0.352" />
-            <stop offset="0.884305" stopColor="currentColor" stopOpacity="0.156" />
-            <stop offset="0.953722" stopColor="currentColor" stopOpacity="0.028" />
-            <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+            <OvalStops stops={SPOT} />
           </radialGradient>
         </defs>
         <rect width="1440" height="180" fill={url("top")} fillOpacity="0.5" />
