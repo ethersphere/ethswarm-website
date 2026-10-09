@@ -97,28 +97,28 @@
     "tone": "page",
     "cards": [
       {
+        "label": "Tokenomics",
+        "href": "/tokenomics",
+        "text": "Curious how the economics work? How storage is priced, how nodes are rewarded for keeping it, and what keeps the model in balance.",
+        "link": "Game theory, not goodwill"
+      },
+      {
         "label": "Developer Hub",
         "href": "/developer-hub",
-        "text": "The tools these teams build with - Bee-JS, ACT, Feeds, swarm-cli - documented, with working examples to start from.",
-        "link": "Start building"
+        "text": "The tools these teams build with - Bee‑JS, ACT, Feeds, swarm‑cli - documented, with working examples to start from.",
+        "link": "Borrow their stack"
       },
       {
         "label": "Grants",
         "href": "/grants",
-        "text": "Have a project that belongs here? The grants programme is open year-round - no minimum team size, no geographic restriction.",
-        "link": "Apply for a grant"
-      },
-      {
-        "label": "Tokenomics",
-        "href": "/tokenomics",
-        "text": "Curious how the economics actually work? The Tokenomics page breaks down the model that keeps the ecosystem running.",
-        "link": "Understand the economics"
+        "text": "Have a project that belongs here? The grants program is open year-round - no minimum team size, no geographic restriction.",
+        "link": "Get backing to build"
       },
       {
         "label": "Events",
         "href": "/events",
-        "text": "Monthly Community Calls, the annual Swarm Summit, and a steady presence at conferences. Come find the team in person.",
-        "link": "See upcoming events"
+        "text": "Monthly Community Calls on Discord, the annual Swarm Summit, and a steady presence at conferences.",
+        "link": "Show up, online or off"
       }
     ]
   },

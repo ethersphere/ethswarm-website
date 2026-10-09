@@ -112,16 +112,28 @@ Rules:
 
 ## Adding a page
 
-1. Build it from its Figma wireframe (the wireframes are the only source).
-2. Create `pages/<name>/index.tsx` (or `pages/<name>.tsx`; `trailingSlash` builds both as
+1. Build it from its Figma frame (the frames are the only source). Before writing code,
+   read three things: the frame itself, the "IMPLEMENTATION — <page>" note beside it, and
+   the annotations on the frame (destinations and "needs input" marks). The build issue
+   repeats the main points but not all of them.
+2. Write down what the frame leaves open, in `docs/missing-content.md`, under the page:
+   a link with no destination, placeholder text (XXX, lorem ipsum), a label cut off, a
+   layout that is not defined. Never fill a gap with a guess. A missing link is plain
+   text, missing text is left out, and each gap becomes a question in the review issue.
+   When the answer arrives, fill it in and delete the line.
+3. Put the page's text and links in `data/<page>.ts`, so missing items are added in one
+   place; anything shown twice is written once there.
+4. Create `pages/<name>/index.tsx` (or `pages/<name>.tsx`; `trailingSlash` builds both as
    `<name>/index.html`). Keep URL segments short: file paths must stay under 100
    characters.
-3. Use `@/components/Link` and `sitePath()` for every internal link and file (above).
-4. `npm run build` must pass: it checks paths at a root and under `/bzz/<hash>/`. The
+5. Use `@/components/Link` and `sitePath()` for every internal link and file (above).
+6. `npm run build` must pass: it checks paths at a root and under `/bzz/<hash>/`. The
    "page not built yet" warning for this page disappears once it exists.
-5. Check it in the browser at 1280, 1024 and 768 px, and under a node or gateway path if it
-   adds anything path-related (scripts, fonts, fetched files).
-6. Add the page to the browser tests (once they exist) so every deploy checks it.
+7. Check it in the browser against the frame at 1440, then at 1280, 1024 and 768 px, and
+   under a node or gateway path if it adds anything path-related (scripts, fonts,
+   fetched files). Where the frame defines 1440 only, narrower widths must not break,
+   but don't invent a phone layout: record it as missing.
+8. Add the page to the browser tests (once they exist) so every deploy checks it.
 
 ## Layout
 

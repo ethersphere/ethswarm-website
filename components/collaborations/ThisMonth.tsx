@@ -1,0 +1,38 @@
+import { Container } from "@/components/layout/Container";
+import { InfoCard } from "@/components/sections/InfoCard";
+import { thisMonth } from "@/data/collaborations";
+
+/*
+ * "This month in the ecosystem" (Figma 7523:2822). The dot field runs full bleed behind
+ * the section and ends on a straight cut at the seam below: that cut is deliberate, so
+ * it is not faded out. The field is drawn for this section's height (629px).
+ */
+export function ThisMonth() {
+  return (
+    <section className="relative overflow-x-clip" aria-labelledby="this-month">
+      <div aria-hidden="true" className="art-dots-month pointer-events-none absolute inset-0 bg-cover bg-bottom bg-no-repeat" />
+      {/* Page black behind the card, so the field darkens near it (7523:2824). */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-5 bottom-5 flex justify-center overflow-x-clip">
+        <div className="w-[1120px] shrink-0 bg-bg-page/80 blur-[45px]" />
+      </div>
+      <Container className="relative flex justify-center py-20">
+        <div aria-hidden="true" className="vertical-rule absolute top-[-21px] left-[96.64%] hidden h-[808px] xl:block" />
+        <InfoCard shadow className="w-full max-w-[62.5rem] px-6 py-10 sm:px-10 sm:py-[62px]">
+          <h2 id="this-month" className="type-label text-text-secondary">
+            This month in the ecosystem
+          </h2>
+          <hr className="mt-6 border-line-default" />
+          <ul className="mt-6 grid gap-x-16 gap-y-10 md:grid-cols-2">
+            {thisMonth.map((item) => (
+              <li key={item.name}>
+                <p className="type-label text-green-name">{item.topic}</p>
+                <h3 className="type-h3 mt-2 text-text-primary">{item.name}</h3>
+                <p className="type-body-small mt-2 text-text-secondary">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </InfoCard>
+      </Container>
+    </section>
+  );
+}
