@@ -72,7 +72,7 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
   return (
     <div>
       {/* Pinned under the site header while the lanes scroll past (desktop). */}
-      <div className="mt-8 flex flex-wrap items-center gap-3 border-b border-line-default bg-bg-page pb-3 sm:sticky sm:top-14 sm:z-30 lg:top-9 sm:mt-12 sm:pt-3 sm:pr-4">
+      <div className="mt-8 flex flex-wrap items-center gap-3 border-b border-line-default bg-bg-page pb-3 sm:sticky sm:top-14 sm:z-30 lg:top-9 sm:mt-9 sm:pt-3 sm:pr-4">
         <label className="flex h-9 w-142 max-w-full items-center gap-2 border border-line-default bg-bg-page px-3 transition-colors focus-within:border-light-edge">
           <SearchIcon className="size-5 shrink-0 text-text-secondary opacity-75" />
           <span className="sr-only">Search releases</span>

@@ -13,11 +13,13 @@ function Dot() {
 /*
  * Footer, from the dark "Footer_full width" component (Figma 7363:533 sticker sheet, as
  * used on the Release Catalog hi-fi frame 7348:4496): the mission and Foundation links,
- * the newsletter, and the community links, on the page black.
+ * the newsletter, and the community links, on the page black. The tapering rule sits
+ * directly above it on every hi-fi frame (7514:149, 7523:3000).
  */
 export function SiteFooter() {
   return (
     <footer className="bg-bg-page">
+      <div aria-hidden="true" className="horizon-rule" />
       <Container className="pt-16 pb-12 lg:pt-24 lg:pb-16">
         <div className="flex flex-col gap-10 lg:flex-row lg:gap-0">
           <div className="lg:w-[36.875rem] lg:shrink-0">
