@@ -56,7 +56,7 @@ export const navigation: NavGroup[] = [
       { name: "Roadmap", description: "See what's ahead for Swarm", href: "/roadmap", planned: true },
       { name: "Release Catalog", description: "Full release history", href: "/release-catalog" },
       { name: "Research Hub", description: "Explore the ideas powering change", href: "/research-hub", planned: true },
-      { name: "Grants & Funding", description: "What gets funded, and the bar to clear", href: "/grants", planned: true },
+      { name: "Grants & Funding", description: "What gets funded, and the bar to clear", href: "/grants" },
     ],
   },
   {

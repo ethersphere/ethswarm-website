@@ -1,57 +1,69 @@
 import Link from "@/components/Link";
 import { Container } from "@/components/layout/Container";
 import { nextStepsFor } from "@/lib/where-to-go-next";
-import { cn } from "@/utils/cn";
+
+function Chevron() {
+  return (
+    <svg viewBox="0 0 8.5 17" fill="none" stroke="currentColor" aria-hidden="true" className="absolute top-1/2 right-[31px] h-[17px] w-[8.5px] -translate-y-1/2 text-text-primary">
+      <path d="M.5.5 8 8.5.5 16.5" />
+    </svg>
+  );
+}
 
 /*
- * "Where to go next", from the Figma page section and "Card / Destination" component.
- * Title, description, cards and background variant come from each page's wireframe
- * (content/where-to-go-next.json).
+ * "Where to go next", from the hi-fi "Section / Where to go next" and "Card / Destination"
+ * (Figma 7560:821 on the Grants frame): four destinations, two by two, over a dot field
+ * that fades out behind the cards. Title, description and cards come from each page's
+ * entry in content/where-to-go-next.json; its `tone` belongs to the wireframes and is
+ * not used by this design.
  */
 export function WhereToGoNext({ page }: { page: string }) {
   const steps = nextStepsFor(page);
   if (!steps) return null;
-  const onPage = steps.tone === "page";
 
   return (
-    <section className={onPage ? "bg-bg-page" : "bg-bg-surface"} aria-labelledby="where-to-go-next">
-      <Container className="py-20">
-        <p className="type-label text-text-muted uppercase">Where to go next</p>
+    <section className="relative border-t border-line-read" aria-labelledby="where-to-go-next">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="art-dots-next absolute inset-x-0 bottom-0 h-[510px] bg-cover bg-center bg-no-repeat" />
+        <div className="absolute inset-x-0 bottom-5 flex h-[430px] justify-center">
+          <div className="w-[1280px] shrink-0 bg-bg-page blur-[40px]" />
+        </div>
+      </div>
+      <Container className="relative py-20">
+        <p className="type-label text-green-name">Where to go next</p>
         <h2 id="where-to-go-next" className="type-h2 mt-3 text-text-primary">
           {steps.title}
         </h2>
-        {steps.description && <p className="type-body mt-2 text-text-secondary">{steps.description}</p>}
+        {steps.description && <p className="type-body mt-3 text-text-secondary">{steps.description}</p>}
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-5 md:grid-cols-2">
           {steps.cards.map((card, i) => {
-            const label = (
+            const body = (
               <>
-                {card.link}
-                <span className="sr-only"> ({card.label})</span>
+                <p className="type-label-value flex flex-wrap items-center gap-x-2">
+                  <span className="uppercase">{card.label}</span>
+                  <span aria-hidden="true" className="text-text-muted">
+                    —
+                  </span>
+                  <span>{card.link}</span>
+                </p>
+                <p className="type-body-small mt-4 text-text-secondary">{card.text}</p>
+                {card.href && <Chevron />}
               </>
             );
-            // The link covers the whole card, so the card is one click target.
-            const linkClass = "type-body-small mt-auto pt-6 text-accent-default after:absolute after:inset-0 group-hover:underline";
+            const classes =
+              "relative block h-full min-h-[145px] border border-line-default bg-bg-surface py-8 pr-[72px] pl-8 text-text-label transition-colors hover:text-text-primary";
             return (
-              <li
-                key={card.href ?? i}
-                className={cn(
-                  "group relative flex flex-col rounded-md border border-line-default p-6 hover:border-line-strong lg:min-h-[16.875rem]",
-                  onPage ? "bg-bg-surface" : "bg-bg-page",
-                )}
-              >
-                <p className="type-label text-text-muted uppercase">{card.label}</p>
-                <hr className="mt-4 border-line-default" />
-                <p className="type-body-small mt-4 text-text-secondary">{card.text}</p>
+              <li key={card.href ?? i}>
                 {!card.href ? (
-                  <span className="type-body-small mt-auto pt-6 text-accent-default">{card.link}</span>
+                  <div className={classes}>{body}</div>
                 ) : card.external ? (
-                  <a href={card.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    {label}
+                  <a href={card.href} target="_blank" rel="noopener noreferrer" className={classes}>
+                    {body}
                   </a>
                 ) : (
-                  <Link href={card.href} className={linkClass}>
-                    {label}
+                  <Link href={card.href} className={classes}>
+                    {body}
                   </Link>
                 )}
               </li>
