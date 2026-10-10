@@ -1,106 +1,88 @@
 import type { GetStaticProps } from "next";
 import Head from "next/head";
 import Link from "@/components/Link";
-import { BlogHeader } from "@/components/blog/BlogHeader";
+import { DotBand } from "@/components/blog/DotBand";
+import { Filters } from "@/components/blog/Filters";
+import { Masthead } from "@/components/blog/Masthead";
+import { rowDate } from "@/components/blog/meta";
 import { Pagination } from "@/components/blog/Pagination";
-import { Banner, PostCard } from "@/components/blog/PostCard";
-import { PostMeta, postDate } from "@/components/blog/meta";
+import { PostRows, SectionHead } from "@/components/blog/PostRows";
+import { IndexStrands } from "@/components/blog/Strands";
 import { Container } from "@/components/layout/Container";
 import { homeSelection, listPosts } from "@/lib/blog/load";
-import { latestFirstPage, latestPageCount, latestRest } from "@/lib/blog/pages";
+import { INDEX_STRAND, firstRows, pageCount, rest, strands, type Strand } from "@/lib/blog/pages";
 import type { PostSummary } from "@/lib/blog/types";
 
-type Props = {
-  featured: PostSummary;
-  row: PostSummary[];
-  pair: PostSummary[];
-  devUpdates: PostSummary[];
-  more: PostSummary[];
-  pages: number;
-};
+type Props = { featured: PostSummary; recent: PostSummary[]; series: Strand[]; pages: number };
 
 export const getStaticProps: GetStaticProps<Props> = async () => {
   const posts = listPosts();
-  const { featured, secondary } = homeSelection();
-  const first = latestFirstPage(posts, featured, secondary);
-  return { props: { ...first, pages: latestPageCount(latestRest(posts, first).length) } };
+  const { featured } = homeSelection();
+  const recent = firstRows(posts, featured);
+  return { props: { featured, recent, series: strands(posts, INDEX_STRAND), pages: pageCount(rest(posts, [featured, ...recent]).length) } };
 };
 
-/* The blog's first page, laid out as the "Swarm News" wireframe. */
-export default function BlogIndex({ featured, row, pair, devUpdates, more, pages }: Props) {
+/** Where a series' "All …" link leads: the category view that lists it in full. */
+const seriesHome = (key: Strand["key"]) => (key === "call" ? "/blog/events/" : "/blog/development-updates/");
+
+/* The blog's front page (Figma 7595:698): a dark masthead over the paper surface. */
+export default function BlogIndex({ featured, recent, series, pages }: Props) {
   return (
     <>
       <Head>
-        <title>Swarm news · Swarm</title>
-        <meta name="description" content="News and updates from the Swarm ecosystem, published by the Swarm Foundation." />
+        <title>Blog · Swarm</title>
+        <meta name="description" content="Release notes, development updates, community calls and reports from the network — written for the people running it." />
       </Head>
-      <BlogHeader active={null} />
+      <Masthead art="index">
+        <div className="max-w-[350px]">
+          <p className="type-label text-green-name">Swarm news</p>
+          <h1 className="type-h1 mt-2 text-text-primary">Blog</h1>
+          <p className="type-body mt-8 text-text-secondary">
+            Release notes, development updates, community calls and reports from the network — written for the people running it.
+          </p>
+        </div>
+      </Masthead>
 
-      {/* Featured post: the banner in the content column, with the card over its lower left
-          (Gasper's reference, 24 Sep). On small screens the card sits under the image. */}
-      <Container className="pt-2">
-        <article className="group relative overflow-hidden rounded-md bg-text-primary">
-          <Banner src={featured.banner} />
-          <div className="relative bg-bg-surface p-6 lg:absolute lg:bottom-8 lg:left-8 lg:max-w-xl lg:rounded-md lg:p-8">
-            <h2 className="type-h2 text-text-primary group-hover:underline">
-              <Link href={featured.path} className="after:absolute after:inset-0">
+      <div className="overflow-x-clip bg-paper-bg">
+        <Container className="pt-14 pb-20">
+          <Filters active={null} />
+
+          {/* "Card / Information — featured post" (7595:746). */}
+          <article className="trim-marks group mt-12 border border-paper-line-strong bg-paper-surface p-6 sm:p-10">
+            <p className="type-label-value flex flex-wrap gap-x-4 gap-y-1 text-paper-text-muted">
+              <time dateTime={featured.date}>{rowDate(featured.date)}</time>
+              <span className="uppercase">{featured.categories.join(" · ")}</span>
+            </p>
+            <h2 className="type-h2 mt-5 max-w-[47.5rem] text-paper-text-primary">
+              <Link href={featured.path} className="after:absolute after:inset-0 group-hover:underline">
                 {featured.title}
               </Link>
             </h2>
-            <p className="type-body mt-3 line-clamp-3 text-text-secondary">{featured.excerpt}</p>
-            <PostMeta post={featured} className="mt-4" />
-          </div>
-        </article>
-      </Container>
+            <p className="type-body mt-5 text-paper-text-secondary">{featured.excerpt}</p>
+            <p aria-hidden="true" className="type-action mt-5 text-paper-accent">
+              Read the post →
+            </p>
+          </article>
 
-      <Container className="py-16">
-        <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {row.map((p) => (
-            <PostCard key={p.path} post={p} />
-          ))}
-        </div>
-        <div className="mt-16 grid gap-x-6 gap-y-12 lg:grid-cols-2">
-          {pair.map((p) => (
-            <PostCard key={p.path} post={p} size="large" />
-          ))}
-        </div>
-      </Container>
-
-      {/* "Swarm Development updates" band. */}
-      <section className="bg-bg-read">
-        <Container className="py-16">
-          <h2 className="type-h2 text-text-primary">
-            Swarm{" "}
-            <Link href="/blog/development-updates/" className="underline underline-offset-4">
-              Development updates
-            </Link>
-          </h2>
-          <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {devUpdates.map((p) => (
-              <article key={p.path} className="group relative">
-                <h3 className="type-h3 text-text-primary group-hover:underline">
-                  <Link href={p.path} className="after:absolute after:inset-0">
-                    {p.title}
-                  </Link>
-                </h3>
-                <p className="type-body-small mt-2 line-clamp-3 text-text-secondary">{p.excerpt}</p>
-                <time dateTime={p.date} className="type-caption mt-3 block text-text-muted">
-                  {postDate(p.date)}
-                </time>
-              </article>
-            ))}
+          <div className="mt-20">
+            <SectionHead id="recent">Recent</SectionHead>
+            <div className="mt-4">
+              <PostRows posts={recent} />
+            </div>
+            <div className="mt-10">
+              <Pagination base="/blog/" page={1} pages={pages} />
+            </div>
           </div>
         </Container>
-      </section>
+      </div>
 
-      <Container className="py-16">
-        <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {more.map((p) => (
-            <PostCard key={p.path} post={p} />
-          ))}
-        </div>
-        <Pagination base="/blog/" page={1} pages={pages} />
-      </Container>
+      <DotBand art="index" />
+
+      <div className="overflow-x-clip bg-paper-bg">
+        <Container className="py-20">
+          <IndexStrands strands={series} more={seriesHome} />
+        </Container>
+      </div>
     </>
   );
 }

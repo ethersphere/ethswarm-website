@@ -1,43 +1,53 @@
 import type { GetStaticPaths, GetStaticProps } from "next";
 import Head from "next/head";
-import { BlogHeader } from "@/components/blog/BlogHeader";
+import { DotBand } from "@/components/blog/DotBand";
+import { Filters } from "@/components/blog/Filters";
+import { Masthead } from "@/components/blog/Masthead";
+import { longDate, rowDate } from "@/components/blog/meta";
 import { Pagination } from "@/components/blog/Pagination";
-import { PostCard } from "@/components/blog/PostCard";
+import { PostRows, SectionHead } from "@/components/blog/PostRows";
+import { Rail } from "@/components/blog/Rail";
+import { CategoryStrands } from "@/components/blog/Strands";
 import Link, { sitePath } from "@/components/Link";
-import { Pill } from "@/components/blog/meta";
-import { ShareLinks } from "@/components/blog/ShareLinks";
 import { Container } from "@/components/layout/Container";
 import { getPost, homeSelection, listPosts } from "@/lib/blog/load";
-import { gridPage, gridPageCount, latestFirstPage, latestPage, latestPageCount, latestRest } from "@/lib/blog/pages";
-import { CATEGORIES, categorySlug, type Post, type PostSummary } from "@/lib/blog/types";
-
-const longDateFormat = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-const longDate = (iso: string) => longDateFormat.format(new Date(iso));
+import { CATEGORY_STRAND, firstRows, pageCount, pageOf, rest, strands, type Strand } from "@/lib/blog/pages";
+import { CATEGORIES, SERIES, categorySlug, type Post, type PostSummary } from "@/lib/blog/types";
+import { cn } from "@/utils/cn";
 
 /*
  * Every blog URL except /blog/ itself:
- *   /blog/<year>/<slug>/          a post (no wireframe yet: simple article in site styles)
- *   /blog/page/<n>/               older Latest posts
- *   /blog/<category>/[page/<n>/]  a category tab
+ *   /blog/<year>/<slug>/          a post (Figma 7595:925)
+ *   /blog/<category>/             a category (Figma 7595:1129)
+ *   /blog/page/<n>/, /blog/<category>/page/<n>/   the rest of a list, as plain rows
  */
-type ListProps = { kind: "list"; title: string; active: string | null; base: string; page: number; pages: number; posts: PostSummary[] };
+type Scope = { title: string; active: string | null; base: string };
+type CategoryProps = Scope & { kind: "category"; latest: PostSummary | null; rows: PostSummary[]; series: Strand[]; pages: number };
+type ListProps = Scope & { kind: "list"; page: number; pages: number; posts: PostSummary[] };
 type PostProps = { kind: "post"; post: Post };
-type Props = ListProps | PostProps;
+type Props = CategoryProps | ListProps | PostProps;
 
-function latestRestPosts(posts: PostSummary[]): PostSummary[] {
-  const { featured, secondary } = homeSelection();
-  return latestRest(posts, latestFirstPage(posts, featured, secondary));
+/** What the first page of a list shows as rows, so the numbered pages can leave it out. */
+function firstPage(posts: PostSummary[], category: (typeof CATEGORIES)[number] | undefined) {
+  if (!category) {
+    const { featured } = homeSelection();
+    return [featured, ...firstRows(posts, featured)];
+  }
+  return firstRows(posts.filter((p) => p.categories.includes(category.name)));
+}
+
+function scopeOf(posts: PostSummary[], category: (typeof CATEGORIES)[number] | undefined) {
+  const inScope = category ? posts.filter((p) => p.categories.includes(category.name)) : posts;
+  return { inScope, older: rest(inScope, firstPage(posts, category)) };
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const posts = listPosts();
-  const rest = latestRestPosts(posts);
   const paths: string[][] = posts.map((p) => p.path.split("/").filter(Boolean).slice(1));
-  for (let n = 2; n <= latestPageCount(rest.length); n++) paths.push(["page", String(n)]);
-  for (const c of CATEGORIES) {
-    const count = posts.filter((p) => p.categories.includes(c.name)).length;
-    paths.push([c.slug]);
-    for (let n = 2; n <= gridPageCount(count); n++) paths.push([c.slug, "page", String(n)]);
+  for (const category of [undefined, ...CATEGORIES]) {
+    const prefix = category ? [category.slug] : [];
+    if (category) paths.push(prefix);
+    for (let n = 2; n <= pageCount(scopeOf(posts, category).older.length); n++) paths.push([...prefix, "page", String(n)]);
   }
   return { paths: paths.map((path) => ({ params: { path } })), fallback: false };
 };
@@ -50,60 +60,165 @@ export const getStaticProps: GetStaticProps<Props, { path: string[] }> = async (
     const post = getPost(`/blog/${path[0]}/${path[1]}/`);
     return post ? { props: { kind: "post", post } } : { notFound: true };
   }
-  if (path[0] === "page") {
-    const page = Number(path[1]);
-    const rest = latestRestPosts(posts);
-    return {
-      props: { kind: "list", title: "Swarm news", active: null, base: "/blog/", page, pages: latestPageCount(rest.length), posts: latestPage(rest, page) },
-    };
+
+  const category = path[0] === "page" ? undefined : CATEGORIES.find((c) => c.slug === path[0]);
+  if (path[0] !== "page" && !category) return { notFound: true };
+  const scope: Scope = category ? { title: category.name, active: category.slug, base: `/blog/${category.slug}/` } : { title: "Blog", active: null, base: "/blog/" };
+  const { inScope, older } = scopeOf(posts, category);
+  const pages = pageCount(older.length);
+  const pageAt = category ? path[1] === "page" && path[2] : path[1];
+
+  if (pageAt) {
+    const page = Number(pageAt);
+    return { props: { ...scope, kind: "list", page, pages, posts: pageOf(older, page) } };
   }
-  const category = CATEGORIES.find((c) => c.slug === path[0]);
-  if (!category) return { notFound: true };
-  const inCategory = posts.filter((p) => p.categories.includes(category.name));
-  const page = path[1] === "page" ? Number(path[2]) : 1;
-  return {
-    props: {
-      kind: "list",
-      title: category.name,
-      active: category.slug,
-      base: `/blog/${category.slug}/`,
-      page,
-      pages: gridPageCount(inCategory.length),
-      posts: gridPage(inCategory, page),
-    },
-  };
+  return { props: { ...scope, kind: "category", latest: inScope[0] ?? null, rows: firstRows(inScope), series: strands(inScope, CATEGORY_STRAND), pages } };
 };
 
 export default function BlogPath(props: Props) {
-  return props.kind === "post" ? <PostPage post={props.post} /> : <ListPage {...props} />;
+  if (props.kind === "post") return <PostPage post={props.post} />;
+  return props.kind === "category" ? <CategoryPage {...props} /> : <ListPage {...props} />;
 }
 
-function ListPage({ title, active, base, page, pages, posts }: ListProps) {
+/** The category masthead's copy. Only Development updates has a line in the frame. */
+const ABOUT: Record<string, string> = {
+  "development-updates": "Releases, the monthly development report and the state of the network — newest first.",
+};
+
+function ListMasthead({ title, active }: Scope) {
   return (
-    <>
-      <Head>
-        <title>{`${title}${page > 1 ? ` · page ${page}` : ""} · Swarm`}</title>
-      </Head>
-      <BlogHeader active={active} />
-      <Container className="py-16">
-        <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {posts.map((p) => (
-            <PostCard key={p.path} post={p} />
-          ))}
-        </div>
-        <Pagination base={base} page={page} pages={pages} />
-      </Container>
-    </>
+    <Masthead art={active ? "category" : "index"}>
+      <div className="max-w-[350px]">
+        <p className="type-label text-green-name">Swarm news</p>
+        <h1 className="type-h1 mt-2 text-text-primary">{title}</h1>
+        {active && ABOUT[active] && <p className="type-body mt-8 text-text-secondary">{ABOUT[active]}</p>}
+      </div>
+    </Masthead>
   );
 }
 
 /*
- * Post page. No wireframe yet, so it follows the current blog's structure (24 Sep):
- * date | category + title, full-width banner, sticky sidebar (Jump to, Published in,
- * Share to) next to the body, then "Read more" with related posts.
+ * A category (Figma 7595:1129). It opens with the newest item, "Latest", so a link to
+ * the category always lands on what is new; then its newest posts outside the series,
+ * a dot band, and the series it holds.
+ */
+function CategoryPage({ latest, rows, series, pages, ...scope }: CategoryProps) {
+  return (
+    <>
+      <Head>
+        <title>{`${scope.title} · Blog · Swarm`}</title>
+      </Head>
+      <ListMasthead {...scope} />
+      <div className="overflow-x-clip bg-paper-bg">
+        <Container className="pt-14 pb-20">
+          <Filters active={scope.active} />
+          {latest && (
+            <p className="group relative mt-12 flex flex-col gap-x-5 gap-y-1 py-5 sm:flex-row sm:items-baseline">
+              <span className="type-label text-paper-text-muted">Latest</span>
+              <Link href={latest.path} className="type-h3 flex-1 text-paper-text-primary after:absolute after:inset-0 group-hover:underline">
+                {latest.title}
+              </Link>
+              <time dateTime={latest.date} className="type-label-value text-paper-text-muted">
+                {rowDate(latest.date)}
+              </time>
+            </p>
+          )}
+          {rows.length > 0 && (
+            <div className="mt-12">
+              <SectionHead>{scope.active === "development-updates" ? "Releases" : "Recent"}</SectionHead>
+              <div className="mt-12">
+                <PostRows posts={rows} roomy />
+              </div>
+            </div>
+          )}
+          {series.length === 0 && (
+            <div className="mt-10">
+              <Pagination base={scope.base} page={1} pages={pages} />
+            </div>
+          )}
+        </Container>
+      </div>
+      {series.length > 0 && (
+        <>
+          <DotBand art="category" />
+          <div className="overflow-x-clip bg-paper-bg">
+            <Container className="py-20">
+              <CategoryStrands strands={series} earlier={pages > 1 ? `${scope.base}page/2/` : null} />
+            </Container>
+          </div>
+        </>
+      )}
+    </>
+  );
+}
+
+/* Pages 2 and on of a list: every remaining post as a row. Not in the frames (see lib/blog/pages.ts). */
+function ListPage({ page, pages, posts, ...scope }: ListProps) {
+  return (
+    <>
+      <Head>
+        <title>{`${scope.title} · page ${page} · Blog · Swarm`}</title>
+      </Head>
+      <ListMasthead {...scope} />
+      <div className="overflow-x-clip bg-paper-bg">
+        <Container className="pt-14 pb-20">
+          <Filters active={scope.active} />
+          <div className="mt-12">
+            <SectionHead>{`Page ${page}`}</SectionHead>
+            <div className="mt-4">
+              <PostRows posts={posts} />
+            </div>
+          </div>
+          <div className="mt-10">
+            <Pagination base={scope.base} page={page} pages={pages} />
+          </div>
+        </Container>
+      </div>
+    </>
+  );
+}
+
+/** "Block / Destination" on paper (7595:1040): where to read on. */
+function Destination({ href, label, title, text }: { href: string; label: string; title: string; text?: string }) {
+  return (
+    <Link href={href} className="group relative flex min-h-[145px] flex-col gap-3 border border-paper-line-strong py-7 pr-16 pl-8 transition-colors hover:bg-paper-surface">
+      <span className="type-label text-paper-text-muted group-hover:text-paper-text-primary">{label}</span>
+      <span className="type-action text-paper-text-primary">{title}</span>
+      {text && <span className="type-body-small line-clamp-1 text-paper-text-muted">{text}</span>}
+      <span aria-hidden="true" className="type-body-small absolute right-8 bottom-7 text-paper-text-muted">
+        ›
+      </span>
+    </Link>
+  );
+}
+
+const kindOf = (post: PostSummary) => SERIES.find((s) => s.key === post.series?.key)?.kind;
+/** Posts from a repeating template (the series, Bee releases) share one cover each: it is not repeated on the post. */
+const templated = (post: PostSummary) => post.series !== null || /^Bee (Version|v)\s*\d/i.test(post.title);
+
+/*
+ * A post (Figma 7595:925): the dot-field masthead with date, category, title and
+ * standfirst; the read on paper, 720 wide, beside a rail; a dot band at one section
+ * boundary of a longer post; then "Read more".
  */
 function PostPage({ post }: { post: Post }) {
-  const label = "type-action text-text-muted";
+  const category = post.categories[0];
+  const sections = post.toc.filter((entry) => entry.level === 2);
+  const body = (html: string, first: boolean) => (
+    <div className="overflow-x-clip bg-paper-bg">
+      <Container className="flex flex-col gap-12 py-20 lg:flex-row lg:items-start lg:gap-[120px]">
+        <div className="min-w-0 lg:w-[720px] lg:shrink-0">
+          {first && post.banner && !templated(post) && <img src={sitePath(post.banner)} alt="" className="mb-10 w-full" />}
+          <div className="post-body" dangerouslySetInnerHTML={{ __html: html }} />
+        </div>
+        {first && (
+          <aside className="lg:sticky lg:top-24 lg:w-[320px] lg:shrink-0">
+            <Rail path={post.path} sections={sections} />
+          </aside>
+        )}
+      </Container>
+    </div>
+  );
   return (
     <>
       <Head>
@@ -111,81 +226,56 @@ function PostPage({ post }: { post: Post }) {
         {post.description && <meta name="description" content={post.description} />}
         {post.banner && <meta property="og:image" content={post.banner} />}
       </Head>
-      <Container className="py-16">
-        <article>
-          <header className="grid gap-6 lg:grid-cols-12">
-            <time dateTime={post.date} className="type-body-small text-text-muted lg:col-span-3">
-              {longDate(post.date)}
-            </time>
-            <div className="lg:col-span-7">
-              <div className="flex flex-wrap gap-2">
-                <Pill tone="blog">Foundation</Pill>
-                {post.categories.map((c) => (
-                  <Link key={c} href={`/blog/${categorySlug(c)}/`}>
-                    <Pill>{c}</Pill>
+      <article>
+        <Masthead art="post">
+          <header className="max-w-[840px]">
+            <p className="type-label-value flex flex-wrap items-center gap-x-4 gap-y-1 text-text-secondary">
+              <time dateTime={post.date}>{longDate(post.date)}</time>
+              {post.categories.map((name) => (
+                <span key={name} className="flex items-center gap-4">
+                  <span aria-hidden="true" className="size-[3px] rounded-full bg-text-muted" />
+                  <Link href={`/blog/${categorySlug(name)}/`} className="uppercase hover:text-text-primary">
+                    {name}
                   </Link>
-                ))}
-              </div>
-              <h1 className="type-h1 mt-4 text-text-primary">{post.title}</h1>
-            </div>
-          </header>
-
-          {post.banner && <img src={sitePath(post.banner)} alt="" className="mt-12 aspect-video w-full rounded-md object-cover" />}
-
-          <div className="mt-12 grid gap-10 lg:grid-cols-12">
-            <aside className="lg:col-span-3">
-              <div className="space-y-10 lg:sticky lg:top-24">
-                {post.toc.length > 0 && (
-                  <nav aria-label="Jump to" className="hidden lg:block">
-                    <p className={label}>Jump to</p>
-                    <ul className="mt-3 space-y-2">
-                      {post.toc.map((h) => (
-                        <li key={h.id} className={h.level === 3 ? "pl-3" : undefined}>
-                          <a href={sitePath(`${post.path}#${h.id}`)} className="type-body-small text-text-secondary underline underline-offset-2 hover:text-accent-default">
-                            {h.text}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                )}
-                {post.categories.length > 0 && (
-                  <div>
-                    <p className={label}>Published in</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {post.categories.map((c) => (
-                        <Link key={c} href={`/blog/${categorySlug(c)}/`}>
-                          <Pill>{c}</Pill>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-                <div>
-                  <p className={label}>Share to</p>
-                  <div className="mt-3">
-                    <ShareLinks path={post.path} />
-                  </div>
-                </div>
-              </div>
-            </aside>
-            <div className="post-body lg:col-span-7" dangerouslySetInnerHTML={{ __html: post.html }} />
-          </div>
-        </article>
-
-        {post.related.length > 0 && (
-          <section aria-labelledby="read-more" className="mt-24">
-            <h2 id="read-more" className="type-h2 text-text-primary">
-              Read more
-            </h2>
-            <div className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-              {post.related.map((p) => (
-                <PostCard key={p.path} post={p} />
+                </span>
               ))}
-            </div>
-          </section>
-        )}
-      </Container>
+            </p>
+            <h1 className="type-h1 mt-2 text-text-primary">{post.title}</h1>
+            {post.description && <p className="type-body mt-8 max-w-[29.5rem] text-text-secondary">{post.description}</p>}
+          </header>
+        </Masthead>
+        {post.html.map((part, i) => (
+          <div key={i}>
+            {i > 0 && <DotBand art="post" />}
+            {body(part, i === 0)}
+          </div>
+        ))}
+      </article>
+
+      <section aria-labelledby="read-more" className="overflow-x-clip bg-paper-bg">
+        <Container className={cn("pb-20", post.html.length > 1 ? "pt-0" : "pt-20")}>
+          <SectionHead id="read-more">Read more</SectionHead>
+          <div className="mt-14 grid gap-5 md:grid-cols-2">
+            {post.related.map((related) => (
+              <Destination
+                key={related.path}
+                href={related.path}
+                label={[related.categories[0] ?? "Blog", kindOf(related)].filter(Boolean).join(" — ")}
+                title={related.title}
+                text={related.excerpt}
+              />
+            ))}
+            {category && (
+              <Destination
+                href={`/blog/${categorySlug(category)}/`}
+                label={`${category} — Index`}
+                title={`All ${category.toLowerCase()}`}
+                text={category === "Development updates" ? "Every release note and monthly update, newest first." : undefined}
+              />
+            )}
+          </div>
+        </Container>
+      </section>
     </>
   );
 }

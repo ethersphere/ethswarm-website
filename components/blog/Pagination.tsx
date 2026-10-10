@@ -1,14 +1,17 @@
 import Link from "@/components/Link";
 import { cn } from "@/utils/cn";
 
-/** Numbered pages. `base` is the list's first page, e.g. /blog/ or /blog/events/. */
+/*
+ * Numbered pages, on paper. `base` is the list's first page, e.g. /blog/ or /blog/events/.
+ * The blog frames show no paging; this stays until the design says how the archive is reached.
+ */
 export function Pagination({ base, page, pages }: { base: string; page: number; pages: number }) {
   if (pages <= 1) return null;
   const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
   return (
-    <nav aria-label="Pages" className="mt-16 flex flex-wrap items-center gap-2">
+    <nav aria-label="Pages" className="flex flex-wrap items-center gap-2">
       {page > 1 && (
-        <Link href={href(page - 1)} className="type-body-small mr-2 text-accent-default hover:underline">
+        <Link href={href(page - 1)} className="type-action mr-2 text-paper-accent hover:underline">
           ← Newer
         </Link>
       )}
@@ -18,15 +21,15 @@ export function Pagination({ base, page, pages }: { base: string; page: number; 
           href={href(n)}
           aria-current={n === page ? "page" : undefined}
           className={cn(
-            "type-body-small flex size-9 items-center justify-center border tabular-nums transition-colors",
-            n === page ? "border-light-edge bg-bg-surface text-text-primary" : "border-transparent text-text-secondary hover:border-line-default hover:text-text-primary",
+            "type-label flex size-9 items-center justify-center border tabular-nums transition-colors",
+            n === page ? "border-paper-text-primary bg-paper-text-primary text-paper-bg" : "border-transparent text-paper-text-secondary hover:border-paper-line-read hover:text-paper-text-primary",
           )}
         >
           {n}
         </Link>
       ))}
       {page < pages && (
-        <Link href={href(page + 1)} className="type-body-small ml-2 text-accent-default hover:underline">
+        <Link href={href(page + 1)} className="type-action ml-2 text-paper-accent hover:underline">
           Older →
         </Link>
       )}

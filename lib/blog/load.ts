@@ -9,20 +9,24 @@ import { join } from "node:path";
 import { Marked } from "marked";
 import { parse as parseToml } from "smol-toml";
 import { sitePath } from "@/lib/site-path";
-import { CATEGORIES, type CategoryName, type Post, type PostSummary, type TocEntry } from "./types";
+import { CATEGORIES, SERIES, type CategoryName, type Post, type PostSummary, type TocEntry } from "./types";
 
 const DIR = join(process.cwd(), "content/blog");
 const FRONT = /^\+\+\+\n([\s\S]*?)\n\+\+\+\n/;
 const NOW = new Date(process.env.BUILD_TIME ?? Date.now());
 
-/* Hugo shortcodes used in posts: {{< admonition TYPE [ignored] >}}…{{< /admonition >}} and {{< youtube ID >}}. */
+/*
+ * Hugo shortcodes used in posts: {{< admonition TYPE [ignored] >}}…{{< /admonition >}} and
+ * {{< youtube ID >}}. The design has three callouts (danger, warning, info), told apart
+ * by surface and rule weight; note and tip are drawn as info and keep their own label.
+ */
 const ADMONITION_LABEL: Record<string, string> = { note: "Note", info: "Info", tip: "Tip", warning: "Warning", danger: "Danger" };
-
+const CALLOUT: Record<string, string> = { note: "info", info: "info", tip: "info", warning: "warning", danger: "danger" };
 function shortcodes(markdown: string): string {
   return markdown
     .replace(/\{\{<\s*admonition\s+(\w+)[^>]*>\}\}/g, (_, type: string) => {
       const kind = type in ADMONITION_LABEL ? type : "note";
-      return `<div class="admonition admonition-${kind}"><p class="admonition-label">${ADMONITION_LABEL[kind]}</p>\n\n`;
+      return `<div class="callout trim-marks callout-${CALLOUT[kind]}"><p class="callout-label">${ADMONITION_LABEL[kind]}</p>\n\n`;
     })
     .replace(/\{\{<\s*\/admonition\s*>\}\}/g, "\n\n</div>")
     .replace(
@@ -70,10 +74,13 @@ function parseFile(file: string): Parsed | null {
   const description = typeof meta.description === "string" ? meta.description.trim() : "";
   const excerpt = description || plainText(body).slice(0, 220);
   const banner = typeof meta.banner === "string" && meta.banner.trim() ? meta.banner.trim() : null;
+  const title = meta.title.trim();
+  const inSeries = SERIES.find((series) => series.match.test(title));
+  const series = inSeries ? { key: inSeries.key, label: title.replace(inSeries.match, "").replace(/\s*[–—-]\s*Recap\s*$/i, "").trim() || title } : null;
 
   return {
     file,
-    summary: { title: meta.title.trim(), date: date.toISOString(), excerpt, banner, categories, path: `/blog/${date.getUTCFullYear()}/${slug}/` },
+    summary: { title, date: date.toISOString(), excerpt, banner, categories, path: `/blog/${date.getUTCFullYear()}/${slug}/`, series },
     body,
     description,
   };
@@ -179,12 +186,31 @@ function relatedTo(post: PostSummary): PostSummary[] {
   return listPosts()
     .filter((p) => p.path !== post.path && (post.categories.length === 0 || p.categories.includes(post.categories[0])))
     .sort((a, b) => Math.abs(Date.parse(a.date) - time) - Math.abs(Date.parse(b.date) - time))
-    .slice(0, 4);
+    .slice(0, 3);
+}
+
+/* Posts open with their standfirst in italics; the masthead already shows it. */
+function withoutStandfirst(body: string, description: string): string {
+  const first = body.trimStart().split(/\n\s*\n/, 1)[0];
+  const same = description && plainText(first) === plainText(description);
+  return same ? body.trimStart().slice(first.length) : body;
+}
+
+/*
+ * A dot band punctuates a post at a section boundary, never between paragraphs. With
+ * three or more sections the body is cut once, before the section heading nearest its
+ * middle; shorter posts stay whole.
+ */
+function inParts(html: string): string[] {
+  const starts = [...html.matchAll(/<h2[\s>]/g)].map((m) => m.index!).filter((at) => at > 0);
+  if (starts.length < 2) return [html];
+  const cut = starts.reduce((best, at) => (Math.abs(at - html.length / 2) < Math.abs(best - html.length / 2) ? at : best));
+  return [html.slice(0, cut), html.slice(cut)];
 }
 
 export function getPost(path: string): Post | undefined {
   const found = all().find((p) => p.summary.path === path);
   if (!found) return undefined;
-  const { html, toc } = render(found.body, found.summary.path);
-  return { ...found.summary, description: found.description, html, toc, related: relatedTo(found.summary) };
+  const { html, toc } = render(withoutStandfirst(found.body, found.description), found.summary.path);
+  return { ...found.summary, description: found.description, html: inParts(html), toc, related: relatedTo(found.summary) };
 }

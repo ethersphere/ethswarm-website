@@ -83,6 +83,12 @@
   .art-dots-funded { background-image: url("./images/dot-field-funded.webp"); }
   .art-collaborations-hero { background-image: url("./images/collaborations-hero.webp"); }
   .art-dots-month { background-image: url("./images/dot-field-month.webp"); }
+  .art-blog-masthead { background-image: url("./images/blog-masthead.webp"); }
+  .art-blog-masthead-category { background-image: url("./images/blog-masthead-category.webp"); }
+  .art-blog-masthead-post { background-image: url("./images/blog-masthead-post.webp"); }
+  .art-dot-band-index { background-image: url("./images/dot-band-index.webp"); }
+  .art-dot-band-post { background-image: url("./images/dot-band-post.webp"); }
+  .art-dot-band-category { background-image: url("./images/dot-band-category.webp"); }
   @media (min-resolution: 1.5dppx) {
     .art-grants-hero { background-image: url("./images/grants-hero-2x.webp"); }
     .art-dots-glance { background-image: url("./images/dot-field-glance-2x.webp"); }
@@ -90,6 +96,12 @@
     .art-dots-funded { background-image: url("./images/dot-field-funded-2x.webp"); }
     .art-collaborations-hero { background-image: url("./images/collaborations-hero-2x.webp"); }
     .art-dots-month { background-image: url("./images/dot-field-month-2x.webp"); }
+    .art-blog-masthead { background-image: url("./images/blog-masthead-2x.webp"); }
+    .art-blog-masthead-category { background-image: url("./images/blog-masthead-category-2x.webp"); }
+    .art-blog-masthead-post { background-image: url("./images/blog-masthead-post-2x.webp"); }
+    .art-dot-band-index { background-image: url("./images/dot-band-index-2x.webp"); }
+    .art-dot-band-post { background-image: url("./images/dot-band-post-2x.webp"); }
+    .art-dot-band-category { background-image: url("./images/dot-band-category-2x.webp"); }
   }
 }
 
@@ -189,38 +201,83 @@
 }
 
 /*
- * Blog post body (Markdown rendered at build time). Only tokens and the text styles;
- * there is no post-page design yet (Andrea's blog views are still to come).
+ * Paper tier (blog frames 7595:698, 7595:925, 7595:1129): the light reading surface.
+ *
+ * .ink-rule   a section rule on paper: invisible at the label, full ink at the far end.
+ * .trim-marks the eight hairlines off the corners of the block that holds the substance
+ *             (the featured card on the index, a callout in a post). Three of the four
+ *             uprights taper away; the lower right one is solid.
+ */
+@layer components {
+  .ink-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-paper-text-primary) 35%, transparent) 50%,
+      color-mix(in srgb, var(--color-paper-text-primary) 95%, transparent)
+    );
+  }
+  .trim-marks {
+    position: relative;
+  }
+  .trim-marks::before {
+    content: "";
+    position: absolute;
+    inset: -33px -20px -30px -20px;
+    pointer-events: none;
+    --mark: var(--color-paper-line-strong);
+    --up: linear-gradient(0deg, var(--mark), color-mix(in srgb, var(--mark) 60%, transparent) 40%, color-mix(in srgb, var(--mark) 18%, transparent) 76%, transparent);
+    --down: linear-gradient(180deg, var(--mark), color-mix(in srgb, var(--mark) 60%, transparent) 40%, color-mix(in srgb, var(--mark) 18%, transparent) 76%, transparent);
+    --solid: linear-gradient(var(--mark), var(--mark));
+    background:
+      var(--up) left 20px top 6px / 1px 21px no-repeat,
+      var(--solid) left 2px top 32px / 12px 1px no-repeat,
+      var(--up) right 20px top 0 / 1px 23px no-repeat,
+      var(--solid) right 6px top 32px / 12px 1px no-repeat,
+      var(--down) left 20px bottom 0 / 1px 20px no-repeat,
+      var(--solid) left 5px bottom 30px / 12px 1px no-repeat,
+      var(--solid) right 20px bottom 9px / 1px 16px no-repeat,
+      var(--solid) right 5px bottom 30px / 10px 1px no-repeat;
+  }
+}
+
+/*
+ * Blog post body (Markdown rendered at build time), on paper: "Surface / Paper — the
+ * read" (7595:962). Blocks sit 24px apart. Inline code is JetBrains Mono at body size and
+ * leading, with no chip. Callouts carry no severity colour: danger, warning and info
+ * differ by surface and rule weight only.
  */
 @layer components {
   .post-body {
     @apply type-body;
-    color: var(--color-text-secondary);
+    color: var(--color-paper-text-secondary);
   }
-  .post-body > * + * { margin-top: 1.25rem; }
+  .post-body > * + * { margin-top: 1.5rem; }
   .post-body :is(h2, h3) { scroll-margin-top: 5rem; }
-  .post-body h2 { @apply type-h2; color: var(--color-text-primary); margin-top: 3rem; }
-  .post-body h3 { @apply type-h3; color: var(--color-text-primary); margin-top: 2.5rem; }
-  .post-body h4 { @apply type-action; color: var(--color-text-primary); margin-top: 2rem; }
-  .post-body a { color: var(--color-accent-default); text-decoration: underline; text-underline-offset: 2px; }
-  .post-body strong { color: var(--color-text-primary); font-weight: 500; }
+  .post-body h2 { @apply type-h2; color: var(--color-paper-text-primary); }
+  .post-body h3 { @apply type-h3; color: var(--color-paper-text-primary); }
+  .post-body h4 { @apply type-action; color: var(--color-paper-text-primary); }
+  .post-body a { color: var(--color-paper-accent); text-decoration: underline; text-underline-offset: 2px; }
+  .post-body strong { color: var(--color-paper-text-primary); font-weight: 500; }
   .post-body ul { list-style: disc; padding-left: 1.25rem; }
   .post-body ol { list-style: decimal; padding-left: 1.25rem; }
   .post-body li + li { margin-top: 0.375rem; }
-  .post-body li::marker { color: var(--color-text-muted); }
-  .post-body img { max-width: 100%; height: auto; border-radius: 0.375rem; }
-  .post-body blockquote { @apply type-voice-line; border-left: 2px solid var(--color-line-strong); padding-left: 1rem; }
-  .post-body code { font-family: var(--font-mono); font-size: 0.85em; background: var(--color-bg-read); border-radius: 0.25rem; padding: 0.1em 0.3em; }
-  .post-body pre { background: var(--color-bg-read); border-radius: 0.375rem; padding: 1rem; overflow-x: auto; }
-  .post-body pre code { background: none; padding: 0; }
+  .post-body li::marker { color: var(--color-paper-text-muted); }
+  .post-body img { max-width: 100%; height: auto; }
+  .post-body blockquote { @apply type-voice-line; border-left: 2px solid var(--color-paper-line-strong); padding-left: 1rem; color: var(--color-paper-text-primary); }
+  .post-body code { font-family: var(--font-mono); }
+  .post-body pre { @apply type-body-small; background: var(--color-paper-surface); border: 1px solid var(--color-paper-line-strong); padding: 1rem 1.25rem; overflow-x: auto; }
+  .post-body pre code { font-size: 0.8125rem; }
   .post-body table { @apply type-body-small; display: block; overflow-x: auto; border-collapse: collapse; }
-  .post-body th, .post-body td { border: 1px solid var(--color-line-default); padding: 0.5rem 0.75rem; text-align: left; }
-  .post-body hr { border-color: var(--color-line-default); }
-  .post-body .admonition { background: var(--color-bg-read); border-left: 4px solid var(--color-line-strong); border-radius: 0.25rem; padding: 1rem 1.25rem; }
-  .post-body .admonition > * + * { margin-top: 0.75rem; }
-  .post-body .admonition-tip { border-left-color: var(--color-green-name); }
-  .post-body .admonition-warning, .post-body .admonition-danger { border-left-color: var(--color-accent-default); }
-  .post-body .admonition-label { @apply type-label; color: var(--color-text-primary); }
+  .post-body th, .post-body td { border: 1px solid var(--color-paper-line-default); padding: 0.5rem 0.75rem; text-align: left; }
+  .post-body th { color: var(--color-paper-text-primary); font-weight: 500; }
+  .post-body hr { border-color: var(--color-paper-line-default); }
+  .post-body .callout { border: 1px solid var(--color-paper-line-strong); padding: 1.5rem 1.75rem; margin-block: 2.5rem; }
+  .post-body .callout > * + * { margin-top: 0.75rem; }
+  .post-body .callout-label { @apply type-label; color: var(--color-paper-text-primary); }
+  .post-body .callout-warning { background: var(--color-paper-surface); border-left-width: 2px; }
+  .post-body .callout-danger { background: var(--color-paper-surface-hover); border-left-width: 4px; }
   .post-body .video { position: relative; aspect-ratio: 16 / 9; }
   .post-body .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 }
