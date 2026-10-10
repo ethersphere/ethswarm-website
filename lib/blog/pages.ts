@@ -1,56 +1,46 @@
 /*
- * How posts are split across list pages.
+ * How posts are split across the blog's list pages (blog frames 7595:698 and 7595:1129).
  *
- * /blog/ follows the Hugo blog's home: featured post, 4 newest posts that are neither
- * Development updates nor featured, the two secondary featured posts, the 4 newest
- * Development updates, then the next 8 non-Development-update posts.
- * /blog/page/<n>/ lists every post not shown on /blog/, newest first. Categories are grids.
+ * /blog/ shows the featured post, the three newest posts that are neither featured nor
+ * part of a series ("Recent"), and the five newest of each series.
+ * /blog/<category>/ opens with the category's newest post ("Latest"), then its three
+ * newest posts outside the series, then the twelve newest of each series it holds.
+ * The frames show no way into the rest of the archive, so the numbered pages stay for
+ * now: /blog/page/<n>/ and /blog/<category>/page/<n>/ list every post not shown as a row
+ * on the first page, newest first.
  */
-import type { PostSummary } from "./types";
+import { SERIES, type PostSummary, type SeriesKey } from "./types";
 
 export const PAGE_SIZE = 16;
+export const FIRST_ROWS = 3;
+export const INDEX_STRAND = 5;
+export const CATEGORY_STRAND = 12;
 
-export type LatestFirstPage = {
-  featured: PostSummary;
-  row: PostSummary[];
-  pair: PostSummary[];
-  devUpdates: PostSummary[];
-  more: PostSummary[];
-};
+export type Strand = { key: SeriesKey; posts: PostSummary[] };
 
-const isDev = (p: PostSummary) => p.categories.includes("Development updates");
-
-export function latestFirstPage(posts: PostSummary[], featured: PostSummary, secondary: PostSummary[]): LatestFirstPage {
-  const pinned = new Set([featured.path, ...secondary.map((p) => p.path)]);
-  const other = posts.filter((p) => !isDev(p) && !pinned.has(p.path));
-  return {
-    featured,
-    row: other.slice(0, 4),
-    pair: secondary,
-    devUpdates: posts.filter(isDev).slice(0, 4),
-    more: other.slice(4, 12),
-  };
+/** The first rows of a list: newest posts outside the series, minus `skip`. */
+export function firstRows(posts: PostSummary[], skip?: PostSummary): PostSummary[] {
+  return posts.filter((p) => !p.series && p.path !== skip?.path).slice(0, FIRST_ROWS);
 }
 
-/** Posts for /blog/page/<n>/: everything not on /blog/, newest first. */
-export function latestRest(posts: PostSummary[], first: LatestFirstPage): PostSummary[] {
-  const shown = new Set([first.featured, ...first.row, ...first.pair, ...first.devUpdates, ...first.more].map((p) => p.path));
-  return posts.filter((p) => !shown.has(p.path));
+/** Series present in `posts`, in the order of SERIES, each cut to `size`. */
+export function strands(posts: PostSummary[], size: number): Strand[] {
+  return SERIES.map((series) => ({ key: series.key, posts: posts.filter((p) => p.series?.key === series.key).slice(0, size) })).filter(
+    (strand) => strand.posts.length > 0,
+  );
 }
 
-export function latestPageCount(rest: number): number {
-  return 1 + Math.ceil(rest / PAGE_SIZE);
+/** Everything a first page does not show as a row, for the numbered pages. */
+export function rest(posts: PostSummary[], shown: PostSummary[]): PostSummary[] {
+  const paths = new Set(shown.map((p) => p.path));
+  return posts.filter((p) => !paths.has(p.path));
 }
 
-/** Latest page n >= 2. */
-export function latestPage(rest: PostSummary[], n: number): PostSummary[] {
-  return rest.slice((n - 2) * PAGE_SIZE, (n - 1) * PAGE_SIZE);
+export function pageCount(restLength: number): number {
+  return 1 + Math.ceil(restLength / PAGE_SIZE);
 }
 
-export function gridPageCount(total: number): number {
-  return Math.max(1, Math.ceil(total / PAGE_SIZE));
-}
-
-export function gridPage(posts: PostSummary[], n: number): PostSummary[] {
-  return posts.slice((n - 1) * PAGE_SIZE, n * PAGE_SIZE);
+/** Page n >= 2 of a list. */
+export function pageOf(restPosts: PostSummary[], n: number): PostSummary[] {
+  return restPosts.slice((n - 2) * PAGE_SIZE, (n - 1) * PAGE_SIZE);
 }

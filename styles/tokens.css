@@ -51,6 +51,21 @@
   --color-logo-rest: #d6d6d6;
   --color-logo-hover: #ffffff;
 
+  /* ---- paper: the light reading surface inside the dark shell (blog) ----
+     Its own roles, from the "Color" variables used on the blog frames (7595:698, 7595:925,
+     7595:1129); not the dark tier at reduced opacity. */
+  --color-paper-bg: #f2f2f2;
+  --color-paper-surface: #e6e9e5;
+  --color-paper-surface-hover: #e1e5e0;
+  --color-paper-text-primary: #121613;
+  --color-paper-text-secondary: #454c47;
+  --color-paper-text-muted: #636b65;
+  --color-paper-line-default: #d9ddd8;
+  --color-paper-line-strong: #c2c7c1;
+  --color-paper-line-read: #bebaac;
+  --color-paper-green-name: #4e6b23;
+  --color-paper-accent: #e85d04;
+
   /* ---- layout ---- */
   /* Content width: 1160px, measured from the nav/footer components on a 1440 frame. */
   --container-content: 72.5rem;
