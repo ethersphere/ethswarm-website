@@ -41,6 +41,10 @@ npm run check      # typecheck + lint + token check — run before every commit
 - **Live data never lies.** Figures fetched in the browser show a fixed-size placeholder
   while loading, a dash and an "unavailable" state on failure, time out after 8 s, and the
   page still reads correctly with JavaScript off. Never show a made-up or stale number.
+  One exception, on purpose: the Landing "Last 24 hours" figures come from
+  `sla.ethswarm.org/api/v1/all`, which returns its whole ~23 MB history, so they are read
+  at build time (`lib/sla/load.ts`) and shown with the time they were measured. Don't move
+  them to a browser fetch unless that server gets a "latest values" route.
 - **Content written once.** Anything shown on more than one page (projects, use cases,
   FAQs) lives in one file and is referenced, never copied.
 - **Analytics off by default.** Matomo loads only when `NEXT_PUBLIC_MATOMO_SITE_ID` is set.

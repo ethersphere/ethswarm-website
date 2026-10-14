@@ -30,7 +30,7 @@ function DiagramViewer({ index, title, label }: { index: number; title: string; 
   }, []);
   return (
     <figure className="flex flex-col gap-2 lg:w-[576px] lg:shrink-0">
-      <div className="trim-marks group relative h-[482px] bg-bg-surface transition-colors hover:bg-bg-surface-hover">
+      <div className="trim-marks group relative h-[482px] bg-bg-surface [--mark:var(--color-light-edge)] transition-colors hover:bg-bg-surface-hover">
         <div className="absolute inset-6 flex justify-center">
           <img src={src} alt={alt} loading="lazy" className="h-full w-auto object-contain" />
         </div>
