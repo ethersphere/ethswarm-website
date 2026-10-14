@@ -1,0 +1,148 @@
+import { useState, type ReactNode } from "react";
+import Link from "@/components/Link";
+import { Container } from "@/components/layout/Container";
+import type { PossibilityStory } from "@/data/possibility";
+import { cn } from "@/utils/cn";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/* "Build state" (7637:1087): a two-part switch; the lit half says whether the story is claimed. */
+function BuildState({ state }: { state: PossibilityStory["state"] }) {
+  const half = (on: boolean, label: string) => (
+    <span className={cn("type-caption px-2.5 py-[3px]", on ? "bg-bg-surface-hover text-text-primary" : "text-text-muted")}>{label}</span>
+  );
+  return (
+    <span className="inline-flex border border-line-default p-0.5">
+      {half(state === "claimed", "Claimed")}
+      {half(state === "open", "Yours to take")}
+    </span>
+  );
+}
+
+/** A story's title with its build state, and the line under it: the same on every page. */
+export function StoryHead({ story }: { story: PossibilityStory }) {
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+        <h3 className="type-h2 text-text-primary">{story.title}</h3>
+        <BuildState state={story.state} />
+      </div>
+      <p className="type-body mt-3 text-text-secondary">{story.lead}</p>
+    </>
+  );
+}
+
+/* Landing's card ("Register row / Landing"): the story read three ways, one row each. */
+function LandingCard({ story }: { story: PossibilityStory }) {
+  return (
+    <>
+      <StoryHead story={story} />
+
+      <ul className="mt-12">
+        {story.registers.map((row) => {
+          const body = (
+            <>
+              <p className="type-label w-[280px] shrink-0 leading-5! text-text-muted">
+                {row.label}
+                <br />
+                {row.sub}
+              </p>
+              <p className="type-body max-w-[43.75rem] text-text-secondary">{row.text}</p>
+            </>
+          );
+          const classes = "flex flex-col gap-3 py-5 pr-4 md:flex-row md:gap-5";
+          return (
+            <li key={row.label} className="border-t-[0.5px] border-line-strong">
+              {row.href ? (
+                <Link href={row.href} className={classes}>
+                  {body}
+                </Link>
+              ) : (
+                <div className={classes}>{body}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {/* "Full use case (PDF)": shown once a file is given. */}
+      {story.pdf && (
+        <a href={story.pdf} className="type-link mt-12 inline-flex items-center gap-2 text-text-secondary hover:text-text-primary">
+          Full use case (PDF)
+        </a>
+      )}
+    </>
+  );
+}
+
+/*
+ * "Possibility spaces" (Landing: 7669:10405, "Possibility carousel" Page=Landing): the
+ * section header with its dot-field signature, an index of the stories (01–11), and one
+ * story at a time, read three ways ("Register row / Landing"). Choosing a number swaps the
+ * whole card. Hover on the register rows is not defined yet, and none has a destination,
+ * so they are plain rows until one is given.
+ */
+export function Possibility({
+  label,
+  title,
+  text,
+  stories,
+  card = LandingCard,
+}: {
+  label: string;
+  title: string;
+  text: string;
+  stories: PossibilityStory[];
+  /** The story card: Landing's three registers by default; Inside Swarm leads with the architecture. */
+  card?: (props: { story: PossibilityStory; index: number }) => ReactNode;
+}) {
+  const Card = card;
+  const [index, setIndex] = useState(0);
+  const story = stories[index];
+
+  return (
+    <section className="relative overflow-x-clip py-20" aria-labelledby="possibility-spaces">
+      <div aria-hidden="true" className="column-edge absolute top-0 left-[calc(50%+580px)] hidden h-100 xl:block" />
+      <Container>
+        <div className="flex flex-col gap-11 lg:flex-row lg:items-start">
+          <div className="max-w-[32.5rem] lg:shrink-0">
+            <p className="type-label text-green-name">{label}</p>
+            <h2 id="possibility-spaces" className="type-h3 mt-3 text-text-primary">
+              {title}
+            </h2>
+            <p className="type-body mt-6 text-text-secondary">{text}</p>
+          </div>
+          <div aria-hidden="true" className="art-possibility-signature hidden h-[136px] flex-1 bg-cover bg-center bg-no-repeat lg:block" />
+        </div>
+
+        <div className="mt-6">
+          <div aria-hidden="true" className="tapering-rule" />
+          <div role="tablist" aria-label="Stories" className="relative mt-5 flex gap-10 overflow-x-auto pb-[3px]">
+            {stories.map((s, i) => (
+              <button
+                key={s.title}
+                type="button"
+                role="tab"
+                aria-selected={i === index}
+                aria-controls="possibility-story"
+                title={s.title}
+                onClick={() => setIndex(i)}
+                className={cn(
+                  "type-label relative cursor-pointer pt-[5px] pb-1 tabular-nums transition-colors outline-none hover:text-text-primary focus-visible:outline-1 focus-visible:outline-text-primary",
+                  i === index ? "text-text-primary" : "text-text-muted",
+                )}
+              >
+                {pad(i + 1)}
+                {i === index && <span aria-hidden="true" className="absolute -bottom-[3px] left-0 h-[1.5px] w-6 bg-text-primary" />}
+              </button>
+            ))}
+          </div>
+          <div aria-hidden="true" className="tapering-rule mt-5" />
+        </div>
+
+        <div id="possibility-story" role="tabpanel" aria-live="polite" className="mt-12">
+          <Card key={index} story={story} index={index} />
+        </div>
+      </Container>
+    </section>
+  );
+}

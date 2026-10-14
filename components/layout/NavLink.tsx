@@ -11,7 +11,7 @@ import { cn } from "@/utils/cn";
 export function NavLink({ item, className, onNavigate }: { item: NavItem; className?: string; onNavigate?: () => void }) {
   const body: ReactNode = (
     <>
-      <span className="type-action min-w-0 flex-1 text-text-primary group-hover:text-accent-default">{item.name}</span>
+      <span className="type-action min-w-0 flex-1 text-text-primary group-hover:text-text-secondary">{item.name}</span>
       {!item.planned && <ChevronRightIcon className="size-4 shrink-0 text-text-muted" />}
     </>
   );

@@ -8,25 +8,25 @@
         "label": "Inside Swarm",
         "href": "/inside-swarm",
         "text": "Swarm's answer to centralization is an architecture, not a policy. See how content addressing, storage and incentives work together.",
-        "link": "Explore the architecture"
+        "link": "Follow a chunk through"
       },
       {
         "label": "Collaborations",
         "href": "/collaborations",
         "text": "Decentralized video, censorship-resistant publishing, AI agent storage. See what teams have in production today.",
-        "link": "See who's building"
+        "link": "Find it in the wild"
       },
       {
         "label": "Blog",
-        "href": "https://blog.ethswarm.org/",
-        "text": "XXX",
+        "href": "/blog",
+        "text": "",
         "link": "Read the network updates"
       },
       {
         "label": "Developer Hub",
         "href": "/developer-hub",
         "text": "Tools, libraries, working examples, and a grant programme for builders who want support getting something shipped.",
-        "link": "Start building"
+        "link": "Build on it"
       }
     ]
   },
@@ -36,28 +36,28 @@
     "tone": "page",
     "cards": [
       {
+        "label": "Developer Hub",
+        "href": "/developer-hub",
+        "text": "The tools are ready: Bee‑js, swarm‑cli, Feeds, ACT and PSS. Where you go from understanding the architecture to building on it.",
+        "link": "Build on it"
+      },
+      {
         "label": "Run a Node",
         "href": "/run-a-node",
         "text": "Running a node is the most direct way to take part - store chunks, relay data, and earn xBZZ through the redistribution game.",
-        "link": "Contribute to the network"
+        "link": "Become a peer"
       },
       {
         "label": "Collaborations",
         "href": "/collaborations",
         "text": "Real teams are building on the architecture you just read about. See what is in production, what is in progress, and who is behind it.",
-        "link": "See who's building"
-      },
-      {
-        "label": "Developer Hub",
-        "href": "/developer-hub",
-        "text": "The tools are ready: Bee-js, swarm-cli, Feeds, ACT and PSS. Where you go from understanding the architecture to building on it.",
-        "link": "Start building"
+        "link": "Find it in the wild"
       },
       {
         "label": "Tokenomics",
         "href": "/tokenomics",
         "text": "How postage stamps are priced, how the redistribution game works, and what drives node rewards - the incentive layer in full.",
-        "link": "Understand the economics"
+        "link": "Game theory, not goodwill"
       }
     ]
   },

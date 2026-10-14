@@ -15,8 +15,8 @@
 /*
  * Main menu, dark (Figma 7363:533, "nav / dark"): a soft light line under the hovered,
  * open or current item, and a black band that dims the page under an open dropdown.
- * 50% black, full bleed (Andrea, #8, 7 Oct): pages give their hero enough height that
- * an open dropdown clears the heading.
+ * 75% black, full bleed (#19, 13 Oct; 50% in #8): artwork now runs under the nav, and the
+ * menu names must hold against it (6.07:1 at 75%).
  */
 @layer components {
   .nav-indicator {
@@ -31,7 +31,7 @@
   .nav-dim {
     background: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--color-bg-page) 50%, transparent) 84%,
+      color-mix(in srgb, var(--color-bg-page) 75%, transparent) 84%,
       transparent
     );
   }
@@ -89,6 +89,15 @@
   .art-dot-band-index { background-image: url("./images/dot-band-index.webp"); }
   .art-dot-band-post { background-image: url("./images/dot-band-post.webp"); }
   .art-dot-band-category { background-image: url("./images/dot-band-category.webp"); }
+  .art-landing-hero { background-image: url("./images/landing-hero.webp"); }
+  .art-inside-hero { background-image: url("./images/inside-hero.webp"); }
+  .art-vision-hero { background-image: url("./images/vision-hero.webp"); }
+  .art-vision-principles { background-image: url("./images/vision-principles.webp"); }
+  .art-vision-manifesto { background-image: url("./images/vision-manifesto.webp"); }
+  .art-inside-glance { background-image: url("./images/inside-glance.webp"); }
+  .art-inside-incentives { background-image: url("./images/inside-incentives.webp"); }
+  .art-landing-book { background-image: url("./images/landing-book.webp"); }
+  .art-possibility-signature { background-image: url("./images/possibility-signature.webp"); }
   @media (min-resolution: 1.5dppx) {
     .art-grants-hero { background-image: url("./images/grants-hero-2x.webp"); }
     .art-dots-glance { background-image: url("./images/dot-field-glance-2x.webp"); }
@@ -102,6 +111,173 @@
     .art-dot-band-index { background-image: url("./images/dot-band-index-2x.webp"); }
     .art-dot-band-post { background-image: url("./images/dot-band-post-2x.webp"); }
     .art-dot-band-category { background-image: url("./images/dot-band-category-2x.webp"); }
+    .art-landing-hero { background-image: url("./images/landing-hero-2x.webp"); }
+    .art-inside-hero { background-image: url("./images/inside-hero-2x.webp"); }
+    .art-vision-hero { background-image: url("./images/vision-hero-2x.webp"); }
+    .art-vision-principles { background-image: url("./images/vision-principles-2x.webp"); }
+    .art-vision-manifesto { background-image: url("./images/vision-manifesto-2x.webp"); }
+    .art-inside-glance { background-image: url("./images/inside-glance-2x.webp"); }
+    .art-inside-incentives { background-image: url("./images/inside-incentives-2x.webp"); }
+    .art-landing-book { background-image: url("./images/landing-book-2x.webp"); }
+    .art-possibility-signature { background-image: url("./images/possibility-signature-2x.webp"); }
+  }
+}
+
+/*
+ * A card border lit toward its right edge ("Card / Destination", 7639:1584): line/default
+ * at the left, light/edge at the right.
+ */
+@layer components {
+  .lit-border {
+    border-image: linear-gradient(90deg, var(--color-line-default), var(--color-light-edge)) 1;
+  }
+}
+
+/*
+ * A row list's hover ("Client row" / "Horizon row", 7728:1854, 7733:1928): the rules above
+ * and below the row under the pointer light up, running 16px past the column on both
+ * sides. `--row-gap` is the space between the row and its rules (16px, or 24px).
+ */
+@layer components {
+  .row-lit {
+    position: relative;
+    --row-gap: 1rem;
+  }
+  .row-lit::before,
+  .row-lit::after {
+    content: "";
+    position: absolute;
+    inset-inline: -1rem;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-edge) 75%, transparent) 25%,
+      color-mix(in srgb, var(--color-light-glint) 90%, transparent) 82%,
+      transparent
+    );
+  }
+  .row-lit::before {
+    top: calc(-1px - var(--row-gap));
+  }
+  .row-lit::after {
+    bottom: calc(-1 * var(--row-gap));
+  }
+  .row-lit:hover::before,
+  .row-lit:hover::after,
+  .row-lit:focus-visible::before,
+  .row-lit:focus-visible::after {
+    opacity: 1;
+  }
+}
+
+/*
+ * Landing (7669:10385).
+ * .telemetry-bar   one hour of a "Last 24 hours" figure: bright at the top, falling to a
+ *                  dark foot.
+ * .telemetry-band  the well the figures sit in, dark at the left and open to the right.
+ * .story-divider   the rule between "The problem" and "Swarm's answer", fading downward.
+ * .quiet-edges     an Ecosystem card's two lit hairlines: 0.5px along the top, brightening
+ *                  to the right, and 0.3px down the right edge, gone after 170 of 243.
+ *                  Hairlines on purpose (#16): don't round them to 1px.
+ */
+@layer components {
+  .telemetry-bar {
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-glint) 95%, transparent) 14%,
+      color-mix(in srgb, var(--color-light-edge) 87%, transparent) 52%,
+      color-mix(in srgb, var(--color-light-dim) 74%, transparent) 86%,
+      transparent
+    );
+  }
+  .telemetry-band {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-bg-page) 84%, transparent),
+      color-mix(in srgb, var(--color-bg-page) 80%, transparent) 58%,
+      color-mix(in srgb, var(--color-bg-page) 42%, transparent) 80%,
+      transparent
+    );
+  }
+  .telemetry-well {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-bg-page) 62%, transparent), transparent);
+  }
+  .long-rule {
+    height: 1.5px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-light-horizon) 6%,
+      color-mix(in srgb, var(--color-light-horizon) 62%, transparent) 42%,
+      transparent
+    );
+  }
+  .story-divider {
+    background: linear-gradient(
+      180deg,
+      var(--color-light-edge),
+      color-mix(in srgb, var(--color-light-edge) 25%, transparent) 55%,
+      transparent
+    );
+  }
+  .column-edge {
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-horizon) 35%, transparent) 30%,
+      color-mix(in srgb, var(--color-light-horizon) 95%, transparent) 60%,
+      color-mix(in srgb, var(--color-light-horizon) 55%, transparent) 82%,
+      transparent
+    );
+  }
+  .tapering-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-horizon) 35%, transparent) 50%,
+      color-mix(in srgb, var(--color-light-horizon) 95%, transparent)
+    );
+  }
+  .tab-rule-lit {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-light-edge) 20%, transparent),
+      color-mix(in srgb, var(--color-light-edge) 90%, transparent) 55%,
+      color-mix(in srgb, var(--color-light-glint) 95%, transparent)
+    );
+  }
+  .quiet-edges {
+    position: relative;
+  }
+  .quiet-edges::before,
+  .quiet-edges::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  .quiet-edges::before {
+    inset: 0 0 auto;
+    height: 0.5px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-text-primary) 55%, transparent) 65%,
+      color-mix(in srgb, var(--color-text-primary) 90%, transparent)
+    );
+  }
+  .quiet-edges::after {
+    top: 0;
+    right: 0;
+    width: 0.3px;
+    height: 70%;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-text-primary) 90%, transparent), transparent);
   }
 }
 

@@ -1,10 +1,11 @@
 import Link from "@/components/Link";
 import { Container } from "@/components/layout/Container";
 import { nextStepsFor } from "@/lib/where-to-go-next";
+import { cn } from "@/utils/cn";
 
 function Chevron() {
   return (
-    <svg viewBox="0 0 8.5 17" fill="none" stroke="currentColor" aria-hidden="true" className="absolute top-1/2 right-[31px] h-[17px] w-[8.5px] -translate-y-1/2 text-text-primary">
+    <svg viewBox="0 0 8.5 17" fill="none" stroke="currentColor" aria-hidden="true" className="absolute top-1/2 right-[31px] h-[17px] w-[8.5px] -translate-y-1/2 text-text-label">
       <path d="M.5.5 8 8.5.5 16.5" />
     </svg>
   );
@@ -16,6 +17,10 @@ function Chevron() {
  * that fades out behind the cards. Title, description and cards come from each page's
  * entry in content/where-to-go-next.json; its `tone` belongs to the wireframes and is
  * not used by this design.
+ *
+ * The first card is the suggested route, permanently (Andrea, #12): its label line sits at
+ * text/primary, the other three at text/secondary; fill, border and description are the
+ * same on all four. The whole card is the link, so its chevron is text/label (#19).
  */
 export function WhereToGoNext({ page }: { page: string }) {
   const steps = nextStepsFor(page);
@@ -40,19 +45,19 @@ export function WhereToGoNext({ page }: { page: string }) {
           {steps.cards.map((card, i) => {
             const body = (
               <>
-                <p className="type-label-value flex flex-wrap items-center gap-x-2">
+                <p className={cn("type-label-value flex flex-wrap items-center gap-x-2", i === 0 ? "text-text-primary" : "text-text-secondary")}>
                   <span className="uppercase">{card.label}</span>
                   <span aria-hidden="true" className="text-text-muted">
                     —
                   </span>
                   <span>{card.link}</span>
                 </p>
-                <p className="type-body-small mt-4 text-text-secondary">{card.text}</p>
+                {card.text && <p className="type-body-small mt-4 text-text-secondary">{card.text}</p>}
                 {card.href && <Chevron />}
               </>
             );
             const classes =
-              "relative block h-full min-h-[145px] border border-line-default bg-bg-surface py-8 pr-[72px] pl-8 text-text-label transition-colors hover:text-text-primary";
+              "lit-border relative block h-full min-h-[145px] border bg-bg-surface py-8 pr-[72px] pl-8 transition-colors outline-none hover:bg-bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-text-primary";
             return (
               <li key={card.href ?? i}>
                 {!card.href ? (

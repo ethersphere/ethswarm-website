@@ -1,0 +1,102 @@
+import { useState } from "react";
+import { Container } from "@/components/layout/Container";
+import { why, whyStories } from "@/data/landing";
+import { cn } from "@/utils/cn";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+function Chevron({ left }: { left?: boolean }) {
+  return (
+    <svg viewBox="0 0 8.5 17" fill="none" stroke="currentColor" aria-hidden="true" className={cn("h-4 w-2 shrink-0", left && "rotate-180")}>
+      <path d="M.5.5 8 8.5.5 16.5" />
+    </svg>
+  );
+}
+
+/*
+ * "Why Swarm exists" (Figma "Section / Why Swarm exists", 7639:1268): eight problem /
+ * answer pairs, one at a time. The strip above the card shows where you are and takes a
+ * click on any of its eight segments; "Story link" previous / next carry the neighbours'
+ * titles and wrap at both ends. Without JavaScript the first story shows.
+ */
+export function WhyCarousel() {
+  const [index, setIndex] = useState(0);
+  const count = whyStories.length;
+  const story = whyStories[index];
+  const go = (to: number) => setIndex((to + count) % count);
+  const prev = whyStories[(index - 1 + count) % count];
+  const next = whyStories[(index + 1) % count];
+
+  return (
+    <section className="py-30" aria-labelledby="why-swarm-exists">
+      <Container>
+        <div className="max-w-[32.5rem]">
+          <p className="type-label text-green-name">{why.label}</p>
+          <h2 id="why-swarm-exists" className="type-h2 mt-3 whitespace-pre-line text-text-primary">
+            {why.title}
+          </h2>
+          <p className="type-body mt-6 text-text-secondary">{why.text}</p>
+        </div>
+
+        <div className="mt-12" role="group" aria-roledescription="carousel" aria-label="Problems and Swarm's answers">
+          <div className="relative h-0.5">
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-line-default" />
+            <span
+              aria-hidden="true"
+              className="absolute bottom-0 h-[1.5px] bg-text-primary transition-[left] duration-300 motion-reduce:transition-none"
+              style={{ left: `${(index / count) * 100}%`, width: `${100 / count}%` }}
+            />
+            <div className="absolute inset-x-0 -top-3 flex h-6">
+              {whyStories.map((s, i) => (
+                <button
+                  key={s.title}
+                  type="button"
+                  onClick={() => go(i)}
+                  aria-label={`Story ${i + 1}: ${s.title}`}
+                  aria-current={i === index ? "true" : undefined}
+                  className="flex-1 cursor-pointer outline-none focus-visible:outline-1 focus-visible:outline-text-primary"
+                />
+              ))}
+            </div>
+          </div>
+
+          <div aria-live="polite" className="grid border-b border-line-default md:grid-cols-[1fr_1px_1fr] md:gap-6">
+            <div className="pt-14 pb-8">
+              <p className="type-label text-text-muted">The problem</p>
+              <p className="mt-6 font-display text-base leading-7 font-medium text-text-secondary">{story.problem}</p>
+            </div>
+            <span aria-hidden="true" className="story-divider hidden md:block" />
+            <div className="pt-14 pb-8 md:px-6">
+              <p className="type-label text-text-primary">Swarm’s answer</p>
+              <p className="type-body mt-6 max-w-[27.5rem] text-text-primary">{story.answer}</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 pt-2">
+            <button type="button" onClick={() => go(index - 1)} className="group flex h-11 cursor-pointer items-center gap-3 text-left text-text-secondary hover:text-text-primary">
+              <Chevron left />
+              <span className="type-label">
+                <span className="sr-only">Previous: </span>
+                {prev.title}
+              </span>
+            </button>
+            <p className="type-label text-text-muted tabular-nums">
+              {pad(index + 1)} / {pad(count)}
+            </p>
+            <button
+              type="button"
+              onClick={() => go(index + 1)}
+              className="flex h-11 cursor-pointer items-center justify-end gap-3 text-right text-text-secondary hover:text-text-primary"
+            >
+              <span className="type-label">
+                <span className="sr-only">Next: </span>
+                {next.title}
+              </span>
+              <Chevron />
+            </button>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

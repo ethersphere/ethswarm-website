@@ -10,7 +10,7 @@ function Column({ top, requires }: { top: ReactNode; requires: ReactNode }) {
     <div>
       <div className="lg:min-h-[620px]">{top}</div>
       <p className="type-label mt-12 text-text-muted">Requires</p>
-      <div className="type-body-small mt-3 border-t border-line-strong pt-3">{requires}</div>
+      <div className="type-body mt-3 border-t border-line-strong pt-3">{requires}</div>
     </div>
   );
 }
@@ -87,7 +87,7 @@ export function Support() {
               </p>
               <p className="mt-3 text-text-secondary">
                 Current fellows and their projects are featured on the{" "}
-                <Link href="/collaborations" className="underline hover:text-text-primary">
+                <Link href="/collaborations" className="text-text-primary underline underline-offset-2">
                   Collaborations page
                 </Link>
                 .

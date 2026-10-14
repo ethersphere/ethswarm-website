@@ -62,18 +62,19 @@ const artwork = { index: "art-blog-masthead", category: "art-blog-masthead-categ
 
 /*
  * "Section / Masthead" of the three blog views. Index and category carry artwork and
- * stand 810 high, with the copy 346 below the menu as the frames have it; the post
- * carries the dot field, starts its copy at 240 and is as tall as its copy needs.
+ * stand 810 high; the post carries the dot field and is as tall as its copy needs. All
+ * three start their copy at the 240 line, like every other hero (Andrea, #15: the 346 in
+ * the index and category frames was a mistake, fixed 13 Oct).
  */
 export function Masthead({ art, children }: { art: "index" | "category" | "post"; children: ReactNode }) {
   const post = art === "post";
   return (
-    <section className={cn("relative overflow-hidden bg-bg-page", !post && "lg:min-h-[810px]")}>
+    <section data-hero className={cn("relative overflow-hidden bg-bg-page", !post && "lg:min-h-[810px]")}>
       <div aria-hidden="true" className={cn("pointer-events-none absolute inset-x-0 top-0 overflow-hidden text-bg-page", post ? "h-[592px]" : "h-full min-h-[810px]")}>
         <div className={cn("absolute inset-0 bg-cover bg-no-repeat", post ? "bg-left-top" : "bg-center", artwork[art])} />
         <Shades art={art} />
       </div>
-      <Container className={cn("relative", post ? "pt-24 pb-20 sm:pt-60" : "pt-24 pb-20 sm:pt-[346px]")}>{children}</Container>
+      <Container className="relative pt-24 pb-20 sm:pt-60">{children}</Container>
     </section>
   );
 }

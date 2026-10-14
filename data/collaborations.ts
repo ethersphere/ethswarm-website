@@ -5,7 +5,7 @@
  * Waiting for content (marked "Needs input" in Figma, #10): a field left out here is
  * simply not shown. Anythread, Shtuka Email and X402 have no role, tag or text yet;
  * Fair Food Data and Source Link no text; Fair Data Society no "In context" line.
- * bChan, SwarmID and DeBoot / Uncloud have no destination, and neither do the rows
+ * bChan, SwarmID, Wholesum Network and DeBoot / Uncloud have no destination, and neither do the rows
  * under "Rebuilding the client" and "What's about to ship": a row or card without an
  * href is plain text until it has one.
  */
@@ -188,7 +188,7 @@ export const categories: Category[] = [
         tag: "P2P COMPUTE",
         text: "P2P verifiable computing network where clients announce compute needs and servers respond with offers. Integrates Swarm for decentralized storage of compute artifacts, results, and provenance records.",
         context: "Verifiable compute needs somewhere to put its proofs that can't be quietly altered after the fact — that's the job Swarm does here.",
-        href: "https://github.com/wholesum-network",
+        // No URL: the implementation note records only "the project's own site" (13 Oct).
       },
       {
         name: "DeBoot / Uncloud",
@@ -219,7 +219,7 @@ export const clients: Row[] = [
 /** "What's about to ship". */
 export const horizon: Row[] = [
   {
-    name: "Swarm Mobile - native Android node",
+    name: "Swarm Mobile",
     by: "Solar Punk",
     text: "A working Android app running a light or ultra-light node, with stamp creation and file upload through Android's share menu. The repo is open for developers to build on.",
     date: "Mar 2026",
@@ -227,7 +227,7 @@ export const horizon: Row[] = [
     destination: "Repo on GitHub",
   },
   {
-    name: "SwarmID - portable identity across apps and devices",
+    name: "SwarmID",
     by: "Snaha",
     text: "A JavaScript library and account interface that separates identity from infrastructure: one master identity, personas and session keys, via wallet or passkey.",
     date: "Feb 2026",
@@ -235,7 +235,7 @@ export const horizon: Row[] = [
     destination: "Demo video",
   },
   {
-    name: "Swarm in the browser - no install, no setup",
+    name: "Swarm in the browser",
     by: "Community-led",
     text: "Three community efforts are bringing a Bee node into the browser: the Freedom Browser, a Rust client, and a WebAssembly Bee client. Bee 2.7 shipped the protocol groundwork.",
     date: "Jan 2026",

@@ -19,7 +19,7 @@ function ProjectCard({ project }: { project: Project }) {
         {project.role && <p className="type-label text-text-secondary">{project.role}</p>}
         <h4 className="type-h3 text-text-primary">
           {project.href ? (
-            <a href={project.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-accent-default">
+            <a href={project.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-text-primary">
               {project.name}
               <ExternalLinkIcon className="size-[22px] shrink-0 text-accent-default" />
             </a>

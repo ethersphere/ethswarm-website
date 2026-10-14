@@ -23,10 +23,11 @@ function Chevron() {
  * A list of projects as rows, used for "Rebuilding the client" (Figma 7523:2852) and
  * "What's about to ship" (7523:2950). The whole row is the link, not a label inside it;
  * a row without a destination yet is plain text. `spacious` is the second list's rhythm.
+ * A linked row lights its rules on hover (.row-lit).
  */
 export function Rows({ id, label, title, rows, spacious, className }: { id: string; label: string; title: string; rows: Row[]; spacious?: boolean; className?: string }) {
   return (
-    <section className="-mt-px border-t border-line-read" aria-labelledby={id}>
+    <section className="border-t border-line-read" aria-labelledby={id}>
       <Container className={cn("py-20", className)}>
         <SectionHeading id={id} label={label} title={title} />
         <ul className="mt-12 divide-y divide-line-read">
@@ -53,16 +54,17 @@ export function Rows({ id, label, title, rows, spacious, className }: { id: stri
               </>
             );
             const classes = cn("flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-8", spacious ? "pt-6 pb-[23px]" : "pt-4 pb-[15px]");
+            const lit = cn("row-lit outline-none", spacious && "[--row-gap:1.5rem]");
             return (
               <li key={row.name} className="first:*:pt-0 last:*:pb-0">
                 {!row.href ? (
                   <div className={classes}>{body}</div>
                 ) : /^https:\/\//.test(row.href) ? (
-                  <a href={row.href} target="_blank" rel="noopener noreferrer" className={classes}>
+                  <a href={row.href} target="_blank" rel="noopener noreferrer" className={cn(classes, lit)}>
                     {body}
                   </a>
                 ) : (
-                  <Link href={row.href} className={classes}>
+                  <Link href={row.href} className={cn(classes, lit)}>
                     {body}
                   </Link>
                 )}

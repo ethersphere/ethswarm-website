@@ -1,3 +1,5 @@
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
 import { LiveFigure } from "@/components/LiveFigure";
 import { ExternalLinkIcon } from "@/components/icons";
 import { Container } from "@/components/layout/Container";
@@ -17,13 +19,43 @@ const usdFormat = new Intl.NumberFormat("en-US", {
  * "Proof of life strip", the dark version (Figma 7363:533 sticker sheet, as used on the
  * Release Catalog hi-fi frame 7348:4496): one quiet mono line on the page black. Fixed to
  * the bottom of the viewport on every page (Andrea, Figma comment 23 Sep).
+ *
+ * It appears once the hero has scrolled away and retracts when the hero comes back (#19),
+ * so it never sits on the hero artwork: hidden on first paint, fade only, no movement.
+ * The hero is the section marked `data-hero`; a page without one (the Release Catalog)
+ * shows the strip after one viewport of scroll.
  */
+function useHeroGone() {
+  const { asPath } = useRouter();
+  const [gone, setGone] = useState(false);
+  useEffect(() => {
+    const hero = document.querySelector("[data-hero]");
+    if (hero) {
+      const observer = new IntersectionObserver(([entry]) => setGone(!entry.isIntersecting));
+      observer.observe(hero);
+      return () => observer.disconnect();
+    }
+    const onScroll = () => setGone(window.scrollY >= window.innerHeight);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [asPath]);
+  return gone;
+}
+
 export function ProofOfLifeStrip() {
   const nodes = useLive(nodesOnline);
   const price = useLive(bzzPriceUsd);
+  const shown = useHeroGone();
 
   return (
-    <aside aria-label="Network status" className="fixed inset-x-0 bottom-0 z-30 border-t border-line-default bg-bg-page">
+    <aside
+      aria-label="Network status"
+      className={cn(
+        "fixed inset-x-0 bottom-0 z-30 border-t border-line-default bg-bg-page transition-[opacity,visibility] duration-300 motion-reduce:transition-none",
+        shown ? "visible opacity-100" : "invisible opacity-0",
+      )}
+    >
       <Container>
         <div className="type-caption flex h-8 items-center gap-4 overflow-x-auto whitespace-nowrap text-text-muted sm:gap-8">
           <span className="flex items-center gap-2 px-2">

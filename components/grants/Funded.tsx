@@ -69,7 +69,7 @@ export function Funded() {
       <Container className="relative flex flex-col gap-12 py-20 lg:flex-row lg:items-start lg:gap-20">
         <div className="lg:sticky lg:top-20 lg:w-[340px] lg:shrink-0">
           <SectionHeading id="what-gets-funded" label="What gets funded" title="Where the work is" />
-          <p className="type-body-small mt-9 text-text-secondary">
+          <p className="type-body mt-9 text-text-secondary">
             The Foundation funds work across the full range of what Swarm makes possible — infrastructure primitives other developers
             build on top of, and end-user applications that demonstrate what decentralized storage can do in practice. The use cases
             below show where real-world demand is concentrated. Some are current roadmap priorities; others are persistent gaps the
