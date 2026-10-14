@@ -13,11 +13,11 @@ export function DataMoves() {
   const [index, setIndex] = useState(0);
   const step = dataMoves.steps[index];
   return (
-    <section className="relative py-20" aria-labelledby="how-data-moves">
+    <section className="relative py-20" aria-labelledby="how-data-moves-in-the-network">
       <div aria-hidden="true" className="vertical-rule absolute top-[281px] left-[calc(50%+579px)] hidden h-[515px] xl:block" />
       <Container>
         <div className="max-w-[42.5rem]">
-          <SectionHeading id="how-data-moves" label={dataMoves.label} title={dataMoves.title} />
+          <SectionHeading id="how-data-moves-in-the-network" label={dataMoves.label} title={dataMoves.title} />
           <p className="type-body mt-8 text-text-secondary">{dataMoves.text}</p>
         </div>
         <CategoryTabs className="mt-12" label="Steps" tabs={dataMoves.steps.map((s) => s.tab)} current={index} onSelect={setIndex} panel="data-moves-step" />

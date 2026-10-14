@@ -3,9 +3,8 @@
  * the components it uses ("Section / Why Swarm exists" 7639:1268, "Possibility carousel"
  * Page=Landing 7639:2440–2840).
  *
- * No link on this page has a recorded destination (no annotation, no prototype link), so
- * every `href` is left out and the item shows without a link until one is given; see
- * docs/missing-content.md. "Swarm news" is not built: its headlines, authors, dates and
+ * Destinations from Andrea's link inventory (#20). The Book of Swarm PDF is not here yet, so
+ * "Read the book" shows without a link; see docs/missing-content.md. "Swarm news" is not built: its headlines, authors, dates and
  * images are placeholders in the frame.
  */
 
@@ -14,8 +13,8 @@ export type Action = { label: string; href?: string };
 export const hero = {
   title: "Decentralized server",
   text: "Everything a server does, without a single off switch.",
-  primary: { label: "Read the manifesto" } as Action,
-  secondary: { label: "Build on Swarm" } as Action,
+  primary: { label: "Read the manifesto", href: "/vision/#manifesto" } as Action,
+  secondary: { label: "Build on Swarm", href: "/developer-hub/" } as Action,
 };
 
 export const why = {
@@ -98,25 +97,25 @@ export const principles = {
       label: "Inclusivity",
       title: "Open participation without permission",
       text: "Anyone can join, publish, or provide resources without asking permission or fitting a platform's profile. No accounts. No gatekeepers. No terms that can be changed unilaterally.",
-      action: { label: "Who owns the commons?" } as Action,
+      action: { label: "Who owns the commons?", href: "/vision/#the-collective-mind-of-the-internet" } as Action,
     },
     {
       label: "Integrity",
       title: "Privacy and verifiable authenticity of data",
       text: "Your data is encrypted before it leaves your device. No node can read what it stores — not even yours. You choose when to be anonymous and when to prove authenticity.",
-      action: { label: "Privacy, on your terms" } as Action,
+      action: { label: "Privacy, on your terms", href: "/inside-swarm/#privacy-by-design" } as Action,
     },
     {
       label: "Incentivization",
       title: "Alignment between node and network",
       text: "The network pays for what it uses. Storage and bandwidth are compensated through a cryptoeconomic system where honest participation is the most profitable strategy.",
-      action: { label: "Become a peer" } as Action,
+      action: { label: "Become a peer", href: "/run-a-node/" } as Action,
     },
     {
       label: "Impartiality",
       title: "Neutral ground for all content and voices",
       text: "Swarm doesn't moderate, discriminate, or deprioritize. Content neutrality is written into the protocol — it isn't a policy that can be reversed by a board decision or a legal letter.",
-      action: { label: "Read the full argument" } as Action,
+      action: { label: "Read the full argument", href: "/vision/#manifesto" } as Action,
     },
   ],
 };
@@ -169,5 +168,5 @@ export const ecosystem = {
       text: "Infrastructure and dApps for a fairer data economy, built on the principle of digital sovereignty. A coordinated network using Swarm as the foundation for human-rights-aligned data tools.",
     },
   ],
-  action: { label: "See what else is being built" } as Action,
+  action: { label: "See what else is being built", href: "/collaborations/#whats-being-built" } as Action,
 };
