@@ -65,14 +65,17 @@ open points are editorial (Andrea, #15): content and comms decide them.
 ## Landing (`/`, #16)
 
 No link on the frame has a recorded destination: no annotation, and the three register
-rows' prototype links point at nothing. So every button and link shows without a link.
+rows' prototype links point at nothing. So every button and link shows without a link. Where a label names a page we haven't
+built yet (Build on Swarm → Developer Hub, Become a peer → Run a Node, See what else is
+being built → Collaborations, Read the manifesto → Vision, How it pays for itself →
+Tokenomics), the link is added when that page exists; the rest are asked in the review issue.
 
 | Missing | Now | Fill in |
 |---|---|---|
 | Destinations of the hero buttons "Read the manifesto" and "Build on Swarm" | drawn as buttons, not links | `data/landing.ts` (`hero`: add `href`) |
 | Destinations of the four "Core principles" links (Who owns the commons?, Privacy on your terms, Become a peer, Read the full argument) | plain text, no chevron, no row hover | `data/landing.ts` (`principles`) |
-| Destinations of the register rows (Vision / Architecture / Development) in each of the 11 stories; hover on them (not defined, the note says) | plain rows, no chevron | `data/landing.ts` (`possibilityStories[].registers[].href`) |
-| *Content:* the "Full use case (PDF)" files for the 11 stories | left out | `data/landing.ts` (`possibilityStories[].pdf`) |
+| Destinations of the register rows (Vision / Architecture / Development) in each of the 11 stories; hover on them (not defined, the note says) | plain rows, no chevron | `data/possibility.ts` (`registers[].href`) |
+| *Content:* the "Full use case (PDF)" files for the 11 stories | left out | `data/possibility.ts` (`pdf`) |
 | "Read the book" and "See what else is being built" destinations | drawn as buttons, not links | `data/landing.ts` (`book`, `ecosystem`) |
 | *Content:* Swarm news: headlines, authors, dates, images (all placeholders), and where the items come from (the filter row is Network / Events / Ecosystem / Media / All, not the blog's categories) | section left out | new `components/landing/News.tsx` |
 | Story 4–8 answers are `text/secondary` in the component, stories 1–3 `text/primary` | all `text/primary`, as story 1 | `components/landing/WhyCarousel.tsx` |
@@ -84,10 +87,10 @@ rows' prototype links point at nothing. So every button and link shows without a
 
 | Missing | Now | Fill in |
 |---|---|---|
-| *Content:* the eight animations (push sync, erasure coding, Kademlia routing, sync, retrieval, E2EE, ACT, feeds) | empty slots, labelled for screen readers | `components/inside-swarm/MediaSlot.tsx` (callers in `DataMoves.tsx`, `Privacy.tsx`) |
+| *Content:* the eight animations (push sync, erasure coding, Kademlia routing, sync, retrieval, E2EE, ACT, feeds) | empty slots, labelled for screen readers | `components/sections/MediaSlot.tsx` (callers in `DataMoves.tsx`, `Privacy.tsx`) |
 | Destinations of "Read it as vision / development" in the stories (chevrons in the frame) | plain rows, no chevron | `data/possibility.ts` (`registers[].href`) |
 | *Content:* "Full use case (PDF)" files | left out | `data/possibility.ts` (`pdf`) |
-| Diagram viewer zoom and pan (State=Zoomed): the expand control opens the full diagram in a dialog; no zoom inside the well | fitted diagram, dialog | `components/inside-swarm/ArchitectureStory.tsx` |
+| Diagram viewer zoom and pan (State=Zoomed): the expand control opens the full diagram in a dialog; no zoom inside the well | fitted diagram, dialog | `components/sections/LeadStory.tsx` |
 | Tokenomics page (linked from Incentive design and Where to go next) | link to `/tokenomics/`, page not built | `pages/` |
 | Search description supplied by the designer | ours | `pages/inside-swarm.tsx` |
 
