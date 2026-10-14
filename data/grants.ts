@@ -3,7 +3,8 @@
  * Lists shown in more than one section of the page are written once here.
  */
 
-export const DISCORD_INVITE = "https://discord.gg/wdghaQsGq5";
+// The live invite, the same as the footer (Gasper, 14 Oct; Andrea left it to him, #12).
+export const DISCORD_INVITE = "https://discord.ethswarm.org";
 
 /** "Current focus": in the at-a-glance card and again under "What gets funded". */
 export const currentFocus = [

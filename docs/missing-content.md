@@ -18,7 +18,6 @@ whoever maintains the project list, comms).
 | Layout below 1440 (tablet, phone): after launch | sections stack; on a phone the hero text runs over the artwork | the page's components |
 | Wide-screen treatment (above 1440): Andrea asked for a 2560 screenshot on #12 | hero artwork and its shading scale up together; the text stays in the column | the page's hero component |
 | Pages linked but not built: Tokenomics, Developer Hub, Research Hub, Events | menu, Where to go next | `pages/` |
-| Which Discord invite is live (frames: discord.gg/wdghaQsGq5, footer: discord.ethswarm.org): Gasper | each as designed | `data/grants.ts`, `data/footer.ts` |
 
 ## Release Catalog (`/release-catalog/`, #9)
 
