@@ -90,6 +90,9 @@
   .art-dot-band-post { background-image: url("./images/dot-band-post.webp"); }
   .art-dot-band-category { background-image: url("./images/dot-band-category.webp"); }
   .art-landing-hero { background-image: url("./images/landing-hero.webp"); }
+  .art-inside-hero { background-image: url("./images/inside-hero.webp"); }
+  .art-inside-glance { background-image: url("./images/inside-glance.webp"); }
+  .art-inside-incentives { background-image: url("./images/inside-incentives.webp"); }
   .art-landing-book { background-image: url("./images/landing-book.webp"); }
   .art-possibility-signature { background-image: url("./images/possibility-signature.webp"); }
   @media (min-resolution: 1.5dppx) {
@@ -106,6 +109,9 @@
     .art-dot-band-post { background-image: url("./images/dot-band-post-2x.webp"); }
     .art-dot-band-category { background-image: url("./images/dot-band-category-2x.webp"); }
     .art-landing-hero { background-image: url("./images/landing-hero-2x.webp"); }
+    .art-inside-hero { background-image: url("./images/inside-hero-2x.webp"); }
+    .art-inside-glance { background-image: url("./images/inside-glance-2x.webp"); }
+    .art-inside-incentives { background-image: url("./images/inside-incentives-2x.webp"); }
     .art-landing-book { background-image: url("./images/landing-book-2x.webp"); }
     .art-possibility-signature { background-image: url("./images/possibility-signature-2x.webp"); }
   }
@@ -231,6 +237,14 @@
       transparent,
       color-mix(in srgb, var(--color-light-horizon) 35%, transparent) 50%,
       color-mix(in srgb, var(--color-light-horizon) 95%, transparent)
+    );
+  }
+  .tab-rule-lit {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-light-edge) 20%, transparent),
+      color-mix(in srgb, var(--color-light-edge) 90%, transparent) 55%,
+      color-mix(in srgb, var(--color-light-glint) 95%, transparent)
     );
   }
   .quiet-edges {

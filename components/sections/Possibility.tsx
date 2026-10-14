@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "@/components/Link";
 import { Container } from "@/components/layout/Container";
 import type { PossibilityStory } from "@/data/possibility";
@@ -19,6 +19,61 @@ function BuildState({ state }: { state: PossibilityStory["state"] }) {
   );
 }
 
+/** A story's title with its build state, and the line under it: the same on every page. */
+export function StoryHead({ story }: { story: PossibilityStory }) {
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+        <h3 className="type-h2 text-text-primary">{story.title}</h3>
+        <BuildState state={story.state} />
+      </div>
+      <p className="type-body mt-3 text-text-secondary">{story.lead}</p>
+    </>
+  );
+}
+
+/* Landing's card ("Register row / Landing"): the story read three ways, one row each. */
+function LandingCard({ story }: { story: PossibilityStory }) {
+  return (
+    <>
+      <StoryHead story={story} />
+
+      <ul className="mt-12">
+        {story.registers.map((row) => {
+          const body = (
+            <>
+              <p className="type-label w-[280px] shrink-0 leading-5! text-text-muted">
+                {row.label}
+                <br />
+                {row.sub}
+              </p>
+              <p className="type-body max-w-[43.75rem] text-text-secondary">{row.text}</p>
+            </>
+          );
+          const classes = "flex flex-col gap-3 py-5 pr-4 md:flex-row md:gap-5";
+          return (
+            <li key={row.label} className="border-t-[0.5px] border-line-strong">
+              {row.href ? (
+                <Link href={row.href} className={classes}>
+                  {body}
+                </Link>
+              ) : (
+                <div className={classes}>{body}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {/* "Full use case (PDF)": shown once a file is given. */}
+      {story.pdf && (
+        <a href={story.pdf} className="type-link mt-12 inline-flex items-center gap-2 text-text-secondary hover:text-text-primary">
+          Full use case (PDF)
+        </a>
+      )}
+    </>
+  );
+}
+
 /*
  * "Possibility spaces" (Landing: 7669:10405, "Possibility carousel" Page=Landing): the
  * section header with its dot-field signature, an index of the stories (01–11), and one
@@ -26,7 +81,21 @@ function BuildState({ state }: { state: PossibilityStory["state"] }) {
  * whole card. Hover on the register rows is not defined yet, and none has a destination,
  * so they are plain rows until one is given.
  */
-export function Possibility({ label, title, text, stories }: { label: string; title: string; text: string; stories: PossibilityStory[] }) {
+export function Possibility({
+  label,
+  title,
+  text,
+  stories,
+  card = LandingCard,
+}: {
+  label: string;
+  title: string;
+  text: string;
+  stories: PossibilityStory[];
+  /** The story card: Landing's three registers by default; Inside Swarm leads with the architecture. */
+  card?: (props: { story: PossibilityStory; index: number }) => ReactNode;
+}) {
+  const Card = card;
   const [index, setIndex] = useState(0);
   const story = stories[index];
 
@@ -71,44 +140,7 @@ export function Possibility({ label, title, text, stories }: { label: string; ti
         </div>
 
         <div id="possibility-story" role="tabpanel" aria-live="polite" className="mt-12">
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            <h3 className="type-h2 text-text-primary">{story.title}</h3>
-            <BuildState state={story.state} />
-          </div>
-          <p className="type-body mt-3 text-text-secondary">{story.lead}</p>
-
-          <ul className="mt-12">
-            {story.registers.map((row) => {
-              const body = (
-                <>
-                  <p className="type-label w-[280px] shrink-0 leading-5! text-text-muted">
-                    {row.label}
-                    <br />
-                    {row.sub}
-                  </p>
-                  <p className="type-body max-w-[43.75rem] text-text-secondary">{row.text}</p>
-                </>
-              );
-              const classes = "flex flex-col gap-3 py-5 pr-4 md:flex-row md:gap-5";
-              return (
-                <li key={row.label} className="border-t-[0.5px] border-line-strong">
-                  {row.href ? (
-                    <Link href={row.href} className={classes}>
-                      {body}
-                    </Link>
-                  ) : (
-                    <div className={classes}>{body}</div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-          {/* "Full use case (PDF)": shown once a file is given. */}
-          {story.pdf && (
-            <a href={story.pdf} className="type-link mt-12 inline-flex items-center gap-2 text-text-secondary hover:text-text-primary">
-              Full use case (PDF)
-            </a>
-          )}
+          <Card key={index} story={story} index={index} />
         </div>
       </Container>
     </section>

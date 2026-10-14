@@ -1,0 +1,40 @@
+import { useState } from "react";
+import { Container } from "@/components/layout/Container";
+import { CategoryTabs } from "@/components/sections/CategoryTabs";
+import { SectionHeading } from "@/components/sections/SectionHeading";
+import { dataMoves } from "@/data/inside-swarm";
+import { MediaSlot } from "./MediaSlot";
+
+/*
+ * "How data moves in the network" (Figma 7649:9958): five steps behind a step index of
+ * "Category tab"s; choosing one shows its step. Without JavaScript the first step shows.
+ */
+export function DataMoves() {
+  const [index, setIndex] = useState(0);
+  const step = dataMoves.steps[index];
+  return (
+    <section className="relative py-20" aria-labelledby="how-data-moves">
+      <div aria-hidden="true" className="vertical-rule absolute top-[281px] left-[calc(50%+579px)] hidden h-[515px] xl:block" />
+      <Container>
+        <div className="max-w-[42.5rem]">
+          <SectionHeading id="how-data-moves" label={dataMoves.label} title={dataMoves.title} />
+          <p className="type-body mt-8 text-text-secondary">{dataMoves.text}</p>
+        </div>
+        <CategoryTabs className="mt-12" label="Steps" tabs={dataMoves.steps.map((s) => s.tab)} current={index} onSelect={setIndex} panel="data-moves-step" />
+        <div id="data-moves-step" role="tabpanel" aria-live="polite" className="mt-12 flex flex-col gap-10 lg:flex-row lg:gap-20">
+          <div className="lg:w-[500px] lg:shrink-0">
+            <h3 className="type-h3 text-text-primary">{step.title}</h3>
+            {step.text.map((paragraph, i) => (
+              <p key={i} className={i === 0 ? "type-body mt-6 text-text-secondary" : "type-body-small mt-4 text-text-secondary"}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+          <div className="flex-1">
+            <MediaSlot media={step.media} lit />
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

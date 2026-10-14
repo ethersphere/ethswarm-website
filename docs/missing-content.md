@@ -80,3 +80,14 @@ rows' prototype links point at nothing. So every button and link shows without a
 | "Last 24 hours" figures are captured at build (sla.ethswarm.org sends its whole 23 MB history); the frame has no place for their time | the time follows the label, muted | `components/landing/Telemetry.tsx` |
 | Hover on the eight progress segments and the possibility register rows (not defined) | none | `components/landing/WhyCarousel.tsx`, `components/sections/Possibility.tsx` |
 | Search description supplied by the designer | ours | `pages/index.tsx` |
+
+## Inside Swarm (`/inside-swarm/`, #18)
+
+| Missing | Now | Fill in |
+|---|---|---|
+| *Content:* the eight animations (push sync, erasure coding, Kademlia routing, sync, retrieval, E2EE, ACT, feeds) | empty slots, labelled for screen readers | `components/inside-swarm/MediaSlot.tsx` (callers in `DataMoves.tsx`, `Privacy.tsx`) |
+| Destinations of "Read it as vision / development" in the stories (chevrons in the frame) | plain rows, no chevron | `data/possibility.ts` (`registers[].href`) |
+| *Content:* "Full use case (PDF)" files | left out | `data/possibility.ts` (`pdf`) |
+| Diagram viewer zoom and pan (State=Zoomed): the expand control opens the full diagram in a dialog; no zoom inside the well | fitted diagram, dialog | `components/inside-swarm/ArchitectureStory.tsx` |
+| Tokenomics page (linked from Incentive design and Where to go next) | link to `/tokenomics/`, page not built | `pages/` |
+| Search description supplied by the designer | ours | `pages/inside-swarm.tsx` |
