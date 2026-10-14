@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Link from "@/components/Link";
 import { Container } from "@/components/layout/Container";
-import type { PossibilityStory } from "@/data/landing";
+import type { PossibilityStory } from "@/data/possibility";
 import { cn } from "@/utils/cn";
 
 const pad = (n: number) => String(n).padStart(2, "0");

@@ -6,7 +6,8 @@ import { Hero } from "@/components/landing/Hero";
 import { Principles } from "@/components/landing/Principles";
 import { WhyCarousel } from "@/components/landing/WhyCarousel";
 import { Possibility } from "@/components/sections/Possibility";
-import { possibility, possibilityStories } from "@/data/landing";
+import { possibility } from "@/data/landing";
+import { possibilityStories } from "@/data/possibility";
 import { loadSla, type Sla } from "@/lib/sla/load";
 
 /*

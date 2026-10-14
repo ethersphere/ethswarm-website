@@ -36,28 +36,28 @@
     "tone": "page",
     "cards": [
       {
+        "label": "Developer Hub",
+        "href": "/developer-hub",
+        "text": "The tools are ready: Bee‑js, swarm‑cli, Feeds, ACT and PSS. Where you go from understanding the architecture to building on it.",
+        "link": "Build on it"
+      },
+      {
         "label": "Run a Node",
         "href": "/run-a-node",
         "text": "Running a node is the most direct way to take part - store chunks, relay data, and earn xBZZ through the redistribution game.",
-        "link": "Contribute to the network"
+        "link": "Become a peer"
       },
       {
         "label": "Collaborations",
         "href": "/collaborations",
         "text": "Real teams are building on the architecture you just read about. See what is in production, what is in progress, and who is behind it.",
-        "link": "See who's building"
-      },
-      {
-        "label": "Developer Hub",
-        "href": "/developer-hub",
-        "text": "The tools are ready: Bee-js, swarm-cli, Feeds, ACT and PSS. Where you go from understanding the architecture to building on it.",
-        "link": "Start building"
+        "link": "Find it in the wild"
       },
       {
         "label": "Tokenomics",
         "href": "/tokenomics",
         "text": "How postage stamps are priced, how the redistribution game works, and what drives node rewards - the incentive layer in full.",
-        "link": "Understand the economics"
+        "link": "Game theory, not goodwill"
       }
     ]
   },
