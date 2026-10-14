@@ -1,15 +1,28 @@
 import { useId } from "react";
 import { Cta } from "@/components/Cta";
 import { Container } from "@/components/layout/Container";
-import { FadeStops, OvalStops, SPOT } from "@/components/sections/shade";
+import { FadeStops, OvalStops } from "@/components/sections/shade";
+
+/* The shade's radial ramp (7669:13689): solid to 40%, then falling away. */
+const SHADE: [number, number][] = [
+  [0, 1],
+  [0.4, 1],
+  [0.496, 0.94],
+  [0.58, 0.78],
+  [0.676, 0.57],
+  [0.76, 0.35],
+  [0.85, 0.16],
+  [0.94, 0.03],
+  [1, 0],
+];
 import { DISCORD_INVITE } from "@/data/grants";
 
 /*
- * The hero artwork (Figma 7558:2098) with the soft dark shapes that sit on top of it
- * (7558:2100–2103): a fade under the menu, a fade into the page at the bottom, and two
- * ovals behind the text. They are separate shapes, not part of the image, and tuned to
- * this artwork: revisit them if it is replaced. Image and shapes fill the hero the same
- * way (cover / slice), so they stay together at any width.
+ * The hero artwork (Figma 7669:13688, replaced 13 Oct, #19) with the soft dark shapes that
+ * sit on top of it (7669:13689–13691): a fade under the menu, a fade into the page at the
+ * bottom, and one tilted shade over the lower arm. The two ovals that sat behind the copy
+ * were deleted on purpose (the new render is dark there): don't bring them back. Image and
+ * shapes fill the hero the same way (cover / slice), so they stay together at any width.
  */
 function HeroArt() {
   const id = useId();
@@ -25,22 +38,21 @@ function HeroArt() {
           <linearGradient id={`${id}bottom`} x1="0" y1="0" x2="0" y2="1">
             <FadeStops to="end" />
           </linearGradient>
-          <radialGradient id={`${id}text`}>
-            <stop offset="0" stopColor="currentColor" />
-            <stop offset="0.606635" stopColor="currentColor" stopOpacity="0.939" />
-            <stop offset="0.676053" stopColor="currentColor" stopOpacity="0.7" />
-            <stop offset="0.74547" stopColor="currentColor" stopOpacity="0.5" />
-            <stop offset="0.814887" stopColor="currentColor" stopOpacity="0.2" />
-            <stop offset="1" stopColor="currentColor" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id={`${id}spot`}>
-            <OvalStops stops={SPOT} />
+          <radialGradient id={`${id}shade`}>
+            <OvalStops stops={SHADE} />
           </radialGradient>
         </defs>
         <rect width="1440" height="180" fill={url("top")} fillOpacity="0.5" />
         <rect y="570" width="1440" height="240" fill={url("bottom")} />
-        <ellipse cx="356.5" cy="503.5" rx="506.5" ry="250.5" fill={url("text")} />
-        <ellipse cx="710" cy="534" rx="133" ry="116" fill={url("spot")} fillOpacity="0.3" />
+        <ellipse
+          cx="349.13"
+          cy="141.61"
+          rx="349.13"
+          ry="141.61"
+          transform="matrix(0.93476 -0.35528 0.35528 0.93476 112.2 590.04)"
+          fill={url("shade")}
+          fillOpacity="0.7"
+        />
       </svg>
     </div>
   );
@@ -48,7 +60,7 @@ function HeroArt() {
 
 export function Hero() {
   return (
-    <section className="relative min-h-[810px]">
+    <section data-hero className="relative min-h-[810px]">
       <HeroArt />
       <Container className="relative pt-24 pb-20 sm:pt-60">
         <div className="max-w-[29.5rem]">

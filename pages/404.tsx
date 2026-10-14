@@ -11,7 +11,7 @@ export default function NotFound() {
       <Container className="py-24">
         <h1 className="type-h1 text-text-primary">Page not found</h1>
         <p className="mt-4">
-          <Link href="/" className="text-accent-default underline">
+          <Link href="/" className="text-text-primary underline underline-offset-2">
             Back to the home page
           </Link>
         </p>

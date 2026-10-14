@@ -17,8 +17,9 @@ export function ThisMonth() {
       </div>
       <Container className="relative flex justify-center py-20">
         <div aria-hidden="true" className="vertical-rule absolute top-[-21px] left-[96.64%] hidden h-[808px] xl:block" />
-        <InfoCard shadow className="w-full max-w-[62.5rem] px-6 py-10 sm:px-10 sm:py-[62px]">
-          <h2 id="this-month" className="type-label text-text-secondary">
+        <InfoCard shadow className="w-full max-w-[62.5rem] px-6 py-10 sm:px-10 sm:py-[52px]">
+          {/* Section-heading size in the brightest text (#19): the card announces itself first. */}
+          <h2 id="this-month" className="type-h2 text-text-primary">
             This month in the ecosystem
           </h2>
           <hr className="mt-6 border-line-default" />

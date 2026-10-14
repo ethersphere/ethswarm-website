@@ -85,6 +85,21 @@ export function Lanes({ releases, years, visible, term, focusRepo }: LanesProps)
 
   useEffect(updateCurrentYear, [updateCurrentYear, visible]);
 
+  // A filter changes what each lane holds: start every lane again at its first visible
+  // card, so the card tops line up across the three lanes (Andrea, #8).
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    REPOS.forEach((repo) => {
+      const lane = laneRefs.current[repo];
+      if (lane) lane.scrollTop = 0;
+    });
+    updateCurrentYear();
+  }, [visible, updateCurrentYear]);
+
   return (
     <div className="hidden sm:block">
       <div className={cn(columns, "mt-12 border-b border-line-default")}>
@@ -143,23 +158,32 @@ export function Lanes({ releases, years, visible, term, focusRepo }: LanesProps)
             )}
           >
             <div className="px-4 pb-10">
-              {/* One group per year, always rendered, so the axis can find every year even when filtered. */}
-              {years.map((year, i) => (
-                <section
-                  key={year}
-                  data-year={year}
-                  aria-label={`${REPO_INFO[repo].label} ${year}`}
-                  className={i === 0 ? "pt-2.5" : "pt-7"}
-                >
-                  {releases
-                    .filter((r) => r.repo === repo && r.date.startsWith(year))
-                    .map((release) => (
+              {/*
+               * One group per year, always rendered, so the axis can find every year even when
+               * filtered. A group with nothing visible takes no space, so the first visible card
+               * sits 10px below the top in every lane.
+               */}
+              {(() => {
+                const groups = years.map((year) => {
+                  const cards = releases.filter((r) => r.repo === repo && r.date.startsWith(year));
+                  return { year, cards, shown: cards.some((r) => visible.has(r)) };
+                });
+                const first = groups.findIndex((g) => g.shown);
+                return groups.map(({ year, cards, shown }, i) => (
+                  <section
+                    key={year}
+                    data-year={year}
+                    aria-label={`${REPO_INFO[repo].label} ${year}`}
+                    className={!shown ? undefined : i === first ? "pt-2.5" : "pt-7"}
+                  >
+                    {cards.map((release) => (
                       <div key={release.version} data-card className={cn("mb-6 snap-start", !visible.has(release) && "hidden")}>
                         <ReleaseCard release={release} term={term} />
                       </div>
                     ))}
-                </section>
-              ))}
+                  </section>
+                ));
+              })()}
             </div>
           </div>
         ))}

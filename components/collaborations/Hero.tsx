@@ -48,7 +48,7 @@ function HeroArt() {
 /* Hero (Figma 7523:2798). */
 export function Hero() {
   return (
-    <section className="relative min-h-[810px]">
+    <section data-hero className="relative min-h-[810px]">
       <HeroArt />
       <Container className="relative pt-24 pb-20 sm:pt-60">
         <div className="max-w-[29.5rem]">

@@ -94,16 +94,8 @@ export const fellowshipCovers = [
 
 /** No `href`: the destination is not decided yet, so the row is plain text (#11). */
 export const otherWays: { name: string; text: string; href?: string; destination?: string }[] = [
-  {
-    name: "Bounties",
-    href: "/events",
-    destination: "Events",
-    text: "Scoped tasks with defined rewards, announced at conferences and community events and awarded in person. A way to contribute and build a track record without a full grant proposal.",
-  },
-  {
-    name: "Become an ambassador",
-    text: "If you're already advocating for decentralized infrastructure in your community, the ambassador program gives you resources and recognition to do it more effectively.",
-  },
+  // Bounties (destination: Events) and "Become an ambassador" are hidden for this build
+  // (Andrea, #12): there is no Events page yet and no designed ambassador programme.
   {
     name: "Join the conversation on Discord",
     href: DISCORD_INVITE,

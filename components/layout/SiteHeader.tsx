@@ -17,8 +17,9 @@ import { cn } from "@/utils/cn";
  * `name` attribute keeps only one dropdown open. JavaScript only adds: close on outside
  * click, Escape and page change, and no page scrolling behind the mobile menu.
  *
- * Desktop (lg+): 36px bar. A dropdown has no panel of its own: its links sit under the
- * label, over a black band that dims the page. Below lg (no dark design yet): a menu
+ * Desktop (lg+): 36px bar. The current section is the white label; the underline follows
+ * the pointer (useNavIndicator). A dropdown has no panel of its own: its links sit under
+ * the label, over a black band that dims the page. Below lg (no dark design yet): a menu
  * button opens a full-screen panel with collapsible groups.
  */
 /** The page belongs to this item (its path, or a page under it). */
@@ -33,9 +34,9 @@ function isCurrentGroup(group: NavGroup, path: string) {
   return (group.items ?? []).some((item) => isCurrentItem(item, path));
 }
 
-/* A dropdown entry: the name only, in the nav style; brighter on hover and when current. */
+/* A dropdown entry ("Menu item", 7458:883): the name only; brighter on hover, and in the action weight when current. */
 function DropdownLink({ item, current }: { item: NavItem; current: boolean }) {
-  const classes = cn("type-nav block py-2 outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary", current ? "text-text-primary" : "text-text-secondary hover:text-text-primary");
+  const classes = cn("block py-2 outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary", current ? "type-action text-text-primary" : "type-nav text-text-secondary hover:text-text-primary");
   if (item.planned) {
     return (
       <span className={cn(classes, "opacity-60")} title="Coming soon">
@@ -57,9 +58,51 @@ function DropdownLink({ item, current }: { item: NavItem; current: boolean }) {
   );
 }
 
+/*
+ * The underline follows the pointer (#19, "IMPLEMENTATION — Main nav"): hidden at rest,
+ * it appears under the item the pointer is on and slides between items; it also stays under
+ * an open dropdown. It never marks the current page: that is the white label.
+ */
+function useNavIndicator() {
+  const listRef = useRef<HTMLUListElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const list = listRef.current;
+    const bar = barRef.current;
+    if (!list || !bar) return;
+    const items = () => Array.from(list.children).filter((el): el is HTMLLIElement => el instanceof HTMLLIElement);
+    const place = (item: HTMLElement | undefined) => {
+      if (!item) {
+        bar.style.opacity = "0";
+        return;
+      }
+      // Appearing: jump into place without sliding in from the last item.
+      if (bar.style.opacity !== "1") bar.style.transitionProperty = "opacity";
+      bar.style.left = `${item.offsetLeft - 8}px`;
+      bar.style.width = `${item.offsetWidth + 16}px`;
+      bar.style.opacity = "1";
+      requestAnimationFrame(() => (bar.style.transitionProperty = ""));
+    };
+    const open = () => items().find((li) => li.querySelector("details[open]"));
+    const onOver = (event: PointerEvent) => place(items().find((li) => li.contains(event.target as Node)));
+    const onLeave = () => place(open());
+    const onToggle = () => place(items().find((li) => li.matches(":hover")) ?? open());
+    list.addEventListener("pointerover", onOver);
+    list.addEventListener("pointerleave", onLeave);
+    list.addEventListener("toggle", onToggle, true);
+    return () => {
+      list.removeEventListener("pointerover", onOver);
+      list.removeEventListener("pointerleave", onLeave);
+      list.removeEventListener("toggle", onToggle, true);
+    };
+  }, []);
+  return { listRef, barRef };
+}
+
 export function SiteHeader() {
   const router = useRouter();
   const headerRef = useRef<HTMLElement>(null);
+  const { listRef, barRef } = useNavIndicator();
   // The path without the query or fragment, and without a trailing slash.
   const path = router.asPath.split(/[?#]/)[0].replace(/\/$/, "");
 
@@ -109,8 +152,8 @@ export function SiteHeader() {
           </Link>
 
           {/* Desktop */}
-          <nav aria-label="Main" className="ml-14 hidden self-stretch lg:block">
-            <ul className="flex h-full items-center gap-7 whitespace-nowrap">
+          <nav aria-label="Main" className="relative ml-14 hidden self-stretch lg:block">
+            <ul ref={listRef} className="flex h-full items-center gap-7 whitespace-nowrap">
               {navigation.map((group) => {
                 const current = isCurrentGroup(group, path);
                 const label = cn(
@@ -118,7 +161,7 @@ export function SiteHeader() {
                   current ? "text-text-primary" : "text-text-secondary",
                 );
                 return (
-                  <li key={group.label} className="group/item relative flex h-full items-center">
+                  <li key={group.label} className="relative flex h-full items-center">
                     {group.items ? (
                       <details name="main-nav" className="group">
                         <summary className={cn(label, "group-open:text-text-primary [&::-webkit-details-marker]:hidden")}>
@@ -138,18 +181,15 @@ export function SiteHeader() {
                         {group.label}
                       </Link>
                     )}
-                    {/* The light line under the hovered, open or current item. */}
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "nav-indicator absolute -inset-x-2 -bottom-px h-px opacity-0 transition-opacity group-hover/item:opacity-100 group-has-[details[open]]/item:opacity-100",
-                        current && "opacity-100",
-                      )}
-                    />
                   </li>
                 );
               })}
             </ul>
+            <span
+              ref={barRef}
+              aria-hidden="true"
+              className="nav-indicator pointer-events-none absolute -bottom-px h-px opacity-0 transition-[left,width,opacity] duration-200 ease-out motion-reduce:transition-none"
+            />
           </nav>
           <label className="ml-auto hidden w-50 items-center gap-1 py-0.5 pr-3 pl-2 lg:flex">
             <SearchIcon className="size-5 shrink-0 text-text-secondary" />

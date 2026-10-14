@@ -15,8 +15,8 @@
 /*
  * Main menu, dark (Figma 7363:533, "nav / dark"): a soft light line under the hovered,
  * open or current item, and a black band that dims the page under an open dropdown.
- * 50% black, full bleed (Andrea, #8, 7 Oct): pages give their hero enough height that
- * an open dropdown clears the heading.
+ * 75% black, full bleed (#19, 13 Oct; 50% in #8): artwork now runs under the nav, and the
+ * menu names must hold against it (6.07:1 at 75%).
  */
 @layer components {
   .nav-indicator {
@@ -31,7 +31,7 @@
   .nav-dim {
     background: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--color-bg-page) 50%, transparent) 84%,
+      color-mix(in srgb, var(--color-bg-page) 75%, transparent) 84%,
       transparent
     );
   }
@@ -102,6 +102,57 @@
     .art-dot-band-index { background-image: url("./images/dot-band-index-2x.webp"); }
     .art-dot-band-post { background-image: url("./images/dot-band-post-2x.webp"); }
     .art-dot-band-category { background-image: url("./images/dot-band-category-2x.webp"); }
+  }
+}
+
+/*
+ * A card border lit toward its right edge ("Card / Destination", 7639:1584): line/default
+ * at the left, light/edge at the right.
+ */
+@layer components {
+  .lit-border {
+    border-image: linear-gradient(90deg, var(--color-line-default), var(--color-light-edge)) 1;
+  }
+}
+
+/*
+ * A row list's hover ("Client row" / "Horizon row", 7728:1854, 7733:1928): the rules above
+ * and below the row under the pointer light up, running 16px past the column on both
+ * sides. `--row-gap` is the space between the row and its rules (16px, or 24px).
+ */
+@layer components {
+  .row-lit {
+    position: relative;
+    --row-gap: 1rem;
+  }
+  .row-lit::before,
+  .row-lit::after {
+    content: "";
+    position: absolute;
+    inset-inline: -1rem;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-edge) 75%, transparent) 25%,
+      color-mix(in srgb, var(--color-light-glint) 90%, transparent) 82%,
+      transparent
+    );
+  }
+  .row-lit::before {
+    top: calc(-1px - var(--row-gap));
+  }
+  .row-lit::after {
+    bottom: calc(-1 * var(--row-gap));
+  }
+  .row-lit:hover::before,
+  .row-lit:hover::after,
+  .row-lit:focus-visible::before,
+  .row-lit:focus-visible::after {
+    opacity: 1;
   }
 }
 

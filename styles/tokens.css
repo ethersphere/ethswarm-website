@@ -2,7 +2,8 @@
  * Design tokens — the only place colours, fonts and type styles are defined.
  *
  * Source: "THE SWARM DARK UI SYSTEM" in the Figma file Z8nkUZAiAYxtj3Vpr5Pnc5
- * (node 7363:533: Color roles — dark, Type roles — dark), read 6 Oct 2026. Token names
+ * (node 7363:533: Color roles — dark, Type roles — dark), read 6 Oct 2026; updated 14 Oct
+ * from the variables after the 13 Oct consolidation (#19). Token names
  * are the Figma role names with "/" written as "-" (bg/page → --color-bg-page, used as
  * `bg-bg-page`), so a change in Figma is a one-line change here. Aliases stay separate
  * tokens, as in Figma, so a role can later change on its own.
@@ -19,6 +20,8 @@
   /* ---- surfaces: green-grey for what you act on, cool grey for what you read ---- */
   --color-bg-page: #000000;
   --color-bg-surface: #101411;
+  /* One step darker than bg/surface: a card implied rather than drawn (Landing, #16). */
+  --color-bg-surface-quiet: #080a09;
   --color-bg-surface-hover: #1e2621;
   --color-bg-read: #202327;
   --color-bg-section-alt: var(--color-bg-page);
@@ -28,21 +31,25 @@
   --color-line-read: #3a3f45;
   --color-line-strong: #6f7872;
   --color-light-edge: #979e7c;
+  /* The bright end of a lit row rule ("Client row" hover, 7728:1839): a plain value in
+     Figma, not a role. */
+  --color-light-glint: #def4b6;
   --color-line-hover: var(--color-line-default);
-  /* The tapering rule above the footer. A plain value in Figma (7514:149), not a role yet. */
+  /* The tapering rules: one value ramped by opacity only, not a colour role (Andrea, #12). */
   --color-light-horizon: #d2d9d4;
 
   /* ---- text: emphasis is brightness and weight, never hue ---- */
   --color-text-primary: #f2f2f2;
   --color-text-secondary: #b5b5b5;
-  --color-text-muted: #6f7872;
+  /* No longer the same value as line/strong (#19): don't re-unify them. */
+  --color-text-muted: #818c85;
   --color-text-on-accent: #171c19;
   --color-text-label: var(--color-text-secondary);
 
   /* ---- accent: orange marks the action, and nothing else ---- */
   --color-accent-default: #f47a20;
-  --color-accent-hover: #f79c5a;
-  --color-accent-pressed: #fcd9c0;
+  --color-accent-hover: #f78b3d;
+  --color-accent-pressed: #f79c5a;
 
   /* ---- green names things: concept names, section eyebrows, the live dot ---- */
   --color-green-name: #a5d367;
@@ -160,6 +167,14 @@
   font-weight: 400;
   font-size: 0.875rem;
   line-height: 1.25rem;
+}
+
+/* Standalone links (#19: JetBrains Mono Regular 14/18; the orange sits on the mark). */
+@utility type-link {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.125rem;
 }
 
 @utility type-voice-line {
