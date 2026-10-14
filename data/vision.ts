@@ -2,7 +2,7 @@
  * Vision page content, from the Figma frame "vision — dark pass" (7649:10215, #17). The
  * stories under "Possibility spaces" are shared (data/possibility.ts). Six media slots are
  * empty in the frame and say what belongs in them (`media`); "Historical roadmap" is
- * switched off and not part of this build. No link has a recorded destination.
+ * switched off and not part of this build. Destinations from Andrea's link inventory (#20); the manifesto PDF is not here yet.
  */
 
 export type Action = { label: string; href?: string };
@@ -72,22 +72,22 @@ export const principles = {
     {
       title: "Stable",
       text: "Resilient to change in participation or politics. The network adapts when nodes come and go.",
-      action: { label: "See a file split" } as Action,
+      action: { label: "See a file split", href: "/inside-swarm/#how-data-moves-in-the-network" } as Action,
     },
     {
       title: "Scalable",
       text: "Designed to scale without losing reliability. Performance improves through distribution.",
-      action: { label: "Go inside Swarm" } as Action,
+      action: { label: "Go inside Swarm", href: "/inside-swarm/" } as Action,
     },
     {
       title: "Secure",
       text: "Protected against attacks and capture. Fault tolerance is built into every layer.",
-      action: { label: "Privacy, on your terms" } as Action,
+      action: { label: "Privacy, on your terms", href: "/inside-swarm/#privacy-by-design" } as Action,
     },
     {
       title: "Self-sustaining",
       text: "Continuity depends on aligned participation, not on any company or external funding.",
-      action: { label: "How it pays for itself" } as Action,
+      action: { label: "How it pays for itself", href: "/inside-swarm/#incentive-design" } as Action,
     },
   ],
 };

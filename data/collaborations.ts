@@ -5,9 +5,9 @@
  * Waiting for content (marked "Needs input" in Figma, #10): a field left out here is
  * simply not shown. Anythread, Shtuka Email and X402 have no role, tag or text yet;
  * Fair Food Data and Source Link no text; Fair Data Society no "In context" line.
- * bChan, SwarmID, Wholesum Network and DeBoot / Uncloud have no destination, and neither do the rows
- * under "Rebuilding the client" and "What's about to ship": a row or card without an
- * href is plain text until it has one.
+ * bChan, SwarmID, Wholesum Network and DeBoot / Uncloud have no destination. The row repos
+ * come from Andrea's link inventory (#20); Freedom Browser, SwarmID and Swarm in the browser
+ * have none yet. A row or card without an href is plain text until it has one.
  */
 
 export type Project = { name: string; role?: string; tag?: string; text?: string; context?: string; href?: string };
@@ -208,12 +208,12 @@ export type Row = { name: string; by: string; text: string; date?: string; statu
 
 /** "Rebuilding the client". */
 export const clients: Row[] = [
-  { name: "Vertex", by: "mfw78", text: "An independent Rust implementation of a Swarm node, built outside the Foundation.", status: { label: "Beta", tone: "active" }, destination: "Repo on GitHub" },
-  { name: "weeb-3", by: "Community", text: "A lightweight client written in Rust, for running a node inside the browser.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub" },
-  { name: "Bee-wasm", by: "Community", text: "A WebAssembly build of Bee, so a node can run in a browser environment.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub" },
+  { name: "Vertex", by: "mfw78", text: "An independent Rust implementation of a Swarm node, built outside the Foundation.", status: { label: "Beta", tone: "active" }, destination: "Repo on GitHub", href: "https://github.com/nxm-rs/vertex" },
+  { name: "weeb-3", by: "Community", text: "A lightweight client written in Rust, for running a node inside the browser.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", href: "https://github.com/Solar-Punk-Ltd/weeb-3" },
+  { name: "Bee-wasm", by: "Community", text: "A WebAssembly build of Bee, so a node can run in a browser environment.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", href: "https://github.com/AuHau/bee-wasm-js" },
   { name: "Freedom Browser", by: "Community", text: "A browser with a Swarm node built in.", status: { label: "In progress", tone: "early" } },
-  { name: "Mobile node", by: "Community", text: "A fork of the Bee client that allows mobile use.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub" },
-  { name: "Gateway node", by: "Community", text: "Nodes that act as public entry points into the network without requiring users to run their own node.", status: { label: "Live", tone: "done" }, destination: "Repo on GitHub" },
+  { name: "Mobile node", by: "Community", text: "A fork of the Bee client that allows mobile use.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", href: "https://github.com/Solar-Punk-Ltd/swarm-mobile-android" },
+  { name: "Gateway node", by: "Community", text: "Nodes that act as public entry points into the network without requiring users to run their own node.", status: { label: "Live", tone: "done" }, destination: "Repo on GitHub", href: "https://github.com/ethersphere/gateway-proxy" },
 ];
 
 /** "What's about to ship". */
@@ -225,6 +225,7 @@ export const horizon: Row[] = [
     date: "Mar 2026",
     status: { label: "Demoed", tone: "active" },
     destination: "Repo on GitHub",
+    href: "https://github.com/Solar-Punk-Ltd/swarm-mobile-android",
   },
   {
     name: "SwarmID",

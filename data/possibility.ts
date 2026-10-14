@@ -1,14 +1,30 @@
 /*
  * "Possibility spaces": the stories shared by Landing (#16), Inside Swarm (#18) and Vision
- * (#17), written once. No register row, PDF or diagram source has a recorded destination.
+ * (#17), written once. A register row opens the same story on that register's page (Andrea's
+ * link inventory, #20): /vision/, /inside-swarm/ or /developer-hub/, at the story's title,
+ * lowercase-hyphenated. No PDF has been given yet.
  */
+
+export type Register = "Vision" | "Architecture" | "Development";
+
+const registerPage: Record<Register, string> = { Vision: "/vision/", Architecture: "/inside-swarm/", Development: "/developer-hub/" };
+
+/** The story's anchor in every Possibility spaces section: "Decentralized Frontend" → decentralized-frontend. */
+export const storyId = (story: { title: string }) =>
+  story.title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** Where a register row goes: the same story, read in that register on its own page. */
+export const registerHref = (story: PossibilityStory, register: Register) => `${registerPage[register]}#${storyId(story)}`;
 
 export type PossibilityStory = {
   title: string;
   /** Which half of the "Build state" switch is lit. */
   state: "claimed" | "open";
   lead: string;
-  registers: { label: string; sub: string; text: string; href?: string }[];
+  registers: { label: Register; sub: string; text: string }[];
   /** "Full use case (PDF)": no file recorded yet. */
   pdf?: string;
   /** Inside Swarm: the architecture reading in full, its building blocks and its diagram label. */

@@ -9,13 +9,13 @@ import { glance } from "@/data/inside-swarm";
  */
 export function Glance() {
   return (
-    <section className="relative overflow-x-clip" aria-labelledby="network-at-a-glance">
+    <section className="relative overflow-x-clip" aria-labelledby="swarm-network-at-a-glance">
       <div aria-hidden="true" className="art-inside-glance pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat" />
       <Container className="relative flex justify-center py-20">
         <InfoCard shadow className="w-full max-w-[62.5rem] p-6 sm:p-10">
           <div className="flex items-center gap-4">
             <GlanceIcon />
-            <h2 id="network-at-a-glance" className="type-h2 text-text-primary">
+            <h2 id="swarm-network-at-a-glance" className="type-h2 text-text-primary">
               {glance.title}
             </h2>
           </div>

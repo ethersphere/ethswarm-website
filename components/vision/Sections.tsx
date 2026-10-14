@@ -1,5 +1,5 @@
 import { Cta } from "@/components/Cta";
-import { sitePath } from "@/components/Link";
+import Link, { sitePath } from "@/components/Link";
 import { Container } from "@/components/layout/Container";
 import { MediaSlot } from "@/components/sections/MediaSlot";
 import { SectionHeading } from "@/components/sections/SectionHeading";
@@ -36,7 +36,10 @@ export function Inherited() {
         <SectionHeading id="the-web-we-inherited" label={inherited.label} title={inherited.title} />
         <div className="mt-16 flex flex-col gap-12">
           {inherited.rows.map((row, i) => (
-            <div key={i} className={cn("flex flex-col gap-10 xl:flex-row xl:items-stretch xl:justify-between", i === 1 && "xl:flex-row-reverse")}>
+            <div
+              key={i}
+              className={cn("flex flex-col gap-10 xl:flex-row xl:items-stretch xl:justify-between", i === 1 && "xl:flex-row-reverse")}
+            >
               <div className="flex flex-col gap-3 xl:w-[540px] xl:shrink-0">
                 {row.text.map((p) => (
                   <p key={p} className="type-body text-text-secondary">
@@ -62,10 +65,10 @@ export function Inherited() {
 /* "The collective mind of the internet" (7649:10261): the argument beside the lattice render. */
 export function Commons() {
   return (
-    <section className="relative overflow-hidden py-20" aria-labelledby="the-commons">
+    <section className="relative overflow-hidden py-20" aria-labelledby="the-collective-mind-of-the-internet">
       <Container className="relative">
         <div className="max-w-[33.75rem]">
-          <SectionHeading id="the-commons" label={commons.label} title={commons.title} />
+          <SectionHeading id="the-collective-mind-of-the-internet" label={commons.label} title={commons.title} />
         </div>
         <div className="mt-16 flex flex-col gap-12 xl:flex-row xl:justify-between">
           <div className="flex flex-col gap-3 xl:w-[540px]">
@@ -133,10 +136,17 @@ export function Principles() {
             <li key={card.title} className="flex min-h-[460px] flex-col justify-end border border-line-default p-6">
               <h3 className="type-h3 text-text-primary">{card.title}</h3>
               <p className="type-body-small mt-4 text-text-secondary">{card.text}</p>
-              <p className="type-link mt-4 flex items-center gap-3 pt-4 text-text-secondary">
-                {card.action.label}
-                {card.action.href && <Chevron />}
-              </p>
+              {card.action.href ? (
+                <Link
+                  href={card.action.href}
+                  className="type-link mt-4 flex items-center gap-3 pt-4 text-text-secondary outline-none hover:text-text-primary focus-visible:outline-1 focus-visible:outline-text-primary"
+                >
+                  {card.action.label}
+                  <Chevron />
+                </Link>
+              ) : (
+                <p className="type-link mt-4 flex items-center gap-3 pt-4 text-text-secondary">{card.action.label}</p>
+              )}
             </li>
           ))}
         </ul>

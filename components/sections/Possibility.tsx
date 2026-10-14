@@ -1,7 +1,8 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "@/components/Link";
 import { Container } from "@/components/layout/Container";
-import type { PossibilityStory } from "@/data/possibility";
+import { ChevronRightIcon } from "@/components/icons";
+import { registerHref, storyId, type PossibilityStory } from "@/data/possibility";
 import { cn } from "@/utils/cn";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -40,26 +41,20 @@ function LandingCard({ story }: { story: PossibilityStory }) {
 
       <ul className="mt-12">
         {story.registers.map((row) => {
-          const body = (
-            <>
-              <p className="type-label w-[280px] shrink-0 leading-5! text-text-muted">
-                {row.label}
-                <br />
-                {row.sub}
-              </p>
-              <p className="type-body max-w-[43.75rem] text-text-secondary">{row.text}</p>
-            </>
-          );
-          const classes = "flex flex-col gap-3 py-5 pr-4 md:flex-row md:gap-5";
           return (
             <li key={row.label} className="border-t-[0.5px] border-line-strong">
-              {row.href ? (
-                <Link href={row.href} className={classes}>
-                  {body}
-                </Link>
-              ) : (
-                <div className={classes}>{body}</div>
-              )}
+              <Link
+                href={registerHref(story, row.label)}
+                className="group flex flex-col gap-3 py-5 pr-4 outline-none focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:gap-5"
+              >
+                <p className="type-label w-[280px] shrink-0 leading-5! text-text-muted transition-colors group-hover:text-text-primary">
+                  {row.label}
+                  <br />
+                  {row.sub}
+                </p>
+                <p className="type-body max-w-[43.75rem] text-text-secondary">{row.text}</p>
+                <ChevronRightIcon className="hidden size-4 shrink-0 self-center text-text-label md:ml-auto md:block" />
+              </Link>
             </li>
           );
         })}
@@ -78,8 +73,9 @@ function LandingCard({ story }: { story: PossibilityStory }) {
  * "Possibility spaces" (Landing: 7669:10405, "Possibility carousel" Page=Landing): the
  * section header with its dot-field signature, an index of the stories (01–11), and one
  * story at a time, read three ways ("Register row / Landing"). Choosing a number swaps the
- * whole card. Hover on the register rows is not defined yet, and none has a destination,
- * so they are plain rows until one is given.
+ * whole card. Each tab carries its story's anchor (storyId), so a link to
+ * /vision/#decentralized-frontend lands on the tabs with that story open. Hover on the
+ * register rows is not defined; the label brightens, as on the other row lists.
  */
 export function Possibility({
   label,
@@ -98,6 +94,17 @@ export function Possibility({
   const Card = card;
   const [index, setIndex] = useState(0);
   const story = stories[index];
+
+  // Open the story named in the address (#decentralized-frontend), on arrival and on a later jump.
+  useEffect(() => {
+    const open = () => {
+      const i = stories.findIndex((s) => `#${storyId(s)}` === window.location.hash);
+      if (i >= 0) setIndex(i);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, [stories]);
 
   return (
     <section className="relative overflow-x-clip py-20" aria-labelledby="possibility-spaces">
@@ -120,6 +127,7 @@ export function Possibility({
             {stories.map((s, i) => (
               <button
                 key={s.title}
+                id={storyId(s)}
                 type="button"
                 role="tab"
                 aria-selected={i === index}

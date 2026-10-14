@@ -1,13 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { sitePath } from "@/components/Link";
+import Link, { sitePath } from "@/components/Link";
+import { ChevronRightIcon } from "@/components/icons";
 import { StoryHead } from "@/components/sections/Possibility";
-import type { PossibilityStory } from "@/data/possibility";
+import { registerHref, type PossibilityStory } from "@/data/possibility";
 import { cn } from "@/utils/cn";
 
 /* "system-uicons:expand": an outline, no fill (#18). */
 function ExpandIcon() {
   return (
-    <svg viewBox="0 0 21 21" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-[15px]">
+    <svg
+      viewBox="0 0 21 21"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="size-[15px]"
+    >
       <path d="m16.5 8.5v-4h-4m4 0-6 6m-2 2-6 6m0-4v4h4" />
     </svg>
   );
@@ -44,7 +53,11 @@ function DiagramViewer({ index, title, label }: { index: number; title: string; 
         </button>
       </div>
       <figcaption className="pl-2.5 font-mono text-[0.5rem] leading-3 whitespace-pre text-text-muted">{label}</figcaption>
-      <dialog ref={dialog} aria-label={alt} className="m-auto max-h-[92vh] max-w-[92vw] overflow-auto border border-line-default bg-bg-surface p-6 backdrop:bg-bg-page/80">
+      <dialog
+        ref={dialog}
+        aria-label={alt}
+        className="m-auto max-h-[92vh] max-w-[92vw] overflow-auto border border-line-default bg-bg-surface p-6 backdrop:bg-bg-page/80"
+      >
         <button
           type="button"
           onClick={() => dialog.current?.close()}
@@ -93,9 +106,17 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
       <StoryHead story={story} />
       <ul className="mt-1 border-t border-line-default">
         {closed.map((row) => (
-          <li key={row.label} className="flex flex-col gap-2 border-b border-line-default pt-4 pb-6 md:flex-row">
-            <p className="type-label w-[140px] shrink-0 text-text-muted">Read it as {row.label.toLowerCase()}</p>
-            <p className="type-body-small max-w-[40.625rem] text-text-secondary">{row.text}</p>
+          <li key={row.label} className="border-b border-line-default">
+            <Link
+              href={registerHref(story, row.label)}
+              className="group flex flex-col gap-2 pt-4 pb-6 outline-none focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row"
+            >
+              <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary">
+                Read it as {row.label.toLowerCase()}
+              </p>
+              <p className="type-body-small max-w-[40.625rem] text-text-secondary">{row.text}</p>
+              <ChevronRightIcon className="hidden size-4 shrink-0 self-center text-text-label md:ml-auto md:block" />
+            </Link>
           </li>
         ))}
       </ul>
@@ -104,7 +125,14 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
         <div className="mt-5 flex flex-col gap-11 lg:flex-row">
           <div className="min-w-0 flex-1">
             <div className="relative">
-              <p className={cn("type-body-small whitespace-pre-line text-text-secondary", !open && (lead === "Vision" ? "line-clamp-[12]" : "line-clamp-[13]"))}>{reading.text}</p>
+              <p
+                className={cn(
+                  "type-body-small whitespace-pre-line text-text-secondary",
+                  !open && (lead === "Vision" ? "line-clamp-[12]" : "line-clamp-[13]"),
+                )}
+              >
+                {reading.text}
+              </p>
               <button
                 type="button"
                 onClick={() => setOpen(!open)}
