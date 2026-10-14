@@ -100,7 +100,7 @@ export function Possibility({
   const story = stories[index];
 
   return (
-    <section className="relative py-20" aria-labelledby="possibility-spaces">
+    <section className="relative overflow-x-clip py-20" aria-labelledby="possibility-spaces">
       <div aria-hidden="true" className="column-edge absolute top-0 left-[calc(50%+580px)] hidden h-100 xl:block" />
       <Container>
         <div className="flex flex-col gap-11 lg:flex-row lg:items-start">

@@ -36,8 +36,8 @@ export function Inherited() {
         <SectionHeading id="the-web-we-inherited" label={inherited.label} title={inherited.title} />
         <div className="mt-16 flex flex-col gap-12">
           {inherited.rows.map((row, i) => (
-            <div key={i} className={cn("flex flex-col gap-10 lg:flex-row lg:items-stretch lg:justify-between", i === 1 && "lg:flex-row-reverse")}>
-              <div className="flex flex-col gap-3 lg:w-[540px] lg:shrink-0">
+            <div key={i} className={cn("flex flex-col gap-10 xl:flex-row xl:items-stretch xl:justify-between", i === 1 && "xl:flex-row-reverse")}>
+              <div className="flex flex-col gap-3 xl:w-[540px] xl:shrink-0">
                 {row.text.map((p) => (
                   <p key={p} className="type-body text-text-secondary">
                     {p}
@@ -50,7 +50,7 @@ export function Inherited() {
                   </p>
                 ))}
               </div>
-              <MediaSlot media={row.media} surface className="min-h-[254px] lg:w-[548px] lg:shrink-0" />
+              <MediaSlot media={row.media} surface className="min-h-[254px] xl:w-[548px] xl:shrink-0" />
             </div>
           ))}
         </div>
@@ -67,8 +67,8 @@ export function Commons() {
         <div className="max-w-[33.75rem]">
           <SectionHeading id="the-commons" label={commons.label} title={commons.title} />
         </div>
-        <div className="mt-16 flex flex-col gap-12 lg:flex-row lg:justify-between">
-          <div className="flex flex-col gap-3 lg:w-[540px]">
+        <div className="mt-16 flex flex-col gap-12 xl:flex-row xl:justify-between">
+          <div className="flex flex-col gap-3 xl:w-[540px]">
             {commons.text.map((p, i) => (
               <p key={i} className={cn("type-body text-text-secondary", (i === 2 || i === 3) && "lg:mt-9")}>
                 {p}
@@ -81,7 +81,7 @@ export function Commons() {
             width={548}
             height={740}
             loading="lazy"
-            className="hidden h-[740px] w-[548px] shrink-0 lg:block"
+            className="hidden h-[740px] w-[548px] shrink-0 xl:block"
           />
         </div>
       </Container>
@@ -93,14 +93,14 @@ export function Commons() {
 export function Sovereign() {
   return (
     <section className="py-20" aria-labelledby="towards-a-sovereign-web">
-      <Container className="flex flex-col gap-10 lg:flex-row lg:justify-between">
-        <div className="lg:w-[540px]">
+      <Container className="flex flex-col gap-10 xl:flex-row xl:justify-between">
+        <div className="xl:w-[540px]">
           <div className="max-w-[22.3rem]">
             <SectionHeading id="towards-a-sovereign-web" label={sovereign.label} title={sovereign.title} />
           </div>
           <p className="type-body mt-8 whitespace-pre-line text-text-secondary">{sovereign.text}</p>
         </div>
-        <MediaSlot media={sovereign.media} surface className="min-h-[356px] lg:w-[548px] lg:shrink-0" />
+        <MediaSlot media={sovereign.media} surface className="min-h-[356px] xl:w-[548px] xl:shrink-0" />
       </Container>
     </section>
   );
