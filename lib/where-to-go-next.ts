@@ -32,7 +32,8 @@ function check(entries: Record<string, RawEntry>): Record<string, NextSteps> {
       tone: entry.tone,
       cards: entry.cards.map((card, i) => {
         const at = `${where} card ${i}`;
-        if (!isText(card.label) || !isText(card.text) || !isText(card.link)) throw new Error(`${at}: needs label, text and link`);
+        // An empty text is allowed: the description is missing from the frame (never XXX).
+        if (!isText(card.label) || typeof card.text !== "string" || !isText(card.link)) throw new Error(`${at}: needs label, text and link`);
         if (entry.placeholder === true && card.href === undefined) {
           return { label: card.label, text: card.text, link: card.link, external: false };
         }

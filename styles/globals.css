@@ -91,6 +91,9 @@
   .art-dot-band-category { background-image: url("./images/dot-band-category.webp"); }
   .art-landing-hero { background-image: url("./images/landing-hero.webp"); }
   .art-inside-hero { background-image: url("./images/inside-hero.webp"); }
+  .art-vision-hero { background-image: url("./images/vision-hero.webp"); }
+  .art-vision-principles { background-image: url("./images/vision-principles.webp"); }
+  .art-vision-manifesto { background-image: url("./images/vision-manifesto.webp"); }
   .art-inside-glance { background-image: url("./images/inside-glance.webp"); }
   .art-inside-incentives { background-image: url("./images/inside-incentives.webp"); }
   .art-landing-book { background-image: url("./images/landing-book.webp"); }
@@ -110,6 +113,9 @@
     .art-dot-band-category { background-image: url("./images/dot-band-category-2x.webp"); }
     .art-landing-hero { background-image: url("./images/landing-hero-2x.webp"); }
     .art-inside-hero { background-image: url("./images/inside-hero-2x.webp"); }
+    .art-vision-hero { background-image: url("./images/vision-hero-2x.webp"); }
+    .art-vision-principles { background-image: url("./images/vision-principles-2x.webp"); }
+    .art-vision-manifesto { background-image: url("./images/vision-manifesto-2x.webp"); }
     .art-inside-glance { background-image: url("./images/inside-glance-2x.webp"); }
     .art-inside-incentives { background-image: url("./images/inside-incentives-2x.webp"); }
     .art-landing-book { background-image: url("./images/landing-book-2x.webp"); }

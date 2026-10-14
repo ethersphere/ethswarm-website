@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { ArchitectureStory } from "@/components/inside-swarm/ArchitectureStory";
+import { ArchitectureStory } from "@/components/sections/LeadStory";
 import { Bee } from "@/components/inside-swarm/Bee";
 import { Comparison } from "@/components/inside-swarm/Comparison";
 import { DataMoves } from "@/components/inside-swarm/DataMoves";

@@ -60,15 +60,34 @@ function DiagramViewer({ index, title, label }: { index: number; title: string; 
   );
 }
 
+/* Vision's figure ("Graphic — vision", 576x328): the export carries its trim marks, 27px and 18px outside. */
+function VisionGraphic({ index, title, label }: { index: number; title: string; label: string }) {
+  return (
+    <figure className="flex flex-col gap-2 lg:w-[576px] lg:shrink-0">
+      <div className="relative aspect-[576/328]">
+        <img
+          src={sitePath(`/images/vision/story-${String(index + 1).padStart(2, "0")}.webp`)}
+          alt={`Illustration: ${title}`}
+          loading="lazy"
+          className="absolute -top-[5.49%] -left-[4.69%] h-[110.98%] w-[109.38%] max-w-none"
+        />
+      </div>
+      <figcaption className="pl-2.5 font-mono text-[0.5rem] leading-3 text-text-muted">{label}</figcaption>
+    </figure>
+  );
+}
+
 /*
- * Inside Swarm's story card (Components "Possibility carousel" Page=Inside Swarm, Collapsed
- * and Expanded): the vision and development readings as closed rows, the architecture
- * reading open beside its diagram. The text is clamped to twelve lines until "Continue
- * reading"; the building blocks follow as chips ("Pill / Kind=Chip": 0.5 border, #19).
+ * A story card that leads with one reading (Components "Possibility carousel", Page=Inside
+ * Swarm and Page=Vision, Collapsed and Expanded): the other readings as closed rows, the
+ * lead reading open beside its figure. The text is clamped until "Continue reading". On
+ * Inside Swarm the building blocks follow as chips ("Pill / Kind=Chip": 0.5 border, #19)
+ * and the figure is the diagram viewer; on Vision it is the story's graphic.
  */
-export function ArchitectureStory({ story, index }: { story: PossibilityStory; index: number }) {
+function LeadStory({ story, index, lead }: { story: PossibilityStory; index: number; lead: "Architecture" | "Vision" }) {
   const [open, setOpen] = useState(false);
-  const closed = story.registers.filter((r) => r.label !== "Architecture");
+  const closed = story.registers.filter((r) => r.label !== lead);
+  const reading = lead === "Architecture" ? story.architecture : story.vision;
   return (
     <>
       <StoryHead story={story} />
@@ -81,11 +100,11 @@ export function ArchitectureStory({ story, index }: { story: PossibilityStory; i
         ))}
       </ul>
       <div className="pt-6 pb-6">
-        <p className="type-label text-text-primary">Architecture</p>
+        <p className="type-label text-text-primary">{lead}</p>
         <div className="mt-5 flex flex-col gap-11 lg:flex-row">
           <div className="min-w-0 flex-1">
             <div className="relative">
-              <p className={cn("type-body-small text-text-secondary", !open && "line-clamp-[13]")}>{story.architecture.text}</p>
+              <p className={cn("type-body-small whitespace-pre-line text-text-secondary", !open && (lead === "Vision" ? "line-clamp-[12]" : "line-clamp-[13]"))}>{reading.text}</p>
               <button
                 type="button"
                 onClick={() => setOpen(!open)}
@@ -98,18 +117,34 @@ export function ArchitectureStory({ story, index }: { story: PossibilityStory; i
                 {open ? "Show less" : "Continue reading"}
               </button>
             </div>
-            <hr className="mt-4 w-[518px] max-w-full border-0 border-t-[0.5px] border-line-strong" />
-            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Building blocks">
-              {story.architecture.chips.map((chip) => (
-                <li key={chip} className="type-caption border-[0.5px] border-line-strong px-3 py-1.5 text-text-muted">
-                  {chip}
-                </li>
-              ))}
-            </ul>
+            {lead === "Architecture" && (
+              <>
+                <hr className="mt-4 w-[518px] max-w-full border-0 border-t-[0.5px] border-line-strong" />
+                <ul className="mt-4 flex flex-wrap gap-2" aria-label="Building blocks">
+                  {story.architecture.chips.map((chip) => (
+                    <li key={chip} className="type-caption border-[0.5px] border-line-strong px-3 py-1.5 text-text-muted">
+                      {chip}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
-          <DiagramViewer index={index} title={story.title} label={story.architecture.figure} />
+          {lead === "Architecture" ? (
+            <DiagramViewer index={index} title={story.title} label={reading.figure} />
+          ) : (
+            <VisionGraphic index={index} title={story.title} label={reading.figure} />
+          )}
         </div>
       </div>
     </>
   );
+}
+
+export function ArchitectureStory(props: { story: PossibilityStory; index: number }) {
+  return <LeadStory {...props} lead="Architecture" />;
+}
+
+export function VisionStory(props: { story: PossibilityStory; index: number }) {
+  return <LeadStory {...props} lead="Vision" />;
 }

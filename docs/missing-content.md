@@ -91,3 +91,14 @@ rows' prototype links point at nothing. So every button and link shows without a
 | Diagram viewer zoom and pan (State=Zoomed): the expand control opens the full diagram in a dialog; no zoom inside the well | fitted diagram, dialog | `components/inside-swarm/ArchitectureStory.tsx` |
 | Tokenomics page (linked from Incentive design and Where to go next) | link to `/tokenomics/`, page not built | `pages/` |
 | Search description supplied by the designer | ours | `pages/inside-swarm.tsx` |
+
+## Vision (`/vision/`, #17)
+
+| Missing | Now | Fill in |
+|---|---|---|
+| *Content:* the six media (three graphics, a GIF, a video; one slot marked XXX is the story graphic area) | empty slots on bg/surface | `components/vision/Sections.tsx` (`MediaSlot`) |
+| Destinations of the four design-principle links (See a file split, Go inside Swarm, Privacy on your terms, How it pays for itself) and "Read the manifesto" | plain text / a button without a link | `data/vision.ts` (`principles`, `manifesto`) |
+| "Read it as architecture / development" destinations in the stories | plain rows | `data/possibility.ts` |
+| *Content:* the Blog card's description in Where to go next (XXX in the frame) | card without a description; links to /blog/ | `content/where-to-go-next.json` |
+| Historical roadmap (switched off in the frame) | not built | — |
+| Search description supplied by the designer | ours | `pages/vision.tsx` |

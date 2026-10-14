@@ -52,7 +52,7 @@ export function WhereToGoNext({ page }: { page: string }) {
                   </span>
                   <span>{card.link}</span>
                 </p>
-                <p className="type-body-small mt-4 text-text-secondary">{card.text}</p>
+                {card.text && <p className="type-body-small mt-4 text-text-secondary">{card.text}</p>}
                 {card.href && <Chevron />}
               </>
             );

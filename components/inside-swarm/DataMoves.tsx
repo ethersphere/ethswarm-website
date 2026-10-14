@@ -3,7 +3,7 @@ import { Container } from "@/components/layout/Container";
 import { CategoryTabs } from "@/components/sections/CategoryTabs";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { dataMoves } from "@/data/inside-swarm";
-import { MediaSlot } from "./MediaSlot";
+import { MediaSlot } from "@/components/sections/MediaSlot";
 
 /*
  * "How data moves in the network" (Figma 7649:9958): five steps behind a step index of

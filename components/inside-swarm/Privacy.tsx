@@ -1,7 +1,7 @@
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { privacy } from "@/data/inside-swarm";
-import { MediaSlot } from "./MediaSlot";
+import { MediaSlot } from "@/components/sections/MediaSlot";
 
 /* "Privacy by design" (Figma 7649:10073): three primitives, each beside its animation slot, and a note. */
 export function Privacy() {
