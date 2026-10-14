@@ -8,6 +8,7 @@ import { cn } from "@/utils/cn";
  * is flat and bordered with a white label, its stroke climbing on hover; tertiary is a
  * quiet text link, flush with its column, with the orange on the external-link mark.
  * Focus: a 2px light ring outside the control.
+ * Without an `href` (no destination recorded yet) it is drawn the same but is not a link.
  */
 const FOCUS = "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-text-primary";
 const styles = {
@@ -18,7 +19,8 @@ const styles = {
   tertiary: "type-body-small! -mx-2 -my-1.5 gap-2 px-2 py-1.5 text-text-secondary hover:text-text-primary focus-visible:outline-offset-0",
 };
 
-export function Cta({ href, variant = "primary", className, children }: { href: string; variant?: keyof typeof styles; className?: string; children: string }) {
+export function Cta({ href, variant = "primary", className, children }: { href?: string; variant?: keyof typeof styles; className?: string; children: string }) {
+  if (!href) return <span className={cn("type-action inline-flex items-center justify-center", styles[variant].replace(/\S*(hover|active|focus-visible):\S*/g, ""), className)}>{children}</span>;
   const external = /^https:\/\//.test(href);
   const classes = cn("type-action inline-flex items-center justify-center transition-colors", FOCUS, styles[variant], className);
   const mark = variant === "tertiary" && external ? <ExternalLinkIcon className="size-4 shrink-0 text-accent-default" /> : null;

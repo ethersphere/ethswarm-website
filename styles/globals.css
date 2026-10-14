@@ -89,6 +89,9 @@
   .art-dot-band-index { background-image: url("./images/dot-band-index.webp"); }
   .art-dot-band-post { background-image: url("./images/dot-band-post.webp"); }
   .art-dot-band-category { background-image: url("./images/dot-band-category.webp"); }
+  .art-landing-hero { background-image: url("./images/landing-hero.webp"); }
+  .art-landing-book { background-image: url("./images/landing-book.webp"); }
+  .art-possibility-signature { background-image: url("./images/possibility-signature.webp"); }
   @media (min-resolution: 1.5dppx) {
     .art-grants-hero { background-image: url("./images/grants-hero-2x.webp"); }
     .art-dots-glance { background-image: url("./images/dot-field-glance-2x.webp"); }
@@ -102,6 +105,9 @@
     .art-dot-band-index { background-image: url("./images/dot-band-index-2x.webp"); }
     .art-dot-band-post { background-image: url("./images/dot-band-post-2x.webp"); }
     .art-dot-band-category { background-image: url("./images/dot-band-category-2x.webp"); }
+    .art-landing-hero { background-image: url("./images/landing-hero-2x.webp"); }
+    .art-landing-book { background-image: url("./images/landing-book-2x.webp"); }
+    .art-possibility-signature { background-image: url("./images/possibility-signature-2x.webp"); }
   }
 }
 
@@ -153,6 +159,105 @@
   .row-lit:focus-visible::before,
   .row-lit:focus-visible::after {
     opacity: 1;
+  }
+}
+
+/*
+ * Landing (7669:10385).
+ * .telemetry-bar   one hour of a "Last 24 hours" figure: bright at the top, falling to a
+ *                  dark foot.
+ * .telemetry-band  the well the figures sit in, dark at the left and open to the right.
+ * .story-divider   the rule between "The problem" and "Swarm's answer", fading downward.
+ * .quiet-edges     an Ecosystem card's two lit hairlines: 0.5px along the top, brightening
+ *                  to the right, and 0.3px down the right edge, gone after 170 of 243.
+ *                  Hairlines on purpose (#16): don't round them to 1px.
+ */
+@layer components {
+  .telemetry-bar {
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-glint) 95%, transparent) 14%,
+      color-mix(in srgb, var(--color-light-edge) 87%, transparent) 52%,
+      color-mix(in srgb, var(--color-light-dim) 74%, transparent) 86%,
+      transparent
+    );
+  }
+  .telemetry-band {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-bg-page) 84%, transparent),
+      color-mix(in srgb, var(--color-bg-page) 80%, transparent) 58%,
+      color-mix(in srgb, var(--color-bg-page) 42%, transparent) 80%,
+      transparent
+    );
+  }
+  .telemetry-well {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-bg-page) 62%, transparent), transparent);
+  }
+  .long-rule {
+    height: 1.5px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-light-horizon) 6%,
+      color-mix(in srgb, var(--color-light-horizon) 62%, transparent) 42%,
+      transparent
+    );
+  }
+  .story-divider {
+    background: linear-gradient(
+      180deg,
+      var(--color-light-edge),
+      color-mix(in srgb, var(--color-light-edge) 25%, transparent) 55%,
+      transparent
+    );
+  }
+  .column-edge {
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-horizon) 35%, transparent) 30%,
+      color-mix(in srgb, var(--color-light-horizon) 95%, transparent) 60%,
+      color-mix(in srgb, var(--color-light-horizon) 55%, transparent) 82%,
+      transparent
+    );
+  }
+  .tapering-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-horizon) 35%, transparent) 50%,
+      color-mix(in srgb, var(--color-light-horizon) 95%, transparent)
+    );
+  }
+  .quiet-edges {
+    position: relative;
+  }
+  .quiet-edges::before,
+  .quiet-edges::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  .quiet-edges::before {
+    inset: 0 0 auto;
+    height: 0.5px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-text-primary) 55%, transparent) 65%,
+      color-mix(in srgb, var(--color-text-primary) 90%, transparent)
+    );
+  }
+  .quiet-edges::after {
+    top: 0;
+    right: 0;
+    width: 0.3px;
+    height: 70%;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-text-primary) 90%, transparent), transparent);
   }
 }
 

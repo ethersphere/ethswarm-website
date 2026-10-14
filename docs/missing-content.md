@@ -62,3 +62,21 @@ open points are editorial (Andrea, #15): content and comms decide them.
 | *Content:* link label on the featured card (frame: "Read the release notes →") | "Read the post →" | `pages/blog/index.tsx` |
 | *Content:* one-line summaries for the monthly update list (the frame has short hand-written lines) | the post's description, cut to one line | post front matter, `components/blog/Strands.tsx` |
 | *Content:* masthead artwork per category (one artwork designed; depends what the categories are for) | the same artwork on every category | `components/blog/Masthead.tsx` |
+
+## Landing (`/`, #16)
+
+No link on the frame has a recorded destination: no annotation, and the three register
+rows' prototype links point at nothing. So every button and link shows without a link.
+
+| Missing | Now | Fill in |
+|---|---|---|
+| Destinations of the hero buttons "Read the manifesto" and "Build on Swarm" | drawn as buttons, not links | `data/landing.ts` (`hero`: add `href`) |
+| Destinations of the four "Core principles" links (Who owns the commons?, Privacy on your terms, Become a peer, Read the full argument) | plain text, no chevron, no row hover | `data/landing.ts` (`principles`) |
+| Destinations of the register rows (Vision / Architecture / Development) in each of the 11 stories; hover on them (not defined, the note says) | plain rows, no chevron | `data/landing.ts` (`possibilityStories[].registers[].href`) |
+| *Content:* the "Full use case (PDF)" files for the 11 stories | left out | `data/landing.ts` (`possibilityStories[].pdf`) |
+| "Read the book" and "See what else is being built" destinations | drawn as buttons, not links | `data/landing.ts` (`book`, `ecosystem`) |
+| *Content:* Swarm news: headlines, authors, dates, images (all placeholders), and where the items come from (the filter row is Network / Events / Ecosystem / Media / All, not the blog's categories) | section left out | new `components/landing/News.tsx` |
+| Story 4–8 answers are `text/secondary` in the component, stories 1–3 `text/primary` | all `text/primary`, as story 1 | `components/landing/WhyCarousel.tsx` |
+| "Last 24 hours" figures are captured at build (sla.ethswarm.org sends its whole 23 MB history); the frame has no place for their time | the time follows the label, muted | `components/landing/Telemetry.tsx` |
+| Hover on the eight progress segments and the possibility register rows (not defined) | none | `components/landing/WhyCarousel.tsx`, `components/sections/Possibility.tsx` |
+| Search description supplied by the designer | ours | `pages/index.tsx` |

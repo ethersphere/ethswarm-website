@@ -34,6 +34,8 @@
   /* The bright end of a lit row rule ("Client row" hover, 7728:1839): a plain value in
      Figma, not a role. */
   --color-light-glint: #def4b6;
+  /* The dark foot of a telemetry bar (Landing, 7669:10575): a plain value in Figma. */
+  --color-light-dim: #424a36;
   --color-line-hover: var(--color-line-default);
   /* The tapering rules: one value ramped by opacity only, not a colour role (Andrea, #12). */
   --color-light-horizon: #d2d9d4;
@@ -167,6 +169,31 @@
   font-weight: 400;
   font-size: 0.875rem;
   line-height: 1.25rem;
+}
+
+/*
+ * The telemetry figures under the Landing hero (7669:10575). Not Figma text styles: the
+ * frame sets them by hand (JetBrains Mono Medium 32/38 with a 20px unit, 11/14 labels).
+ */
+@utility type-figure {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 2.375rem;
+}
+
+@utility type-figure-unit {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1.25rem;
+}
+
+@utility type-figure-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  line-height: 0.875rem;
+  text-transform: uppercase;
 }
 
 /* Standalone links (#19: JetBrains Mono Regular 14/18; the orange sits on the mark). */
