@@ -32,7 +32,7 @@ function ProjectCard({ project }: { project: Project }) {
       {project.text && <p className="type-body max-w-[40rem] text-text-secondary">{project.text}</p>}
       {project.context && (
         <div className="max-w-[40rem]">
-          <p className="type-label text-text-muted">In context</p>
+          <p className="type-inline-emphasis text-text-muted">In context</p>
           <p className="type-body-small mt-1.5 text-text-secondary">{project.context}</p>
         </div>
       )}
