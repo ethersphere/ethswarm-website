@@ -3,9 +3,9 @@ import { Container } from "@/components/layout/Container";
 import { nextStepsFor } from "@/lib/where-to-go-next";
 import { cn } from "@/utils/cn";
 
-function Chevron() {
+function Chevron({ suggested }: { suggested: boolean }) {
   return (
-    <svg viewBox="0 0 8.5 17" fill="none" stroke="currentColor" aria-hidden="true" className="absolute top-1/2 right-[31px] h-[17px] w-[8.5px] -translate-y-1/2 text-text-label">
+    <svg viewBox="0 0 8.5 17" fill="none" stroke="currentColor" aria-hidden="true" className={cn("absolute top-1/2 right-[31px] h-[17px] w-[8.5px] -translate-y-1/2", suggested ? "text-text-primary" : "text-text-label")}>
       <path d="M.5.5 8 8.5.5 16.5" />
     </svg>
   );
@@ -19,8 +19,9 @@ function Chevron() {
  * not used by this design.
  *
  * The first card is the suggested route, permanently (Andrea, #12): its label line sits at
- * text/primary, the other three at text/secondary; fill, border and description are the
- * same on all four. The whole card is the link, so its chevron is text/label (#19).
+ * text/primary, the other three at text/secondary, and so does its chevron (#13); fill,
+ * border and description are the same on all four. The whole card is the link, so the
+ * other chevrons are text/label (#19).
  */
 export function WhereToGoNext({ page }: { page: string }) {
   const steps = nextStepsFor(page);
@@ -53,7 +54,7 @@ export function WhereToGoNext({ page }: { page: string }) {
                   <span>{card.link}</span>
                 </p>
                 {card.text && <p className="type-body-small mt-4 text-text-secondary">{card.text}</p>}
-                {card.href && <Chevron />}
+                {card.href && <Chevron suggested={i === 0} />}
               </>
             );
             const classes =
