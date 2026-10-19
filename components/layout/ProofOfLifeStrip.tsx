@@ -75,12 +75,12 @@ export function ProofOfLifeStrip() {
             href="https://swarmscan.io/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-text-secondary"
+            className="flex items-center gap-1.5 hover:font-medium hover:text-text-primary"
           >
             Network Stats
             <ExternalLinkIcon className="size-3" strokeWidth={0.75 * (16 / 12)} />
           </a>
-          <a href="https://docs.ethswarm.org/" target="_blank" rel="noopener noreferrer" className="px-3.5 hover:text-text-secondary">
+          <a href="https://docs.ethswarm.org/" target="_blank" rel="noopener noreferrer" className="px-3.5 hover:font-medium hover:text-text-primary">
             Docs
           </a>
         </div>

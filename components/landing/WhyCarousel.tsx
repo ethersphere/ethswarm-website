@@ -17,12 +17,12 @@ function Chevron({ left }: { left?: boolean }) {
  * "Why Swarm exists" (Figma "Section / Why Swarm exists", 7639:1268): eight problem /
  * answer pairs, one at a time. The strip above the card shows where you are and takes a
  * click on any of its eight segments; "Story link" previous / next carry the neighbours'
- * titles and wrap at both ends. Without JavaScript the first story shows.
+ * titles and wrap at both ends; the arrow keys step them too. Without JavaScript the
+ * first story shows.
  */
 export function WhyCarousel() {
   const [index, setIndex] = useState(0);
   const count = whyStories.length;
-  const story = whyStories[index];
   const go = (to: number) => setIndex((to + count) % count);
   const prev = whyStories[(index - 1 + count) % count];
   const next = whyStories[(index + 1) % count];
@@ -38,7 +38,19 @@ export function WhyCarousel() {
           <p className="type-body mt-6 text-text-secondary">{why.text}</p>
         </div>
 
-        <div className="mt-12" role="group" aria-roledescription="carousel" aria-label="Problems and Swarm's answers">
+        <div
+          className="mt-12"
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Problems and Swarm's answers"
+          onKeyDown={(event) => {
+            // The arrow keys step the stories while focus is anywhere in the carousel (Andrea, 19 Oct).
+            const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+            if (!step) return;
+            event.preventDefault();
+            go(index + step);
+          }}
+        >
           <div className="relative h-0.5">
             <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-line-default" />
             <span
@@ -60,16 +72,26 @@ export function WhyCarousel() {
             </div>
           </div>
 
-          <div aria-live="polite" className="grid border-b border-line-default md:grid-cols-[1fr_1px_1fr] md:gap-6">
-            <div className="pt-14 pb-8">
-              <p className="type-label text-text-muted">The problem</p>
-              <p className="mt-6 font-display text-base leading-7 font-medium text-text-secondary">{story.problem}</p>
-            </div>
-            <span aria-hidden="true" className="story-divider hidden md:block" />
-            <div className="pt-14 pb-8 md:px-6">
-              <p className="type-label text-text-primary">Swarm’s answer</p>
-              <p className="type-body mt-6 max-w-[27.5rem] text-text-primary">{story.answer}</p>
-            </div>
+          {/* Every story sits in the same cell, the others hidden, so the card is as tall as the
+              tallest one and the bottom rule never jumps (Andrea, 19 Oct). */}
+          <div aria-live="polite" className="grid border-b border-line-default">
+            {whyStories.map((s, i) => (
+              <div
+                key={s.title}
+                aria-hidden={i !== index}
+                className={cn("grid [grid-area:1/1] md:grid-cols-[1fr_1px_1fr] md:gap-6", i !== index && "invisible")}
+              >
+                <div className="pt-14 pb-8">
+                  <p className="type-label text-text-muted">The problem</p>
+                  <p className="mt-6 font-display text-base leading-7 font-medium text-text-secondary">{s.problem}</p>
+                </div>
+                <span aria-hidden="true" className="story-divider hidden md:block" />
+                <div className="pt-14 pb-8 md:px-6">
+                  <p className="type-label text-text-primary">Swarm’s answer</p>
+                  <p className="type-body mt-6 max-w-[27.5rem] text-text-primary">{s.answer}</p>
+                </div>
+              </div>
+            ))}
           </div>
 
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 pt-2">

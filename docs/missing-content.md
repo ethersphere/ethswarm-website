@@ -35,7 +35,7 @@ Nothing missing. Open with the designer: the look at 2560 (see above).
 
 | Missing | Now | Fill in |
 |---|---|---|
-| *Content:* Freedom Browser destination (none found, #20) | plain text | `data/collaborations.ts` (`clients`) |
+| "Watch the demo" on SwarmID and Swarm in the browser: their Media Archive entries (Andrea, 19 Oct); the Media Archive is not built | no link | `data/collaborations.ts` (`horizon`) |
 | *Content:* destinations for SwarmID and Swarm in the browser ("Demo video"; none found, #20) | plain text, no hover | `data/collaborations.ts` (`horizon`: add `href`) |
 | *Content:* Anythread, Shtuka Email, X402: role, tag, description, "In context" | card shows name and link only | `data/collaborations.ts` (`categories`) |
 | *Content:* Fair Food Data, Source Link: description, "In context" | left out | same |
@@ -69,6 +69,7 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 
 | Missing | Now | Fill in |
 |---|---|---|
+| Hero primary CTA "needs white edge light" (annotation): no edge light drawn in the frame or the CTA component yet | plain orange button | `components/Cta.tsx` |
 | *Content:* the "Full use case (PDF)" files for the 11 stories (#20: `/papers/<use case>.pdf`) | left out | `data/possibility.ts` (`pdf`) |
 | *Content:* the Book of Swarm PDF ("Read the book", #20: `/papers/book-of-swarm.pdf`) | drawn as a button, not a link | `data/landing.ts` (`book`) |
 | *Content:* Swarm news: headlines, authors, dates, images (all placeholders), and where the items come from (comms, #20) | section left out | new `components/landing/News.tsx` |

@@ -22,8 +22,8 @@ const styles = {
 export function Cta({ href, variant = "primary", className, children }: { href?: string; variant?: keyof typeof styles; className?: string; children: string }) {
   if (!href) return <span className={cn("type-action inline-flex items-center justify-center", styles[variant].replace(/\S*(hover|active|focus-visible):\S*/g, ""), className)}>{children}</span>;
   const external = /^https:\/\//.test(href);
-  const classes = cn("type-action inline-flex items-center justify-center transition-colors", FOCUS, styles[variant], className);
-  const mark = variant === "tertiary" && external ? <ExternalLinkIcon className="size-4 shrink-0 text-accent-default" /> : null;
+  const classes = cn("group type-action inline-flex items-center justify-center transition-colors", FOCUS, styles[variant], className);
+  const mark = variant === "tertiary" && external ? <ExternalLinkIcon className="size-4 shrink-0 text-accent-default group-hover:text-accent-hover group-hover:[stroke-width:1.5]" /> : null;
   if (external) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>

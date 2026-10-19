@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chunk tree — 01 Upload</title>
 <link rel="stylesheet" href="fonts.css">
+<script src="player.js"></script>
 <style>
   :root { --page:#000; }
   html, body { margin:0; background:var(--page); }
@@ -310,40 +311,9 @@
 
   // ---------- playback ----------
   const STILL = B.ready[0] + 0.5;                // reduced motion: the whole tree, with its address
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const params = new URLSearchParams(location.search);
-  const fixed = params.has('t') ? parseFloat(params.get('t')) : null;
-  let visible = true, clock = 0, last = null, raf = 0;
-
-  function frame(now) {
-    if (last !== null) clock += Math.min(0.1, (now - last) / 1000);
-    last = now;
-    draw(clock);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() { if (!raf) { last = null; raf = requestAnimationFrame(frame); } }
-  function stop() { cancelAnimationFrame(raf); raf = 0; }
-  function update() {
-    stop();
-    if (fixed !== null) return draw(fixed);
-    if (reduce.matches) return draw(STILL);
-    if (visible && !document.hidden) start(); else draw(clock);
-  }
-
   window.pushSync = { draw: (t) => { resize(); draw(t); }, duration: T, beats: B, size: [W, H] };
-
-  const ready = document.fonts && document.fonts.load ? document.fonts.load(`12px ${MONO}`).catch(() => {}) : Promise.resolve();
-  ready.then(() => {
-    resize();
-    new ResizeObserver(() => { resize(); if (!raf) draw(fixed ?? (reduce.matches ? STILL : clock)); }).observe(cv);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; update(); }).observe(cv);
-    }
-    document.addEventListener('visibilitychange', update);
-    reduce.addEventListener?.('change', update);
-    update();
-    document.documentElement.dataset.ready = '1';
-  });
+  // waits on the finished tree; plays once, up to the closing fade (player.js)
+  window.swarmPlayer({ canvas: cv, frame: draw, resize, still: STILL, end: B.fade[0] });
 })();
 </script>
 </body>

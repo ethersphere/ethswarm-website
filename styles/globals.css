@@ -213,10 +213,11 @@
   .telemetry-well {
     background: linear-gradient(180deg, color-mix(in srgb, var(--color-bg-page) 62%, transparent), transparent);
   }
+  /* Brightest near its right end, fading out to the left (7669:10665, Andrea 19 Oct). */
   .long-rule {
     height: 1.5px;
     background: linear-gradient(
-      90deg,
+      270deg,
       transparent,
       var(--color-light-horizon) 6%,
       color-mix(in srgb, var(--color-light-horizon) 62%, transparent) 42%,
@@ -278,11 +279,15 @@
       color-mix(in srgb, var(--color-text-primary) 90%, transparent)
     );
   }
+  /* A 0.3px line vanishes when the card's edge falls between pixels (three cards in a 1160
+     row do), so it is a full pixel at 0.3 strength: the same light, always drawn
+     (Andrea, 19 Oct: two cards missing their right edge). */
   .quiet-edges::after {
     top: 0;
     right: 0;
-    width: 0.3px;
+    width: 1px;
     height: 70%;
+    opacity: 0.3;
     background: linear-gradient(180deg, color-mix(in srgb, var(--color-text-primary) 90%, transparent), transparent);
   }
 }

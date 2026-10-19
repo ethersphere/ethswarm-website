@@ -111,7 +111,7 @@ export function Sovereign() {
 
 function Chevron() {
   return (
-    <svg viewBox="0 0 6 11" fill="none" stroke="currentColor" aria-hidden="true" className="h-2.5 w-[5px] shrink-0 text-accent-default">
+    <svg viewBox="0 0 6 11" fill="none" stroke="currentColor" aria-hidden="true" className="h-2.5 w-[5px] shrink-0 text-accent-default group-hover:text-accent-hover group-hover:[stroke-width:1.5]">
       <path d="M.5.5 5 5.5.5 10.5" />
     </svg>
   );
@@ -139,7 +139,7 @@ export function Principles() {
               {card.action.href ? (
                 <Link
                   href={card.action.href}
-                  className="type-link mt-4 flex items-center gap-3 pt-4 text-text-secondary outline-none hover:text-text-primary focus-visible:outline-1 focus-visible:outline-text-primary"
+                  className="group type-link mt-4 flex items-center gap-3 pt-4 text-text-secondary outline-none hover:font-medium hover:text-text-primary focus-visible:outline-1 focus-visible:outline-text-primary"
                 >
                   {card.action.label}
                   <Chevron />
