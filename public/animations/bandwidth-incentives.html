@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bandwidth incentives — SWAP</title>
 <link rel="stylesheet" href="fonts.css">
+<script src="player.js"></script>
 <style>
   html, body { margin:0; background:#000; }
   .sp-wrap { width:100%; max-width:600px; margin:0 auto; }
@@ -146,30 +147,9 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(mask, 0, 0);
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
     }
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const params = new URLSearchParams(location.search);
-    const fixed = params.has('t') ? parseFloat(params.get('t')) : null;
-    let visible = true, clock = 0, last = null, raf = 0;
-    const loop = (now) => { if (last !== null) clock += Math.min(0.1, (now - last) / 1000); last = now; frame(clock); raf = requestAnimationFrame(loop); };
-    const start = () => { if (!raf) { last = null; raf = requestAnimationFrame(loop); } };
-    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-    function update() {
-      stop();
-      if (fixed !== null) return frame(fixed);
-      if (reduce.matches) return frame(still);
-      if (visible && !document.hidden) start(); else frame(clock);
-    }
     window.spGraphic = { draw: (t) => { resize(); frame(t); }, duration: T, get size() { return [g.W, g.H]; }, get layout() { return g.layout; } };
-    const ready = document.fonts && document.fonts.load ? document.fonts.load(`12px ${MONO}`).catch(() => {}) : Promise.resolve();
-    ready.then(() => {
-      resize();
-      new ResizeObserver(() => { resize(); if (!raf) frame(fixed ?? (reduce.matches ? still : clock)); }).observe(canvas);
-      if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; update(); }).observe(canvas);
-      document.addEventListener('visibilitychange', update);
-      reduce.addEventListener?.('change', update);
-      update();
-      document.documentElement.dataset.ready = '1';
-    });
+    // waits on the finished picture; plays once, up to the seam's fade (player.js)
+    window.swarmPlayer({ canvas, frame, resize, still, end: T - 0.85 });
   }
 
   // the step being shown, top left: number, sentence, and a tick per numbered step
