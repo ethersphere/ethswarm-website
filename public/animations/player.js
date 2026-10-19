@@ -20,22 +20,24 @@
   };
 
   // Colours are the site's tokens written out: this page is a standalone file shown in a frame.
-  // The big control is the site's primary action (accent/default, text/on-accent), centred on a
-  // dimmed picture, so it reads as "this is a video" at a glance (Gasper, 19 Oct).
+  // The big control sits centred on a dimmed picture so it reads as "this is a video", drawn
+  // like the site's secondary action: page black, a line/strong edge, text/primary mark; on
+  // hover bg/surface and a light/edge border (Gasper, 19 Oct: subtle, no orange; Andrea to design).
   const style = document.createElement('style');
   style.textContent = `
     .sp-player { position:relative; }
     .sp-cue { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-      gap:12px; padding:0; border:0; background:rgba(0,0,0,0.55); color:#F2F2F2; cursor:pointer;
+      gap:12px; padding:0; border:0; background:rgba(0,0,0,0.45); color:#B5B5B5; cursor:pointer;
       font:500 12px/16px "JetBrains Mono", ui-monospace, monospace; letter-spacing:0.04em; text-transform:uppercase; }
     .sp-cue[hidden] { display:none; }
-    .sp-disc { width:56px; height:56px; display:grid; place-items:center; background:#F47A20; color:#171C19;
-      transition:background-color 150ms; }
-    .sp-cue:hover .sp-disc { background:#F78B3D; }
-    .sp-cue:active .sp-disc { background:#F79C5A; }
+    .sp-disc { width:56px; height:56px; display:grid; place-items:center; background:#000; color:#F2F2F2;
+      border:1px solid #6F7872; transition:background-color 150ms, border-color 150ms; }
+    .sp-cue:hover { color:#F2F2F2; }
+    .sp-cue:hover .sp-disc { background:#101411; border-color:#979E7C; }
+    .sp-cue:active .sp-disc { background:#1E2621; }
     .sp-cue:focus-visible { outline:none; }
     .sp-cue:focus-visible .sp-disc { outline:2px solid #F2F2F2; outline-offset:3px; }
-    .sp-disc svg { width:22px; height:22px; display:block; }
+    .sp-disc svg { width:20px; height:20px; display:block; }
     .sp-pause { position:absolute; right:12px; bottom:12px; width:32px; height:32px; display:grid; place-items:center;
       padding:0; border:1px solid #313A34; background:#000; color:#F2F2F2; cursor:pointer; }
     .sp-pause[hidden] { display:none; }
