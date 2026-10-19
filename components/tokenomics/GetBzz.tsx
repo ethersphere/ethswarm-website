@@ -20,14 +20,17 @@ function palette(): Palette {
   const token = (name: string) => css.getPropertyValue(`--color-${name}`).trim();
   return {
     baseTheme: "dark",
-    primary: token("accent-default"),
+    // No orange: the widget's main button and highlights take the quiet raised surface, so the
+    // panel sits with the page rather than shouting over it (Gasper, 19 Oct; the frame only
+    // holds a placeholder for the widget).
+    primary: token("bg-surface-hover"),
     paper: token("bg-surface"),
     text: token("text-primary"),
     background: token("bg-page"),
     success: token("green-name"),
-    warning: token("accent-default"),
+    warning: token("light-edge"),
     danger: token("accent-pressed"),
-    alert: token("accent-default"),
+    alert: token("light-edge"),
     info: token("text-secondary"),
   };
 }
@@ -123,15 +126,16 @@ export function GetBzz() {
               <p className="type-label text-text-muted">{exchange.label}</p>
               <h3 className="type-h3 mt-1 text-text-primary">{exchange.title}</h3>
               <p className="type-body mt-4 text-text-secondary">{exchange.text}</p>
-              {/* 120 squares, three to a column, aligned left (the note); each opens the exchange. */}
-              <ul className="mt-4 flex flex-wrap gap-4">
+              {/* Three to a column, 120 apart, aligned left (the note); the frame's squares only hold
+                  the places, so the logos stand without them (Gasper, 19 Oct). */}
+              <ul className="mt-6 flex flex-wrap gap-4">
                 {exchange.items.map((item) => (
                   <li key={item.name}>
                     <a
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex size-[120px] flex-col items-center justify-center gap-3 border border-line-default bg-bg-page px-2 text-center transition-colors outline-none hover:border-line-strong hover:bg-bg-surface focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-text-primary"
+                      className="group flex w-[120px] flex-col items-center gap-3 py-2 text-center outline-none focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-text-primary"
                     >
                       <img src={sitePath(`/images/tokenomics/exchanges/${item.logo}.svg`)} alt="" width={32} height={32} className="size-8" />
                       <span className="type-caption text-text-secondary transition-colors group-hover:text-text-primary">{item.name}</span>
