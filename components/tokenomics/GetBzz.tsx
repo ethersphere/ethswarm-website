@@ -126,19 +126,26 @@ export function GetBzz() {
               <p className="type-label text-text-muted">{exchange.label}</p>
               <h3 className="type-h3 mt-1 text-text-primary">{exchange.title}</h3>
               <p className="type-body mt-4 text-text-secondary">{exchange.text}</p>
-              {/* Three to a column, 120 apart, aligned left (the note); the frame's squares only hold
-                  the places, so the logos stand without them (Gasper, 19 Oct). */}
-              <ul className="mt-6 flex flex-wrap gap-4">
+              {/* One line, flush left under the text. The logos are grey until pointed at, so six
+                  brand colours do not fight the page (Gasper, 19 Oct; the frame's squares only
+                  hold the places). */}
+              <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
                 {exchange.items.map((item) => (
                   <li key={item.name}>
                     <a
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex w-[120px] flex-col items-center gap-3 py-2 text-center outline-none focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-text-primary"
+                      className="group flex items-center gap-3 outline-none focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-text-primary"
                     >
-                      <img src={sitePath(`/images/tokenomics/exchanges/${item.logo}.svg`)} alt="" width={32} height={32} className="size-8" />
-                      <span className="type-caption text-text-secondary transition-colors group-hover:text-text-primary">{item.name}</span>
+                      <img
+                        src={sitePath(`/images/tokenomics/exchanges/${item.logo}.svg`)}
+                        alt=""
+                        width={24}
+                        height={24}
+                        className="size-6 opacity-70 grayscale transition group-hover:opacity-100 group-hover:grayscale-0"
+                      />
+                      <span className="type-link text-text-secondary transition-colors group-hover:text-text-primary">{item.name}</span>
                     </a>
                   </li>
                 ))}
