@@ -43,6 +43,9 @@ let pages = 0;
 let twins = 0;
 for (const file of [...walk(OUT)]) {
   const rel = relative(OUT, file).split("\\").join("/");
+  // The Inside Swarm animations are standalone files shown in a frame, not Next pages:
+  // their links are relative to themselves, so they get no <base>.
+  if (rel.startsWith("animations/")) continue;
   let html = readFileSync(file, "utf8");
   if (html.includes("TURBOPACK_CHUNK_BASE_PATH")) continue; // already processed
 

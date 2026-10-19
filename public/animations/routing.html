@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routing — 03 Kademlia</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  html, body { margin:0; background:#000; }
+  .sp-wrap { width:100%; max-width:600px; margin:0 auto; }
+  .sp-wrap canvas { display:block; width:100%; height:auto; aspect-ratio:600/310; background:#000; }
+</style>
+</head>
+<body>
+<div class="sp-wrap">
+  <canvas id="sp" role="img"
+    aria-label="The address space drawn as a disc of binary prefixes, as in The Book of Swarm, figure 3.16: each ring outward splits every sector in two, one more bit, and every address is a ray at its own angle. Chunk f6e2's ray is marked. Your node, 4a19, sends the chunk to d472: the path runs in along 4a19's ray to the centre circle, where their addresses split at the first bit, around that circle, and out along d472's ray. d472 sends it to f2e3 through the circle of the second ring, and f2e3 to f6e9 through the fifth: every hop meets further out and travels a shorter arc. f6e9 shares 12 bits with f6e2 and holds it with its neighbourhood. A log on the right writes each node's address in binary with the bits it shares with f6e2 lit: 0, 2, 5, 12."></canvas>
+</div>
+<script>
+// Shared drawing core for the Swarm website loops (Inside Swarm, Run a Node).
+// Drawn at 600×310 for a ~600px article column, 1px lines, black ground, a quiet dot field,
+// mono text. Colour roles as in 01 Upload v6: green names things (addresses, f6e2, bzz://),
+// orange marks only what a person does (a choice, a key, a write). Each graphic supplies
+// BEATS, STEPS (captions), SPOTS (what is in focus) and draw(t); this file does the rest:
+// soft easing, a hold after each step, captions with step ticks, dimming of everything
+// outside the current step, and a fade to the empty stage at the loop seam.
+(() => {
+  const W = 600, H = 310, TAU = Math.PI * 2;
+  const C = {
+    page: '#000000', surface: '#101411', line: '#313A34', emph: '#6F7872', dots: '#999999', text: '#C9CCCA',
+    orange: '#F47A20', green: '#A5D367', white: '#F2F2F2',
+  };
+  const MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
+
+  // ---------- time ----------
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const ease = (x) => 0.5 - Math.cos(Math.PI * clamp(x)) / 2;          // sine in/out: soft, no overshoot
+  const es = (t, a, b) => ease(seg(t, a, b));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const bump = (t, a, m, b) => t <= a || t >= b ? 0 : t < m ? ease((t - a) / (m - a)) : ease((b - t) / (b - m));
+
+  // BEATS: [[name, seconds], ...] in order. Returns B[name] = [start, end], the loop length T,
+  // at(name, a, b) for a sub-window, and E(t, name, a, b) for an eased 0..1 over it.
+  // one speed for the whole set: every beat lasts SLOW times its written length
+  // holdAfter: beats that end a step; each gets a still moment after it, before the next starts
+  // rest: the finished picture stays this long after the last beat, before the seam fades it out
+  // (graphics that clear themselves in their last beat pass a short rest)
+  const SLOW = 1.45, HOLD = 0.8, REST = 2.6;
+  function beats(list, holdAfter = [], rest = REST) {
+    const B = {}, end = {}; let T = 0;
+    for (const [name, d0] of list) {
+      const d = d0 * SLOW; B[name] = [T, T + d]; T += d;
+      if (holdAfter.includes(name)) T += HOLD;
+      end[name] = T;                                   // the beat's end, including its hold
+    }
+    T += rest; end[list[list.length - 1][0]] = T;     // the last caption stays through the rest
+    B._end = end;
+    const at = (name, a = 0, b = 1) => { const [s, e] = B[name]; return [lerp(s, e, a), lerp(s, e, b)]; };
+    const E = (t, name, a = 0, b = 1) => es(t, ...at(name, a, b));
+    const drift = (t, ph, k = 2) => Math.sin(TAU * k * t / T + ph);   // whole cycles per loop: seamless
+    return { B, T, at, E, drift };
+  }
+
+  function rng(seed) {
+    return () => {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let r = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r;
+      return ((r ^ r >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const mixHex = (a, b, k) => '#' + [1, 3, 5].map((i) =>
+    Math.round(lerp(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), clamp(k))).toString(16).padStart(2, '0')).join('');
+
+  // ---------- chunks: 4x4 dots, four brightnesses, and an 8-bar name strip ----------
+  const D = 4, Q = 9, S = D * Q;
+  const LEVEL_ALPHA = [0, 0.32, 0.58, 0.9];
+  function nameOf(levels) {
+    let h = 0x811c9dc5;
+    for (let k = 0; k < levels.length; k++) { h ^= levels[k] + k * 4; h = Math.imul(h, 0x01000193); }
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+    return ((h >>> 16) & 0xffff).toString(16).padStart(4, '0');
+  }
+  const randLevels = (r) => Array.from({ length: D * D }, () => {
+    const x = r(); return x < 0.3 ? 0 : x < 0.6 ? 1 : x < 0.82 ? 2 : 3;
+  });
+  // the f6e2 content, found the same way as in 01 push sync (seed 7157), so the thread is one chunk
+  const F6E2 = (() => { const r = rng(7157); let lv; do { lv = randLevels(r); } while (nameOf(lv) !== 'f6e2'); return lv; })();
+  const STRIP_Y = S + 3, STRIP_H = 5, BAR_W = 2.8;
+  const slotX = (j) => (j >> 1) * 9.2 + (j & 1) * 3.6 + 0.6;
+  const digitsOf = (name) => [...name].flatMap((ch) => { const v = parseInt(ch, 16); return [v >> 2, v & 3]; });
+  const strip = (name) => digitsOf(name).map((d, j) => ({ x: slotX(j), h: (d + 1) / 4 * STRIP_H }));
+
+  // ---------- canvas and playback ----------
+  // tall = true: the graphic also has a portrait layout (360×640), used when its column is narrower
+  // than 480px. draw(g, t) reads g.W, g.H and g.layout ('wide' | 'tall'); g.top is where the stage starts.
+  function mount(canvas, { T, B, draw, still, steps = [], spots = [], tall = false }) {
+    const ctx = canvas.getContext('2d');
+    const g = makeGfx(ctx);
+    let scale = 1;
+    g.W = W; g.H = H; g.layout = 'wide'; g.top = 40;
+    function resize() {
+      const col = (canvas.parentElement && canvas.parentElement.clientWidth) || canvas.clientWidth || W;
+      g.layout = tall && col < 480 ? 'tall' : 'wide';
+      [g.W, g.H] = g.layout === 'tall' ? [360, 640] : [W, H];
+      g.top = g.layout === 'tall' ? 60 : 40;
+      canvas.style.aspectRatio = `${g.W}/${g.H}`;
+      const dpr = window.devicePixelRatio || 1;
+      scale = ((canvas.clientWidth || g.W) * dpr) / g.W;
+      canvas.width = Math.round(g.W * scale); canvas.height = Math.round(g.H * scale);
+    }
+    const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+    const spotsFor = () => Array.isArray(spots) ? (g.layout === 'wide' ? spots : []) : (spots[g.layout] || []);
+    function frame(real) {
+      const t = ((real % T) + T) % T;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.globalAlpha = 1; ctx.fillStyle = C.page; ctx.fillRect(0, 0, g.W, g.H);
+      draw(g, t);
+      ctx.globalAlpha = 1; ctx.setLineDash([]);
+      const sp = spotsFor();
+      if (B && sp.length) focus(t, sp);
+      if (B && steps.length) captions(g, t, B, steps);
+      // the seam: fade out to the empty stage, and back in
+      const f = Math.max(1 - es(t, 0, 0.5), es(t, T - 0.8, T));
+      if (f > 0) { ctx.globalAlpha = f; ctx.fillStyle = C.page; ctx.fillRect(0, g.top, g.W, g.H - g.top); ctx.globalAlpha = 1; }
+    }
+    // dim everything outside the current step's rectangles; the window glides between steps
+    function focus(t, spots) {
+      const full = [[0, g.top, g.W, g.H - g.top]];
+      let i = -1;
+      spots.forEach(([from], k) => { if (t >= B[from][0]) i = k; });
+      if (i < 0) return;
+      const start = B[spots[i][0]][0], k = es(t, start, start + 0.7);
+      let cur = spots[i][1] || full, prev = i > 0 ? (spots[i - 1][1] || full) : full;
+      const n = Math.max(cur.length, prev.length);
+      const pad = (r) => Array.from({ length: n }, (_, j) => r[Math.min(j, r.length - 1)]);
+      cur = pad(cur); prev = pad(prev);
+      const rects = cur.map((r, j) => r.map((v, q) => lerp(prev[j][q], v, k)));
+      if (mask.width !== canvas.width || mask.height !== canvas.height) { mask.width = canvas.width; mask.height = canvas.height; }
+      mctx.setTransform(scale, 0, 0, scale, 0, 0);
+      mctx.globalCompositeOperation = 'source-over'; mctx.clearRect(0, 0, g.W, g.H);
+      mctx.fillStyle = 'rgba(0,0,0,0.62)'; mctx.fillRect(0, g.top, g.W, g.H - g.top);
+      mctx.globalCompositeOperation = 'destination-out'; mctx.fillStyle = '#000';
+      for (const [x, y, w, h] of rects) mctx.fillRect(x, y, w, h);
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(mask, 0, 0);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const params = new URLSearchParams(location.search);
+    const fixed = params.has('t') ? parseFloat(params.get('t')) : null;
+    let visible = true, clock = 0, last = null, raf = 0;
+    const loop = (now) => { if (last !== null) clock += Math.min(0.1, (now - last) / 1000); last = now; frame(clock); raf = requestAnimationFrame(loop); };
+    const start = () => { if (!raf) { last = null; raf = requestAnimationFrame(loop); } };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    function update() {
+      stop();
+      if (fixed !== null) return frame(fixed);
+      if (reduce.matches) return frame(still);
+      if (visible && !document.hidden) start(); else frame(clock);
+    }
+    window.spGraphic = { draw: (t) => { resize(); frame(t); }, duration: T, get size() { return [g.W, g.H]; }, get layout() { return g.layout; } };
+    const ready = document.fonts && document.fonts.load ? document.fonts.load(`12px ${MONO}`).catch(() => {}) : Promise.resolve();
+    ready.then(() => {
+      resize();
+      new ResizeObserver(() => { resize(); if (!raf) frame(fixed ?? (reduce.matches ? still : clock)); }).observe(canvas);
+      if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; update(); }).observe(canvas);
+      document.addEventListener('visibilitychange', update);
+      reduce.addEventListener?.('change', update);
+      update();
+      document.documentElement.dataset.ready = '1';
+    });
+  }
+
+  // the step being shown, top left: number, sentence, and a tick per numbered step
+  function captions(g, t, B, list) {
+    const numbered = list.filter((s) => s[2]);
+    const maxW = g.W - 66;
+    let cur = -1;
+    for (const [from, to, n, s] of list) {
+      const a0 = B[from][0], a1 = B._end[to];
+      const a = (a0 === 0 ? 1 : es(t, a0, a0 + 0.35)) * (1 - es(t, a1 - 0.3, a1));
+      if (a <= 0) continue;
+      if (n) g.text(n, 24, 21, 12, C.emph, a, 'left');
+      // a long sentence wraps onto a second line (the tall layout has room for it)
+      let lines = [s];
+      if (g.textWidth(s, 13) > maxW) {
+        const words = s.split(' '); let first = '';
+        while (words.length && g.textWidth((first + ' ' + words[0]).trim(), 13) <= maxW) first = (first + ' ' + words.shift()).trim();
+        lines = [first, words.join(' ')];
+      }
+      lines.forEach((ln, k) => g.text(ln, n ? 42 : 24, 21 + k * 16, 13, C.text, a, 'left'));
+    }
+    numbered.forEach((st, i) => { if (B[st[0]][0] <= t) cur = i; });
+    const ty = g.layout === 'tall' ? 50 : 33;
+    numbered.forEach((s, i) => g.rect(24 + i * 11, ty, 7, 2, i === cur ? C.text : i < cur ? C.emph : C.line, 1));
+  }
+
+  // ---------- drawing helpers bound to one context ----------
+  function makeGfx(ctx) {
+    const g = { ctx };
+    g.alpha = (a) => { ctx.globalAlpha = Math.max(0, Math.min(1, a)); };
+    g.rect = (x, y, w, h, col, a = 1) => { if (a <= 0) return; g.alpha(a); ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+    g.box = (x, y, w, h, col, a = 1, dash) => {
+      if (a <= 0) return;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (dash) ctx.setLineDash(dash === true ? [3, 3] : dash);
+      ctx.strokeRect(x, y, w, h);
+      if (dash) ctx.setLineDash([]);
+    };
+    g.line = (x1, y1, x2, y2, col, a = 1, dash) => {
+      if (a <= 0) return;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (dash) ctx.setLineDash(dash === true ? [3, 3] : dash);
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      if (dash) ctx.setLineDash([]);
+    };
+    // a quadratic arc from p1 to p2 bowed by `bow` px, drawn up to fraction k (0..1)
+    g.arc = (x1, y1, x2, y2, bow, col, a = 1, k = 1, dash) => {
+      if (a <= 0 || k <= 0) return;
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - bow;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (dash) ctx.setLineDash(dash === true ? [3, 3] : dash);
+      ctx.beginPath(); ctx.moveTo(x1, y1);
+      const n = 24, m = Math.max(1, Math.round(n * k));
+      for (let i = 1; i <= m; i++) { const u = (i / n); const p = g.quad(x1, y1, mx, my, x2, y2, u); ctx.lineTo(p[0], p[1]); }
+      ctx.stroke();
+      if (dash) ctx.setLineDash([]);
+    };
+    g.quad = (x1, y1, cx, cy, x2, y2, u) => [(1 - u) ** 2 * x1 + 2 * (1 - u) * u * cx + u * u * x2, (1 - u) ** 2 * y1 + 2 * (1 - u) * u * cy + u * u * y2];
+    g.arcPoint = (x1, y1, x2, y2, bow, u) => g.quad(x1, y1, (x1 + x2) / 2, (y1 + y2) / 2 - bow, x2, y2, u);
+    g.text = (s, x, y, size, col, a = 1, align = 'center') => {
+      if (a <= 0) return;
+      if (size <= 10) size += 1;                       // small labels one step larger, for 600px
+      g.alpha(a); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+      ctx.font = `400 ${size}px ${MONO}`; ctx.fillText(s, x, y);
+    };
+    g.textWidth = (s, size) => { ctx.font = `400 ${size}px ${MONO}`; return ctx.measureText(s).width; };
+
+    // the dot-field substrate; warp(x, y) may return [x, y] to bend it
+    g.substrate = (x0, x1, a = 0.1, pitch = 10, warp) => {
+      a *= 0.6; pitch = Math.round(pitch * 1.3);       // quieter: the texture stays, the diagrams lead
+      g.alpha(a); ctx.fillStyle = C.dots; ctx.beginPath();
+      for (let y = 5; y < H; y += pitch) for (let x = x0 + 5; x < x1 - 4; x += pitch) {
+        const [px, py] = warp ? warp(x, y) : [x, y];
+        ctx.rect(px - 0.6, py - 0.6, 1.2, 1.2);
+      }
+      ctx.fill();
+    };
+
+    // a chunk: dots (levels), frame, optional strip. o: {a, frame, frameA, strip, stripCol, dots: alpha mult,
+    // scramble: 0..1 replaces dots with noise, skip: index, glyphs}
+    g.chunk = (lv, x, y, sc, o = {}) => {
+      const a = o.a ?? 1;
+      if (a <= 0) return;
+      const size = 4 * Math.min(sc, 1.8);
+      for (let lvl = 1; lvl <= 3; lvl++) {
+        g.alpha(LEVEL_ALPHA[lvl] * a * (o.dots ?? 1)); ctx.fillStyle = o.dotCol || C.dots; ctx.beginPath();
+        for (let k = 0; k < D * D; k++) {
+          if (lv[k] !== lvl || k === o.skip) continue;
+          const r = Math.floor(k / D), c = k % D;
+          ctx.rect(x + (c * Q + Q / 2) * sc - size / 2, y + (r * Q + Q / 2) * sc - size / 2, size, size);
+        }
+        ctx.fill();
+      }
+      if (o.frame !== false) g.box(x - 3 * sc, y - 3 * sc, (S + 6) * sc, (S + 6) * sc, o.frame || C.line, (o.frameA ?? 1) * a, o.dash);
+      if (o.strip) {
+        g.alpha(a * (o.stripA ?? 1)); ctx.fillStyle = o.stripCol || C.dots;
+        for (const b of o.strip) if (b.h > 0) ctx.fillRect(x + b.x * sc, y + (STRIP_Y + STRIP_H - b.h) * sc, BAR_W * sc, b.h * sc);
+      }
+    };
+
+    // a node: a storage bin with its address under it; `fill` 0..1 shows how much reserve it holds
+    g.node = (x, y, w, h, addr, o = {}) => {
+      const a = o.a ?? 1;
+      if (a <= 0) return;
+      g.box(x, y, w, h, o.col || C.emph, a, o.dash);
+      if (o.reserve) {                          // the reserve: a faint grid of held chunks
+        g.alpha(0.22 * a); ctx.fillStyle = C.dots; ctx.beginPath();
+        for (let yy = y + 5; yy < y + h - 3; yy += 5) for (let xx = x + 5; xx < x + w - 3; xx += 5) ctx.rect(xx - 0.7, yy - 0.7, 1.4, 1.4);
+        ctx.fill();
+      }
+      if (addr) g.text(addr, x + w / 2, y + h + 10, 10, o.labelCol || C.emph, a * (o.labelA ?? 1));
+    };
+
+    // The Book of Swarm's diagram vocabulary: field tables, braces, labelled arrows.
+    // a table of fields, stacked: rows = [[label, size?, colour?], ...]
+    g.table = (x, y, w, rows, o = {}) => {
+      const rh = o.rh || 22, a = o.a ?? 1;
+      if (a <= 0) return;
+      if (o.title) g.text(o.title, x, y - 11, 10, C.dots, a, 'left');
+      rows.forEach(([label, size, col, ra], i) => {
+        const ry = y + i * rh, rA = a * (ra ?? 1);
+        g.box(x + 0.5, ry + 0.5, w - 1, rh, o.frame || C.emph, rA);
+        g.text(label, x + w / 2, ry + rh / 2 + 1, o.size || 11, col || C.dots, rA);
+        if (size !== undefined && size !== null) g.text(String(size), x + w + 8, ry + rh / 2 + 1, 10, C.line, rA * 1.6, 'left');
+      });
+    };
+    // a curly brace on the right of [y0, y1] at x, opening right
+    g.brace = (x, y0, y1, col = C.emph, a = 1) => {
+      if (a <= 0) return;
+      const m = (y0 + y1) / 2, w = 6;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.moveTo(x, y0); ctx.quadraticCurveTo(x + w, y0, x + w, y0 + 6); ctx.lineTo(x + w, m - 5);
+      ctx.quadraticCurveTo(x + w, m, x + w * 2, m); ctx.quadraticCurveTo(x + w, m, x + w, m + 5);
+      ctx.lineTo(x + w, y1 - 6); ctx.quadraticCurveTo(x + w, y1, x, y1); ctx.stroke();
+      return [x + w * 2, m];
+    };
+    // an arrow along a quadratic curve (bow px), drawn up to fraction k, with an italic-free mono label
+    g.arrow = (x1, y1, x2, y2, o = {}) => {
+      const a = o.a ?? 1, k = o.k ?? 1, bow = o.bow || 0, col = o.col || C.emph;
+      if (a <= 0 || k <= 0) return null;
+      const mx = (x1 + x2) / 2 - (y2 - y1) * bow / 100, my = (y1 + y2) / 2 + (x2 - x1) * bow / 100;
+      const P = (u) => [(1 - u) ** 2 * x1 + 2 * (1 - u) * u * mx + u * u * x2, (1 - u) ** 2 * y1 + 2 * (1 - u) * u * my + u * u * y2];
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (o.dash) ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(x1, y1);
+      const n = 24, m = Math.max(1, Math.round(n * k));
+      for (let i = 1; i <= m; i++) ctx.lineTo(...P(i / n * (k * n / m)));
+      ctx.stroke(); if (o.dash) ctx.setLineDash([]);
+      const end = P(k), pre = P(Math.max(0, k - 0.04)), ang = Math.atan2(end[1] - pre[1], end[0] - pre[0]);
+      if (k >= 0.98) {
+        ctx.fillStyle = col; ctx.beginPath();
+        ctx.moveTo(end[0], end[1]); ctx.lineTo(end[0] - 7 * Math.cos(ang - 0.4), end[1] - 7 * Math.sin(ang - 0.4));
+        ctx.lineTo(end[0] - 7 * Math.cos(ang + 0.4), end[1] - 7 * Math.sin(ang + 0.4)); ctx.closePath(); ctx.fill();
+      }
+      if (o.label) { const [lx, ly] = P(0.5); g.text(o.label, lx + (o.lx || 0), ly + (o.ly ?? -9), 10, o.labelCol || C.emph, a * clamp(k * 2 - 0.6), o.align || 'center'); }
+      return end;
+    };
+    // a key, drawn: bow, shaft, two teeth
+    g.key = (x, y, col = C.dots, a = 1, dash) => {
+      if (a <= 0) return;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (dash) ctx.setLineDash([2, 2]);
+      ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 4.5, y); ctx.lineTo(x + 20, y); ctx.moveTo(x + 15, y); ctx.lineTo(x + 15, y + 4); ctx.moveTo(x + 19, y); ctx.lineTo(x + 19, y + 5); ctx.stroke();
+      if (dash) ctx.setLineDash([]);
+    };
+
+    // a fading trail behind anything that moves: fn(t) gives its position (or null)
+    g.trail = (fn, t, col = C.dots, o = {}) => {
+      const n = o.n || 10, dt = o.dt || 0.035, a0 = o.a ?? 0.45;
+      let prev = fn(t);
+      for (let i = 1; i <= n && prev; i++) {
+        const p = fn(t - i * dt);
+        if (!p) break;
+        g.line(prev[0], prev[1], p[0], p[1], col, a0 * (1 - i / n));
+        prev = p;
+      }
+    };
+
+    // the edge between your machine and the network
+    g.edge = (x, left = 'your Bee node', right = 'the network', a = 1) => {
+      g.line(x + 0.5, 30, x + 0.5, H - 12, C.emph, a);
+      if (left) g.text(left, x - 9, 16, 13, C.dots, a, 'right');
+      if (right) g.text(right, x + 9, 16, 13, C.dots, a, 'left');
+    };
+    // the step being shown, top left, as in 01 Upload v6: [fromBeat, toBeat, number, sentence]
+    g.steps = (t, B, list) => {
+      for (const [from, to, n, s] of list) {
+        const a0 = B[from][0], a1 = B[to][1];
+        const a = (a0 === 0 ? 1 : es(t, a0, a0 + 0.3)) * (1 - es(t, a1 - 0.25, a1));
+        if (n) g.text(n, 24, 22, 11, C.emph, a, 'left');
+        g.text(s, n ? 40 : 24, 22, 12, C.text, a, 'left');
+      }
+    };
+    // a small label with a 1px leader to the thing it names
+    g.tag = (s, x, y, tx, ty, a = 1, col = C.dots, align = 'left') => {
+      if (a <= 0) return;
+      g.line(x, y, tx, ty, C.line, a);
+      g.text(s, x + (align === 'left' ? 4 : align === 'right' ? -4 : 0), y, 10, col, a, align);
+    };
+    return g;
+  }
+
+  window.SP = {
+    W, H, TAU, C, MONO, SLOW, clamp, seg, ease, es, lerp, bump, beats, rng, mixHex,
+    D, Q, S, LEVEL_ALPHA, nameOf, randLevels, F6E2, STRIP_Y, STRIP_H, BAR_W, slotX, digitsOf, strip, mount,
+  };
+})();
+
+</script>
+<script>
+(() => {
+  // 03 Routing on the Book of Swarm's prefix disc (fig. 3.16). The centre is the empty prefix;
+  // ring k splits the address space into 2^k sectors, so an address is a ray at its own angle.
+  // A hop between two nodes runs only along the disc's lines: in along the sender's ray to the
+  // circle where the two addresses part (their proximity order), around it, out along the
+  // receiver's ray. Closer nodes part further out, so each hop's arc is shorter.
+  const { W, H, C, lerp, clamp, seg, ease, es, rng, mixHex } = SP;
+
+  const HOLDS = ['appear', 'hop1', 'hop2', 'hop3'];   // each ends a step: a still moment follows
+  const { B, T, at, E } = SP.beats([
+    ['appear', 1.1],    // the chunk is in your node
+    ['hop1', 2.6],      // the connection sharing most bits takes it
+    ['hop2', 2.6],
+    ['hop3', 2.6],
+    ['home', 2.0],      // f6e9 and its neighbourhood hold it
+    ['hold', 1.6],
+    ['clear', 1.0],     // the trails fade; the next request starts again
+  ], HOLDS, 0.4);
+  const STEPS = [
+    ['appear', 'appear', '1', 'chunk f6e2 starts at your node'],
+    ['hop1', 'hop1', '2', 'hop 1: the connection sharing most bits'],
+    ['hop2', 'hop2', '3', 'hop 2: closer again, 5 bits shared'],
+    ['hop3', 'hop3', '4', 'hop 3: 12 bits shared, its neighbourhood'],
+    ['home', 'clear', '5', 'it stays there: no index was needed'],
+  ];
+
+  const TARGET = 0xf6e2, K = 7;
+  const hx = (s) => parseInt(s, 16);
+  const poOf = (a, b) => { let p = 0; while (p < 16 && (((a ^ b) >> (15 - p)) & 1) === 0) p++; return p; };
+  const po = (a) => poOf(a, TARGET);
+  const bits = (a) => a.toString(2).padStart(16, '0');
+
+  // ---------- the disc ----------
+  let CX, CY, R, R0, RW, LAY = '';
+  // wide: disc left, log right; tall: disc on top, log under it
+  const setGeo = (g) => {
+    if (LAY === g.layout) return;
+    LAY = g.layout;
+    [CX, CY, R, R0] = LAY === 'tall' ? [172, 252, 128, 18] : [152, 174, 104, 16];
+    RW = (R - R0) / K; NODE_R = R + 7; PATHS.clear();
+    LOG = LAY === 'tall' ? { x: 24, bit: 64, cnt: 336, y0: 430 } : { x: 322, bit: 362, cnt: 590, y0: 56 };
+  };
+  const OFF = -47.2 * Math.PI / 180;                         // turned so f6e2's ray points up-right, where there is room
+  const ang = (frac) => OFF + frac * Math.PI * 2;
+  const angOf = (addr) => ang((hx(addr) + 0.5) / 0x10000);
+  const rad = (k) => R0 + k * RW;                            // circle k: between ring k and ring k+1
+  const pt = (th, r) => [CX + Math.cos(th) * r, CY + Math.sin(th) * r];
+  let NODE_R, LOG;
+
+  // the lit journey, faint ones, and the neighbourhood
+  const HOPS = [
+    { from: '4a19', cands: ['1b70', '8d41', 'd472'], to: 'd472', beat: 'hop1' },
+    { from: 'd472', cands: ['a7f0', 'e15c', 'f2e3'], to: 'f2e3', beat: 'hop2' },
+    { from: 'f2e3', cands: ['f31e', 'fa2d', 'f6e9'], to: 'f6e9', beat: 'hop3' },
+  ];
+  const GHOSTS = [
+    { path: ['1b70', 'a7f0', 'fa2d', 'f64b'], t0: 1.8 * SP.SLOW },
+    { path: ['7a6c', 'e15c', 'f31e', 'f68f'], t0: 3.0 * SP.SLOW },
+    { path: ['b218', 'f9e0', 'f60d'], t0: 4.5 * SP.SLOW },
+  ];
+  const HOME = ['f60d', 'f64b', 'f68f', 'f6a3', 'f6e9'];       // f600–f6ff: they all lie on f6e2's ray here
+  const named = new Set(['4a19', ...HOPS.flatMap((h) => h.cands), ...GHOSTS.flatMap((g) => g.path)]);
+  const NODES = [...named].filter((n) => !HOME.includes(n));
+  { const r = rng(3141);
+    while (NODES.length < 34) {
+      const a = Math.floor(r() * 0x10000), s = a.toString(16).padStart(4, '0');
+      if (po(a) < 8 && !NODES.includes(s)) NODES.push(s);
+    } }
+  // where a node is drawn: outside the edge at its angle; the neighbourhood stacks outward on one ray
+  const nodeXY = (n) => {
+    const i = HOME.indexOf(n);
+    return i < 0 ? pt(angOf(n), NODE_R) : pt(angOf('f6e2'), NODE_R + i * 8);
+  };
+
+  // the path of one hop, as a polyline along the disc's lines
+  function hopPath(a, b) {
+    const ta = angOf(a), tb = angOf(b), p = poOf(hx(a), hx(b)), r = rad(p);
+    let d = tb - ta;
+    while (d > Math.PI) d -= Math.PI * 2;
+    while (d < -Math.PI) d += Math.PI * 2;
+    const pts = [];
+    for (let k = 0; k <= 8; k++) pts.push(pt(ta, lerp(R, r, k / 8)));
+    const n = Math.max(4, Math.ceil(Math.abs(d) * r / 4));
+    for (let k = 1; k <= n; k++) pts.push(pt(ta + d * k / n, r));
+    for (let k = 1; k <= 8; k++) pts.push(pt(tb, lerp(r, R, k / 8)));
+    return pts;
+  }
+  function polyline(g, pts, k, col, a, dash) {
+    if (k <= 0 || a <= 0) return null;
+    const lens = [0];
+    for (let i = 1; i < pts.length; i++) lens.push(lens[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const L = lens[lens.length - 1] * k;
+    g.alpha(a); g.ctx.strokeStyle = col; g.ctx.lineWidth = 1;
+    if (dash) g.ctx.setLineDash(dash);
+    g.ctx.beginPath(); g.ctx.moveTo(...pts[0]);
+    let end = pts[0];
+    for (let i = 1; i < pts.length; i++) {
+      if (lens[i] <= L) { g.ctx.lineTo(...pts[i]); end = pts[i]; continue; }
+      const u = (L - lens[i - 1]) / (lens[i] - lens[i - 1]);
+      end = [lerp(pts[i - 1][0], pts[i][0], u), lerp(pts[i - 1][1], pts[i][1], u)];
+      g.ctx.lineTo(...end); break;
+    }
+    g.ctx.stroke();
+    if (dash) g.ctx.setLineDash([]);
+    return end;
+  }
+  const PATHS = new Map();
+  const pathOf = (a, b) => { const key = a + b; if (!PATHS.has(key)) PATHS.set(key, hopPath(a, b)); return PATHS.get(key); };
+
+  // ---------- the hop log ----------
+  const logY = (k) => LOG.y0 + (LAY === 'tall' ? 52 + k * 26 : 56 + k * 30);
+  function bitsText(g, addr, x, y, shared, a, colLit = C.white) {
+    const s = bits(hx(addr)), cw = g.textWidth('0', 11);
+    let cx = x;
+    for (let i = 0; i < 16; i++) {
+      if (i && i % 4 === 0) cx += cw * 0.6;
+      g.text(s[i], cx + cw / 2, y, 11, i < shared ? colLit : C.line, a * (i < shared ? 1 : 1.6));
+      cx += cw;
+    }
+  }
+
+  function draw(g, t) {
+    const ctx = g.ctx;
+    setGeo(g);
+    const LOGX = LOG.x, BITX = LOG.bit, CNTX = LOG.cnt, Y0 = LOG.y0;
+    g.substrate(0, g.W, 0.06);
+
+    // how deep the chunk's holder already matches f6e2: those cells of f6e2's prefix are lit
+    const reached = t < at('hop1', 0.7)[0] ? 0 : t < at('hop2', 0.7)[0] ? 2 : t < at('hop3', 0.7)[0] ? 5 : K;
+    const clear = 1 - E(t, 'clear', 0, 0.8);
+
+    // the disc: ring k has 2^k sectors, shaded by their last bit, as in fig. 3.16
+    const tf = (TARGET + 0.5) / 0x10000;
+    for (let k = 1; k <= K; k++) {
+      const n = 1 << k;
+      for (let s = 0; s < n; s++) {
+        const a0 = ang(s / n), a1 = ang((s + 1) / n);
+        const onPath = Math.floor(tf * n) === s;
+        const lit = onPath && k <= reached ? clear : 0;
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = lit > 0 ? mixHex(s & 1 ? '#161b18' : '#0d100e', '#1c2a16', lit) : (s & 1 ? '#161b18' : '#0d100e');
+        ctx.beginPath(); ctx.arc(CX, CY, rad(k), a0, a1); ctx.arc(CX, CY, rad(k - 1), a1, a0, true); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = C.line; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(...pt(a0, rad(k - 1))); ctx.lineTo(...pt(a0, rad(k))); ctx.stroke();
+        if (k <= 5) {
+          const [lx, ly] = pt((a0 + a1) / 2, rad(k - 0.5));
+          g.text(String(s & 1), lx, ly, 8, C.emph, 0.55);
+        }
+      }
+    }
+    for (let k = 0; k <= K; k++) { ctx.globalAlpha = 1; ctx.strokeStyle = k === 0 || k === K ? C.emph : C.line; ctx.beginPath(); ctx.arc(CX, CY, rad(k), 0, Math.PI * 2); ctx.stroke(); }
+    // proximity order, along one radius
+    for (let k = 1; k <= K; k++) { const [x, y] = pt(0.12, rad(k - 0.5)); g.text(String(k), x, y, 8, C.white, 0.75); }
+    g.text('PO', CX, CY, 9, C.emph, 1);
+
+    // f6e2's ray, marked from the start
+    const tt = angOf('f6e2');
+    g.line(...pt(tt, R0), ...pt(tt, R + 40), C.green, 0.55, [2, 3]);
+    { const [x, y] = pt(tt, R + 40); g.text('f6e2', x - 10, y, 11, C.green, 1, 'right'); }
+
+    // faint journeys from elsewhere, along the same lines
+    for (const gh of GHOSTS) {
+      const dur = 1.6 * SP.SLOW * (gh.path.length - 1);
+      const k = seg(t, gh.t0, gh.t0 + dur) * (gh.path.length - 1);
+      for (let i = 0; i < gh.path.length - 1; i++) {
+        const u = clamp(k - i);
+        if (u <= 0) break;
+        polyline(g, pathOf(gh.path[i], gh.path[i + 1]), ease(u), C.emph, 0.45 * clear);
+      }
+    }
+
+    // the nodes
+    const holder = t < at('hop1', 0.62)[0] ? '4a19' : t < at('hop2', 0.62)[0] ? 'd472' : t < at('hop3', 0.62)[0] ? 'f2e3' : 'f6e9';
+    const homeA = E(t, 'home', 0, 0.5) * clear;
+    const asking = HOPS.find((h) => t >= B[h.beat][0] && t < B[h.beat][1]);
+    for (const n of [...NODES, ...HOME]) {
+      const [x, y] = nodeXY(n);
+      const cand = asking && asking.cands.includes(n) ? es(t, B[asking.beat][0], B[asking.beat][0] + 0.4) * (1 - es(t, B[asking.beat][1] - 0.3, B[asking.beat][1])) : 0;
+      const col = n === holder ? C.white : HOME.includes(n) ? mixHex(C.emph, C.white, homeA) : mixHex(C.emph, C.white, cand);
+      g.rect(x - 3.5, y - 3.5, 7, 7, C.page, 1);
+      g.box(x - 3, y - 3, 6, 6, col, n === holder || cand > 0 || HOME.includes(n) ? 1 : 0.7);
+      if (cand > 0) {                                     // how many bits each candidate shares with f6e2
+        const [lx, ly] = pt(angOf(n), NODE_R + 13);
+        g.text(String(po(hx(n))), lx, ly, 9, n === asking.to ? C.green : C.white, cand);
+      }
+    }
+    { const [x, y] = pt(angOf('4a19'), NODE_R + 16); g.text('your node', x + 4, y, 10, C.dots, 1, 'left'); }
+    { const [x, y] = pt(angOf('f6e2'), NODE_R + 20); g.text('neighbourhood', x + 10, y + 2, 10, C.white, homeA, 'left'); }
+
+    // the lit journey: each hop in, around, out
+    let chunkAt = nodeXY('4a19');
+    for (const h of HOPS) {
+      const [s0] = B[h.beat];
+      if (t < s0) break;
+      const k = E(t, h.beat, 0.3, 0.7);
+      const end = polyline(g, pathOf(h.from, h.to), k, C.white, clear);
+      if (k > 0 && end) chunkAt = k < 1 ? end : nodeXY(h.to);
+    }
+    HOPS.forEach((h, i) => {                             // number each hop where its arc runs
+      const a = E(t, h.beat, 0.7, 0.9) * clear;
+      if (a <= 0) return;
+      const pts = pathOf(h.from, h.to), m = pts[Math.floor(pts.length / 2)];
+      const dx = m[0] - CX, dy = m[1] - CY, d = Math.hypot(dx, dy) || 1;
+      g.text(String(i + 1), m[0] + dx / d * 8, m[1] + dy / d * 8, 10, C.white, a);
+    });
+    const appear = E(t, 'appear', 0.2, 1) * (1 - E(t, 'clear', 0.2, 0.9));
+    const sc = 0.34, s = SP.S * sc;
+    g.chunk(SP.F6E2, chunkAt[0] - s / 2, chunkAt[1] - s / 2, sc, { a: appear, frame: C.green });
+
+    // the log: each node's address in binary, the bits it shares with f6e2 lit
+    g.text('address in binary', LOGX, Y0, 9, C.emph, 0.9, 'left');
+    g.text('bits shared', CNTX, Y0, 9, C.emph, 0.9, 'right');
+    g.text('f6e2', LOGX, Y0 + 20, 11, C.green, 1, 'left');
+    bitsText(g, 'f6e2', BITX, Y0 + 20, 16, 1, C.green);
+    g.line(LOGX, Y0 + 36, CNTX, Y0 + 36, C.line, 1);
+    const rows = [['4a19', 'appear', 0.3], ['d472', 'hop1', 0.7], ['f2e3', 'hop2', 0.7], ['f6e9', 'hop3', 0.7]];
+    rows.forEach(([n, beat, k], i) => {
+      const a = E(t, beat, k, Math.min(1, k + 0.25)) * clear;
+      if (a <= 0) return;
+      const p = po(hx(n));
+      g.text(n, LOGX, logY(i), 11, n === holder ? C.white : C.emph, a, 'left');
+      bitsText(g, n, BITX, logY(i), p, a);
+      g.text(String(p), CNTX, logY(i), 11, C.white, a, 'right');
+    });
+    g.text('held in its neighbourhood', LOGX, logY(4) + 4, 11, C.white, E(t, 'home', 0.3, 0.8) * clear, 'left');
+    g.text('no index: each hop meets further out', LOGX, logY(4) + 26, 10, C.emph, E(t, 'home', 0.5, 1) * clear, 'left');
+  }
+
+  // what is in focus during each step; everything else dims
+  const SPOTS = [];
+
+  SP.mount(document.getElementById('sp'), { T, B, steps: STEPS, spots: SPOTS, draw, tall: true, still: B.hold[0] + 0.4 });
+})();
+</script>
+</body>
+</html>

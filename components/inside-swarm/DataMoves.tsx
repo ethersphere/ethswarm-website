@@ -31,7 +31,7 @@ export function DataMoves() {
             ))}
           </div>
           <div className="flex-1">
-            <MediaSlot media={step.media} lit />
+            <MediaSlot media={step.media} animation={step.animation} lit />
           </div>
         </div>
       </Container>

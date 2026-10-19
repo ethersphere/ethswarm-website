@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chunk tree — 01 Upload</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root { --page:#000; }
+  html, body { margin:0; background:var(--page); }
+  .ps-wrap { width:100%; max-width:600px; margin:0 auto; }
+  .ps-wrap canvas { display:block; width:100%; height:auto; aspect-ratio:600/310; background:#000; }
+</style>
+</head>
+<body>
+<div class="ps-wrap">
+  <canvas id="push-sync" role="img"
+    aria-label="A 428 kilobyte file arrives on your Bee node and is split into 107 chunks of 4 kilobytes; 16 are drawn in a row and the rest are counted as plus 91. Each chunk gets an address, a hash of its own content, shown under it. A root chunk appears above the row. The address of every chunk is copied up into the root chunk, and as each one lands a line is drawn from the root down to that chunk, so the chunks form a tree with the root at the top. The root is a chunk too, so it gets its own address, bzz://59b6…7157, which stands for the whole file. Following that one address leads into the root and, through the addresses it holds, down to every chunk. The 107 data chunks and the root chunk are then ready to be pushed to the network."></canvas>
+</div>
+<script>
+(() => {
+  // Swarm website, Inside Swarm #1 (push sync): 01 Upload. v5, drawn for a ~600px article column.
+  // The file is split into chunks, each chunk is named by a hash of its content,
+  // and one more chunk, the root, holds those names: the chunks form a tree.
+  // 107 chunks fit under a single root (one chunk holds up to 128 addresses of
+  // 32 bytes), so the tree is one level deep. Names are illustrative: each is a
+  // hash of the chunk's own dots, not a real Swarm (BMT) address.
+  // One function of time draws the whole frame, so the live loop and the
+  // exported video are the same picture.
+
+  const W = 600, H = 310, TAU = Math.PI * 2;
+  const C = {
+    page: '#000000', line: '#313A34', emph: '#6F7872', dots: '#999999', text: '#C9CCCA',
+    green: '#A5D367', white: '#F2F2F2',
+  };
+  const MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
+
+  // ---------- the beats, in order; change a duration and everything after it moves ----------
+  const BEATS = [
+    ['arrive', 1.0],    // the file slides in
+    ['tension', 0.5],   // it strains along the 4 kB seams
+    ['split', 1.2],     // and splits into a row of chunks
+    ['h1', 0.4],
+    ['address', 1.8],   // each chunk gets its address, a hash of its content
+    ['h2', 0.5],
+    ['root', 2.8],      // the addresses are copied into the root; the tree's edges grow
+    ['h3', 0.4],
+    ['name', 1.3],      // the root is hashed too: bzz://59b6…7157
+    ['h4', 0.7],
+    ['follow', 1.8],    // from that one address down to every chunk
+    ['ready', 1.8],     // 107 + 1 chunks, ready to push
+    ['fade', 0.7],
+  ];
+  const B = {};
+  let T = 0;
+  for (const [name, d] of BEATS) { B[name] = [T, T + d]; T += d; }
+
+  // ---------- easing and time ----------
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const es = (t, a, b) => ease(seg(t, a, b));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const bump = (t, a, m, b) => t <= a || t >= b ? 0 : t < m ? ease((t - a) / (m - a)) : ease((b - t) / (b - m));
+  const drift = (t, ph, k = 2) => Math.sin(TAU * k * t / T + ph);   // whole cycles per loop, so the seam is exact
+  const at = (name, a = 0, b = 1) => { const [s, e] = B[name]; return [lerp(s, e, a), lerp(s, e, b)]; };
+  const E = (t, name, a = 0, b = 1) => es(t, ...at(name, a, b));
+
+  function rng(seed) {
+    return () => {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let r = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r;
+      return ((r ^ r >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  // ---------- content: each chunk is 4x4 dots, each dot one of four brightnesses ----------
+  const D = 4, Q = 5.5, S = D * Q;                // dots per side, dot pitch, chunk size (22)
+  const LEVEL_ALPHA = [0, 0.32, 0.58, 0.9];
+  function nameOf(levels) {
+    let h = 0x811c9dc5;
+    for (let k = 0; k < levels.length; k++) { h ^= levels[k] + k * 4; h = Math.imul(h, 0x01000193); }
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+    return ((h >>> 16) & 0xffff).toString(16).padStart(4, '0');
+  }
+  const randLevels = (r) => Array.from({ length: D * D }, () => {
+    const x = r(); return x < 0.3 ? 0 : x < 0.6 ? 1 : x < 0.82 ? 2 : 3;
+  });
+
+  const N = 16, MORE = N, REST = 107 - N;          // 16 drawn chunks; one more cell counts the rest (+91)
+  const FOCUS = 5;                                 // f6e2's content, so the later graphics' chunk comes from this file
+  const r1 = rng(20261012);
+  const pieces = [];
+  const used = new Set(['f6e2', '59b6']);
+  for (let i = 0; i < N; i++) {
+    if (i === FOCUS) { pieces.push(null); continue; }
+    let lv, n;
+    do { lv = randLevels(r1); n = nameOf(lv); } while (used.has(n));
+    used.add(n); pieces.push({ lv, name: n });
+  }
+  { const r2 = rng(7157); let lv; do { lv = randLevels(r2); } while (nameOf(lv) !== 'f6e2'); pieces[FOCUS] = { lv, name: 'f6e2' }; }
+
+  const r3 = rng(4242);
+  const phase = Array.from({ length: D * D * N }, () => r3() * TAU);
+
+  // ---------- layout ----------
+  const P = 32, LEAF_Y = 202, LABEL_Y = LEAF_Y + S + 12;
+  const leafX = (i) => 44 + P * i;                                   // centre of a chunk in the row
+  const leafXY = (i) => [leafX(i) - S / 2, LEAF_Y];
+  const fileXY = (i) => [212 + (i % 8) * S, 114 + Math.floor(i / 8) * S];
+  const RX = 200, RY = 50, RW = 200, RH = 98, RMID = RY + RH / 2;    // the root chunk
+  const slotC = (k) => k === MORE ? [300, RY + 88] : [RX + 34 + (k % 4) * 44, RY + 36 + Math.floor(k / 4) * 13];
+  const edgeTop = (i) => [RX + 16 + i * (RW - 32) / N, RY + RH];      // edges leave the root in reading order
+  const edgeEnd = (i) => [leafX(i), LEAF_Y - 3];
+  const ADDR_X = RX + RW + 24;
+
+  // when each chunk's address appears, is copied into the root, and when its edge is drawn
+  const named = (i) => B.address[0] + 0.1 + i * 0.075;
+  const copied = (i) => B.root[0] + 0.25 + i * 0.1;
+  const FLY = 0.55, GROW = 0.3;
+
+  // ---------- canvas ----------
+  const cv = document.getElementById('push-sync');
+  const ctx = cv.getContext('2d');
+  let scale = 1;
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth || W;
+    scale = (w * dpr) / W;
+    cv.width = Math.round(W * scale);
+    cv.height = Math.round(H * scale);
+  }
+  function box(x, y, w, h, col, a, dash) {
+    if (a <= 0) return;
+    ctx.globalAlpha = Math.min(1, a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+    if (dash) ctx.setLineDash([3, 3]);
+    ctx.strokeRect(x, y, w, h);
+    if (dash) ctx.setLineDash([]);
+  }
+  function line(x1, y1, x2, y2, col, a, dash) {
+    if (a <= 0) return;
+    ctx.globalAlpha = Math.min(1, a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+    if (dash) ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    if (dash) ctx.setLineDash([]);
+  }
+  function text(s, x, y, size, col, a, align = 'center') {
+    if (a <= 0) return;
+    ctx.globalAlpha = Math.min(1, a); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+    ctx.font = `400 ${size}px ${MONO}`; ctx.fillText(s, x, y);
+  }
+  function square(x, y, s, col, a) {
+    if (a <= 0) return;
+    ctx.globalAlpha = Math.min(1, a); ctx.fillStyle = col; ctx.fillRect(x - s / 2, y - s / 2, s, s);
+  }
+  const mixHex = (a, b, k) => '#' + [1, 3, 5].map((i) =>
+    Math.round(lerp(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), clamp(k))).toString(16).padStart(2, '0')).join('');
+
+  // a chunk's dots, batched by brightness
+  function dots(p, idx, x, y, a, t, tension = 0) {
+    if (a <= 0) return;
+    for (let lvl = 1; lvl <= 3; lvl++) {
+      ctx.globalAlpha = Math.min(1, LEVEL_ALPHA[lvl] * a); ctx.fillStyle = C.dots;
+      ctx.beginPath();
+      for (let k = 0; k < D * D; k++) {
+        if (p.lv[k] !== lvl) continue;
+        const r = Math.floor(k / D), c = k % D, ph = phase[idx * D * D + k];
+        let lx = c * Q + Q / 2, ly = r * Q + Q / 2;
+        if (tension) {                         // dots pull away from the 4 kB seams
+          lx += tension * 1.4 * (lx < S / 2 ? 1 : -1) * Math.exp(-Math.min(lx, S - lx) / 4);
+          ly += tension * 1.4 * (ly < S / 2 ? 1 : -1) * Math.exp(-Math.min(ly, S - ly) / 4);
+        }
+        const px = x + lx + 0.25 * drift(t, ph), py = y + ly + 0.25 * drift(t, ph + 1.7);
+        ctx.rect(px - 1.5, py - 1.5, 3, 3);
+      }
+      ctx.fill();
+    }
+  }
+
+  // ---------- the step being shown, top left ----------
+  const STEPS = [
+    ['arrive', 'h1', '1', 'the file is split into 4 kB chunks'],
+    ['address', 'h2', '2', 'each chunk’s address is a hash of its content'],
+    ['root', 'h3', '3', 'a root chunk stores the addresses of the chunks'],
+    ['name', 'h4', '4', 'the root is a chunk too: its address names the file'],
+    ['follow', 'follow', '5', 'that one address leads to every chunk'],
+    ['ready', 'fade', '', '107 data chunks + 1 root chunk, ready to push'],
+  ];
+  function caption(t) {
+    for (const [from, to, n, s] of STEPS) {
+      const a0 = B[from][0], a1 = B[to][1];
+      const a = (a0 === 0 ? 1 : es(t, a0, a0 + 0.3)) * (to === 'fade' ? 1 : 1 - es(t, a1 - 0.25, a1));
+      if (n) text(n, 24, 22, 11, C.emph, a, 'left');
+      text(s, n ? 40 : 24, 22, 12, C.text, a, 'left');
+    }
+  }
+
+  // ---------- the frame ----------
+  const r4 = rng(99);
+  const field = [];
+  for (let y = 5; y < H; y += 10) for (let x = 5; x < W; x += 10) field.push([x + (r4() - 0.5) * 2, y + (r4() - 0.5) * 2]);
+
+  function scene(t) {
+    const offX = lerp(-300, 0, E(t, 'arrive'));
+    const inA = E(t, 'arrive', 0, 0.5);
+    const tension = E(t, 'tension') * (1 - E(t, 'split', 0, 0.4));
+    const frameA = E(t, 'split', 0, 0.35);
+    const ready = E(t, 'ready', 0, 0.4);
+    const [f0, f1] = at('follow', 0, 0.3);            // the pulse: from the file address into the root
+    const [g0, g1] = at('follow', 0.3, 0.75);          // then down every edge at once
+
+    // the file outline: a document with a cut corner
+    if (t < B.split[0] + 0.5) {
+      const a = inA * (1 - E(t, 'split', 0, 0.3));
+      const x0 = 206 + offX, y0 = 108, x1 = 394 + offX, y1 = 164, d = 8;
+      ctx.globalAlpha = a; ctx.strokeStyle = C.emph; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0); ctx.lineTo(x1 - d, y0); ctx.lineTo(x1, y0 + d); ctx.lineTo(x1, y1); ctx.lineTo(x0, y1); ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x1 - d, y0); ctx.lineTo(x1 - d, y0 + d); ctx.lineTo(x1, y0 + d); ctx.stroke();
+      text('428 kB', 300 + offX, 178, 11, C.emph, a);
+    }
+    text('107 chunks × 4 kB', 300, 264, 11, C.emph, E(t, 'split', 0.6, 1));
+
+    // the tree's edges, from the root down to each chunk
+    for (let i = 0; i <= N; i++) {
+      const s = copied(i) + FLY, g = es(t, s, s + GROW);
+      if (g <= 0) continue;
+      const [x1, y1] = edgeTop(i), [x2, y2] = edgeEnd(i);
+      line(x1, y1, lerp(x1, x2, g), lerp(y1, y2, g), C.emph, 0.5 + 0.2 * ready, i === MORE);
+    }
+
+    // the chunks
+    for (let i = 0; i < N; i++) {
+      const p = pieces[i];
+      const s0 = B.split[0] + i * 0.03, k = es(t, s0, s0 + 0.75);
+      const [fx, fy] = fileXY(i), [lx, ly] = leafXY(i);
+      const x = lerp(fx + offX, lx, k), y = lerp(fy, ly, k) - 6 * Math.sin(Math.PI * k);
+      const n = named(i), reached = lerp(g0, g1, 0.9);
+      const flash = bump(t, n - 0.1, n + 0.05, n + 0.35) + bump(t, reached - 0.1, reached, reached + 0.4);
+      dots(p, i, x, y, inA * (1 + 0.6 * flash), t, tension);
+      const col = mixHex(C.line, C.dots, Math.max(flash, 0.5 * ready));
+      box(x - 2, y - 2, S + 4, S + 4, col, frameA);
+      // its address, just under it
+      const la = es(t, n, n + 0.3);
+      text(p.name, leafX(i), LABEL_Y + 4 * (1 - la), 9, C.green, la * 0.8);
+    }
+    const moreA = E(t, 'split', 0.6, 1);
+    box(leafX(MORE) - S / 2 - 2, LEAF_Y - 2, S + 4, S + 4, C.emph, moreA, true);
+    text(`+${REST}`, leafX(MORE), LEAF_Y + S / 2, 9, C.emph, moreA);
+
+    // the root chunk: a header, then the addresses of the chunks below it
+    const rootA = E(t, 'root', 0, 0.12);
+    const nameK = bump(t, B.name[0], B.name[0] + 0.25, B.name[0] + 0.8) + bump(t, f1 - 0.1, f1 + 0.05, f1 + 0.4);
+    box(RX, RY, RW, RH, mixHex(C.emph, C.green, nameK + 0.5 * ready), rootA);
+    text('root chunk', RX - 12, RMID, 11, C.dots, rootA, 'right');
+    text('107 addresses × 32 B', 300, RY + 14, 9, C.emph, E(t, 'root', 0.05, 0.18));
+    line(RX + 10, RY + 24.5, RX + RW - 10, RY + 24.5, C.line, E(t, 'root', 0.05, 0.18));
+    for (let i = 0; i <= N; i++) {
+      const s = copied(i), f = es(t, s, s + FLY);
+      if (f <= 0) continue;
+      const isMore = i === MORE;
+      const [sx, sy] = slotC(i), label = isMore ? `+${REST} more` : pieces[i].name;
+      const col = isMore ? C.emph : C.green;
+      if (f < 1) {                             // a copy of the address rises into its place
+        text(label, lerp(leafX(i), isMore ? sx : sx - 3, f), lerp(isMore ? LEAF_Y + S / 2 : LABEL_Y, sy, f), lerp(9, 10, f), col, 0.9);
+      } else {
+        text(isMore ? label : label + '…', sx, sy, isMore ? 9 : 10, col, 0.85 * (1 + 0.4 * nameK));
+      }
+    }
+
+    // the root's own address: a hash of the root's content, like every other chunk
+    const arrow = E(t, 'name', 0.15, 0.4);
+    line(RX + RW + 4, RMID, lerp(RX + RW + 4, RX + RW + 18, arrow), RMID, C.green, arrow * 0.8);
+    const addrA = E(t, 'name', 0.35, 0.75);
+    text('file address', ADDR_X, RMID - 15, 10, C.emph, addrA, 'left');
+    text('bzz://59b6…7157', ADDR_X, RMID, 12, C.green, addrA, 'left');
+
+    // following it: into the root, then through its addresses down to every chunk
+    if (t > f0 && t < f1 + 0.1) {
+      const k = es(t, f0, f1);
+      square(lerp(ADDR_X - 2, RX + RW, k), RMID, 3, C.white, 0.7 * (1 - seg(t, f1 - 0.05, f1 + 0.1)));
+    }
+    if (t > g0 && t < g1 + 0.1) {
+      for (let i = 0; i <= N; i++) {
+        const [x1, y1] = edgeTop(i), [x2, y2] = edgeEnd(i), k = seg(t, g0, g1);
+        square(lerp(x1, x2, k), lerp(y1, y2, k), 3, C.white, 0.7 * (1 - seg(t, g1 - 0.05, g1 + 0.1)));
+      }
+    }
+  }
+
+  function draw(real) {
+    const t = ((real % T) + T) % T;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.globalAlpha = 1; ctx.fillStyle = C.page; ctx.fillRect(0, 0, W, H);
+
+    scene(t);
+    caption(t);
+    text('your Bee node', W - 24, 22, 12, C.dots, 1, 'right');
+
+    // the loop ends by fading to the empty node
+    const out = E(t, 'fade');
+    if (out > 0) { ctx.globalAlpha = out; ctx.fillStyle = C.page; ctx.fillRect(0, 34, W, H - 34); }
+
+    ctx.globalAlpha = 0.09; ctx.fillStyle = C.dots; ctx.beginPath();
+    for (const [x, y] of field) ctx.rect(x - 0.6, y - 0.6, 1.2, 1.2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  // ---------- playback ----------
+  const STILL = B.ready[0] + 0.5;                // reduced motion: the whole tree, with its address
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const params = new URLSearchParams(location.search);
+  const fixed = params.has('t') ? parseFloat(params.get('t')) : null;
+  let visible = true, clock = 0, last = null, raf = 0;
+
+  function frame(now) {
+    if (last !== null) clock += Math.min(0.1, (now - last) / 1000);
+    last = now;
+    draw(clock);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (!raf) { last = null; raf = requestAnimationFrame(frame); } }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  function update() {
+    stop();
+    if (fixed !== null) return draw(fixed);
+    if (reduce.matches) return draw(STILL);
+    if (visible && !document.hidden) start(); else draw(clock);
+  }
+
+  window.pushSync = { draw: (t) => { resize(); draw(t); }, duration: T, beats: B, size: [W, H] };
+
+  const ready = document.fonts && document.fonts.load ? document.fonts.load(`12px ${MONO}`).catch(() => {}) : Promise.resolve();
+  ready.then(() => {
+    resize();
+    new ResizeObserver(() => { resize(); if (!raf) draw(fixed ?? (reduce.matches ? STILL : clock)); }).observe(cv);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; update(); }).observe(cv);
+    }
+    document.addEventListener('visibilitychange', update);
+    reduce.addEventListener?.('change', update);
+    update();
+    document.documentElement.dataset.ready = '1';
+  });
+})();
+</script>
+</body>
+</html>

@@ -21,7 +21,7 @@ export function Privacy() {
                 <p className="type-body mt-3 text-text-secondary">{item.text}</p>
               </div>
               <div className="flex-1">
-                <MediaSlot media={item.media} />
+                <MediaSlot media={item.media} animation={item.animation} />
               </div>
             </li>
           ))}

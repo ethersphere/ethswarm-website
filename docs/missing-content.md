@@ -81,7 +81,8 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 
 | Missing | Now | Fill in |
 |---|---|---|
-| *Content:* the eight animations (push sync, erasure coding, Kademlia routing, sync, retrieval, E2EE, ACT, feeds) | empty slots, labelled for screen readers | `components/sections/MediaSlot.tsx` (callers in `DataMoves.tsx`, `Privacy.tsx`) |
+| Media well colour behind the animations: the frame's "Media well" is bg/read, the animations are drawn on black | black (as drawn) | `components/sections/MediaSlot.tsx` |
+| *Copy:* the animation notes question three texts: 02 Redundancy (Bee's default level is Medium, not None), 04 Sync (the copy mixes local redundancy, every neighbourhood node holds a copy, with erasure coding), 05 Retrieval (one chunk is not faster than a nearby server; the speed is parallel fetching and caching along the route) | frame text | `data/inside-swarm.ts` (`dataMoves.steps`) |
 | Diagram viewer zoom and pan (State=Zoomed): the expand control opens the full diagram in a dialog; no zoom inside the well | fitted diagram, dialog | `components/sections/LeadStory.tsx` |
 | Tokenomics page (linked from Incentive design and Where to go next) | link to `/tokenomics/`, page not built | `pages/` |
 | Search description supplied by the designer | ours | `pages/inside-swarm.tsx` |
