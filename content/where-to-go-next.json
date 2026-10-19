@@ -160,25 +160,25 @@
         "label": "Documentation",
         "href": "https://docs.ethswarm.org/",
         "text": "The setup guide and configuration reference - everything you need to get your first node running, when you are ready to start.",
-        "link": "Visit the docs"
+        "link": "Start your first node"
       },
       {
         "label": "Tokenomics",
         "href": "/tokenomics",
         "text": "How postage stamps fund the reward pool, how the redistribution game pays out, and what drives the value of BZZ over time.",
-        "link": "Understand the economics"
+        "link": "Check the economics first"
       },
       {
         "label": "Inside Swarm",
         "href": "/inside-swarm",
         "text": "Chunk storage, neighborhood routing, incentive design. For operators who want to understand what they are running, not just how.",
-        "link": "Understand the architecture"
+        "link": "Understand what you run"
       },
       {
         "label": "Developer Hub",
         "href": "/developer-hub",
-        "text": "The network needs applications as well as nodes. See what gets built on the infrastructure you are contributing to.",
-        "link": "Start building"
+        "text": "The network needs applications as well as nodes. What you can build today on the infrastructure you already run, and the tools to do it.",
+        "link": "Ship something on top"
       }
     ]
   },

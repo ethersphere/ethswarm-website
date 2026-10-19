@@ -1,0 +1,52 @@
+import { ChevronRightIcon } from "@/components/icons";
+import { TextLink } from "@/components/sections/TextLink";
+import type { FieldNote } from "@/data/run-a-node";
+
+/*
+ * "Section / Field notes" (Figma 7824:10847) inside a persona branch: the eyebrow and
+ * heading beside a 2px rule, then Accordion questions (7669:6369) between line/default
+ * dividers. Native <details>, so the notes open without JavaScript and by keyboard.
+ * Hover lights the two dividers above and below the question, at the list's 16px gap
+ * (.row-lit), and brightens the question. An open note puts its reference links side by
+ * side under the answer.
+ */
+export function FieldNotes({ notes, id }: { notes: FieldNote[]; id: string }) {
+  return (
+    <section aria-labelledby={id} className="mt-8 pb-20 lg:px-20">
+      <div className="flex items-center gap-4">
+        <span aria-hidden="true" className="h-[57px] w-0.5 shrink-0 bg-line-default" />
+        <div>
+          <p className="type-label text-text-secondary">Swarm field notes</p>
+          <h3 id={id} className="type-h3 mt-2 text-text-primary">
+            Going deeper
+          </h3>
+        </div>
+      </div>
+      <div className="mt-12 flex flex-col gap-4 lg:px-4">
+        {notes.map((note, i) => (
+          <div key={note.question} className="contents">
+            {i > 0 && <hr aria-hidden="true" className="border-line-default" />}
+            <details className="group/note">
+              <summary className="row-lit flex after:bottom-[-17px] min-h-[30px] cursor-pointer list-none items-center gap-4 pr-4 text-text-secondary transition-colors outline-none hover:text-text-primary focus-visible:text-text-primary [&::-webkit-details-marker]:hidden">
+                <span className="type-body-small flex-1">{note.question}</span>
+                <ChevronRightIcon strokeWidth={1} className="size-4 shrink-0 rotate-90 text-text-secondary group-open/note:-rotate-90" />
+              </summary>
+              <div className="type-body-small mt-3 max-w-[45.75rem] space-y-4 text-text-secondary">
+                {note.answer.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+              {note.references.length > 0 && (
+                <div className="flex flex-wrap gap-6 pt-6 pb-3">
+                  {note.references.map((reference) => (
+                    <TextLink key={reference.label} label={reference.label} href={reference.href} kind={reference.kind} className="mx-0 px-0" />
+                  ))}
+                </div>
+              )}
+            </details>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

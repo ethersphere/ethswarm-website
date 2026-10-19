@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage incentives — redistribution</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  html, body { margin:0; background:#000; }
+  .sp-wrap { width:100%; max-width:600px; margin:0 auto; }
+  .sp-wrap canvas { display:block; width:100%; height:auto; aspect-ratio:600/310; background:#000; }
+</style>
+</head>
+<body>
+<div class="sp-wrap">
+  <canvas id="sp" role="img"
+    aria-label="One round of the redistribution game. Postage stamp payments fill a pot; nothing is minted. An anchor on the address disc selects one neighbourhood. The round runs 152 blocks: in the commit phase the neighbourhood's nodes commit to a sample of the chunks they store, in the reveal phase they reveal it, and in the claim phase one node, chosen at random weighted by stake, is paid from the pot. Then the next round begins."></canvas>
+</div>
+<script>
+// Shared drawing core for the Swarm website loops (Inside Swarm, Run a Node).
+// Drawn at 600×310 for a ~600px article column, 1px lines, black ground, a quiet dot field,
+// mono text. Colour roles as in 01 Upload v6: green names things (addresses, f6e2, bzz://),
+// orange marks only what a person does (a choice, a key, a write). Each graphic supplies
+// BEATS, STEPS (captions), SPOTS (what is in focus) and draw(t); this file does the rest:
+// soft easing, a hold after each step, captions with step ticks, dimming of everything
+// outside the current step, and a fade to the empty stage at the loop seam.
+(() => {
+  const W = 600, H = 310, TAU = Math.PI * 2;
+  const C = {
+    page: '#000000', surface: '#101411', line: '#313A34', emph: '#6F7872', dots: '#999999', text: '#C9CCCA',
+    orange: '#F47A20', green: '#A5D367', white: '#F2F2F2',
+  };
+  const MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
+
+  // ---------- time ----------
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const ease = (x) => 0.5 - Math.cos(Math.PI * clamp(x)) / 2;          // sine in/out: soft, no overshoot
+  const es = (t, a, b) => ease(seg(t, a, b));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const bump = (t, a, m, b) => t <= a || t >= b ? 0 : t < m ? ease((t - a) / (m - a)) : ease((b - t) / (b - m));
+
+  // BEATS: [[name, seconds], ...] in order. Returns B[name] = [start, end], the loop length T,
+  // at(name, a, b) for a sub-window, and E(t, name, a, b) for an eased 0..1 over it.
+  // one speed for the whole set: every beat lasts SLOW times its written length
+  // holdAfter: beats that end a step; each gets a still moment after it, before the next starts
+  // rest: the finished picture stays this long after the last beat, before the seam fades it out
+  // (graphics that clear themselves in their last beat pass a short rest)
+  const SLOW = 1.45, HOLD = 0.8, REST = 2.6;
+  function beats(list, holdAfter = [], rest = REST) {
+    const B = {}, end = {}; let T = 0;
+    for (const [name, d0] of list) {
+      const d = d0 * SLOW; B[name] = [T, T + d]; T += d;
+      if (holdAfter.includes(name)) T += HOLD;
+      end[name] = T;                                   // the beat's end, including its hold
+    }
+    T += rest; end[list[list.length - 1][0]] = T;     // the last caption stays through the rest
+    B._end = end;
+    const at = (name, a = 0, b = 1) => { const [s, e] = B[name]; return [lerp(s, e, a), lerp(s, e, b)]; };
+    const E = (t, name, a = 0, b = 1) => es(t, ...at(name, a, b));
+    const drift = (t, ph, k = 2) => Math.sin(TAU * k * t / T + ph);   // whole cycles per loop: seamless
+    return { B, T, at, E, drift };
+  }
+
+  function rng(seed) {
+    return () => {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let r = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r;
+      return ((r ^ r >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const mixHex = (a, b, k) => '#' + [1, 3, 5].map((i) =>
+    Math.round(lerp(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), clamp(k))).toString(16).padStart(2, '0')).join('');
+
+  // ---------- chunks: 4x4 dots, four brightnesses, and an 8-bar name strip ----------
+  const D = 4, Q = 9, S = D * Q;
+  const LEVEL_ALPHA = [0, 0.32, 0.58, 0.9];
+  function nameOf(levels) {
+    let h = 0x811c9dc5;
+    for (let k = 0; k < levels.length; k++) { h ^= levels[k] + k * 4; h = Math.imul(h, 0x01000193); }
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+    return ((h >>> 16) & 0xffff).toString(16).padStart(4, '0');
+  }
+  const randLevels = (r) => Array.from({ length: D * D }, () => {
+    const x = r(); return x < 0.3 ? 0 : x < 0.6 ? 1 : x < 0.82 ? 2 : 3;
+  });
+  // the f6e2 content, found the same way as in 01 push sync (seed 7157), so the thread is one chunk
+  const F6E2 = (() => { const r = rng(7157); let lv; do { lv = randLevels(r); } while (nameOf(lv) !== 'f6e2'); return lv; })();
+  const STRIP_Y = S + 3, STRIP_H = 5, BAR_W = 2.8;
+  const slotX = (j) => (j >> 1) * 9.2 + (j & 1) * 3.6 + 0.6;
+  const digitsOf = (name) => [...name].flatMap((ch) => { const v = parseInt(ch, 16); return [v >> 2, v & 3]; });
+  const strip = (name) => digitsOf(name).map((d, j) => ({ x: slotX(j), h: (d + 1) / 4 * STRIP_H }));
+
+  // ---------- canvas and playback ----------
+  // tall = true: the graphic also has a portrait layout (360×640), used when its column is narrower
+  // than 480px. draw(g, t) reads g.W, g.H and g.layout ('wide' | 'tall'); g.top is where the stage starts.
+  function mount(canvas, { T, B, draw, still, steps = [], spots = [], tall = false }) {
+    const ctx = canvas.getContext('2d');
+    const g = makeGfx(ctx);
+    let scale = 1;
+    g.W = W; g.H = H; g.layout = 'wide'; g.top = 40;
+    function resize() {
+      const col = (canvas.parentElement && canvas.parentElement.clientWidth) || canvas.clientWidth || W;
+      g.layout = tall && col < 480 ? 'tall' : 'wide';
+      [g.W, g.H] = g.layout === 'tall' ? [360, 640] : [W, H];
+      g.top = g.layout === 'tall' ? 60 : 40;
+      canvas.style.aspectRatio = `${g.W}/${g.H}`;
+      const dpr = window.devicePixelRatio || 1;
+      scale = ((canvas.clientWidth || g.W) * dpr) / g.W;
+      canvas.width = Math.round(g.W * scale); canvas.height = Math.round(g.H * scale);
+    }
+    const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+    const spotsFor = () => Array.isArray(spots) ? (g.layout === 'wide' ? spots : []) : (spots[g.layout] || []);
+    function frame(real) {
+      const t = ((real % T) + T) % T;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.globalAlpha = 1; ctx.fillStyle = C.page; ctx.fillRect(0, 0, g.W, g.H);
+      draw(g, t);
+      ctx.globalAlpha = 1; ctx.setLineDash([]);
+      const sp = spotsFor();
+      if (B && sp.length) focus(t, sp);
+      if (B && steps.length) captions(g, t, B, steps);
+      // the seam: fade out to the empty stage, and back in
+      const f = Math.max(1 - es(t, 0, 0.5), es(t, T - 0.8, T));
+      if (f > 0) { ctx.globalAlpha = f; ctx.fillStyle = C.page; ctx.fillRect(0, g.top, g.W, g.H - g.top); ctx.globalAlpha = 1; }
+    }
+    // dim everything outside the current step's rectangles; the window glides between steps
+    function focus(t, spots) {
+      const full = [[0, g.top, g.W, g.H - g.top]];
+      let i = -1;
+      spots.forEach(([from], k) => { if (t >= B[from][0]) i = k; });
+      if (i < 0) return;
+      const start = B[spots[i][0]][0], k = es(t, start, start + 0.7);
+      let cur = spots[i][1] || full, prev = i > 0 ? (spots[i - 1][1] || full) : full;
+      const n = Math.max(cur.length, prev.length);
+      const pad = (r) => Array.from({ length: n }, (_, j) => r[Math.min(j, r.length - 1)]);
+      cur = pad(cur); prev = pad(prev);
+      const rects = cur.map((r, j) => r.map((v, q) => lerp(prev[j][q], v, k)));
+      if (mask.width !== canvas.width || mask.height !== canvas.height) { mask.width = canvas.width; mask.height = canvas.height; }
+      mctx.setTransform(scale, 0, 0, scale, 0, 0);
+      mctx.globalCompositeOperation = 'source-over'; mctx.clearRect(0, 0, g.W, g.H);
+      mctx.fillStyle = 'rgba(0,0,0,0.62)'; mctx.fillRect(0, g.top, g.W, g.H - g.top);
+      mctx.globalCompositeOperation = 'destination-out'; mctx.fillStyle = '#000';
+      for (const [x, y, w, h] of rects) mctx.fillRect(x, y, w, h);
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(mask, 0, 0);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const params = new URLSearchParams(location.search);
+    const fixed = params.has('t') ? parseFloat(params.get('t')) : null;
+    let visible = true, clock = 0, last = null, raf = 0;
+    const loop = (now) => { if (last !== null) clock += Math.min(0.1, (now - last) / 1000); last = now; frame(clock); raf = requestAnimationFrame(loop); };
+    const start = () => { if (!raf) { last = null; raf = requestAnimationFrame(loop); } };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    function update() {
+      stop();
+      if (fixed !== null) return frame(fixed);
+      if (reduce.matches) return frame(still);
+      if (visible && !document.hidden) start(); else frame(clock);
+    }
+    window.spGraphic = { draw: (t) => { resize(); frame(t); }, duration: T, get size() { return [g.W, g.H]; }, get layout() { return g.layout; } };
+    const ready = document.fonts && document.fonts.load ? document.fonts.load(`12px ${MONO}`).catch(() => {}) : Promise.resolve();
+    ready.then(() => {
+      resize();
+      new ResizeObserver(() => { resize(); if (!raf) frame(fixed ?? (reduce.matches ? still : clock)); }).observe(canvas);
+      if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; update(); }).observe(canvas);
+      document.addEventListener('visibilitychange', update);
+      reduce.addEventListener?.('change', update);
+      update();
+      document.documentElement.dataset.ready = '1';
+    });
+  }
+
+  // the step being shown, top left: number, sentence, and a tick per numbered step
+  function captions(g, t, B, list) {
+    const numbered = list.filter((s) => s[2]);
+    const maxW = g.W - 66;
+    let cur = -1;
+    for (const [from, to, n, s] of list) {
+      const a0 = B[from][0], a1 = B._end[to];
+      const a = (a0 === 0 ? 1 : es(t, a0, a0 + 0.35)) * (1 - es(t, a1 - 0.3, a1));
+      if (a <= 0) continue;
+      if (n) g.text(n, 24, 21, 12, C.emph, a, 'left');
+      // a long sentence wraps onto a second line (the tall layout has room for it)
+      let lines = [s];
+      if (g.textWidth(s, 13) > maxW) {
+        const words = s.split(' '); let first = '';
+        while (words.length && g.textWidth((first + ' ' + words[0]).trim(), 13) <= maxW) first = (first + ' ' + words.shift()).trim();
+        lines = [first, words.join(' ')];
+      }
+      lines.forEach((ln, k) => g.text(ln, n ? 42 : 24, 21 + k * 16, 13, C.text, a, 'left'));
+    }
+    numbered.forEach((st, i) => { if (B[st[0]][0] <= t) cur = i; });
+    const ty = g.layout === 'tall' ? 50 : 33;
+    numbered.forEach((s, i) => g.rect(24 + i * 11, ty, 7, 2, i === cur ? C.text : i < cur ? C.emph : C.line, 1));
+  }
+
+  // ---------- drawing helpers bound to one context ----------
+  function makeGfx(ctx) {
+    const g = { ctx };
+    g.alpha = (a) => { ctx.globalAlpha = Math.max(0, Math.min(1, a)); };
+    g.rect = (x, y, w, h, col, a = 1) => { if (a <= 0) return; g.alpha(a); ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+    g.box = (x, y, w, h, col, a = 1, dash) => {
+      if (a <= 0) return;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (dash) ctx.setLineDash(dash === true ? [3, 3] : dash);
+      ctx.strokeRect(x, y, w, h);
+      if (dash) ctx.setLineDash([]);
+    };
+    g.line = (x1, y1, x2, y2, col, a = 1, dash) => {
+      if (a <= 0) return;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (dash) ctx.setLineDash(dash === true ? [3, 3] : dash);
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      if (dash) ctx.setLineDash([]);
+    };
+    // a quadratic arc from p1 to p2 bowed by `bow` px, drawn up to fraction k (0..1)
+    g.arc = (x1, y1, x2, y2, bow, col, a = 1, k = 1, dash) => {
+      if (a <= 0 || k <= 0) return;
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - bow;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (dash) ctx.setLineDash(dash === true ? [3, 3] : dash);
+      ctx.beginPath(); ctx.moveTo(x1, y1);
+      const n = 24, m = Math.max(1, Math.round(n * k));
+      for (let i = 1; i <= m; i++) { const u = (i / n); const p = g.quad(x1, y1, mx, my, x2, y2, u); ctx.lineTo(p[0], p[1]); }
+      ctx.stroke();
+      if (dash) ctx.setLineDash([]);
+    };
+    g.quad = (x1, y1, cx, cy, x2, y2, u) => [(1 - u) ** 2 * x1 + 2 * (1 - u) * u * cx + u * u * x2, (1 - u) ** 2 * y1 + 2 * (1 - u) * u * cy + u * u * y2];
+    g.arcPoint = (x1, y1, x2, y2, bow, u) => g.quad(x1, y1, (x1 + x2) / 2, (y1 + y2) / 2 - bow, x2, y2, u);
+    g.text = (s, x, y, size, col, a = 1, align = 'center') => {
+      if (a <= 0) return;
+      if (size <= 10) size += 1;                       // small labels one step larger, for 600px
+      g.alpha(a); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+      ctx.font = `400 ${size}px ${MONO}`; ctx.fillText(s, x, y);
+    };
+    g.textWidth = (s, size) => { ctx.font = `400 ${size}px ${MONO}`; return ctx.measureText(s).width; };
+
+    // the dot-field substrate; warp(x, y) may return [x, y] to bend it
+    g.substrate = (x0, x1, a = 0.1, pitch = 10, warp) => {
+      a *= 0.6; pitch = Math.round(pitch * 1.3);       // quieter: the texture stays, the diagrams lead
+      g.alpha(a); ctx.fillStyle = C.dots; ctx.beginPath();
+      for (let y = 5; y < H; y += pitch) for (let x = x0 + 5; x < x1 - 4; x += pitch) {
+        const [px, py] = warp ? warp(x, y) : [x, y];
+        ctx.rect(px - 0.6, py - 0.6, 1.2, 1.2);
+      }
+      ctx.fill();
+    };
+
+    // a chunk: dots (levels), frame, optional strip. o: {a, frame, frameA, strip, stripCol, dots: alpha mult,
+    // scramble: 0..1 replaces dots with noise, skip: index, glyphs}
+    g.chunk = (lv, x, y, sc, o = {}) => {
+      const a = o.a ?? 1;
+      if (a <= 0) return;
+      const size = 4 * Math.min(sc, 1.8);
+      for (let lvl = 1; lvl <= 3; lvl++) {
+        g.alpha(LEVEL_ALPHA[lvl] * a * (o.dots ?? 1)); ctx.fillStyle = o.dotCol || C.dots; ctx.beginPath();
+        for (let k = 0; k < D * D; k++) {
+          if (lv[k] !== lvl || k === o.skip) continue;
+          const r = Math.floor(k / D), c = k % D;
+          ctx.rect(x + (c * Q + Q / 2) * sc - size / 2, y + (r * Q + Q / 2) * sc - size / 2, size, size);
+        }
+        ctx.fill();
+      }
+      if (o.frame !== false) g.box(x - 3 * sc, y - 3 * sc, (S + 6) * sc, (S + 6) * sc, o.frame || C.line, (o.frameA ?? 1) * a, o.dash);
+      if (o.strip) {
+        g.alpha(a * (o.stripA ?? 1)); ctx.fillStyle = o.stripCol || C.dots;
+        for (const b of o.strip) if (b.h > 0) ctx.fillRect(x + b.x * sc, y + (STRIP_Y + STRIP_H - b.h) * sc, BAR_W * sc, b.h * sc);
+      }
+    };
+
+    // a node: a storage bin with its address under it; `fill` 0..1 shows how much reserve it holds
+    g.node = (x, y, w, h, addr, o = {}) => {
+      const a = o.a ?? 1;
+      if (a <= 0) return;
+      g.box(x, y, w, h, o.col || C.emph, a, o.dash);
+      if (o.reserve) {                          // the reserve: a faint grid of held chunks
+        g.alpha(0.22 * a); ctx.fillStyle = C.dots; ctx.beginPath();
+        for (let yy = y + 5; yy < y + h - 3; yy += 5) for (let xx = x + 5; xx < x + w - 3; xx += 5) ctx.rect(xx - 0.7, yy - 0.7, 1.4, 1.4);
+        ctx.fill();
+      }
+      if (addr) g.text(addr, x + w / 2, y + h + 10, 10, o.labelCol || C.emph, a * (o.labelA ?? 1));
+    };
+
+    // The Book of Swarm's diagram vocabulary: field tables, braces, labelled arrows.
+    // a table of fields, stacked: rows = [[label, size?, colour?], ...]
+    g.table = (x, y, w, rows, o = {}) => {
+      const rh = o.rh || 22, a = o.a ?? 1;
+      if (a <= 0) return;
+      if (o.title) g.text(o.title, x, y - 11, 10, C.dots, a, 'left');
+      rows.forEach(([label, size, col, ra], i) => {
+        const ry = y + i * rh, rA = a * (ra ?? 1);
+        g.box(x + 0.5, ry + 0.5, w - 1, rh, o.frame || C.emph, rA);
+        g.text(label, x + w / 2, ry + rh / 2 + 1, o.size || 11, col || C.dots, rA);
+        if (size !== undefined && size !== null) g.text(String(size), x + w + 8, ry + rh / 2 + 1, 10, C.line, rA * 1.6, 'left');
+      });
+    };
+    // a curly brace on the right of [y0, y1] at x, opening right
+    g.brace = (x, y0, y1, col = C.emph, a = 1) => {
+      if (a <= 0) return;
+      const m = (y0 + y1) / 2, w = 6;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.moveTo(x, y0); ctx.quadraticCurveTo(x + w, y0, x + w, y0 + 6); ctx.lineTo(x + w, m - 5);
+      ctx.quadraticCurveTo(x + w, m, x + w * 2, m); ctx.quadraticCurveTo(x + w, m, x + w, m + 5);
+      ctx.lineTo(x + w, y1 - 6); ctx.quadraticCurveTo(x + w, y1, x, y1); ctx.stroke();
+      return [x + w * 2, m];
+    };
+    // an arrow along a quadratic curve (bow px), drawn up to fraction k, with an italic-free mono label
+    g.arrow = (x1, y1, x2, y2, o = {}) => {
+      const a = o.a ?? 1, k = o.k ?? 1, bow = o.bow || 0, col = o.col || C.emph;
+      if (a <= 0 || k <= 0) return null;
+      const mx = (x1 + x2) / 2 - (y2 - y1) * bow / 100, my = (y1 + y2) / 2 + (x2 - x1) * bow / 100;
+      const P = (u) => [(1 - u) ** 2 * x1 + 2 * (1 - u) * u * mx + u * u * x2, (1 - u) ** 2 * y1 + 2 * (1 - u) * u * my + u * u * y2];
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (o.dash) ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(x1, y1);
+      const n = 24, m = Math.max(1, Math.round(n * k));
+      for (let i = 1; i <= m; i++) ctx.lineTo(...P(i / n * (k * n / m)));
+      ctx.stroke(); if (o.dash) ctx.setLineDash([]);
+      const end = P(k), pre = P(Math.max(0, k - 0.04)), ang = Math.atan2(end[1] - pre[1], end[0] - pre[0]);
+      if (k >= 0.98) {
+        ctx.fillStyle = col; ctx.beginPath();
+        ctx.moveTo(end[0], end[1]); ctx.lineTo(end[0] - 7 * Math.cos(ang - 0.4), end[1] - 7 * Math.sin(ang - 0.4));
+        ctx.lineTo(end[0] - 7 * Math.cos(ang + 0.4), end[1] - 7 * Math.sin(ang + 0.4)); ctx.closePath(); ctx.fill();
+      }
+      if (o.label) { const [lx, ly] = P(0.5); g.text(o.label, lx + (o.lx || 0), ly + (o.ly ?? -9), 10, o.labelCol || C.emph, a * clamp(k * 2 - 0.6), o.align || 'center'); }
+      return end;
+    };
+    // a key, drawn: bow, shaft, two teeth
+    g.key = (x, y, col = C.dots, a = 1, dash) => {
+      if (a <= 0) return;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (dash) ctx.setLineDash([2, 2]);
+      ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 4.5, y); ctx.lineTo(x + 20, y); ctx.moveTo(x + 15, y); ctx.lineTo(x + 15, y + 4); ctx.moveTo(x + 19, y); ctx.lineTo(x + 19, y + 5); ctx.stroke();
+      if (dash) ctx.setLineDash([]);
+    };
+
+    // a fading trail behind anything that moves: fn(t) gives its position (or null)
+    g.trail = (fn, t, col = C.dots, o = {}) => {
+      const n = o.n || 10, dt = o.dt || 0.035, a0 = o.a ?? 0.45;
+      let prev = fn(t);
+      for (let i = 1; i <= n && prev; i++) {
+        const p = fn(t - i * dt);
+        if (!p) break;
+        g.line(prev[0], prev[1], p[0], p[1], col, a0 * (1 - i / n));
+        prev = p;
+      }
+    };
+
+    // the edge between your machine and the network
+    g.edge = (x, left = 'your Bee node', right = 'the network', a = 1) => {
+      g.line(x + 0.5, 30, x + 0.5, H - 12, C.emph, a);
+      if (left) g.text(left, x - 9, 16, 13, C.dots, a, 'right');
+      if (right) g.text(right, x + 9, 16, 13, C.dots, a, 'left');
+    };
+    // the step being shown, top left, as in 01 Upload v6: [fromBeat, toBeat, number, sentence]
+    g.steps = (t, B, list) => {
+      for (const [from, to, n, s] of list) {
+        const a0 = B[from][0], a1 = B[to][1];
+        const a = (a0 === 0 ? 1 : es(t, a0, a0 + 0.3)) * (1 - es(t, a1 - 0.25, a1));
+        if (n) g.text(n, 24, 22, 11, C.emph, a, 'left');
+        g.text(s, n ? 40 : 24, 22, 12, C.text, a, 'left');
+      }
+    };
+    // a small label with a 1px leader to the thing it names
+    g.tag = (s, x, y, tx, ty, a = 1, col = C.dots, align = 'left') => {
+      if (a <= 0) return;
+      g.line(x, y, tx, ty, C.line, a);
+      g.text(s, x + (align === 'left' ? 4 : align === 'right' ? -4 : 0), y, 10, col, a, align);
+    };
+    return g;
+  }
+
+  window.SP = {
+    W, H, TAU, C, MONO, SLOW, clamp, seg, ease, es, lerp, bump, beats, rng, mixHex,
+    D, Q, S, LEVEL_ALPHA, nameOf, randLevels, F6E2, STRIP_Y, STRIP_H, BAR_W, slotX, digitsOf, strip, mount,
+  };
+})();
+
+</script>
+<script>
+(() => {
+  // Storage incentives after The Book of Swarm, figures 3.16 (an anchor selects a neighbourhood on the
+  // prefix disc) and 3.18 (a round of 152 blocks: commit T…T+38, reveal T+38…T+76, claim T+76…T+152).
+  // The pot is filled by postage stamp payments only (fig. 3.17: the redistribution contract gets the size
+  // of the reward from the postage stamp contract). One loop is one round.
+  const { C, lerp, clamp, seg, ease, es, rng, mixHex } = SP;
+
+  const HOLDS = ['fill', 'anchor', 'commit', 'reveal'];
+  const { B, T, at, E } = SP.beats([
+    ['fill', 1.8],      // stamp payments fill the pot
+    ['anchor', 1.8],    // an anchor selects a neighbourhood
+    ['commit', 2.0],    // commit to a reserve sample
+    ['reveal', 2.0],    // reveal it
+    ['claim', 2.8],     // one, weighted by stake, is paid from the pot
+  ], HOLDS);
+  const STEPS = [
+    ['fill', 'fill', '1', 'postage stamp payments fill the pot'],
+    ['anchor', 'anchor', '2', 'an anchor selects one neighbourhood'],
+    ['commit', 'commit', '3', 'commit: its nodes commit to a sample of their chunks'],
+    ['reveal', 'reveal', '4', 'reveal: the samples are shown and compared'],
+    ['claim', 'claim', '5', 'claim: one, weighted by stake, is paid from the pot'],
+  ];
+
+  // where the round is (0..1 around the circle)
+  const roundAt = (t) => 0.25 * E(t, 'commit', 0.05, 0.95) + 0.25 * E(t, 'reveal', 0.05, 0.95) + 0.5 * E(t, 'claim', 0.05, 0.95);
+  const ANCHOR = 0.17;                                   // the anchor's address as a fraction of the space
+  const K = 3, STAKE = [0.55, 0.9, 0.4, 0.7], WIN = 1;
+
+  function geo(g) {
+    if (g.layout === 'tall') return {
+      ring: [180, 190, 76], disc: [180, 408, 80], pot: [200, 570], stamps: [80, 570], nodeR: 90,
+    };
+    return {
+      ring: [166, 162, 84], disc: [446, 162, 80], pot: [320, 272], stamps: [196, 272], nodeR: 90,
+    };
+  }
+
+  function anchorGlyph(g, x, y, col, a) {
+    g.alpha(a); const ctx = g.ctx; ctx.strokeStyle = col; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(x, y - 7, 2.5, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y - 4.5); ctx.lineTo(x, y + 7); ctx.moveTo(x - 4, y - 1); ctx.lineTo(x + 4, y - 1); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y + 1, 6, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  }
+
+  function draw(g, t) {
+    const G = geo(g), ctx = g.ctx;
+    g.substrate(0, g.W, 0.05);
+    const ang = (u) => -Math.PI / 2 + u * Math.PI * 2;
+
+    // ---------- the round, after fig. 3.18 ----------
+    const [rx, ry, rr] = G.ring, p = roundAt(t);
+    const phases = [['commit', 0, 0.25], ['reveal', 0.25, 0.5], ['claim', 0.5, 1]];
+    phases.forEach(([name, a0, a1]) => {
+      const on = name === 'commit' ? E(t, 'commit', 0, 0.2) * (1 - E(t, 'reveal', 0, 0.2)) : name === 'reveal' ? E(t, 'reveal', 0, 0.2) * (1 - E(t, 'claim', 0, 0.2)) : E(t, 'claim', 0, 0.2);
+      ctx.globalAlpha = 1; ctx.strokeStyle = mixHex(C.line, C.dots, on); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(rx, ry, rr, ang(a0) + 0.04, ang(a1) - 0.04); ctx.stroke();
+      const m = (a0 + a1) / 2, lx = rx + Math.cos(ang(m)) * (rr + 20), ly = ry + Math.sin(ang(m)) * (rr + 20);
+      g.text(name, lx, ly, 11, mixHex(C.emph, C.white, on), 1, Math.cos(ang(m)) > 0.2 ? 'left' : Math.cos(ang(m)) < -0.2 ? 'right' : 'center');
+    });
+    [['T', 0], ['T+38', 0.25], ['T+76', 0.5]].forEach(([s, u]) => {
+      const x = rx + Math.cos(ang(u)) * (rr - 14), y = ry + Math.sin(ang(u)) * (rr - 14);
+      g.text(s, x, y, 9, C.emph, 1);
+    });
+    g.text('152 blocks', rx, ry - 8, 10, C.dots, 1);
+    g.text('≈ 12.7 min', rx, ry + 8, 10, C.emph, 1);
+    // the round's progress: one white dot running around
+    const mx = rx + Math.cos(ang(p)) * rr, my = ry + Math.sin(ang(p)) * rr;
+    g.trail((tt) => { const q = roundAt(tt); return [rx + Math.cos(ang(q)) * rr, ry + Math.sin(ang(q)) * rr]; }, t, C.white, { a: 0.4, n: 10, dt: 0.05 });
+    g.rect(mx - 3, my - 3, 6, 6, C.white, 1);
+    // commits and reveals: one mark per node, on their phase of the circle
+    STAKE.forEach((_, i) => {
+      for (const [beat, a0] of [['commit', 0.03], ['reveal', 0.28]]) {
+        const k = E(t, beat, 0.15 + i * 0.15, 0.35 + i * 0.15);
+        if (k <= 0) continue;
+        const u = a0 + i * 0.05, x = rx + Math.cos(ang(u)) * (rr + 7), y = ry + Math.sin(ang(u)) * (rr + 7);
+        g.rect(x - 2.5, y - 2.5, 5, 5, C.dots, k);
+      }
+    });
+
+    // ---------- the neighbourhood, after fig. 3.16 ----------
+    const [dx, dy, dr] = G.disc, R0 = 8, RW = (dr - R0) / K, rad = (k) => R0 + k * RW;
+    const dang = (f) => -Math.PI / 2 + f * Math.PI * 2;
+    const sel = E(t, 'anchor', 0.3, 0.8);
+    for (let k = 1; k <= K; k++) {
+      const n = 1 << k;
+      for (let sct = 0; sct < n; sct++) {
+        const a0 = dang(sct / n), a1 = dang((sct + 1) / n);
+        const hit = Math.floor(ANCHOR * n) === sct && k === K;
+        ctx.globalAlpha = 1; ctx.fillStyle = hit ? mixHex(sct & 1 ? '#161b18' : '#0d100e', '#25381c', sel) : (sct & 1 ? '#161b18' : '#0d100e');
+        ctx.beginPath(); ctx.arc(dx, dy, rad(k), a0, a1); ctx.arc(dx, dy, rad(k - 1), a1, a0, true); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(dx + Math.cos(a0) * rad(k - 1), dy + Math.sin(a0) * rad(k - 1)); ctx.lineTo(dx + Math.cos(a0) * rad(k), dy + Math.sin(a0) * rad(k)); ctx.stroke();
+      }
+    }
+    ctx.strokeStyle = C.emph; ctx.beginPath(); ctx.arc(dx, dy, dr, 0, Math.PI * 2); ctx.stroke();
+    // the anchor and its ray
+    const aa = dang(ANCHOR), ka = E(t, 'anchor', 0, 0.5);
+    const ax = dx + Math.cos(aa) * (dr + 34), ay = dy + Math.sin(aa) * (dr + 34);
+    g.line(dx, dy, lerp(ax, dx, 1 - ka), lerp(ay, dy, 1 - ka), C.white, 0.7 * ka);
+    anchorGlyph(g, ax, ay, C.white, ka);
+    g.text('anchor', ax + 12, ay - 4, 10, C.dots, ka, 'left');
+    g.text('address space', dx, dy + dr + 16, 10, C.emph, 1);
+    // the selected neighbourhood's nodes, each with its stake
+    STAKE.forEach((st, i) => {
+      const n16 = 1 << K, s0 = Math.floor(ANCHOR * n16) / n16, f = s0 + (i + 0.5) / 4 / n16, a = dang(f), x = dx + Math.cos(a) * (dr - 9), y = dy + Math.sin(a) * (dr - 9);
+      const win = E(t, 'claim', 0.3, 0.5) * (i === WIN ? 1 : 0);
+      g.box(x - 4, y - 4, 8, 8, mixHex(C.emph, C.white, win), sel);
+      const sx = x + Math.cos(a) * 14, sy = y + Math.sin(a) * 14;
+      g.line(sx, sy, sx + Math.cos(a) * 14 * st, sy + Math.sin(a) * 14 * st, C.dots, sel);
+    });
+    { const a = dang(Math.floor(ANCHOR * 8) / 8 - 0.01), x = dx + Math.cos(a) * (dr + 14), y = dy + Math.sin(a) * (dr + 14);
+      g.text('stake', x, y, 9, C.emph, E(t, 'claim', 0, 0.3), 'right'); }
+
+    // ---------- the pot, filled by postage stamps ----------
+    const [px, py] = G.pot, [sx, sy] = G.stamps;
+    const level = 0.35 + 0.35 * E(t, 'fill', 0.1, 0.9) - 0.35 * E(t, 'claim', 0.45, 0.9);
+    g.line(px - 34, py - 16, px - 34, py + 14, C.emph, 1); g.line(px + 34, py - 16, px + 34, py + 14, C.emph, 1); g.line(px - 34, py + 14, px + 34, py + 14, C.emph, 1);
+    g.alpha(0.8); ctx.fillStyle = C.dots; ctx.beginPath();
+    const n = Math.round(level * 36);
+    for (let k = 0; k < n; k++) ctx.rect(px - 30 + (k % 12) * 5.2, py + 8 - Math.floor(k / 12) * 5.2, 2.4, 2.4);
+    ctx.fill();
+    g.text('pot', px + 44, py, 11, C.dots, 1, 'left');
+    g.box(sx - 10, sy - 12, 20, 24, C.emph, 1, [2, 2]);
+    g.text('postage stamps', sx, sy + 24, 10, C.emph, 1);
+    for (let q = 0; q < 4; q++) {
+      const s0 = lerp(B.fill[0] + 0.1, B.fill[1] - 0.7, q / 3);
+      const pos = (tt) => { const u = seg(tt, s0, s0 + 0.7); return u > 0 && u < 1 ? [lerp(sx + 12, px - 30, ease(u)), sy - Math.sin(Math.PI * ease(u)) * 12] : null; };
+      const pp = pos(t); if (!pp) continue;
+      g.trail(pos, t, C.dots, { a: 0.35, n: 6 }); g.rect(pp[0] - 2, pp[1] - 2, 4, 4, C.dots, 1);
+    }
+    g.text('nothing is minted', px, py + 28, 10, C.emph, E(t, 'fill', 0.4, 0.9));
+    // the claim: paid from the pot to the winner
+    { const n16 = 1 << K, f = Math.floor(ANCHOR * n16) / n16 + (WIN + 0.5) / 4 / n16, a = dang(f), wx = dx + Math.cos(a) * (dr - 9), wy = dy + Math.sin(a) * (dr - 9);
+      for (let q = 0; q < 4; q++) {
+        const s0 = lerp(at('claim', 0.45)[0], at('claim', 0.8)[0], q / 3);
+        const pos = (tt) => { const u = seg(tt, s0, s0 + 0.7); if (u <= 0 || u >= 1) return null; const e = ease(u);
+          return [lerp(px + 30, wx, e), lerp(py - 8, wy, e) - Math.sin(Math.PI * e) * 30]; };
+        const pp = pos(t); if (!pp) continue;
+        g.trail(pos, t, C.dots, { a: 0.35, n: 6 }); g.rect(pp[0] - 2, pp[1] - 2, 4, 4, C.dots, 1);
+      }
+      g.text('paid', wx + 14, wy + 4, 11, C.white, E(t, 'claim', 0.6, 0.85), 'left'); }
+  }
+
+  const SPOTS = {
+    wide: [
+      ['fill', [[110, 236, 280, 72]]],
+      ['anchor', [[340, 50, 260, 210]]],
+      ['commit', [[30, 60, 570, 210]]],
+      ['claim', null],
+    ],
+    tall: [
+      ['fill', [[14, 528, 332, 80]]],
+      ['anchor', [[60, 300, 300, 210]]],
+      ['commit', [[40, 80, 320, 440]]],
+      ['claim', null],
+    ],
+  };
+
+  SP.mount(document.getElementById('sp'), { T, B, steps: STEPS, spots: SPOTS, draw, tall: true, still: B.claim[0] + 2 });
+})();
+</script>
+</body>
+</html>

@@ -96,3 +96,20 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 | *Content:* the Blog card's description in Where to go next (XXX in the frame) | card without a description; links to /blog/ (#20 says blog.ethswarm.org, which this site replaces) | `content/where-to-go-next.json` |
 | Historical roadmap (switched off in the frame) | not built | — |
 | Search description supplied by the designer | ours | `pages/vision.tsx` |
+
+## Run a Node (`/run-a-node/`, #24)
+
+| Missing | Now | Fill in |
+|---|---|---|
+| "Recently connected" in the hero (three places with "n min ago", a roll that keeps going): no source. Swarmscan's node list has a city per node but no "first seen" time and no sorting, and is ~25 MB across 40 pages | left out; the two reward figures are live from swarmscan (`/v1/redistribution/stats`) | `components/run-a-node/Hero.tsx`, `lib/live/sources.ts` |
+| Economics wells: 548 × 250 in the frame; the two animations are drawn at 600 × 310, so at 548 wide they stand 283 tall | the animation's own ratio, as on Inside Swarm (#22) | `components/run-a-node/Economics.tsx` |
+| "Download Swarm Desktop" (three branches): no destination (#20: the Access page decides; Tools' Swarm Desktop row goes to desktop.ethswarm.org) | drawn as a link, not linked | `data/run-a-node.ts` (`DOWNLOAD_DESKTOP`) |
+| Operator channel ("Join the channel" ×2, "Meet the operators"): channel ID from a Discord admin (#20) | the Discord invite | `data/run-a-node.ts` (`OPERATOR_CHANNEL`) |
+| Field-note reference links still reading "Reference": both under "What happens if the node goes offline", both under "VPS or bare metal", the second under "Should I run one node or several" | left out | `data/run-a-node.ts` (`notes`) |
+| Field-note link "Staking troubleshooting": no destination in #20 | drawn as a link, not linked | `data/run-a-node.ts` (`notes.mistakes`) |
+| Field-note links "Staking docs" and "Staking docs (reserve doubling, stake strategy)": not in #20; linked to the staking docs page the Staking resource row uses | staking docs | `data/run-a-node.ts` (`notes`) |
+| State of the Network links: the frame links the blog category page on blog.ethswarm.org, which this site replaces | blog.ethswarm.org category page | `data/run-a-node.ts` |
+| Bold in the frame (resource profile labels in Geist Bold, resource tag hover in JetBrains Mono Bold): only 400–500 are self-hosted | Medium | `styles/fonts.css` |
+| Persona rows: #20 says "one at a time"; the implementation note and the Open state frame show all four open together | each opens on its own, several can be open | `components/run-a-node/Personas.tsx` |
+| Responsive intent below 1440 (#24) | columns stack below 768; no phone layout designed | — |
+| Search description supplied by the designer | ours | `pages/run-a-node.tsx` |

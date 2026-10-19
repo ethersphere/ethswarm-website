@@ -22,6 +22,8 @@
   --color-bg-surface: #101411;
   /* One step darker than bg/surface: a card implied rather than drawn (Landing, #16). */
   --color-bg-surface-quiet: #080a09;
+  /* The recommended card that stays on this site (Run a Node, Developer Hub: 7802:7288). */
+  --color-bg-surface-green: #11150a;
   --color-bg-surface-hover: #1e2621;
   --color-bg-read: #202327;
   --color-bg-section-alt: var(--color-bg-page);
