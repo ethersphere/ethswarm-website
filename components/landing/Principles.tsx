@@ -14,7 +14,9 @@ function Chevron() {
 /*
  * "Core principles" (Figma 7669:10421, "Ledger row" 7639:5008): four rows, each a
  * principle, what it means, and where to read more. A row with a destination lights its
- * rules on hover (.row-lit); none has one recorded yet, so the reading line is plain text.
+ * rules on hover (.row-lit), clipped to the column as the component clips them, and its
+ * reading line turns text/primary and heavier (Bold in Figma; Medium is the heaviest
+ * self-hosted weight).
  */
 export function Principles() {
   return (
@@ -30,7 +32,7 @@ export function Principles() {
                   <h3 className="type-h3 mt-2 text-text-primary">{row.title}</h3>
                 </div>
                 <p className="type-body text-text-secondary lg:ml-20 lg:w-[480px] lg:shrink-0">{row.text}</p>
-                <p className="type-link flex items-center gap-2 text-text-secondary lg:ml-auto lg:pr-4">
+                <p className="type-link flex items-center gap-2 text-text-secondary transition-colors group-hover:font-medium group-hover:text-text-primary lg:ml-auto lg:pr-4">
                   {row.action.label}
                   {row.action.href && <Chevron />}
                 </p>
@@ -40,7 +42,7 @@ export function Principles() {
             return (
               <li key={row.label}>
                 {row.action.href ? (
-                  <Link href={row.action.href} className={`${classes} row-lit [--row-gap:0px] outline-none`}>
+                  <Link href={row.action.href} className={`${classes} group row-lit [--row-gap:0px] outline-none before:inset-x-0 after:inset-x-0`}>
                     {body}
                   </Link>
                 ) : (
