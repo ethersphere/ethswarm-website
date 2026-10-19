@@ -1,8 +1,9 @@
 /*
  * Inside Swarm page content, from the Figma frame "inside swarm — full page, rules applied"
  * (7649:9878, #18). The stories under "Possibility spaces" are shared (data/possibility.ts).
- * The eight animation slots are empty in the frame (push sync, erasure coding, Kademlia
- * routing, sync, retrieval, E2EE, ACT, feeds): `media` names what belongs in each.
+ * The eight animation slots are empty in the frame; the animations came separately (Inside
+ * Swarm graphics, 19 Oct). `media` names each one, `animation` is its file in
+ * public/animations/.
  */
 
 export const hero = {
@@ -65,6 +66,7 @@ export const dataMoves = {
         "When data is uploaded, Bee splits it into 4KB chunks. Each chunk is assigned a content-derived address — a hash of its own content — so its identity is inseparable from what it contains. One extra chunk, the root chunk, holds nothing but the addresses of the others, so a single address stands for the whole file. The full set of chunks is then ready to be pushed.",
       ],
       media: "push sync",
+      animation: "push-sync",
     },
     {
       tab: "02 — Redundancy",
@@ -74,6 +76,7 @@ export const dataMoves = {
         "No redundancy by default. If no level is specified, chunks are pushed to the network as-is. Redundancy only applies when explicitly enabled at upload time.",
       ],
       media: "erasure coding",
+      animation: "erasure-coding",
     },
     {
       tab: "03 — Routing",
@@ -82,6 +85,7 @@ export const dataMoves = {
         "Swarm organizes itself like a map. Every node has an overlay address, and every chunk has an address in the same namespace. Each node is responsible for the chunks closest to its own address. When routing a request, nodes forward it to whoever is closest to the target — no central index needed. The number of hops is logarithmic, so the network stays fast even at scale. Nodes don't choose what they store: they hold whatever falls into their part of the address space.",
       ],
       media: "Kademlia routing",
+      animation: "routing",
     },
     {
       tab: "04 — Sync",
@@ -90,6 +94,7 @@ export const dataMoves = {
         "Once a chunk reaches its destination neighborhood, pull-sync kicks in. Each full node in the neighborhood actively pulls any chunks it's missing from peers, creating independent copies across the neighborhood. Where erasure coding was used, the neighborhood collectively holds more pieces than any single node needs — so the neighborhood can survive node loss without losing the ability to serve the data. When nodes leave or join, coverage repairs itself automatically.",
       ],
       media: "sync",
+      animation: "sync",
     },
     {
       tab: "05 — Retrieval",
@@ -98,6 +103,7 @@ export const dataMoves = {
         "When someone requests a file, Swarm resolves the content hash into the required chunks and routes each request toward the responsible neighborhood. Chunks are returned along the same forwarding path and reassembled locally. The request targets the data itself, not a specific machine.",
       ],
       media: "retrieval",
+      animation: "retrieval",
     },
   ],
 };
@@ -134,18 +140,21 @@ export const privacy = {
       title: "Encrypted storage on a public network",
       text: "Swarm can store encrypted data so only people with the key can read it — even though the network itself is public. This shifts privacy from trusting a host to controlling keys. Storage and delivery can be decentralised without exposing the contents.",
       media: "E2EE",
+      animation: "e2ee",
     },
     {
       label: "ACT — CONSENT AND ACCESS",
       title: "Cryptographic permissions, not platform accounts",
       text: "Access Control Trie lets builders define who is allowed to access what, using cryptographic permissions rather than platform accounts. It enables subscriptions, gated access, and private sharing — without a central authority deciding who gets in.",
       media: "ACT",
+      animation: "act",
     },
     {
       label: "FEEDS — UPDATABLE CONTENT",
       title: "Dynamic content without breaking links",
       text: "Feeds are signed, versioned pointers — a stable reference that can publish new versions over time without breaking links. Updates are authenticated, not silently replaced by a host. You can build profiles, indexes, and websites that evolve while remaining verifiably yours.",
       media: "feeds",
+      animation: "feeds",
     },
   ],
   note: "A note on full privacy: Light and ultra-light nodes are always the originator of their requests — they don't benefit from plausible deniability. PSS private messaging is only available to full nodes.",
