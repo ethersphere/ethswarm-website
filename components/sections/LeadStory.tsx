@@ -109,7 +109,7 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
           <li key={row.label} className="border-b border-line-default">
             <Link
               href={registerHref(story, row.label)}
-              className="group flex flex-col gap-2 pt-4 pb-6 outline-none focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row"
+              className="group row-lit flex flex-col gap-2 pt-4 pb-6 outline-none [--row-gap:0px] before:inset-x-0 after:inset-x-0 after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row"
             >
               <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary">
                 Read it as {row.label.toLowerCase()}

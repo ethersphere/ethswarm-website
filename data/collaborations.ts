@@ -212,7 +212,7 @@ export const clients: Row[] = [
   { name: "Vertex", by: "mfw78", text: "An independent Rust implementation of a Swarm node, built outside the Foundation.", status: { label: "Beta", tone: "active" }, destination: "Repo on GitHub", href: "https://github.com/nxm-rs/vertex" },
   { name: "weeb-3", by: "Community", text: "A lightweight client written in Rust, for running a node inside the browser.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", href: "https://github.com/Solar-Punk-Ltd/weeb-3" },
   { name: "Bee-wasm", by: "Community", text: "A WebAssembly build of Bee, so a node can run in a browser environment.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", href: "https://github.com/AuHau/bee-wasm-js" },
-  { name: "Freedom Browser", by: "Community", text: "A browser with a Swarm node built in.", status: { label: "In progress", tone: "early" }, destination: "Download page", href: "https://freedombrowser.eth.limo/#download" },
+  { name: "Freedom Browser", by: "Community", text: "A browser with a Swarm node built in.", status: { label: "In progress", tone: "early" }, destination: "Download Freedom Browser", href: "https://freedombrowser.eth.limo/#download" },
   { name: "Mobile node", by: "Community", text: "A fork of the Bee client that allows mobile use.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", href: "https://github.com/Solar-Punk-Ltd/swarm-mobile-android" },
   { name: "Gateway node", by: "Community", text: "Nodes that act as public entry points into the network without requiring users to run their own node.", status: { label: "Live", tone: "done" }, destination: "Repo on GitHub", href: "https://github.com/ethersphere/gateway-proxy" },
 ];

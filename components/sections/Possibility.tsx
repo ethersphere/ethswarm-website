@@ -45,7 +45,7 @@ function LandingCard({ story }: { story: PossibilityStory }) {
             <li key={row.label} className="border-t-[0.5px] border-line-strong">
               <Link
                 href={registerHref(story, row.label)}
-                className="group flex flex-col gap-3 py-5 pr-4 outline-none focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:gap-5"
+                className="group row-lit flex flex-col gap-3 py-5 pr-4 outline-none [--row-gap:0px] after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:gap-5"
               >
                 <p className="type-label w-[280px] shrink-0 leading-5! text-text-muted transition-colors group-hover:text-text-primary">
                   {row.label}
@@ -61,7 +61,7 @@ function LandingCard({ story }: { story: PossibilityStory }) {
       </ul>
       {/* "Full use case (PDF)": shown once a file is given. */}
       {story.pdf && (
-        <a href={story.pdf} className="type-link mt-12 inline-flex items-center gap-2 text-text-secondary hover:text-text-primary">
+        <a href={story.pdf} className="group type-link mt-12 inline-flex items-center gap-2 text-text-secondary hover:font-medium hover:text-text-primary">
           Full use case (PDF)
         </a>
       )}

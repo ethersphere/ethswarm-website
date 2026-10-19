@@ -5,7 +5,7 @@ import { principles } from "@/data/landing";
 
 function Chevron() {
   return (
-    <svg viewBox="0 0 7 12" fill="none" stroke="currentColor" aria-hidden="true" className="h-[11px] w-1.5 shrink-0 text-accent-default">
+    <svg viewBox="0 0 7 12" fill="none" stroke="currentColor" aria-hidden="true" className="h-[11px] w-1.5 shrink-0 text-accent-default group-hover:text-accent-hover group-hover:[stroke-width:1.5]">
       <path d="M.5.5 6 6 .5 11.5" />
     </svg>
   );
