@@ -39,3 +39,12 @@ export const rewardStats: LiveSource<RewardStats> = {
     return { lastAmount: amount, lastTime: time, total };
   },
 };
+
+/** Storage price — swarmscan postage stamp stats: BZZ to store 1 GB for one month. */
+export const storagePrice: LiveSource<number> = {
+  url: "https://api.swarmscan.io/v1/postage-stamps/stats",
+  parse: (json) => {
+    const price = (json as { pricePerGBPerMonth?: unknown } | null)?.pricePerGBPerMonth;
+    return isPositiveNumber(price) ? price : null;
+  },
+};

@@ -39,8 +39,10 @@ function check(entries: Record<string, RawEntry>): Record<string, NextSteps> {
         }
         if (!isText(card.href)) throw new Error(`${at}: missing href`);
         const external = /^https:\/\//.test(card.href);
-        if (!external && !knownPages.has(card.href)) throw new Error(`${at}: unknown page "${card.href}"`);
-        if (card.href === page) throw new Error(`${at}: a page cannot point to itself`);
+        // A card may point at a section of a page ("/run-a-node/#reference-setup"): check the page.
+        const target = card.href.split("#")[0].replace(/(.)\/$/, "$1");
+        if (!external && !knownPages.has(target)) throw new Error(`${at}: unknown page "${card.href}"`);
+        if (target === page) throw new Error(`${at}: a page cannot point to itself`);
         return { label: card.label, href: card.href, text: card.text, link: card.link, external };
       }),
     };

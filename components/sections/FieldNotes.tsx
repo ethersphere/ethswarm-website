@@ -1,18 +1,22 @@
 import { ChevronRightIcon } from "@/components/icons";
 import { TextLink } from "@/components/sections/TextLink";
-import type { FieldNote } from "@/data/run-a-node";
+import type { LinkKind } from "@/components/sections/TextLink";
+import { cn } from "@/utils/cn";
+
+export type FieldNote = { question: string; answer: string[]; references: { label: string; href?: string; kind?: LinkKind }[] };
 
 /*
- * "Section / Field notes" (Figma 7824:10847) inside a persona branch: the eyebrow and
+ * "Section / Field notes" (Figma 7824:10847), in a Run a Node persona branch or on its own
+ * (Tokenomics): the eyebrow and
  * heading beside a 2px rule, then Accordion questions (7669:6369) between line/default
  * dividers. Native <details>, so the notes open without JavaScript and by keyboard.
  * Hover lights the two dividers above and below the question, at the list's 16px gap
  * (.row-lit), and brightens the question. An open note puts its reference links side by
  * side under the answer.
  */
-export function FieldNotes({ notes, id }: { notes: FieldNote[]; id: string }) {
+export function FieldNotes({ notes, id, className }: { notes: FieldNote[]; id: string; className?: string }) {
   return (
-    <section aria-labelledby={id} className="mt-8 pb-20 lg:px-20">
+    <section aria-labelledby={id} className={cn("mt-8 pb-20 lg:px-20", className)}>
       <div className="flex items-center gap-4">
         <span aria-hidden="true" className="h-[57px] w-0.5 shrink-0 bg-line-default" />
         <div>

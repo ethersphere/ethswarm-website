@@ -4,7 +4,7 @@ import { Container } from "@/components/layout/Container";
 import { InfoCard } from "@/components/sections/InfoCard";
 import { Pill } from "@/components/sections/Pill";
 import { TextLink } from "@/components/sections/TextLink";
-import { FieldNotes } from "@/components/run-a-node/FieldNotes";
+import { FieldNotes } from "@/components/sections/FieldNotes";
 import { personas, whatBringsYou, type PathCard } from "@/data/run-a-node";
 import { cn } from "@/utils/cn";
 

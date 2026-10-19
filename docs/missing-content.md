@@ -114,3 +114,18 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 | Persona rows: #20 says "one at a time"; the implementation note and the Open state frame show all four open together | each opens on its own, several can be open | `components/run-a-node/Personas.tsx` |
 | Responsive intent below 1440 (#24) | columns stack below 768; no phone layout designed | — |
 | Search description supplied by the designer | ours | `pages/run-a-node.tsx` |
+
+## Tokenomics (`/tokenomics/`, #25)
+
+| Missing | Now | Fill in |
+|---|---|---|
+| Bandwidth price: no single figure. Bee prices bandwidth through the SWAP price oracle (Gnosis `0xA57A…bd94`, `getPrice()`: 100,000 PLUR per accounting unit) at `(32 − proximity) × 10,000` units a chunk, so per GB it runs from ~0.026 BZZ (closest peer) to ~0.84 (farthest). Which figure the card shows needs Andrea or the Bee team | dash, "unavailable" | `components/tokenomics/Glance.tsx`, `lib/live/sources.ts` |
+| Redistribution pot reads swarmscan's latest reward, as the current Get BZZ page does; Run a Node shows the same figure as "Last paid to one node" | live | `components/tokenomics/Glance.tsx` |
+| Exchange logos under DEXs and CEXs (six spaces, exchanges not decided) | left out | `components/tokenomics/GetBzz.tsx` |
+| Smart contract links (Postage stamp, Redistribution game, Price oracle, Chequebook): no destinations in #20 | names without links | `data/tokenomics.ts` (`incentives`) |
+| Field-note reference links still reading "Reference" (both under the first question, the second under the second) | left out | `data/tokenomics.ts` (`fieldNotes`) |
+| Swap panel: the frame draws a 448 × 437 picture; the real CoW Swap widget needs more height | 448 × 560 | `components/tokenomics/GetBzz.tsx` |
+| *Copy:* "uploaders" vs "publishers" (with the copy reviewers) and the withdrawable-stake line in *Next on the roadmap* (#25) | frame text | `data/tokenomics.ts` |
+| "Try Swarm" goes to the Access page, not built yet | link to `/access/` | — |
+| Responsive intent below 1440 (#25: desktop only) | columns stack below 768 | — |
+| Search description supplied by the designer | ours | `pages/tokenomics.tsx` |

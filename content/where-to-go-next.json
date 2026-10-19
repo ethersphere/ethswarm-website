@@ -67,27 +67,27 @@
     "cards": [
       {
         "label": "Run a Node",
-        "href": "/run-a-node",
+        "href": "/run-a-node/#reference-setup",
         "text": "The incentives play out differently in practice. Hardware, honest economics, and a reference setup from someone running nodes.",
-        "link": "Run a node"
+        "link": "See it in practice"
       },
       {
         "label": "Collaborations",
         "href": "/collaborations",
         "text": "Fellows, grantees and ecosystem partners building on Swarm - the projects creating the storage demand behind the reward pool.",
-        "link": "Collaborations"
+        "link": "See where demand comes from"
       },
       {
         "label": "Research Hub",
         "href": "/research-hub",
         "text": "Active research on incentive redesign, price dynamics and protocol evolution, including the open questions flagged here.",
-        "link": "Research Hub"
+        "link": "See the open questions"
       },
       {
         "label": "Inside Swarm",
         "href": "/inside-swarm",
         "text": "How chunk storage, neighborhood routing and the incentive layer fit together - the architecture behind these economics.",
-        "link": "Inside Swarm"
+        "link": "See the architecture behind it"
       }
     ]
   },

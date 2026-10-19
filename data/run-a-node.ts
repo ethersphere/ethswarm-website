@@ -5,6 +5,7 @@
  * The two Economics wells show the Run a Node animations from the Inside Swarm graphics
  * (19 Oct): `animation` is the file in public/animations/.
  */
+import type { FieldNote } from "@/components/sections/FieldNotes";
 import { DISCORD_INVITE } from "@/data/grants";
 
 export type Destination = "external" | "github" | "internal";
@@ -125,7 +126,6 @@ export const economics = {
 
 /* ---- Swarm field notes: each question written once, listed by the branches that ask it ---- */
 
-export type FieldNote = { question: string; answer: string[]; references: LinkItem[] };
 
 const notes = {
   earning: {
