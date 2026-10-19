@@ -121,7 +121,9 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 |---|---|---|
 | Bandwidth price: no single figure. Bee prices bandwidth through the SWAP price oracle (Gnosis `0xA57A…bd94`, `getPrice()`: 100,000 PLUR per accounting unit) at `(32 − proximity) × 10,000` units a chunk, so per GB it runs from ~0.026 BZZ (closest peer) to ~0.84 (farthest). Which figure the card shows needs Andrea or the Bee team | dash, "unavailable" | `components/tokenomics/Glance.tsx`, `lib/live/sources.ts` |
 | Redistribution pot reads swarmscan's latest reward, as the current Get BZZ page does; Run a Node shows the same figure as "Last paid to one node" | live | `components/tokenomics/Glance.tsx` |
-| Exchange logos under DEXs and CEXs (six spaces, exchanges not decided) | left out | `components/tokenomics/GetBzz.tsx` |
+| Exchanges under DEXs and CEXs (not decided, #25) | the six from the current Get BZZ page: Uniswap, CoW Swap, Jumper; CoinMarketCap, CoinGecko, Messari (the CEX column lists market trackers, not exchanges) | `data/tokenomics.ts` (`getBzz.exchanges`) |
+| "CoW Swap (xDAI)": the label says xDAI, the current page's link opens CoW Swap on Ethereum (WETH to BZZ) | label and link as on the current page | `data/tokenomics.ts` |
+| BZZ address: the current page's swap widget passes `0xdBF3…68da` (xBZZ on Gnosis) on Ethereum, where there is no contract; checked on-chain 19 Oct | swap panel uses BZZ on Ethereum, `0x1906…F8Cb` (16 decimals) | `data/tokenomics.ts` |
 | Smart contract links (Postage stamp, Redistribution game, Price oracle, Chequebook): no destinations in #20 | names without links | `data/tokenomics.ts` (`incentives`) |
 | Field-note reference links still reading "Reference" (both under the first question, the second under the second) | left out | `data/tokenomics.ts` (`fieldNotes`) |
 | Swap panel: the frame draws a 448 × 437 picture; the real CoW Swap widget needs more height | 448 × 560 | `components/tokenomics/GetBzz.tsx` |

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { sitePath } from "@/components/Link";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { BZZ_ON_ETHEREUM, getBzz } from "@/data/tokenomics";
@@ -8,7 +9,7 @@ const SWAP_HOST = "https://swap.cow.fi";
 /*
  * The CoW Swap widget page, framed: the same widget the current Get BZZ page embeds (through
  * @cowprotocol/widget-react, which only builds this iframe), set to buy BZZ on Ethereum with
- * 1 ETH. Framing it directly needs no package and works as a plain file on Swarm. Its palette
+ * 1 ETH (the Ethereum address; the current page passes the Gnosis one). Framing it directly needs no package and works as a plain file on Swarm. Its palette
  * is read from our tokens at runtime, so no colour is written here. The wallet connects inside
  * the frame, on cow.fi.
  */
@@ -101,8 +102,8 @@ function SwapWidget() {
 /*
  * "Get BZZ" (Figma 7871:13614): where to buy it, the caution beside the swap panel (moved there
  * on purpose, the note), then decentralized and centralized exchanges. The six squares under
- * DEXs and CEXs are spaces for exchange logos that are not decided yet, so they are left out
- * (docs/missing-content.md).
+ * DEXs and CEXs carry the exchanges the current Get BZZ page lists, until Andrea decides which
+ * go there (docs/missing-content.md).
  */
 export function GetBzz() {
   return (
@@ -122,6 +123,22 @@ export function GetBzz() {
               <p className="type-label text-text-muted">{exchange.label}</p>
               <h3 className="type-h3 mt-1 text-text-primary">{exchange.title}</h3>
               <p className="type-body mt-4 text-text-secondary">{exchange.text}</p>
+              {/* 120 squares, three to a column, aligned left (the note); each opens the exchange. */}
+              <ul className="mt-4 flex flex-wrap gap-4">
+                {exchange.items.map((item) => (
+                  <li key={item.name}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex size-[120px] flex-col items-center justify-center gap-3 border border-line-default bg-bg-page px-2 text-center transition-colors outline-none hover:border-line-strong hover:bg-bg-surface focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-text-primary"
+                    >
+                      <img src={sitePath(`/images/tokenomics/exchanges/${item.logo}.svg`)} alt="" width={32} height={32} className="size-8" />
+                      <span className="type-caption text-text-secondary transition-colors group-hover:text-text-primary">{item.name}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

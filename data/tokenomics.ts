@@ -145,8 +145,15 @@ export const inPractice = {
   ],
 };
 
-/** The swap panel: CoW Swap's own widget page in a frame, buying BZZ on Ethereum with ETH. */
-export const BZZ_ON_ETHEREUM = "0xdBF3Ea6F5beE45c02255B2c26a16F300502F68da";
+/*
+ * BZZ's two addresses, checked on-chain (19 Oct): BZZ on Ethereum, and xBZZ, the bridged BZZ
+ * on Gnosis that nodes use. The current site's swap widget passes the Gnosis address on
+ * Ethereum, where there is no contract; the swap panel here uses the Ethereum one.
+ */
+export const BZZ_ON_ETHEREUM = "0x19062190B1925b5b6689D7073fDfC8c2976EF8Cb";
+export const XBZZ_ON_GNOSIS = "0xdBF3Ea6F5beE45c02255B2c26a16F300502F68da";
+
+export type Exchange = { name: string; href: string; logo: string };
 
 export const getBzz = {
   id: "get-bzz",
@@ -160,11 +167,23 @@ export const getBzz = {
       label: "Decentralized exchanges",
       title: "DEXs",
       text: "Trade directly from your wallet — no account required. Make sure you're connected to the correct network in your browser extension wallet before trading. DEX listings and liquidity change over time; check CoinGecko or CoinMarketCap for current options.",
+      // The three on the current Get BZZ page, with its labels and destinations.
+      items: [
+        { name: "Uniswap (ETH)", href: `https://app.uniswap.org/#/swap?chain=ethereum&inputCurrency=ETH&outputCurrency=${BZZ_ON_ETHEREUM}`, logo: "uniswap" },
+        { name: "CoW Swap (xDAI)", href: "https://swap.cow.fi/#/1/swap/WETH/BZZ", logo: "cowswap" },
+        { name: "Jumper (any)", href: `https://jumper.exchange/exchange?fromChain=1&fromToken=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&toChain=100&toToken=${XBZZ_ON_GNOSIS}`, logo: "jumper" },
+      ] as Exchange[],
     },
     {
       label: "Centralized exchanges",
       title: "CEXs",
       text: "Available on a number of centralized exchanges. An updated list can be found on CoinGecko and CoinMarketCap under their markets tab. If you're acquiring BZZ to use on Swarm, check which network version is supported before transacting.",
+      // As on the current Get BZZ page: the market lists that track which exchanges carry BZZ.
+      items: [
+        { name: "CoinMarketCap", href: "https://coinmarketcap.com/currencies/ethereum-swarm/markets/", logo: "coinmarketcap" },
+        { name: "CoinGecko", href: "https://www.coingecko.com/en/coins/swarm#markets", logo: "coingecko" },
+        { name: "Messari", href: "https://messari.io/project/swarm", logo: "messari" },
+      ] as Exchange[],
     },
   ],
 };
