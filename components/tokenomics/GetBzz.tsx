@@ -126,7 +126,7 @@ export function GetBzz() {
               <p className="type-label text-text-muted">{exchange.label}</p>
               <h3 className="type-h3 mt-1 text-text-primary">{exchange.title}</h3>
               <p className="type-body mt-4 text-text-secondary">{exchange.text}</p>
-              {/* One line, flush left under the text. The logos are grey until pointed at, so six
+              {/* One line, flush left under the text. The logos stay grey, brighter on hover, so six
                   brand colours do not fight the page (Gasper, 19 Oct; the frame's squares only
                   hold the places). */}
               <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
@@ -143,7 +143,7 @@ export function GetBzz() {
                         alt=""
                         width={24}
                         height={24}
-                        className="size-6 opacity-70 grayscale transition group-hover:opacity-100 group-hover:grayscale-0"
+                        className="size-6 opacity-70 grayscale transition-opacity group-hover:opacity-100"
                       />
                       <span className="type-link text-text-secondary transition-colors group-hover:text-text-primary">{item.name}</span>
                     </a>
