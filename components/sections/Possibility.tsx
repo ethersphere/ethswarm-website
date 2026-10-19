@@ -47,13 +47,15 @@ function LandingCard({ story }: { story: PossibilityStory }) {
                 href={registerHref(story, row.label)}
                 className="group row-lit flex flex-col gap-3 py-5 pr-4 outline-none [--row-gap:0px] after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:gap-5"
               >
-                <p className="type-label w-[280px] shrink-0 leading-5! text-text-muted transition-colors group-hover:text-text-primary">
-                  {row.label}
+                {/* "Register row / Landing" (7865:10878): the register in text/primary, its verb in
+                    text/muted, brightening to text/secondary on hover while the rules light. */}
+                <p className="type-label w-[280px] shrink-0 leading-5!">
+                  <span className="text-text-primary">{row.label}</span>
                   <br />
-                  {row.sub}
+                  <span className="text-text-muted transition-colors group-hover:text-text-secondary">{row.sub}</span>
                 </p>
                 <p className="type-body max-w-[43.75rem] text-text-secondary">{row.text}</p>
-                <ChevronRightIcon className="hidden size-4 shrink-0 self-center text-text-label md:ml-auto md:block" />
+                <ChevronRightIcon strokeWidth={1} className="hidden size-4 shrink-0 self-center text-accent-default md:ml-auto md:block" />
               </Link>
             </li>
           );
