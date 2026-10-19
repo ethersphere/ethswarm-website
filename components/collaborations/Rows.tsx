@@ -23,7 +23,7 @@ function Chevron() {
  * A list of projects as rows, used for "Rebuilding the client" (Figma 7523:2852) and
  * "What's about to ship" (7523:2950). The whole row is the link, not a label inside it;
  * a row without a destination yet is plain text. `spacious` is the second list's rhythm.
- * A linked row lights its rules on hover (.row-lit).
+ * A linked row lights its rules on hover (.row-lit), exactly over the dividers.
  */
 export function Rows({ id, label, title, rows, spacious, className }: { id: string; label: string; title: string; rows: Row[]; spacious?: boolean; className?: string }) {
   return (
@@ -54,7 +54,9 @@ export function Rows({ id, label, title, rows, spacious, className }: { id: stri
               </>
             );
             const classes = cn("flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-8", spacious ? "pt-6 pb-[23px]" : "pt-4 pb-[15px]");
-            const lit = cn("row-lit outline-none", spacious && "[--row-gap:1.5rem]");
+            // The lit rules sit on the rest-state rules, not outside them (Andrea, 19 Oct): the row's
+            // padding is inside the link, so they go at its edges.
+            const lit = "row-lit outline-none [--row-gap:0px] after:bottom-[-1px]";
             return (
               <li key={row.name} className="first:*:pt-0 last:*:pb-0">
                 {!row.href ? (

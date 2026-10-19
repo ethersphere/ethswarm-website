@@ -6,8 +6,9 @@
  * simply not shown. Anythread, Shtuka Email and X402 have no role, tag or text yet;
  * Fair Food Data and Source Link no text; Fair Data Society no "In context" line.
  * bChan, SwarmID, Wholesum Network and DeBoot / Uncloud have no destination. The row repos
- * come from Andrea's link inventory (#20); Freedom Browser, SwarmID and Swarm in the browser
- * have none yet. A row or card without an href is plain text until it has one.
+ * come from Andrea's link inventory (#20); Freedom Browser goes to its download page (Andrea's
+ * annotation, 19 Oct). SwarmID and Swarm in the browser have none yet. A row or card
+ * without an href is plain text until it has one.
  */
 
 export type Project = { name: string; role?: string; tag?: string; text?: string; context?: string; href?: string };
@@ -211,7 +212,7 @@ export const clients: Row[] = [
   { name: "Vertex", by: "mfw78", text: "An independent Rust implementation of a Swarm node, built outside the Foundation.", status: { label: "Beta", tone: "active" }, destination: "Repo on GitHub", href: "https://github.com/nxm-rs/vertex" },
   { name: "weeb-3", by: "Community", text: "A lightweight client written in Rust, for running a node inside the browser.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", href: "https://github.com/Solar-Punk-Ltd/weeb-3" },
   { name: "Bee-wasm", by: "Community", text: "A WebAssembly build of Bee, so a node can run in a browser environment.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", href: "https://github.com/AuHau/bee-wasm-js" },
-  { name: "Freedom Browser", by: "Community", text: "A browser with a Swarm node built in.", status: { label: "In progress", tone: "early" } },
+  { name: "Freedom Browser", by: "Community", text: "A browser with a Swarm node built in.", status: { label: "In progress", tone: "early" }, destination: "Download page", href: "https://freedombrowser.eth.limo/#download" },
   { name: "Mobile node", by: "Community", text: "A fork of the Bee client that allows mobile use.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", href: "https://github.com/Solar-Punk-Ltd/swarm-mobile-android" },
   { name: "Gateway node", by: "Community", text: "Nodes that act as public entry points into the network without requiring users to run their own node.", status: { label: "Live", tone: "done" }, destination: "Repo on GitHub", href: "https://github.com/ethersphere/gateway-proxy" },
 ];
@@ -233,7 +234,9 @@ export const horizon: Row[] = [
     text: "A JavaScript library and account interface that separates identity from infrastructure: one master identity, personas and session keys, via wallet or passkey.",
     date: "Feb 2026",
     status: { label: "Demoed", tone: "active" },
-    destination: "Demo video",
+    // The demo's entry in the Media Archive (Andrea, 19 Oct), not an external video host:
+    // no link until that page is built.
+    destination: "Watch the demo",
   },
   {
     name: "Swarm in the browser",
@@ -241,7 +244,8 @@ export const horizon: Row[] = [
     text: "Three community efforts are bringing a Bee node into the browser: the Freedom Browser, a Rust client, and a WebAssembly Bee client. Bee 2.7 shipped the protocol groundwork.",
     date: "Jan 2026",
     status: { label: "In progress", tone: "active" },
-    destination: "Demo video",
+    // As SwarmID: its Media Archive entry, once that page exists.
+    destination: "Watch the demo",
   },
 ];
 
