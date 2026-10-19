@@ -71,7 +71,12 @@
     const ready = document.fonts && document.fonts.load ? document.fonts.load('12px "JetBrains Mono"').catch(() => {}) : Promise.resolve();
     ready.then(() => {
       resize();
-      new ResizeObserver(() => { resize(); if (!raf) (fixed !== null ? frame(fixed) : paint()); }).observe(canvas);
+      new ResizeObserver(() => {
+        resize();
+        if (raf) return;
+        if (fixed !== null) frame(fixed);
+        else paint();
+      }).observe(canvas);
       if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; update(); }).observe(canvas);
       document.addEventListener('visibilitychange', update);
       if (fixed === null) { icon(); holder.appendChild(button); }
