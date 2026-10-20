@@ -37,26 +37,26 @@ export const navigation: NavGroup[] = [
   {
     label: "Access",
     description: "Foundation-built ways into Swarm",
+    // Names and order of the dark menu's "Access open" variant (nav / dark 7390:913, 20 Oct).
     items: [
-      { name: "Desktop App", description: "Upload and manage your files with ease", href: "/desktop" },
-      { name: "Beeport", description: "Use Swarm without running a node", href: "/beeport" },
       {
-        name: "Swarm Gateway",
+        name: "Gateway",
         description: "Share files on Swarm from your browser",
         href: "https://gateway.ethswarm.org/",
         external: true,
       },
+      { name: "Beeport", description: "Use Swarm without running a node", href: "/beeport" },
+      { name: "Swarm Desktop", description: "Upload and manage your files with ease", href: "/desktop" },
     ],
   },
   {
     label: "Build",
     description: "Tools, funding, and research",
+    // "Build open" variant: Roadmap dropped, Research Hub moved to the Reading Room.
     items: [
       { name: "Developer Hub", description: "Build with Swarm's open-source stack", href: "/developer-hub" },
-      { name: "Roadmap", description: "See what's ahead for Swarm", href: "/roadmap", planned: true },
+      { name: "Grants", description: "What gets funded, and the bar to clear", href: "/grants" },
       { name: "Release Catalog", description: "Full release history", href: "/release-catalog" },
-      { name: "Research Hub", description: "Explore the ideas powering change", href: "/research-hub", planned: true },
-      { name: "Grants & Funding", description: "What gets funded, and the bar to clear", href: "/grants" },
     ],
   },
   {
@@ -67,11 +67,11 @@ export const navigation: NavGroup[] = [
   {
     label: "Reading Room",
     description: "News, docs, papers, and media",
+    // "Reading Room open" variant: Docs and Media Archive dropped (Docs stays in the strip).
     items: [
-      { name: "Blog", description: "News and updates from the ecosystem", href: "/blog" },
-      { name: "Docs", description: "Official Swarm documentation", href: "https://docs.ethswarm.org/", external: true },
       { name: "Papers", description: "Swarm's formalized research output", href: "/papers", planned: true },
-      { name: "Media Archive", description: "Browse our videos, articles, and publications", href: "/media-archive", planned: true },
+      { name: "Research Hub", description: "Explore the ideas powering change", href: "/research-hub", planned: true },
+      { name: "Blog", description: "News and updates from the ecosystem", href: "/blog" },
     ],
   },
 ];
