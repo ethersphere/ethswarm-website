@@ -369,7 +369,8 @@
     position: relative;
     background:
       linear-gradient(90deg, var(--color-line-default), var(--color-light-edge)) 100% 0 / 82% 1px no-repeat,
-      linear-gradient(180deg, var(--color-line-default), transparent) 0 100% / 1px 75% no-repeat,
+      /* "edge — left": from 47px below the top to 6px above the foot. */
+      linear-gradient(180deg, var(--color-line-default), transparent) 0 47px / 1px calc(100% - 53px) no-repeat,
       linear-gradient(
         135deg,
         transparent 0%,
@@ -387,15 +388,15 @@
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--color-line-default));
   }
-  .upgrade-panel::after {
-    content: "";
+  /* The frame's trim marks: of its four, only the one under the bottom-left corner shows,
+     since the frame clips everything outside the 140-1300 column. */
+  .upgrade-trim {
     position: absolute;
-    right: -11px;
-    top: 0;
-    width: 14px;
     height: 1px;
-    background: linear-gradient(90deg, color-mix(in srgb, var(--color-light-edge) 60%, transparent), var(--color-light-edge));
+    pointer-events: none;
   }
+  .upgrade-trim.bl-far { left: 1px; top: calc(100% + 15px); width: 32px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-light-edge) 25%, transparent)); }
 }
 
 /*

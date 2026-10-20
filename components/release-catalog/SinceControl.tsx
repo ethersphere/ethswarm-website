@@ -31,6 +31,7 @@ export function SinceControl({
 
   return (
     <section aria-labelledby="upgrade-check" className="upgrade-panel mt-8 p-6 sm:mt-12 sm:p-8">
+      <span aria-hidden="true" className="upgrade-trim bl-far hidden xl:block" />
       <p className="type-label mb-2 hidden text-text-secondary sm:block">Upgrade check</p>
       <h2 id="upgrade-check" className="type-h3 mb-2 text-text-primary">
         What’s changed since your version?
