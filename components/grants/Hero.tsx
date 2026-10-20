@@ -79,7 +79,8 @@ export function Hero() {
           </div>
         </div>
       </Container>
-      <div aria-hidden="true" className="horizon-rule absolute inset-x-0 bottom-0" />
+      {/* Above the next section's art, which starts 10px higher and would shade it out. */}
+      <div aria-hidden="true" className="horizon-rule absolute inset-x-0 bottom-0 z-10" />
     </section>
   );
 }

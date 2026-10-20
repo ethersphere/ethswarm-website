@@ -100,6 +100,7 @@ export const otherWays: { name: string; text: string; href?: string; destination
   {
     name: "Join the conversation on Discord",
     href: DISCORD_INVITE,
+    destination: "Discord",
     text: "The community is where most funded projects begin — long before a formal application. Share your idea, get feedback, and find out if there's appetite for what you're building.",
   },
 ];

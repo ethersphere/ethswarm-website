@@ -35,7 +35,7 @@ Nothing missing. Open with the designer: the look at 2560 (see above).
 
 | Missing | Now | Fill in |
 |---|---|---|
-| *Content:* Freedom Browser destination (none found, #20) | plain text | `data/collaborations.ts` (`clients`) |
+| "Watch the demo" on SwarmID and Swarm in the browser: their Media Archive entries (Andrea, 19 Oct); the Media Archive is not built | no link | `data/collaborations.ts` (`horizon`) |
 | *Content:* destinations for SwarmID and Swarm in the browser ("Demo video"; none found, #20) | plain text, no hover | `data/collaborations.ts` (`horizon`: add `href`) |
 | *Content:* Anythread, Shtuka Email, X402: role, tag, description, "In context" | card shows name and link only | `data/collaborations.ts` (`categories`) |
 | *Content:* Fair Food Data, Source Link: description, "In context" | left out | same |
@@ -69,9 +69,13 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 
 | Missing | Now | Fill in |
 |---|---|---|
-| *Content:* the "Full use case (PDF)" files for the 11 stories (#20: `/papers/<use case>.pdf`) | left out | `data/possibility.ts` (`pdf`) |
+| Hero primary CTA "needs white edge light" (annotation): no edge light drawn in the frame or the CTA component yet | plain orange button | `components/Cta.tsx` |
+| *Content:* the "Full use case (PDF)" files for the 11 stories (#20: `/papers/<use case>.pdf`) | shown as plain text on Landing, Inside Swarm and Vision; a link once the file is set | `data/possibility.ts` (`pdf`) |
 | *Content:* the Book of Swarm PDF ("Read the book", #20: `/papers/book-of-swarm.pdf`) | drawn as a button, not a link | `data/landing.ts` (`book`) |
-| *Content:* Swarm news: headlines, authors, dates, images (all placeholders), and where the items come from (comms, #20) | section left out | new `components/landing/News.tsx` |
+| *Content:* Swarm news "Author" under each headline: blog posts have no author | left out | `components/landing/News.tsx` |
+| Swarm news tabs: the frame's Network / Events / Ecosystem / Media / All are not our blog's categories | the blog's categories + All | `pages/index.tsx` (`newsTabs`) |
+| Swarm news lead: blog banners carry their own title text, which the overlaid headline sits on | banner as it is, under the frame's shade | `components/landing/News.tsx` |
+| Swarm news items: no hover state in the frame | none | `components/landing/News.tsx` |
 | Story 4–8 answers are `text/secondary` in the component, stories 1–3 `text/primary` | all `text/primary`, as story 1 | `components/landing/WhyCarousel.tsx` |
 | "Last 24 hours" figures are captured at build (sla.ethswarm.org sends its whole 23 MB history); the frame has no place for their time | the time follows the label, muted | `components/landing/Telemetry.tsx` |
 | Hover on the eight progress segments and the possibility register rows (not defined) | segments none; rows brighten their label | `components/landing/WhyCarousel.tsx`, `components/sections/Possibility.tsx` |
@@ -93,6 +97,38 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 |---|---|---|
 | *Content:* the six media (three graphics, a GIF, a video; one slot marked XXX is the story graphic area) | empty slots on bg/surface | `components/vision/Sections.tsx` (`MediaSlot`) |
 | *Content:* the manifesto PDF ("Read the manifesto", #20: `/papers/manifesto.pdf`) | a button without a link | `data/vision.ts` (`manifesto`) |
-| *Content:* the Blog card's description in Where to go next (XXX in the frame) | card without a description; links to /blog/ (#20 says blog.ethswarm.org, which this site replaces) | `content/where-to-go-next.json` |
 | Historical roadmap (switched off in the frame) | not built | — |
 | Search description supplied by the designer | ours | `pages/vision.tsx` |
+
+## Run a Node (`/run-a-node/`, #24)
+
+| Missing | Now | Fill in |
+|---|---|---|
+| "Recently connected" in the hero (three places with "n min ago", a roll that keeps going): no source. Swarmscan's node list has a city per node but no "first seen" time and no sorting, and is ~25 MB across 40 pages | left out; the two reward figures are live from swarmscan (`/v1/redistribution/stats`) | `components/run-a-node/Hero.tsx`, `lib/live/sources.ts` |
+| Economics wells: 548 × 250 in the frame; the two animations are drawn at 600 × 310, so at 548 wide they stand 283 tall | the animation's own ratio, as on Inside Swarm (#22) | `components/run-a-node/Economics.tsx` |
+| "Download Swarm Desktop" (three branches): no destination (#20: the Access page decides; Tools' Swarm Desktop row goes to desktop.ethswarm.org) | drawn as a link, not linked | `data/run-a-node.ts` (`DOWNLOAD_DESKTOP`) |
+| Operator channel ("Join the channel" ×2, "Meet the operators"): channel ID from a Discord admin (#20) | the Discord invite | `data/run-a-node.ts` (`OPERATOR_CHANNEL`) |
+| Field-note reference links still reading "Reference": both under "What happens if the node goes offline", both under "VPS or bare metal", the second under "Should I run one node or several" | left out | `data/run-a-node.ts` (`notes`) |
+| Field-note link "Staking troubleshooting": no destination in #20 | drawn as a link, not linked | `data/run-a-node.ts` (`notes.mistakes`) |
+| Field-note links "Staking docs" and "Staking docs (reserve doubling, stake strategy)": not in #20; linked to the staking docs page the Staking resource row uses | staking docs | `data/run-a-node.ts` (`notes`) |
+| State of the Network links: the frame links the blog category page on blog.ethswarm.org, which this site replaces | blog.ethswarm.org category page | `data/run-a-node.ts` |
+| Bold in the frame (resource profile labels in Geist Bold, resource tag hover in JetBrains Mono Bold): only 400–500 are self-hosted | Medium | `styles/fonts.css` |
+| Persona rows: #20 says "one at a time"; the implementation note and the Open state frame show all four open together | each opens on its own, several can be open | `components/run-a-node/Personas.tsx` |
+| Responsive intent below 1440 (#24) | columns stack below 768; no phone layout designed | — |
+| Search description supplied by the designer | ours | `pages/run-a-node.tsx` |
+
+## Tokenomics (`/tokenomics/`, #25)
+
+| Missing | Now | Fill in |
+|---|---|---|
+| Bandwidth price: no single figure. Bee prices bandwidth through the SWAP price oracle (Gnosis `0xA57A…bd94`, `getPrice()`: 100,000 PLUR per accounting unit) at `(32 − proximity) × 10,000` units a chunk, so per GB it runs from ~0.026 BZZ (closest peer) to ~0.84 (farthest). Which figure the card shows needs Andrea or the Bee team | dash, "unavailable" | `components/tokenomics/Glance.tsx`, `lib/live/sources.ts` |
+| Redistribution pot reads swarmscan's latest reward, as the current Get BZZ page does; Run a Node shows the same figure as "Last paid to one node" | live | `components/tokenomics/Glance.tsx` |
+| Exchanges under DEXs and CEXs (not decided, #25) | the six from the current Get BZZ page: Uniswap, CoW Swap, Jumper; CoinMarketCap, CoinGecko, Messari (the CEX column lists market trackers, not exchanges) | `data/tokenomics.ts` (`getBzz.exchanges`) |
+| "CoW Swap (xDAI)": the label says xDAI, the current page's link opens CoW Swap on Ethereum (WETH to BZZ) | label and link as on the current page | `data/tokenomics.ts` |
+| BZZ address: the current page's swap widget passes `0xdBF3…68da` (xBZZ on Gnosis) on Ethereum, where there is no contract; checked on-chain 19 Oct | swap panel uses BZZ on Ethereum, `0x1906…F8Cb` (16 decimals) | `data/tokenomics.ts` |
+| Field-note reference links still reading "Reference" (both under the first question, the second under the second) | left out | `data/tokenomics.ts` (`fieldNotes`) |
+| Swap panel: the frame draws a 448 × 437 picture; the real CoW Swap widget needs more height | 448 × 560 | `components/tokenomics/GetBzz.tsx` |
+| *Copy:* "uploaders" vs "publishers" (with the copy reviewers) and the withdrawable-stake line in *Next on the roadmap* (#25) | frame text | `data/tokenomics.ts` |
+| "Try Swarm" goes to the Access page, not built yet | link to `/access/` | — |
+| Responsive intent below 1440 (#25: desktop only) | columns stack below 768 | — |
+| Search description supplied by the designer | ours | `pages/tokenomics.tsx` |

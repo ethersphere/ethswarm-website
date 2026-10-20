@@ -9,6 +9,9 @@
   }
   body {
     @apply bg-bg-page text-text-primary type-body;
+    /* Grayscale smoothing, as Figma draws text: macOS's default thickens light text on dark. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
@@ -98,6 +101,11 @@
   .art-inside-incentives { background-image: url("./images/inside-incentives.webp"); }
   .art-landing-book { background-image: url("./images/landing-book.webp"); }
   .art-possibility-signature { background-image: url("./images/possibility-signature.webp"); }
+  .art-run-hero { background-image: url("./images/run-hero.webp"); }
+  .art-run-glance { background-image: url("./images/run-glance.webp"); }
+  .art-run-band { background-image: url("./images/run-band.webp"); }
+  .art-tokenomics-hero { background-image: url("./images/tokenomics-hero.webp"); }
+  .art-tokenomics-glance { background-image: url("./images/tokenomics-glance.webp"); }
   @media (min-resolution: 1.5dppx) {
     .art-grants-hero { background-image: url("./images/grants-hero-2x.webp"); }
     .art-dots-glance { background-image: url("./images/dot-field-glance-2x.webp"); }
@@ -120,6 +128,11 @@
     .art-inside-incentives { background-image: url("./images/inside-incentives-2x.webp"); }
     .art-landing-book { background-image: url("./images/landing-book-2x.webp"); }
     .art-possibility-signature { background-image: url("./images/possibility-signature-2x.webp"); }
+    .art-run-hero { background-image: url("./images/run-hero-2x.webp"); }
+    .art-run-glance { background-image: url("./images/run-glance-2x.webp"); }
+    .art-run-band { background-image: url("./images/run-band-2x.webp"); }
+    .art-tokenomics-hero { background-image: url("./images/tokenomics-hero-2x.webp"); }
+    .art-tokenomics-glance { background-image: url("./images/tokenomics-glance-2x.webp"); }
   }
 }
 
@@ -207,10 +220,11 @@
   .telemetry-well {
     background: linear-gradient(180deg, color-mix(in srgb, var(--color-bg-page) 62%, transparent), transparent);
   }
+  /* Brightest near its right end, fading out to the left (7669:10665, Andrea 19 Oct). */
   .long-rule {
     height: 1.5px;
     background: linear-gradient(
-      90deg,
+      270deg,
       transparent,
       var(--color-light-horizon) 6%,
       color-mix(in srgb, var(--color-light-horizon) 62%, transparent) 42%,
@@ -222,6 +236,18 @@
       180deg,
       var(--color-light-edge),
       color-mix(in srgb, var(--color-light-edge) 25%, transparent) 55%,
+      transparent
+    );
+  }
+  .persona-edge {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-light-horizon) 19%, transparent),
+      color-mix(in srgb, var(--color-light-horizon) 20%, transparent) 25%,
+      color-mix(in srgb, var(--color-light-horizon) 65%, transparent) 37%,
+      color-mix(in srgb, var(--color-light-horizon) 70%, transparent) 62%,
+      color-mix(in srgb, var(--color-light-horizon) 36%, transparent) 80%,
+      color-mix(in srgb, var(--color-light-horizon) 18%, transparent) 93%,
       transparent
     );
   }
@@ -264,7 +290,10 @@
   }
   .quiet-edges::before {
     inset: 0 0 auto;
-    height: 0.5px;
+    /* 0.5px drawn as a scaled 1px: a 0.5px-high box rounds up to a whole pixel. */
+    height: 1px;
+    transform: scaleY(0.5);
+    transform-origin: top;
     background: linear-gradient(
       90deg,
       transparent,
@@ -272,11 +301,16 @@
       color-mix(in srgb, var(--color-text-primary) 90%, transparent)
     );
   }
+  /* 0.3px, never rounded to 1px (Andrea, #21). Drawn as a 1px line scaled to 0.3 from the
+     right edge: a 0.3px box vanishes when the card's edge falls between pixels (three cards
+     in a 1160 row do), the scaled line is always painted at 0.3px. */
   .quiet-edges::after {
     top: 0;
     right: 0;
-    width: 0.3px;
+    width: 1px;
     height: 70%;
+    transform: scaleX(0.3);
+    transform-origin: right;
     background: linear-gradient(180deg, color-mix(in srgb, var(--color-text-primary) 90%, transparent), transparent);
   }
 }
@@ -347,7 +381,8 @@
     position: relative;
     background:
       linear-gradient(90deg, var(--color-line-default), var(--color-light-edge)) 100% 0 / 82% 1px no-repeat,
-      linear-gradient(180deg, var(--color-line-default), transparent) 0 100% / 1px 75% no-repeat,
+      /* "edge — left": from 47px below the top to 6px above the foot. */
+      linear-gradient(180deg, var(--color-line-default), transparent) 0 47px / 1px calc(100% - 53px) no-repeat,
       linear-gradient(
         135deg,
         transparent 0%,
@@ -365,15 +400,15 @@
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--color-line-default));
   }
-  .upgrade-panel::after {
-    content: "";
+  /* The frame's trim marks: of its four, only the one under the bottom-left corner shows,
+     since the frame clips everything outside the 140-1300 column. */
+  .upgrade-trim {
     position: absolute;
-    right: -11px;
-    top: 0;
-    width: 14px;
     height: 1px;
-    background: linear-gradient(90deg, color-mix(in srgb, var(--color-light-edge) 60%, transparent), var(--color-light-edge));
+    pointer-events: none;
   }
+  .upgrade-trim.bl-far { left: 1px; top: calc(100% + 15px); width: 32px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-light-edge) 25%, transparent)); }
 }
 
 /*
@@ -449,11 +484,24 @@
   .post-body th, .post-body td { border: 1px solid var(--color-paper-line-default); padding: 0.5rem 0.75rem; text-align: left; }
   .post-body th { color: var(--color-paper-text-primary); font-weight: 500; }
   .post-body hr { border-color: var(--color-paper-line-default); }
-  .post-body .callout { border: 1px solid var(--color-paper-line-strong); padding: 1.5rem 1.75rem; margin-block: 2.5rem; }
+  .post-body .callout { border: 1px solid var(--color-paper-line-strong); padding: 1.5rem 1.75rem; margin-block: 1.5rem; }
   .post-body .callout > * + * { margin-top: 0.75rem; }
   .post-body .callout-label { @apply type-label; color: var(--color-paper-text-primary); }
   .post-body .callout-warning { background: var(--color-paper-surface); border-left-width: 2px; }
   .post-body .callout-danger { background: var(--color-paper-surface-hover); border-left-width: 4px; }
   .post-body .video { position: relative; aspect-ratio: 16 / 9; }
   .post-body .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+}
+
+/*
+ * Hairlines: Figma's 0.5px strokes. Chrome rounds a 0.5px border (or a 0.5px-high box) up
+ * to a whole CSS pixel, two device pixels on a retina screen; an inset shadow keeps it at
+ * half a pixel, one device pixel, as the frame draws it. Inside the box, like a Figma
+ * inside stroke, so it takes no layout space. Colour: line/strong.
+ */
+@utility hairline {
+  box-shadow: inset 0 0 0 0.5px var(--color-line-strong);
+}
+@utility hairline-t {
+  box-shadow: inset 0 0.5px 0 var(--color-line-strong);
 }

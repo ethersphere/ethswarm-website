@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link, { sitePath } from "@/components/Link";
-import { ChevronRightIcon } from "@/components/icons";
-import { StoryHead } from "@/components/sections/Possibility";
+import { PdfLink, RowChevron, StoryHead } from "@/components/sections/Possibility";
 import { registerHref, type PossibilityStory } from "@/data/possibility";
 import { cn } from "@/utils/cn";
 
@@ -38,7 +37,7 @@ function DiagramViewer({ index, title, label }: { index: number; title: string; 
     return () => d?.removeEventListener("click", close);
   }, []);
   return (
-    <figure className="flex flex-col gap-2 lg:w-[576px] lg:shrink-0">
+    <figure className="flex flex-col gap-2 pb-2 lg:w-[576px] lg:shrink-0">
       <div className="trim-marks group relative h-[482px] bg-bg-surface [--mark:var(--color-light-edge)] transition-colors hover:bg-bg-surface-hover">
         <div className="absolute inset-6 flex justify-center">
           <img src={src} alt={alt} loading="lazy" className="h-full w-auto object-contain" />
@@ -76,7 +75,7 @@ function DiagramViewer({ index, title, label }: { index: number; title: string; 
 /* Vision's figure ("Graphic — vision", 576x328): the export carries its trim marks, 27px and 18px outside. */
 function VisionGraphic({ index, title, label }: { index: number; title: string; label: string }) {
   return (
-    <figure className="flex flex-col gap-2 lg:w-[576px] lg:shrink-0">
+    <figure className="flex flex-col gap-2 pb-2 lg:w-[576px] lg:shrink-0">
       <div className="relative aspect-[576/328]">
         <img
           src={sitePath(`/images/vision/story-${String(index + 1).padStart(2, "0")}.webp`)}
@@ -103,19 +102,23 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
   const reading = lead === "Architecture" ? story.architecture : story.vision;
   return (
     <>
-      <StoryHead story={story} />
+      <StoryHead story={story} twoLines />
       <ul className="mt-1 border-t border-line-default">
         {closed.map((row) => (
           <li key={row.label} className="border-b border-line-default">
             <Link
               href={registerHref(story, row.label)}
-              className="group flex flex-col gap-2 pt-4 pb-6 outline-none focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row"
+              className="group row-lit flex min-h-24 flex-col gap-2 pt-4 pr-4 pb-6 outline-none [--row-gap:0px] before:inset-x-0 after:inset-x-0 after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:items-center md:gap-10"
             >
-              <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary">
-                Read it as {row.label.toLowerCase()}
-              </p>
-              <p className="type-body-small max-w-[40.625rem] text-text-secondary">{row.text}</p>
-              <ChevronRightIcon className="hidden size-4 shrink-0 self-center text-text-label md:ml-auto md:block" />
+              {/* "Register row" (7639:5029, #26): the title lights to text/primary with the rules.
+                  Title and summary share a top line; the pair is centred in the row. */}
+              <div className="flex flex-1 flex-col gap-2 md:mr-6 md:flex-row md:gap-10">
+                <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary">
+                  Read it as {row.label.toLowerCase()}
+                </p>
+                <p className="type-body-small flex-1 text-text-secondary">{row.text}</p>
+              </div>
+              <RowChevron center className="md:ml-auto" />
             </Link>
           </li>
         ))}
@@ -125,21 +128,22 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
         <div className="mt-5 flex flex-col gap-11 lg:flex-row">
           <div className="min-w-0 flex-1">
             <div className="relative">
-              <p
-                className={cn(
-                  "type-body-small whitespace-pre-line text-text-secondary",
-                  !open && (lead === "Vision" ? "line-clamp-[12]" : "line-clamp-[13]"),
-                )}
-              >
-                {reading.text}
-              </p>
+              {/* "Clamp (12 lines)": 12 lines, paragraphs 16 apart; "Continue reading" sits in a
+                  360-wide band at the bottom right that fades in over its first 28px. */}
+              <div className={cn("type-body-small text-text-secondary", !open && "line-clamp-[12]")}>
+                {reading.text.split("\n").map((paragraph, i) => (
+                  <p key={i} className={i ? "mt-4" : undefined}>
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
               <button
                 type="button"
                 onClick={() => setOpen(!open)}
                 aria-expanded={open}
                 className={cn(
-                  "type-body-small cursor-pointer text-text-primary underline-offset-2 hover:underline",
-                  open ? "mt-3" : "absolute right-0 bottom-0 bg-linear-to-r from-transparent via-bg-page via-8% to-bg-page pl-7",
+                  "type-body-small cursor-pointer text-left text-text-primary", // no hover state, on purpose (#26)
+                  open ? "mt-3" : "absolute right-0 bottom-0 w-[360px] max-w-full bg-linear-to-r from-transparent via-bg-page via-8% to-bg-page pl-7",
                 )}
               >
                 {open ? "Show less" : "Continue reading"}
@@ -147,16 +151,17 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
             </div>
             {lead === "Architecture" && (
               <>
-                <hr className="mt-4 w-[518px] max-w-full border-0 border-t-[0.5px] border-line-strong" />
-                <ul className="mt-4 flex flex-wrap gap-2" aria-label="Building blocks">
+                <hr className="hairline-t mt-4 h-px w-[518px] max-w-full border-0" />
+                <ul className="mt-4 flex flex-wrap content-start gap-2 lg:min-h-[106px]" aria-label="Building blocks">
                   {story.architecture.chips.map((chip) => (
-                    <li key={chip} className="type-caption border-[0.5px] border-line-strong px-3 py-1.5 text-text-muted">
+                    <li key={chip} className="type-caption hairline px-3 py-1.5 text-text-muted">
                       {chip}
                     </li>
                   ))}
                 </ul>
               </>
             )}
+            <PdfLink href={story.pdf} className="mt-4" />
           </div>
           {lead === "Architecture" ? (
             <DiagramViewer index={index} title={story.title} label={reading.figure} />

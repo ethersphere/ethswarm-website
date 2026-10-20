@@ -31,6 +31,7 @@ export function SinceControl({
 
   return (
     <section aria-labelledby="upgrade-check" className="upgrade-panel mt-8 p-6 sm:mt-12 sm:p-8">
+      <span aria-hidden="true" className="upgrade-trim bl-far hidden xl:block" />
       <p className="type-label mb-2 hidden text-text-secondary sm:block">Upgrade check</p>
       <h2 id="upgrade-check" className="type-h3 mb-2 text-text-primary">
         What’s changed since your version?
@@ -61,11 +62,11 @@ export function SinceControl({
           value={version}
           options={versions.map((r) => ({ value: r.version, label: `${r.version} — ${formatReleaseDate(r.date)}` }))}
           onChange={setVersion}
-          className="w-full sm:w-auto"
+          className="w-full sm:w-auto lg:w-[260px]"
         />
         <button
           type="submit"
-          className="type-action inline-flex h-9 items-center bg-accent-default px-5 text-text-on-accent transition-colors outline-none hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-text-primary active:bg-accent-pressed"
+          className="type-action inline-flex h-9 items-center border border-line-default bg-bg-surface px-5 text-accent-default transition-colors outline-none hover:bg-bg-surface-hover hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-text-primary active:text-accent-pressed"
         >
           Go
         </button>

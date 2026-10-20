@@ -1,0 +1,41 @@
+import Link from "@/components/Link";
+import { DestinationMark, type LinkKind } from "@/components/sections/TextLink";
+import { cn } from "@/utils/cn";
+
+export type Resource = { name: string; text: string; destination: string; href?: string; kind?: LinkKind };
+
+/*
+ * "Resource row" (Figma 7669:6414, Layout=Spread): name, one-line description, and the
+ * destination tag in a fixed 300 column flush right, so the marks line up. The whole row
+ * is the link. The tag is white, not orange (#23, #24): text/primary at 75% at rest, full
+ * and heavier on hover, when the rules above and below the row light up (.row-lit).
+ * Figma sets the hover tag in JetBrains Mono Bold; only 400–500 are self-hosted, so it is
+ * Medium here.
+ */
+export function ResourceRow({ resource, className }: { resource: Resource; className?: string }) {
+  const { name, text, destination, href, kind } = resource;
+  const body = (
+    <>
+      <p className="type-body text-text-primary lg:w-[220px] lg:shrink-0">{name}</p>
+      <p className="type-body-small min-w-0 flex-1 text-text-secondary">{text}</p>
+      <p className="type-link flex items-center gap-1.5 text-text-primary opacity-75 transition-opacity group-hover:font-medium group-hover:opacity-100 lg:w-[300px] lg:shrink-0 lg:justify-end">
+        {destination}
+        {kind !== "internal" && <DestinationMark kind={kind} />}
+      </p>
+    </>
+  );
+  const classes = cn("group flex flex-col gap-2 py-4 lg:flex-row lg:items-center lg:gap-8 lg:pr-[39px]", className);
+  if (!href) return <div className={classes}>{body}</div>;
+  const lit = cn(classes, "row-lit outline-none [--row-gap:0px] focus-visible:outline-1 focus-visible:outline-text-primary");
+  if (!/^https?:\/\//.test(href))
+    return (
+      <Link href={href} className={lit}>
+        {body}
+      </Link>
+    );
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={lit}>
+      {body}
+    </a>
+  );
+}

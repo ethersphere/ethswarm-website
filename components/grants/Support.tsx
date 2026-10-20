@@ -4,11 +4,16 @@ import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { fellowshipCovers, supportIncludes } from "@/data/grants";
 
-/* One side of the section. `top` keeps a set height on desktop so both "Requires" line up. */
+/*
+ * One side of the section. `top` keeps a set height on desktop so both "Requires" line up,
+ * and both intros are 340 high so the two lists start level too (Figma, fixed 19 Oct).
+ * The Requires text is regular weight, its link not bold: text/secondary with the
+ * underline, as drawn (Andrea, 19 Oct).
+ */
 function Column({ top, requires }: { top: ReactNode; requires: ReactNode }) {
   return (
     <div>
-      <div className="lg:min-h-[620px]">{top}</div>
+      <div className="lg:min-h-[644px]">{top}</div>
       <p className="type-label mt-12 text-text-muted">Requires</p>
       <div className="type-body mt-3 border-t border-line-strong pt-3">{requires}</div>
     </div>
@@ -25,7 +30,7 @@ export function Support() {
           top={
             <>
               <SectionHeading label="Support" title="Working with the Foundation" />
-              <div className="type-body mt-9 flex flex-col gap-3 text-text-secondary lg:min-h-[216px]">
+              <div className="type-body mt-9 flex flex-col gap-3 text-text-secondary lg:min-h-[240px]">
                 <p>
                   Grant recipients get access to technical support in public community channels, visibility within the ecosystem, and
                   direct contact with core contributors when questions arise.
@@ -45,7 +50,7 @@ export function Support() {
           }
           requires={
             <p className="text-text-secondary">
-              <strong className="font-medium">Grantees are expected to be resourceful.</strong> The work is often at the edges of what
+              <span className="text-text-primary">Grantees are expected to be resourceful.</span> The work is often at the edges of what
               the protocol supports, documentation doesn&apos;t cover every case, and some problems will require figuring things out as
               you go. That&apos;s the nature of building on early infrastructure — and it&apos;s also where the most interesting work
               happens.
@@ -87,7 +92,7 @@ export function Support() {
               </p>
               <p className="mt-3 text-text-secondary">
                 Current fellows and their projects are featured on the{" "}
-                <Link href="/collaborations" className="text-text-primary underline underline-offset-2">
+                <Link href="/collaborations" className="underline underline-offset-2">
                   Collaborations page
                 </Link>
                 .

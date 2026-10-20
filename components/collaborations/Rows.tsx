@@ -1,4 +1,5 @@
 import Link from "@/components/Link";
+import { ExternalLinkIcon, GitHubIcon } from "@/components/icons";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import type { Row, Status } from "@/data/collaborations";
@@ -11,10 +12,17 @@ const statusTone: Record<Status["tone"], string> = {
   done: "text-text-primary",
 };
 
-function Chevron() {
+/*
+ * The destination mark ("Client row" 7728:1854, "Horizon row" 7733:1928): GitHub for a
+ * repo, the external mark for a site, a chevron for a page of ours. text/secondary like
+ * its label, white and a heavier stroke on hover; no orange.
+ */
+function Mark({ href }: { href: string }) {
+  if (/^https:\/\/github\.com\//.test(href)) return <GitHubIcon className="size-4 shrink-0" />;
+  if (/^https:\/\//.test(href)) return <ExternalLinkIcon className="size-4 shrink-0 group-hover:[stroke-width:1.5]" />;
   return (
-    <svg viewBox="0 0 8.5 17" fill="none" stroke="currentColor" aria-hidden="true" className="h-[17px] w-[8.5px] shrink-0 text-accent-default">
-      <path d="M.5.5 8 8.5.5 16.5" />
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true" className="size-4 shrink-0 group-hover:[stroke-width:1.5]">
+      <path d="M5.2 2.4 10.8 8l-5.6 5.6" />
     </svg>
   );
 }
@@ -23,7 +31,7 @@ function Chevron() {
  * A list of projects as rows, used for "Rebuilding the client" (Figma 7523:2852) and
  * "What's about to ship" (7523:2950). The whole row is the link, not a label inside it;
  * a row without a destination yet is plain text. `spacious` is the second list's rhythm.
- * A linked row lights its rules on hover (.row-lit).
+ * A linked row lights its rules on hover (.row-lit), exactly over the dividers.
  */
 export function Rows({ id, label, title, rows, spacious, className }: { id: string; label: string; title: string; rows: Row[]; spacious?: boolean; className?: string }) {
   return (
@@ -38,23 +46,26 @@ export function Rows({ id, label, title, rows, spacious, className }: { id: stri
                   <h3 className="type-h3 text-text-primary">{row.name}</h3>
                   <p className="type-label text-text-secondary">{row.by}</p>
                 </div>
-                <div className={cn("flex min-w-0 flex-col lg:w-[640px] lg:shrink-0", spacious ? "gap-3" : "gap-1")}>
+                <div className={cn("flex min-w-0 flex-col lg:flex-1 xl:w-[640px] xl:flex-none", spacious ? "gap-3" : "gap-1")}>
                   <p className="type-body-small text-text-secondary">{row.text}</p>
                   <p className="flex items-center gap-4">
                     {row.date && <span className="type-caption text-text-muted uppercase">{row.date}</span>}
                     <span className={cn("type-label", statusTone[row.status.tone])}>{row.status.label}</span>
                   </p>
                 </div>
-                {row.href && row.destination && (
-                  <p className="type-caption flex items-center gap-3 text-text-muted uppercase lg:ml-auto lg:self-center">
+                {row.destination && (
+                  <p className="type-link flex items-center gap-1.5 text-text-secondary transition-colors group-hover:font-medium group-hover:text-text-primary lg:ml-auto lg:self-center">
                     {row.destination}
-                    <Chevron />
+                    {/* No destination yet: plain text, no mark, held where the mark-led labels end. */}
+                    {row.href ? <Mark href={row.href} /> : <span aria-hidden="true" className="size-4 shrink-0" />}
                   </p>
                 )}
               </>
             );
             const classes = cn("flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-8", spacious ? "pt-6 pb-[23px]" : "pt-4 pb-[15px]");
-            const lit = cn("row-lit outline-none", spacious && "[--row-gap:1.5rem]");
+            // The lit rules sit on the rest-state rules, not outside them (Andrea, 19 Oct): the row's
+            // padding is inside the link, so they go at its edges.
+            const lit = "group row-lit outline-none [--row-gap:0px] after:bottom-[-1px]";
             return (
               <li key={row.name} className="first:*:pt-0 last:*:pb-0">
                 {!row.href ? (

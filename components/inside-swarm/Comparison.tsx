@@ -11,16 +11,16 @@ export function Comparison() {
       <Container>
         <div className="max-w-[42.5rem]">
           <SectionHeading id="how-swarm-differs" label={comparison.label} title={comparison.title} />
-          <p className="type-body mt-8 text-text-secondary">{comparison.text}</p>
+          <p className="type-body mt-8 max-w-[627px] text-text-secondary">{comparison.text}</p>
         </div>
         <div className="mt-16 overflow-x-auto">
-          <div aria-hidden="true" className="tapering-rule min-w-[45rem]" />
-          <table className="w-full min-w-[45rem] border-collapse text-left">
+          <div aria-hidden="true" className="tapering-rule min-w-[1160px]" />
+          <table className="w-full min-w-[1160px] table-fixed border-collapse text-left">
             <thead>
               <tr>
-                <td className="w-[280px] pr-8" />
+                <td className="w-[312px] pr-8" />
                 {comparison.columns.map((column, i) => (
-                  <th key={column} scope="col" className={cn("type-label py-4 pr-8 font-medium", i === 0 ? "text-text-primary" : "text-text-muted")}>
+                  <th key={column} scope="col" className={cn("type-label w-[212px] py-4 pr-8 font-medium", i === 0 ? "text-text-primary" : "text-text-muted")}>
                     {column}
                   </th>
                 ))}
@@ -41,8 +41,9 @@ export function Comparison() {
               ))}
             </tbody>
           </table>
+          <div aria-hidden="true" className="tapering-rule min-w-[1160px]" />
         </div>
-        <p className="type-body-small mt-8 max-w-[34rem] border-l border-line-strong pl-4 text-text-secondary">{comparison.note}</p>
+        <p className="type-body-small mt-8 max-w-[643px] border-l border-green-name pl-4 text-text-secondary">{comparison.note}</p>
       </Container>
     </section>
   );
