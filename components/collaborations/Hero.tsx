@@ -65,7 +65,7 @@ export function Hero() {
         </div>
         {/* The figures sit 649px below the menu whatever the length of the copy (Andrea's
             note on the frame): placed from the hero's top edge on desktop, not from the text. */}
-        <dl className="mt-12 flex flex-wrap items-center gap-x-1 gap-y-4 lg:absolute lg:top-[649px] lg:mt-0">
+        <dl className="mt-12 flex flex-wrap items-center gap-x-1 gap-y-4 lg:absolute lg:top-[645px] lg:mt-0">
           {figures.map((figure, i) => (
             <Fragment key={figure.label}>
               {i > 0 && <span aria-hidden="true" className="h-9 w-px bg-line-strong" />}

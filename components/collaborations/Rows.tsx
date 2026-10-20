@@ -46,17 +46,18 @@ export function Rows({ id, label, title, rows, spacious, className }: { id: stri
                   <h3 className="type-h3 text-text-primary">{row.name}</h3>
                   <p className="type-label text-text-secondary">{row.by}</p>
                 </div>
-                <div className={cn("flex min-w-0 flex-col lg:w-[640px] lg:shrink-0", spacious ? "gap-3" : "gap-1")}>
+                <div className={cn("flex min-w-0 flex-col lg:flex-1 xl:w-[640px] xl:flex-none", spacious ? "gap-3" : "gap-1")}>
                   <p className="type-body-small text-text-secondary">{row.text}</p>
                   <p className="flex items-center gap-4">
                     {row.date && <span className="type-caption text-text-muted uppercase">{row.date}</span>}
                     <span className={cn("type-label", statusTone[row.status.tone])}>{row.status.label}</span>
                   </p>
                 </div>
-                {row.href && row.destination && (
+                {row.destination && (
                   <p className="type-link flex items-center gap-1.5 text-text-secondary transition-colors group-hover:font-medium group-hover:text-text-primary lg:ml-auto lg:self-center">
                     {row.destination}
-                    <Mark href={row.href} />
+                    {/* No destination yet: plain text, no mark, held where the mark-led labels end. */}
+                    {row.href ? <Mark href={row.href} /> : <span aria-hidden="true" className="size-4 shrink-0" />}
                   </p>
                 )}
               </>

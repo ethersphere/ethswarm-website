@@ -11,7 +11,7 @@ export function formatReleaseDate(date: string) {
 }
 
 export function BreakingPill() {
-  return <span className="type-caption ml-2.5 tracking-[0.0375rem] text-text-secondary uppercase">Breaking</span>;
+  return <span className="type-label ml-2 text-text-secondary uppercase">Breaking</span>;
 }
 
 /*
@@ -22,7 +22,8 @@ export function ReleaseCard({ release, term, showRepo = false }: { release: Rele
   const style = REPO_STYLE[release.repo];
   return (
     <article className={cn("relative bg-bg-surface transition-colors hover:bg-bg-surface-hover", showRepo ? "p-5" : "p-6")}>
-      <span aria-hidden="true" className={cn("absolute inset-y-0 left-0 w-[3px]", style.bg)} />
+      {/* "Repo spine": from the top, stopping 32 short of the card's foot, as in the frame. */}
+      <span aria-hidden="true" className={cn("absolute top-0 bottom-8 left-0 w-[3px]", style.bg)} />
       {showRepo && (
         <p className="mb-2">
           <span className={cn("type-caption border px-[7px] py-0.5 tracking-[0.0325rem]", style.text, style.border)}>
@@ -30,7 +31,7 @@ export function ReleaseCard({ release, term, showRepo = false }: { release: Rele
           </span>
         </p>
       )}
-      <h3 className="pr-7">
+      <h3 className="flex h-5 items-center pr-7">
         <span className="type-action text-text-primary">
           <Highlight text={release.version} term={term} />
         </span>
@@ -43,7 +44,7 @@ export function ReleaseCard({ release, term, showRepo = false }: { release: Rele
         {release.bullets.map((bullet, i) => (
           <li
             key={i}
-            className="type-body-small relative mb-1 pl-3.5 text-text-secondary before:absolute before:left-0 before:content-['•']"
+            className="type-body-small relative mb-1 pl-[11px] text-text-secondary last:mb-0 before:absolute before:left-0 before:content-['•']"
           >
             <Highlight text={bullet} term={term} />
           </li>
