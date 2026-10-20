@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link, { sitePath } from "@/components/Link";
-import { ChevronRightIcon } from "@/components/icons";
-import { PdfLink, StoryHead } from "@/components/sections/Possibility";
+import { PdfLink, RowChevron, StoryHead } from "@/components/sections/Possibility";
 import { registerHref, type PossibilityStory } from "@/data/possibility";
 import { cn } from "@/utils/cn";
 
@@ -119,7 +118,7 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
                 </p>
                 <p className="type-body-small flex-1 text-text-secondary">{row.text}</p>
               </div>
-              <ChevronRightIcon strokeWidth={1} className="hidden size-4 shrink-0 self-center text-accent-default md:ml-auto md:block md:pl-0" />
+              <RowChevron center className="md:ml-auto" />
             </Link>
           </li>
         ))}
@@ -152,10 +151,10 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
             </div>
             {lead === "Architecture" && (
               <>
-                <hr className="mt-4 w-[518px] max-w-full border-0 border-t-[0.5px] border-line-strong" />
+                <hr className="hairline-t mt-4 h-px w-[518px] max-w-full border-0" />
                 <ul className="mt-4 flex flex-wrap content-start gap-2 lg:min-h-[106px]" aria-label="Building blocks">
                   {story.architecture.chips.map((chip) => (
-                    <li key={chip} className="type-caption border-[0.5px] border-line-strong px-3 py-1.5 text-text-muted">
+                    <li key={chip} className="type-caption hairline px-3 py-1.5 text-text-muted">
                       {chip}
                     </li>
                   ))}

@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "@/components/Link";
 import { Container } from "@/components/layout/Container";
-import { ChevronRightIcon, DownloadIcon } from "@/components/icons";
+import { DownloadIcon } from "@/components/icons";
 import { registerHref, storyId, type PossibilityStory } from "@/data/possibility";
 import { cn } from "@/utils/cn";
 
@@ -16,6 +16,17 @@ function BuildState({ state }: { state: PossibilityStory["state"] }) {
     <span className="inline-flex border border-line-default p-0.5">
       {half(state === "claimed", "Claimed")}
       {half(state === "open", "Yours to take")}
+    </span>
+  );
+}
+
+/** The register rows' chevron ("Chevron", 8 by 16, a 1px accent stroke) in a 16px slot; `center` centres it (Inside Swarm, Vision). */
+export function RowChevron({ center = false, className }: { center?: boolean; className?: string }) {
+  return (
+    <span aria-hidden="true" className={cn("hidden w-4 shrink-0 self-center md:flex", center && "justify-center", className)}>
+      <svg viewBox="0 0 9 17" fill="none" stroke="currentColor" className="h-4 w-2 text-accent-default">
+        <path d="M.5.5 8.5 8.5.5 16.5" />
+      </svg>
     </span>
   );
 }
@@ -71,7 +82,7 @@ function LandingCard({ story }: { story: PossibilityStory }) {
       <ul className="mt-12">
         {story.registers.map((row) => {
           return (
-            <li key={row.label} className="border-t-[0.5px] border-line-strong">
+            <li key={row.label} className="hairline-t">
               <Link
                 href={registerHref(story, row.label)}
                 className="group row-lit flex min-h-24 flex-col gap-3 py-5 pr-4 outline-none [--row-gap:0px] after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:gap-10"
@@ -82,7 +93,7 @@ function LandingCard({ story }: { story: PossibilityStory }) {
                   Read it as {row.label.toLowerCase()}
                 </p>
                 <p className="type-body-small flex-1 text-text-secondary md:mr-8">{row.text}</p>
-                <ChevronRightIcon strokeWidth={1} className="hidden size-4 shrink-0 self-center text-accent-default md:ml-auto md:block" />
+                <RowChevron className="md:ml-auto" />
               </Link>
             </li>
           );
@@ -135,7 +146,8 @@ export function Possibility({
 
   return (
     <section className={cn("relative overflow-x-clip py-20", className)} aria-labelledby="possibility-spaces">
-      <div aria-hidden="true" className="column-edge absolute top-0 left-[calc(50%+580px)] hidden h-100 xl:block" />
+      {/* On the content column's right edge (at 1440: x 1300), also when the window is narrower. */}
+      <div aria-hidden="true" className="column-edge absolute top-0 left-[min(calc(50%+580px),calc(100%-16px))] hidden h-100 lg:block" />
       <Container>
         <div className="flex flex-col gap-11 lg:flex-row lg:items-start">
           <div className="max-w-[32.5rem] lg:shrink-0">
