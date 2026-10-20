@@ -9,6 +9,9 @@
   }
   body {
     @apply bg-bg-page text-text-primary type-body;
+    /* Grayscale smoothing, as Figma draws text: macOS's default thickens light text on dark. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
