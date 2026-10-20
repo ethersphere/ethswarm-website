@@ -72,7 +72,10 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 | Hero primary CTA "needs white edge light" (annotation): no edge light drawn in the frame or the CTA component yet | plain orange button | `components/Cta.tsx` |
 | *Content:* the "Full use case (PDF)" files for the 11 stories (#20: `/papers/<use case>.pdf`) | shown as plain text on Landing, Inside Swarm and Vision; a link once the file is set | `data/possibility.ts` (`pdf`) |
 | *Content:* the Book of Swarm PDF ("Read the book", #20: `/papers/book-of-swarm.pdf`) | drawn as a button, not a link | `data/landing.ts` (`book`) |
-| *Content:* Swarm news: headlines, authors, dates, images (all placeholders), and where the items come from (comms, #20) | section left out | new `components/landing/News.tsx` |
+| *Content:* Swarm news "Author" under each headline: blog posts have no author | left out | `components/landing/News.tsx` |
+| Swarm news tabs: the frame's Network / Events / Ecosystem / Media / All are not our blog's categories | the blog's categories + All | `pages/index.tsx` (`newsTabs`) |
+| Swarm news lead: blog banners carry their own title text, which the overlaid headline sits on | banner as it is, under the frame's shade | `components/landing/News.tsx` |
+| Swarm news items: no hover state in the frame | none | `components/landing/News.tsx` |
 | Story 4–8 answers are `text/secondary` in the component, stories 1–3 `text/primary` | all `text/primary`, as story 1 | `components/landing/WhyCarousel.tsx` |
 | "Last 24 hours" figures are captured at build (sla.ethswarm.org sends its whole 23 MB history); the frame has no place for their time | the time follows the label, muted | `components/landing/Telemetry.tsx` |
 | Hover on the eight progress segments and the possibility register rows (not defined) | segments none; rows brighten their label | `components/landing/WhyCarousel.tsx`, `components/sections/Possibility.tsx` |
