@@ -66,6 +66,8 @@ export const howItWorks = {
 
 export type Contract = { name: string; text: string; href?: string };
 
+const GNOSISSCAN = "https://gnosisscan.io/address/";
+
 export const incentives = {
   label: "Incentive mechanics",
   title: "Two reward systems",
@@ -78,11 +80,12 @@ export const incentives = {
         "Stamp prices are adjusted automatically by the price oracle — rising when demand is high, falling when the network has spare capacity.",
       ],
       contractsLabel: "Smart contracts",
-      // No destinations recorded for the contracts yet (#20): plain text until they are.
+      // Each contract's page on Gnosisscan, at the mainnet address Bee itself uses
+      // (go-storage-incentives-abi v0.9.4, abi_mainnet.go); checked live on Gnosis 20 Oct.
       contracts: [
-        { name: "Postage stamp", text: "Handles postage stamp purchases." },
-        { name: "Redistribution game", text: "Manages rounds, proofs, and payouts." },
-        { name: "Price oracle", text: "Adjusts postage prices by supply signal." },
+        { name: "Postage stamp", text: "Handles postage stamp purchases.", href: `${GNOSISSCAN}0x45a1502382541Cd610CC9068e88727426b696293` },
+        { name: "Redistribution game", text: "Manages rounds, proofs, and payouts.", href: `${GNOSISSCAN}0x5069cdfB3D9E56d23B1cAeE83CE6109A7E4fd62d` },
+        { name: "Price oracle", text: "Adjusts postage prices by supply signal.", href: `${GNOSISSCAN}0x47EeF336e7fE5bED98499A4696bce8f28c1B0a8b` },
       ] as Contract[],
     },
     {
@@ -93,7 +96,9 @@ export const incentives = {
         "When the debt crosses a threshold, the peer settles it by issuing a BZZ cheque drawn on their chequebook — a smart contract that holds collateral and enforces payment. Cheques are cashed periodically, settling outstanding bandwidth balances on-chain.",
       ],
       contractsLabel: "Smart contract",
-      contracts: [{ name: "Chequebook", text: "Holds collateral, settles bandwidth cheques." }] as Contract[],
+      // Every node deploys its own chequebook; this is the factory they come from (Bee
+      // pkg/config/chain.go, CurrentFactoryAddress on mainnet).
+      contracts: [{ name: "Chequebook", text: "Holds collateral, settles bandwidth cheques.", href: `${GNOSISSCAN}0xc2d5a532cf69aa9a1378737d8ccdef884b6e7420` }] as Contract[],
     },
   ],
 };

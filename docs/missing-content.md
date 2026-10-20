@@ -126,7 +126,6 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 | Exchanges under DEXs and CEXs (not decided, #25) | the six from the current Get BZZ page: Uniswap, CoW Swap, Jumper; CoinMarketCap, CoinGecko, Messari (the CEX column lists market trackers, not exchanges) | `data/tokenomics.ts` (`getBzz.exchanges`) |
 | "CoW Swap (xDAI)": the label says xDAI, the current page's link opens CoW Swap on Ethereum (WETH to BZZ) | label and link as on the current page | `data/tokenomics.ts` |
 | BZZ address: the current page's swap widget passes `0xdBF3…68da` (xBZZ on Gnosis) on Ethereum, where there is no contract; checked on-chain 19 Oct | swap panel uses BZZ on Ethereum, `0x1906…F8Cb` (16 decimals) | `data/tokenomics.ts` |
-| Smart contract links (Postage stamp, Redistribution game, Price oracle, Chequebook): no destinations in #20 | names without links | `data/tokenomics.ts` (`incentives`) |
 | Field-note reference links still reading "Reference" (both under the first question, the second under the second) | left out | `data/tokenomics.ts` (`fieldNotes`) |
 | Swap panel: the frame draws a 448 × 437 picture; the real CoW Swap widget needs more height | 448 × 560 | `components/tokenomics/GetBzz.tsx` |
 | *Copy:* "uploaders" vs "publishers" (with the copy reviewers) and the withdrawable-stake line in *Next on the roadmap* (#25) | frame text | `data/tokenomics.ts` |
