@@ -115,7 +115,7 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
               <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary">
                 Read it as {row.label.toLowerCase()}
               </p>
-              <p className="type-body-small max-w-[40.625rem] text-text-secondary md:mr-16">{row.text}</p>
+              <p className="type-body-small flex-1 text-text-secondary md:mr-6">{row.text}</p>
               <ChevronRightIcon strokeWidth={1} className="hidden size-4 shrink-0 self-center text-accent-default md:ml-auto md:block md:pl-0" />
             </Link>
           </li>
