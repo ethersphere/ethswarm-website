@@ -1,6 +1,5 @@
 old_url,new_path,file
 https://blog.ethswarm.org/foundation/2020/how-to-run-bee-on-a-dappnode-raspberry-pi/,/blog/2020/how-to-run-bee-on-a-dappnode-raspberry-pi/,how-to-run-bee-on-a-dappnode-raspberry-pi
-https://blog.ethswarm.org/foundation/2020/join-the-swarm-live-release-event/,/blog/2020/join-the-swarm-live-release-event-1/,join-the-swarm-live-release-event-1
 https://blog.ethswarm.org/foundation/2020/join-the-swarm-live-release-event/,/blog/2020/join-the-swarm-live-release-event/,join-the-swarm-live-release-event
 https://blog.ethswarm.org/foundation/2020/monthly-development-update-november-2020/,/blog/2020/monthly-development-update-november-2020/,monthly-development-update-november-2020
 https://blog.ethswarm.org/foundation/2020/monthly-development-update-october-2020/,/blog/2020/monthly-development-update-october-2020/,monthly-development-update-october-2020
@@ -9,8 +8,6 @@ https://blog.ethswarm.org/foundation/2020/swarm-live-event-programme-announcemen
 https://blog.ethswarm.org/foundation/2020/swarm-live-is-live/,/blog/2020/swarm-live-is-live/,swarm-live-is-live
 https://blog.ethswarm.org/foundation/2020/swarm-live-release-notes-and-important-links/,/blog/2020/swarm-live-release-notes-and-important-links/,swarm-live-release-notes-and-important-links
 https://blog.ethswarm.org/foundation/2020/the-sun-is-setting-for-the-old-swarm-network/,/blog/2020/the-sun-is-setting-for-the-old-swarm-network/,the-sun-is-setting-for-the-old-swarm-network
-https://blog.ethswarm.org/foundation/2021/#1-meanwhile-in-swarm/,/blog/2021/1-meanwhile-in-swarm/,1-meanwhile-in-swarm
-https://blog.ethswarm.org/foundation/2021/#1-meanwhile-in-swarm/,/blog/2021/swarm-state-of-the-network/,swarm-state-of-the-network
 https://blog.ethswarm.org/foundation/2021/announcing-the-swarm-foundation-technical-milestones/,/blog/2021/announcing-the-swarm-foundation-technical-milestones/,announcing-the-swarm-foundation-technical-milestones
 https://blog.ethswarm.org/foundation/2021/bee-dashboard/,/blog/2021/bee-dashboard/,bee-dashboard
 https://blog.ethswarm.org/foundation/2021/bee-js-beta-release-and-upcoming-roadmap/,/blog/2021/bee-js-beta-release-and-upcoming-roadmap/,bee-js-beta-release-and-upcoming-roadmap
@@ -270,6 +267,8 @@ https://blog.ethswarm.org/foundation/2026/bee-2-8-1-pre-release/,/blog/2026/bee-
 https://blog.ethswarm.org/foundation/2026/bee-2-8-1-release/,/blog/2026/bee-2-8-1-release/,bee-v2.8.1-release
 https://blog.ethswarm.org/foundation/2026/bee-2-8-2-pre-release/,/blog/2026/bee-2-8-2-release/,bee-v2.8.2-release
 https://blog.ethswarm.org/foundation/2026/bee-2-8-2-release/,/blog/2026/bee-2-8-2-release/,bee-v2.8.2-release
+https://blog.ethswarm.org/foundation/2026/bee-2-8-3-pre-release/,/blog/2026/bee-2-8-3-release/,bee-v2.8.3-release
+https://blog.ethswarm.org/foundation/2026/bee-2-8-3-release/,/blog/2026/bee-2-8-3-release/,bee-v2.8.3-release
 https://blog.ethswarm.org/foundation/2026/bee-2-8-release-notice/,/blog/2026/bee-2-8-release/,bee-v2.8.0-release-notice
 https://blog.ethswarm.org/foundation/2026/bee-2-8-release/,/blog/2026/bee-2-8-release/,bee-v2.8.0-release-notice
 https://blog.ethswarm.org/foundation/2026/monthly-development-update-april-2026/,/blog/2026/monthly-development-update-april-2026/,monthly-development-update-april-2026
@@ -281,11 +280,13 @@ https://blog.ethswarm.org/foundation/2026/monthly-development-update-july-2026/,
 https://blog.ethswarm.org/foundation/2026/monthly-development-update-june-2026/,/blog/2026/monthly-development-update-june-2026/,monthly-development-update-june-2026
 https://blog.ethswarm.org/foundation/2026/monthly-development-update-march-2026/,/blog/2026/monthly-development-update-march-2026/,monthly-development-update-march-2026
 https://blog.ethswarm.org/foundation/2026/monthly-development-update-may-2026/,/blog/2026/monthly-development-update-may-2026/,monthly-development-update-may-2026
+https://blog.ethswarm.org/foundation/2026/monthly-development-update-september-2026/,/blog/2026/monthly-development-update-september-2026/,monthly-development-update-september-2026
 https://blog.ethswarm.org/foundation/2026/state-of-the-network-december-2025/,/blog/2026/state-of-the-network-december-2025/,swarm-state-of-the-network-december-2025
 https://blog.ethswarm.org/foundation/2026/state-of-the-network-february-2026/,/blog/2026/state-of-the-network-february-2026/,swarm-state-of-the-network-february-2026
 https://blog.ethswarm.org/foundation/2026/state-of-the-network-january-2026/,/blog/2026/state-of-the-network-january-2026/,swarm-state-of-the-network-january-2026
 https://blog.ethswarm.org/foundation/2026/swarm-accelerator-2026-hackdays-eleven-projects-one-decentralized-stack/,/blog/2026/swarm-accelerator-2026-hackdays-eleven-projects-one-decentralized/,swarm-accelerator-hackdays-2026
 https://blog.ethswarm.org/foundation/2026/swarm-at-ethprague-2026/,/blog/2026/swarm-at-ethprague-2026/,swarm-at-ethprague-2026
+https://blog.ethswarm.org/foundation/2026/swarm-community-call-24-september-recap/,/blog/2026/swarm-community-call-24-september-recap/,swarm-community-call-september-2026-recap
 https://blog.ethswarm.org/foundation/2026/swarm-community-call-25-june-recap/,/blog/2026/swarm-community-call-25-june-recap/,swarm-community-call-june-2026-recap
 https://blog.ethswarm.org/foundation/2026/swarm-community-call-26-february-recap/,/blog/2026/swarm-community-call-26-february-recap/,swarm-community-call-february-2026-recap
 https://blog.ethswarm.org/foundation/2026/swarm-community-call-26-march-recap/,/blog/2026/swarm-community-call-26-march-recap/,swarm-community-call-march-2026-recap
@@ -301,3 +302,16 @@ https://blog.ethswarm.org/foundation/2026/swarm-state-of-the-network-july-2026/,
 https://blog.ethswarm.org/foundation/2026/swarm-state-of-the-network-june-2026/,/blog/2026/swarm-state-of-the-network-june-2026/,swarm-state-of-the-network-june-2026
 https://blog.ethswarm.org/foundation/2026/swarm-state-of-the-network-march-2026/,/blog/2026/swarm-state-of-the-network-march-2026/,swarm-state-of-the-network-march-2026
 https://blog.ethswarm.org/foundation/2026/swarm-state-of-the-network-may-2026/,/blog/2026/swarm-state-of-the-network-may-2026/,swarm-state-of-the-network-may-2026
+https://blog.ethswarm.org/foundation/2026/swarm-state-of-the-network-september-2026/,/blog/2026/swarm-state-of-the-network-september-2026/,swarm-state-of-the-network-september-2026
+https://blog.ethswarm.org/,/blog/,
+https://blog.ethswarm.org/foundation/,/blog/,
+https://blog.ethswarm.org/c/development-updates/,/blog/development-updates/,
+https://blog.ethswarm.org/foundation/c/development-updates/,/blog/development-updates/,
+https://blog.ethswarm.org/c/ecosystem/,/blog/ecosystem/,
+https://blog.ethswarm.org/foundation/c/ecosystem/,/blog/ecosystem/,
+https://blog.ethswarm.org/c/events/,/blog/events/,
+https://blog.ethswarm.org/foundation/c/events/,/blog/events/,
+https://blog.ethswarm.org/c/grants/,/blog/grants/,
+https://blog.ethswarm.org/foundation/c/grants/,/blog/grants/,
+https://blog.ethswarm.org/c/tutorials/,/blog/tutorials/,
+https://blog.ethswarm.org/foundation/c/tutorials/,/blog/tutorials/,

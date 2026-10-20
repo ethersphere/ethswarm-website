@@ -18,9 +18,14 @@ Re-runnable until the switch: posts keep being written in the Hugo repo until th
   rewritten to the new names.
 - Writes docs/blog-redirects.csv: live blog.ethswarm.org URL (and Hugo aliases) ->
   new URL, for the forwarding pages. The live URL is reproduced with Hugo's own rules (url field,
-  then slug, then the title made into a path).
+  then slug, then the title made into a path). Each old URL is listed once; a URL with a `#`
+  in it is left out (the browser never sends what follows the `#`, so it never worked). The
+  blog home and category pages are added at the end.
+- Writes docs/blog-redirects.vercel.json: the same list as a `redirects` block for the
+  old blog's Vercel project (blog.ethswarm.org), pointing at ethswarm.org.
 """
 import csv
+import json
 import os
 from concurrent.futures import ProcessPoolExecutor
 import re
@@ -39,6 +44,8 @@ UPLOADS = SRC / "static/uploads"
 OUT_POSTS = ROOT / "content/blog"
 OUT_UPLOADS = ROOT / "public/uploads"
 REDIRECTS = ROOT / "docs/blog-redirects.csv"
+VERCEL_REDIRECTS = ROOT / "docs/blog-redirects.vercel.json"
+NEW_BASE = "https://ethswarm.org"
 MAX_WIDTH = 2400
 WEBP_QUALITY = 90
 OLD_BASE = "https://blog.ethswarm.org"
@@ -104,6 +111,8 @@ def main() -> None:
     shutil.copy2(SRC / "content/_index.md", OUT_POSTS / "_index.md")
 
     used_urls: dict[str, str] = {}
+    old_urls: set[str] = set()
+    categories: set[str] = set()
     rows, missing_images, images = [], set(), set()
 
     # A file whose name matches its URL goes first, so it keeps that URL if two posts
@@ -157,10 +166,14 @@ def main() -> None:
 
         if not meta.get("draft"):
             new_path = f"/blog/{year}/{slug}/"
-            rows.append((OLD_BASE + quote(old_path, safe="/#"), new_path, name))
+            categories.update(meta.get("categories", []))
             # Hugo aliases are older URLs that still work on the live blog.
-            for alias in meta.get("aliases", []):
-                rows.append((OLD_BASE + quote("/" + alias.strip("/") + "/", safe="/#"), new_path, name))
+            for path in [old_path] + ["/" + a.strip("/") + "/" for a in meta.get("aliases", [])]:
+                # First post wins when two shared an old URL (the old blog shows only one).
+                if "#" in path or path in old_urls:
+                    continue
+                old_urls.add(path)
+                rows.append((OLD_BASE + quote(path, safe="/"), new_path, name))
 
     # Images: start from an empty folder so renamed files do not linger.
     shutil.rmtree(OUT_UPLOADS, ignore_errors=True)
@@ -173,10 +186,28 @@ def main() -> None:
         if new != text:
             post.write_text(new, encoding="utf-8")
 
+    # The blog home and category listings (/c/<category>/, also under /foundation/).
+    listings = [("/", "/blog/"), ("/foundation/", "/blog/")]
+    for category in sorted(categories):
+        segment = hugo_path(category)
+        listings += [(f"/c/{segment}/", f"/blog/{segment}/"), (f"/foundation/c/{segment}/", f"/blog/{segment}/")]
+    rows = sorted(rows) + [(OLD_BASE + quote(old, safe="/"), new, "") for old, new in listings]
+
     with REDIRECTS.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["old_url", "new_path", "file"])
-        writer.writerows(sorted(rows))
+        writer.writerows(rows)
+
+    # Vercel matches a source with or without its trailing slash via `{/}?`.
+    redirects = [
+        {
+            "source": old[len(OLD_BASE):].rstrip("/") + "{/}?" if old != OLD_BASE + "/" else "/",
+            "destination": NEW_BASE + quote(new, safe="/"),
+            "permanent": True,
+        }
+        for old, new, _ in rows
+    ]
+    VERCEL_REDIRECTS.write_text(json.dumps({"redirects": redirects}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # Same rules as for new images (e.g. scales down WebP that arrived oversized).
     subprocess.run(["node", "scripts/images.mjs"], cwd=ROOT, check=True)

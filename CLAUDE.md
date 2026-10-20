@@ -81,7 +81,8 @@ npm run check      # typecheck + lint + token check — run before every commit
   `npm run images`, which converts PNG/JPG over 300 KB or wider than 2400px to WebP and
   updates the links; run it by hand any time. `npm run check` fails on any image over
   500 KB (PNG/JPG) or wider than 2400px. Rules live in `scripts/image-rules.mjs`. `docs/blog-redirects.csv` maps every live
-  blog.ethswarm.org URL to its new path.
+  blog.ethswarm.org URL to its new path. `docs/blog-redirects.vercel.json` is the same list as a `redirects`
+  block for the old blog's Vercel project. Both are rewritten by the import script.
 
 ## Links and paths
 
