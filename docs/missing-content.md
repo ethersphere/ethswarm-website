@@ -94,7 +94,6 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 |---|---|---|
 | *Content:* the six media (three graphics, a GIF, a video; one slot marked XXX is the story graphic area) | empty slots on bg/surface | `components/vision/Sections.tsx` (`MediaSlot`) |
 | *Content:* the manifesto PDF ("Read the manifesto", #20: `/papers/manifesto.pdf`) | a button without a link | `data/vision.ts` (`manifesto`) |
-| *Content:* the Blog card's description in Where to go next (XXX in the frame) | card without a description; links to /blog/ (#20 says blog.ethswarm.org, which this site replaces) | `content/where-to-go-next.json` |
 | Historical roadmap (switched off in the frame) | not built | — |
 | Search description supplied by the designer | ours | `pages/vision.tsx` |
 
