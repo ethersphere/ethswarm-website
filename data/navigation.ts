@@ -45,8 +45,9 @@ export const navigation: NavGroup[] = [
         href: "https://gateway.ethswarm.org/",
         external: true,
       },
-      { name: "Beeport", description: "Use Swarm without running a node", href: "/beeport" },
-      { name: "Swarm Desktop", description: "Upload and manage your files with ease", href: "/desktop" },
+      // Access is one page (#28): Beeport and Swarm Desktop open its two sections.
+      { name: "Beeport", description: "Use Swarm without running a node", href: "/access/#indirect-access" },
+      { name: "Swarm Desktop", description: "Upload and manage your files with ease", href: "/access/#direct-access" },
     ],
   },
   {

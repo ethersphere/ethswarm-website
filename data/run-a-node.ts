@@ -15,8 +15,8 @@ const DOCS = "https://docs.ethswarm.org/docs";
 const SETUP = `${DOCS}/bee/installation/getting-started`;
 const STAKING = `${DOCS}/bee/working-with-bee/staking`;
 const REDISTRIBUTION = `${DOCS}/concepts/incentives/redistribution-game`;
-// No destination for the Swarm Desktop download yet: the Access page decides it (#20).
-const DOWNLOAD_DESKTOP: LinkItem = { label: "Download Swarm Desktop", kind: "external" };
+// The Access page (#28) sends Swarm Desktop to the docs; the download is their install page.
+const DOWNLOAD_DESKTOP: LinkItem = { label: "Download Swarm Desktop", href: "https://docs.ethswarm.org/docs/desktop/install", kind: "external" };
 // The operator channel needs its channel ID from a Discord admin (#20); the invite until then.
 const OPERATOR_CHANNEL = DISCORD_INVITE;
 
