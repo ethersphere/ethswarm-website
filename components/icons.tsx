@@ -131,3 +131,13 @@ export function GitHubIcon(props: IconProps) {
     </svg>
   );
 }
+
+/** "lineicons:download-1" (Figma 7788:7909): the mark on "Text link / pdf". */
+export function DownloadIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" strokeWidth={0} aria-hidden="true" {...props}>
+      <path d="M7.95 10.72a.48.48 0 0 1-.35-.15L4.65 7.62a.48.48 0 0 1 .68-.68l2.14 2.14V2.56a.48.48 0 1 1 .96 0v6.52l2.14-2.14a.48.48 0 1 1 .68.68l-2.93 2.93a.48.48 0 0 1-.37.17Z" />
+      <path d="M3.31 10.24a.48.48 0 0 0-.96 0v1.6c0 .8.64 1.44 1.44 1.44h8.32c.8 0 1.44-.64 1.44-1.44v-1.6a.48.48 0 0 0-.96 0v1.6a.48.48 0 0 1-.48.48H3.79a.48.48 0 0 1-.48-.48v-1.6Z" />
+    </svg>
+  );
+}

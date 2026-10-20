@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "@/components/Link";
 import { Container } from "@/components/layout/Container";
-import { ChevronRightIcon } from "@/components/icons";
+import { ChevronRightIcon, DownloadIcon } from "@/components/icons";
 import { registerHref, storyId, type PossibilityStory } from "@/data/possibility";
 import { cn } from "@/utils/cn";
 
@@ -47,14 +47,12 @@ function LandingCard({ story }: { story: PossibilityStory }) {
                 href={registerHref(story, row.label)}
                 className="group row-lit flex min-h-24 flex-col gap-3 py-5 pr-4 outline-none [--row-gap:0px] after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:gap-10"
               >
-                {/* "Register row / Landing" (7865:10878): the register in text/primary, its verb in
-                    text/muted, lighting to text/primary on hover with the rules (#26). */}
-                <p className="type-label w-[280px] shrink-0 leading-5!">
-                  <span className="text-text-primary">{row.label}</span>
-                  <br />
-                  <span className="text-text-muted transition-colors group-hover:text-text-primary">{row.sub}</span>
+                {/* "Register row / Landing" (7865:10878, current file): "Read it as …" in a 140
+                    column, muted, lighting to text/primary with the rules on hover (#26). */}
+                <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary">
+                  Read it as {row.label.toLowerCase()}
                 </p>
-                <p className="type-body max-w-[43.75rem] text-text-secondary">{row.text}</p>
+                <p className="type-body-small max-w-[43.75rem] text-text-secondary md:mr-16">{row.text}</p>
                 <ChevronRightIcon strokeWidth={1} className="hidden size-4 shrink-0 self-center text-accent-default md:ml-auto md:block" />
               </Link>
             </li>
@@ -65,6 +63,8 @@ function LandingCard({ story }: { story: PossibilityStory }) {
       {story.pdf && (
         <a href={story.pdf} className="group type-link mt-12 inline-flex items-center gap-1.5 text-text-secondary hover:font-medium hover:text-text-primary">
           Full use case (PDF)
+          {/* "Text link / pdf" (7788:7932): the mark lighter and drawn heavier on hover. */}
+          <DownloadIcon className="size-4 shrink-0 text-accent-default group-hover:text-accent-hover group-hover:[stroke-width:0.5]" />
         </a>
       )}
     </>
