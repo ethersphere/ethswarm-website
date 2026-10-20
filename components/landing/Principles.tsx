@@ -5,9 +5,12 @@ import { principles } from "@/data/landing";
 
 function Chevron() {
   return (
-    <svg viewBox="0 0 7 12" fill="none" stroke="currentColor" aria-hidden="true" className="h-[11px] w-1.5 shrink-0 text-accent-default group-hover:text-accent-hover group-hover:[stroke-width:1.5]">
-      <path d="M.5.5 6 6 .5 11.5" />
-    </svg>
+    // A 16px box with the 6px chevron centred, as the "Destination icon" in the frame.
+    <span aria-hidden="true" className="grid size-4 shrink-0 place-items-center">
+      <svg viewBox="0 0 7 12" fill="none" stroke="currentColor" className="h-[11px] w-1.5 text-accent-default group-hover:text-accent-hover group-hover:[stroke-width:1.5]">
+        <path d="M.5.5 6 6 .5 11.5" />
+      </svg>
+    </span>
   );
 }
 

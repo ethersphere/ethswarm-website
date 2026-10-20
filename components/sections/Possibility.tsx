@@ -20,15 +20,18 @@ function BuildState({ state }: { state: PossibilityStory["state"] }) {
   );
 }
 
-/** A story's title with its build state, and the line under it: the same on every page. */
-export function StoryHead({ story }: { story: PossibilityStory }) {
+/**
+ * A story's title with its build state, and the line under it. `twoLines` keeps two lines
+ * for it whatever its length (Inside Swarm and Vision: a fixed 56 in the frame; Landing: 28).
+ */
+export function StoryHead({ story, twoLines = false }: { story: PossibilityStory; twoLines?: boolean }) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
         <h3 className="type-h2 text-text-primary">{story.title}</h3>
         <BuildState state={story.state} />
       </div>
-      <p className="type-body mt-3 text-text-secondary">{story.lead}</p>
+      <p className={cn("type-body mt-3 text-text-secondary", twoLines && "min-h-14")}>{story.lead}</p>
     </>
   );
 }
@@ -85,6 +88,7 @@ export function Possibility({
   text,
   stories,
   card = LandingCard,
+  className,
 }: {
   label: string;
   title: string;
@@ -92,6 +96,8 @@ export function Possibility({
   stories: PossibilityStory[];
   /** The story card: Landing's three registers by default; Inside Swarm leads with the architecture. */
   card?: (props: { story: PossibilityStory; index: number }) => ReactNode;
+  /** Extra classes for the section (Vision's frame leaves 120 under it, not 80). */
+  className?: string;
 }) {
   const Card = card;
   const [index, setIndex] = useState(0);
@@ -109,7 +115,7 @@ export function Possibility({
   }, [stories]);
 
   return (
-    <section className="relative overflow-x-clip py-20" aria-labelledby="possibility-spaces">
+    <section className={cn("relative overflow-x-clip py-20", className)} aria-labelledby="possibility-spaces">
       <div aria-hidden="true" className="column-edge absolute top-0 left-[calc(50%+580px)] hidden h-100 xl:block" />
       <Container>
         <div className="flex flex-col gap-11 lg:flex-row lg:items-start">
@@ -149,7 +155,8 @@ export function Possibility({
           <div aria-hidden="true" className="tapering-rule mt-5" />
         </div>
 
-        <div id="possibility-story" role="tabpanel" aria-live="polite" className="mt-12">
+        {/* The carousel puts 48 between the rules and the card on Landing, 40 where a reading leads. */}
+        <div id="possibility-story" role="tabpanel" aria-live="polite" className={card === LandingCard ? "mt-12" : "mt-10"}>
           <Card key={index} story={story} index={index} />
         </div>
       </Container>

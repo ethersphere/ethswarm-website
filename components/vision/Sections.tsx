@@ -40,9 +40,10 @@ export function Inherited() {
               key={i}
               className={cn("flex flex-col gap-10 xl:flex-row xl:items-stretch xl:justify-between", i === 1 && "xl:flex-row-reverse")}
             >
-              <div className="flex flex-col gap-3 xl:w-[540px] xl:shrink-0">
-                {row.text.map((p) => (
-                  <p key={p} className="type-body text-text-secondary">
+              <div className="flex flex-col gap-3 xl:w-[540px] xl:shrink-0 xl:self-center">
+                {/* The frame's first row puts 16 between its first two paragraphs, 12 elsewhere. */}
+                {row.text.map((p, j) => (
+                  <p key={p} className={cn("type-body text-text-secondary", i === 0 && j === 1 && "xl:mt-1")}>
                     {p}
                   </p>
                 ))}
@@ -73,7 +74,7 @@ export function Commons() {
         <div className="mt-16 flex flex-col gap-12 xl:flex-row xl:justify-between">
           <div className="flex flex-col gap-3 xl:w-[540px]">
             {commons.text.map((p, i) => (
-              <p key={i} className={cn("type-body text-text-secondary", (i === 2 || i === 3) && "lg:mt-9")}>
+              <p key={i} className={cn("type-body text-text-secondary", (i === 2 || i === 3) && "lg:mt-9", i === 4 && "lg:mt-1")}>
                 {p}
               </p>
             ))}
