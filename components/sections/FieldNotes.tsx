@@ -14,10 +14,12 @@ export type FieldNote = { question: string; answer: string[]; references: { labe
  * (.row-lit), and brightens the question. An open note puts its reference links side by
  * side under the answer.
  */
-export function FieldNotes({ notes, id, className }: { notes: FieldNote[]; id: string; className?: string }) {
+/** `closed`: a divider after the last question too (the Tokenomics frame; Run a Node has none). */
+export function FieldNotes({ notes, id, className, closed = false }: { notes: FieldNote[]; id: string; className?: string; closed?: boolean }) {
   return (
     <section aria-labelledby={id} className={cn("mt-8 pb-20 lg:px-20", className)}>
-      <div className="flex items-center gap-4">
+      {/* The rule is a line on the frame's 220 column; the heading starts 16 after it. */}
+      <div className="flex items-center gap-3.5">
         <span aria-hidden="true" className="h-[57px] w-0.5 shrink-0 bg-line-default" />
         <div>
           <p className="type-label text-text-secondary">Swarm field notes</p>
@@ -29,7 +31,8 @@ export function FieldNotes({ notes, id, className }: { notes: FieldNote[]; id: s
       <div className="mt-12 flex flex-col gap-4 lg:px-4">
         {notes.map((note, i) => (
           <div key={note.question} className="contents">
-            {i > 0 && <hr aria-hidden="true" className="border-line-default" />}
+            {/* Dividers are lines in the frame: drawn, but taking no height. */}
+            {i > 0 && <hr aria-hidden="true" className="-mb-px border-line-default" />}
             <details className="group/note">
               <summary className="row-lit flex after:bottom-[-17px] min-h-[30px] cursor-pointer list-none items-center gap-4 pr-4 text-text-secondary transition-colors outline-none hover:text-text-primary focus-visible:text-text-primary [&::-webkit-details-marker]:hidden">
                 <span className="type-body-small flex-1">{note.question}</span>
@@ -50,6 +53,7 @@ export function FieldNotes({ notes, id, className }: { notes: FieldNote[]; id: s
             </details>
           </div>
         ))}
+        {closed && <hr aria-hidden="true" className="-mb-px border-line-default" />}
       </div>
     </section>
   );

@@ -6,15 +6,17 @@ import { glance } from "@/data/tokenomics";
 import type { LiveState } from "@/lib/live/fetch";
 import { rewardStats, storagePrice } from "@/lib/live/sources";
 import { useLive } from "@/lib/live/useLive";
+import { cn } from "@/utils/cn";
 
 const bzz = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-function Fixed({ label, value, notes }: { label: string; value: string; notes: string[] }) {
+/** `notesWidth`: the frame sets the circulating note in a 174 box, so it wraps after "or". */
+function Fixed({ label, value, notes, notesWidth }: { label: string; value: string; notes: string[]; notesWidth?: string }) {
   return (
     <div className="md:w-[280px] md:shrink-0">
       <p className="type-label text-green-name">{label}</p>
       <p className="type-h3 mt-2 text-text-primary">{value}</p>
-      <div className="type-body-small mt-1 space-y-1 text-text-secondary">
+      <div className={cn("type-body-small mt-1 space-y-1 text-text-secondary", notesWidth)}>
         {notes.map((note) => (
           <p key={note}>{note}</p>
         ))}
@@ -83,7 +85,7 @@ export function Glance() {
               </div>
             </div>
             <Fixed {...glance.supply} />
-            <Fixed {...glance.circulating} />
+            <Fixed {...glance.circulating} notesWidth="md:max-w-[174px]" />
           </div>
           <hr className="mt-7 border-line-default" />
           <ul className="mt-8 grid gap-8 md:grid-cols-3">

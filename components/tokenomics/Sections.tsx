@@ -43,7 +43,7 @@ export function HowItWorks() {
             loading="lazy"
             className="mt-6 h-auto w-full"
           />
-          <figcaption className="mt-6 max-w-[37.5rem] border-l-2 border-green-name px-4">
+          <figcaption className="mt-6 max-w-[634px] border-l-2 border-green-name px-4">
             <Led {...howItWorks.loop.close} className="type-body-small text-text-secondary" />
           </figcaption>
         </figure>
@@ -151,7 +151,8 @@ export function InPractice() {
               <p className="type-label text-text-muted">{route.label}</p>
               <h3 className="type-h3 mt-2 text-text-primary">{route.title}</h3>
               <p className="type-body mt-6 text-text-secondary lg:min-h-[112px]">{route.text}</p>
-              <div className="mt-12">
+              {/* The frame's CTA /Tertiary keeps a 36px box, the label centred in it. */}
+              <div className="mt-12 flex h-9 items-center">
                 <TextLink {...route.link} />
               </div>
             </div>

@@ -125,11 +125,11 @@ export function GetBzz() {
             <div key={exchange.title}>
               <p className="type-label text-text-muted">{exchange.label}</p>
               <h3 className="type-h3 mt-1 text-text-primary">{exchange.title}</h3>
-              <p className="type-body mt-4 text-text-secondary">{exchange.text}</p>
+              <p className="type-body mt-4 py-3 text-text-secondary">{exchange.text}</p>
               {/* One line, flush left under the text. The logos are grey, taking their colour on hover, so six
                   brand colours do not fight the page (Gasper, 19 Oct; the frame's squares only
                   hold the places). */}
-              <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+              <ul className="mt-4 flex flex-wrap gap-x-10 gap-y-4">
                 {exchange.items.map((item) => (
                   <li key={item.name}>
                     <a

@@ -271,7 +271,7 @@ export function Personas() {
         <div className="relative mt-12">
           {branches.map(({ key, persona, body: Body, gap }) => (
             <details key={key} id={`for-${key}`} className="group border-t border-line-default">
-              <summary className="group/row row-lit flex cursor-pointer list-none flex-col gap-4 py-6 pr-4 outline-none [--row-gap:0px] focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:items-center md:justify-between [&::-webkit-details-marker]:hidden">
+              <summary className="group/row row-lit flex cursor-pointer list-none flex-col gap-4 pt-6 pr-4 pb-[23px] outline-none [--row-gap:0px] focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:items-center md:justify-between [&::-webkit-details-marker]:hidden">
                 <span className="flex items-center gap-4">
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true" className="size-4 shrink-0 rotate-90 text-text-secondary transition-[color,stroke-width] group-open:-rotate-90 group-hover/row:stroke-2 group-hover/row:text-text-primary">
                     <path d="M6 3.5 10.5 8 6 12.5" strokeLinecap="round" strokeLinejoin="round" />

@@ -35,7 +35,7 @@ export default function TokenomicsPage() {
       <InPractice />
       <GetBzz />
       <Container>
-        <FieldNotes notes={fieldNotes} id="tokenomics-field-notes" className="mt-0 pt-20" />
+        <FieldNotes notes={fieldNotes} id="tokenomics-field-notes" className="mt-0 pt-20 pb-40" closed />
       </Container>
       <WhereToGoNext page="/tokenomics" />
     </>

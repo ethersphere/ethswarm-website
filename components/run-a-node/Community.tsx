@@ -21,11 +21,12 @@ export function Community() {
                 </li>
               ))}
             </ul>
-            <div className="mt-8">
+            {/* The frame's CTA /Tertiary keeps a 36px box, the label centred in it. */}
+            <div className="mt-8 flex h-9 items-center">
               <TextLink label={community.link.label} href={community.link.href} />
             </div>
           </div>
-          <figure className="border-l-2 border-line-strong px-8 py-4">
+          <figure className="border-l-2 border-line-strong py-4 pr-8 pl-[30px]">
             <figcaption className="type-label flex items-center gap-3 text-text-muted">
               <DiscordIcon className="size-8 shrink-0 text-text-primary" />
               {community.quote.label}
