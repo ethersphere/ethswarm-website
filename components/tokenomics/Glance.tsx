@@ -66,6 +66,9 @@ export function Glance() {
   const states = [price, potAmount, undefined];
   return (
     <section className="relative overflow-x-clip" aria-labelledby="at-a-glance-bzz">
+      {/* The frame's vertical stroke (x 1261, 944 tall), from 21px above the section down past
+          it; above the following sections so their surfaces don't hide it. */}
+      <div aria-hidden="true" className="vertical-rule pointer-events-none absolute top-[-21px] left-[calc(50%+541px)] z-10 hidden h-[944px] xl:block" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-2.5 h-[629px] overflow-hidden">
         <div className="art-tokenomics-glance size-full bg-cover bg-center bg-no-repeat" />
       </div>
