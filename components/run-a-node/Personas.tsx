@@ -262,6 +262,10 @@ export function Personas() {
     <section id={whatBringsYou.id} className="relative scroll-mt-9 overflow-x-clip" aria-labelledby="what-brings-you-here-title">
       <div aria-hidden="true" className="art-run-band pointer-events-none absolute top-px left-1/2 hidden h-[248px] w-[1160px] -translate-x-1/2 bg-cover bg-center bg-no-repeat xl:block" />
       <Container className="relative py-20">
+        {/* The frame's vertical stroke on the column's right edge, as the frame renders it
+            (its gradient runs at an angle, so the stored stops don't describe it): faint
+            beside the dot field, brightest along the rows, gone 48px above the foot. */}
+        <div aria-hidden="true" className="persona-edge pointer-events-none absolute top-0 left-full hidden h-[648px] w-px xl:block" />
         <div className="max-w-[35.625rem]">
           <h2 id="what-brings-you-here-title" className="type-h1 text-text-primary">
             {whatBringsYou.title}

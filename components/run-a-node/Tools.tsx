@@ -11,7 +11,6 @@ export function Tools() {
   return (
     <section aria-labelledby="tools-for-node-operators">
       <Container className="relative py-20">
-        <div aria-hidden="true" className="vertical-rule absolute top-[-50px] left-full hidden h-[773px] w-px! xl:block" />
         <SectionHeading id="tools-for-node-operators" label={tools.label} title={tools.title} />
         <p className="type-body mt-3 max-w-[37.5rem] text-text-secondary">{tools.text}</p>
         <ul className="mt-12 divide-y divide-line-default">

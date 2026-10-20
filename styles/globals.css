@@ -239,6 +239,18 @@
       transparent
     );
   }
+  .persona-edge {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-light-horizon) 19%, transparent),
+      color-mix(in srgb, var(--color-light-horizon) 20%, transparent) 25%,
+      color-mix(in srgb, var(--color-light-horizon) 65%, transparent) 37%,
+      color-mix(in srgb, var(--color-light-horizon) 70%, transparent) 62%,
+      color-mix(in srgb, var(--color-light-horizon) 36%, transparent) 80%,
+      color-mix(in srgb, var(--color-light-horizon) 18%, transparent) 93%,
+      transparent
+    );
+  }
   .column-edge {
     width: 1px;
     background: linear-gradient(
