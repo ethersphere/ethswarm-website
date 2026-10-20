@@ -58,7 +58,7 @@ export function WhereToGoNext({ page }: { page: string }) {
               </>
             );
             const classes =
-              "lit-border relative block h-full min-h-[145px] border bg-bg-surface pt-8 pb-[31px] pr-[72px] pl-8 transition-colors outline-none hover:bg-bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-text-primary";
+              "lit-border lit-border-hover relative block h-full min-h-[145px] border bg-bg-surface pt-8 pb-[31px] pr-[72px] pl-8 transition-colors outline-none hover:bg-bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-text-primary";
             return (
               <li key={card.href ?? i}>
                 {!card.href ? (

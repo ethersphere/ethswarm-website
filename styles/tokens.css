@@ -39,6 +39,8 @@
   /* The dark foot of a telemetry bar (Landing, 7669:10575): a plain value in Figma. */
   --color-light-dim: #424a36;
   --color-line-hover: var(--color-line-default);
+  /* light/edge-hover (library variable on "Card / Destination" Hover): same value as light/edge today. */
+  --color-light-edge-hover: var(--color-light-edge);
   /* The tapering rules: one value ramped by opacity only, not a colour role (Andrea, #12). */
   --color-light-horizon: #d2d9d4;
 

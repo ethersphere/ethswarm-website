@@ -144,6 +144,12 @@
   .lit-border {
     border-image: linear-gradient(90deg, var(--color-line-default), var(--color-light-edge)) 1;
   }
+  /* "Card / Destination", Level=Content, State=Hover: the outline and the lit edge take their
+     hover roles (line/hover, light/edge-hover) along with the surface (#13). */
+  .lit-border-hover:hover,
+  .lit-border-hover:focus-visible {
+    border-image: linear-gradient(90deg, var(--color-line-hover), var(--color-light-edge-hover)) 1;
+  }
 }
 
 /*
