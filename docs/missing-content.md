@@ -70,7 +70,7 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 | Missing | Now | Fill in |
 |---|---|---|
 | Hero primary CTA "needs white edge light" (annotation): no edge light drawn in the frame or the CTA component yet | plain orange button | `components/Cta.tsx` |
-| *Content:* the "Full use case (PDF)" files for the 11 stories (#20: `/papers/<use case>.pdf`) | left out | `data/possibility.ts` (`pdf`) |
+| *Content:* the "Full use case (PDF)" files for the 11 stories (#20: `/papers/<use case>.pdf`) | shown as plain text on Landing, Inside Swarm and Vision; a link once the file is set | `data/possibility.ts` (`pdf`) |
 | *Content:* the Book of Swarm PDF ("Read the book", #20: `/papers/book-of-swarm.pdf`) | drawn as a button, not a link | `data/landing.ts` (`book`) |
 | *Content:* Swarm news: headlines, authors, dates, images (all placeholders), and where the items come from (comms, #20) | section left out | new `components/landing/News.tsx` |
 | Story 4–8 answers are `text/secondary` in the component, stories 1–3 `text/primary` | all `text/primary`, as story 1 | `components/landing/WhyCarousel.tsx` |

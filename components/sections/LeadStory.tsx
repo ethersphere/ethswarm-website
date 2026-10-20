@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link, { sitePath } from "@/components/Link";
 import { ChevronRightIcon } from "@/components/icons";
-import { StoryHead } from "@/components/sections/Possibility";
+import { PdfLink, StoryHead } from "@/components/sections/Possibility";
 import { registerHref, type PossibilityStory } from "@/data/possibility";
 import { cn } from "@/utils/cn";
 
@@ -153,7 +153,7 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
             {lead === "Architecture" && (
               <>
                 <hr className="mt-4 w-[518px] max-w-full border-0 border-t-[0.5px] border-line-strong" />
-                <ul className="mt-4 flex flex-wrap gap-2" aria-label="Building blocks">
+                <ul className="mt-4 flex flex-wrap content-start gap-2 lg:min-h-[106px]" aria-label="Building blocks">
                   {story.architecture.chips.map((chip) => (
                     <li key={chip} className="type-caption border-[0.5px] border-line-strong px-3 py-1.5 text-text-muted">
                       {chip}
@@ -162,6 +162,7 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
                 </ul>
               </>
             )}
+            <PdfLink href={story.pdf} className="mt-4" />
           </div>
           {lead === "Architecture" ? (
             <DiagramViewer index={index} title={story.title} label={reading.figure} />
