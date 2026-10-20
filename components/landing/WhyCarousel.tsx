@@ -88,7 +88,11 @@ export function WhyCarousel() {
                 <span aria-hidden="true" className="story-divider hidden md:block" />
                 <div className="pt-14 pb-8 md:px-6">
                   <p className="type-label text-text-primary">Swarm’s answer</p>
-                  <p className="type-body mt-6 max-w-[27.5rem] text-text-primary">{s.answer}</p>
+                  {/* The first sentence leads in text/primary at Medium; the rest is text/secondary. */}
+                  <p className="type-body mt-6 max-w-[27.5rem] text-text-secondary">
+                    <span className="font-medium text-text-primary">{s.answer.slice(0, s.answer.indexOf(". ") + 1)}</span>
+                    {s.answer.slice(s.answer.indexOf(". ") + 1)}
+                  </p>
                 </div>
               </div>
             ))}
