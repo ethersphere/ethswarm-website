@@ -139,13 +139,13 @@ export function Principles() {
               {card.action.href ? (
                 <Link
                   href={card.action.href}
-                  className="group type-link mt-4 flex items-center gap-3 pt-4 text-text-secondary outline-none hover:font-medium hover:text-text-primary focus-visible:outline-1 focus-visible:outline-text-primary"
+                  className="group type-link mt-4 flex items-center gap-1.5 pt-4 text-text-secondary outline-none hover:font-medium hover:text-text-primary focus-visible:outline-1 focus-visible:outline-text-primary"
                 >
                   {card.action.label}
                   <Chevron />
                 </Link>
               ) : (
-                <p className="type-link mt-4 flex items-center gap-3 pt-4 text-text-secondary">{card.action.label}</p>
+                <p className="type-link mt-4 flex items-center gap-1.5 pt-4 text-text-secondary">{card.action.label}</p>
               )}
             </li>
           ))}

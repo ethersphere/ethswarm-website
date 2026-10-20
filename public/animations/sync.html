@@ -149,7 +149,7 @@
     }
     window.spGraphic = { draw: (t) => { resize(); frame(t); }, duration: T, get size() { return [g.W, g.H]; }, get layout() { return g.layout; } };
     // waits on the finished picture; plays once, up to the seam's fade (player.js)
-    window.swarmPlayer({ canvas, frame, resize, still, end: T - 0.85 });
+    window.swarmPlayer({ canvas, frame, resize, still, end: T - 0.85, marks: steps.filter((s) => s[2]).map((s) => B[s[0]][0]) });
   }
 
   // the step being shown, top left: number, sentence, and a tick per numbered step

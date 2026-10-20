@@ -1,7 +1,7 @@
 // Playback for the Swarm website animations (Inside Swarm, Run a Node), shared by every file.
 // An animation waits on its finished picture, dimmed under a large play control, and plays once
 // when asked: no loop (Gasper, 19 Oct). It ends on the finished picture with "Play again"; while
-// it plays, a small pause control sits in the corner. Off screen or in a hidden tab it holds where
+// it plays, the corner carries the step it is on ("3 / 5"), a way back one step, and pause. Off screen or in a hidden tab it holds where
 // it is. `?t=<seconds>` still draws that one frame, without controls, for stills and exports.
 //
 // The graphic supplies: canvas, frame(t) to draw time t, resize(), still (the finished picture)
@@ -10,6 +10,7 @@
   const ICONS = {
     play: '<path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/>',
     pause: '<path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.5"/>',
+    back: '<path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
     replay: '<path d="M3.5 8a4.5 4.5 0 1 0 1.32-3.18M3.5 3v2.5H6" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>',
   };
   // What the big control says while the animation is not playing: icon, text, accessible name.
@@ -38,16 +39,19 @@
     .sp-cue:focus-visible { outline:none; }
     .sp-cue:focus-visible .sp-disc { outline:2px solid #F2F2F2; outline-offset:3px; }
     .sp-disc svg { width:20px; height:20px; display:block; }
-    .sp-pause { position:absolute; right:12px; bottom:12px; width:32px; height:32px; display:grid; place-items:center;
+    .sp-bar { position:absolute; right:12px; bottom:12px; display:flex; align-items:center; gap:8px; }
+    .sp-bar[hidden] { display:none; }
+    .sp-step { font:400 12px/16px "JetBrains Mono", ui-monospace, monospace; color:#B5B5B5; padding:0 4px;
+      background:#000; font-variant-numeric:tabular-nums; }
+    .sp-btn { width:32px; height:32px; display:grid; place-items:center;
       padding:0; border:1px solid #313A34; background:#000; color:#F2F2F2; cursor:pointer; }
-    .sp-pause[hidden] { display:none; }
-    .sp-pause:hover { border-color:#6F7872; background:#101411; }
-    .sp-pause:focus-visible { outline:2px solid #F2F2F2; outline-offset:2px; }
-    .sp-pause svg { width:16px; height:16px; display:block; }
+    .sp-btn:hover { border-color:#6F7872; background:#101411; }
+    .sp-btn:focus-visible { outline:2px solid #F2F2F2; outline-offset:2px; }
+    .sp-btn svg { width:16px; height:16px; display:block; }
     .sp-player canvas { cursor:pointer; }`;
   document.head.appendChild(style);
 
-  window.swarmPlayer = function swarmPlayer({ canvas, frame, resize, still, end }) {
+  window.swarmPlayer = function swarmPlayer({ canvas, frame, resize, still, end, marks = [] }) {
     const params = new URLSearchParams(location.search);
     const fixed = params.has('t') ? parseFloat(params.get('t')) : null;
     let state = 'ready'; // ready | playing | paused | ended
@@ -58,17 +62,40 @@
     const cue = document.createElement('button');
     cue.type = 'button';
     cue.className = 'sp-cue';
-    const pause = document.createElement('button');
-    pause.type = 'button';
-    pause.className = 'sp-pause';
-    pause.setAttribute('aria-label', 'Pause the animation');
-    pause.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true">${ICONS.pause}</svg>`;
+    // While it plays, the corner shows where it is and a way back (Andrea, #22): "3 / 5" is the
+    // numbered caption on screen, and the back mark returns to the start of that step, or to
+    // the step before when it has only just begun.
+    const button = (label, icon) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sp-btn';
+      b.setAttribute('aria-label', label);
+      b.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true">${ICONS[icon]}</svg>`;
+      return b;
+    };
+    const bar = document.createElement('div');
+    bar.className = 'sp-bar';
+    const back = button('Back one step', 'back');
+    const step = document.createElement('span');
+    step.className = 'sp-step';
+    step.setAttribute('aria-live', 'off');
+    const pause = button('Pause the animation', 'pause');
+    if (marks.length > 1) bar.append(back, step);
+    bar.append(pause);
+    const at = () => { let i = 0; marks.forEach((m, k) => { if (clock >= m - 0.01) i = k; }); return i; };
+    let shown = -1;
+    const position = () => {
+      if (marks.length < 2) return;
+      const i = at();
+      if (i !== shown) { shown = i; step.textContent = `${i + 1} / ${marks.length}`; }
+    };
 
     const paint = () => frame(state === 'ready' ? still : state === 'ended' ? end : clock);
     function controls() {
       const playing = state === 'playing';
       cue.hidden = playing;
-      pause.hidden = !playing;
+      bar.hidden = !playing;
+      position();
       if (!playing) {
         const [icon, text, label] = CUE[state];
         cue.innerHTML = `<span class="sp-disc"><svg viewBox="0 0 16 16" aria-hidden="true">${ICONS[icon]}</svg></span><span>${text}</span>`;
@@ -83,6 +110,7 @@
         return;
       }
       frame(clock);
+      position();
       raf = requestAnimationFrame(loop);
     };
     const start = () => { if (!raf) { last = null; raf = requestAnimationFrame(loop); } };
@@ -102,6 +130,15 @@
     }
     cue.addEventListener('click', toggle);
     pause.addEventListener('click', (event) => { event.stopPropagation(); toggle(); });
+    back.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const i = at();
+      clock = clock - marks[i] > 1.2 ? marks[i] : marks[Math.max(0, i - 1)];
+      last = null;
+      position();
+      if (!raf) paint();
+    });
+    bar.addEventListener('click', (event) => event.stopPropagation());
     canvas.addEventListener('click', toggle);
 
     const ready = document.fonts && document.fonts.load ? document.fonts.load('12px "JetBrains Mono"').catch(() => {}) : Promise.resolve();
@@ -115,7 +152,7 @@
       }).observe(canvas);
       if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; update(); }).observe(canvas);
       document.addEventListener('visibilitychange', update);
-      if (fixed === null) { controls(); holder.append(cue, pause); }
+      if (fixed === null) { controls(); holder.append(cue, bar); }
       update();
       document.documentElement.dataset.ready = '1';
     });

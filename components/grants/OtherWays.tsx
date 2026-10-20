@@ -30,9 +30,10 @@ export function OtherWays() {
                 <div className="lg:w-[220px] lg:shrink-0">
                   <h3 className="type-h3 text-text-primary">{way.name}</h3>
                   {way.destination && (
-                    <p className="type-caption mt-2 flex items-center gap-2 text-text-muted">
-                      <ExternalLinkIcon className="size-3" />
+                    // Resource rows are white, not orange, and the mark follows the label at 6 (#26)
+                    <p className="type-link mt-1.5 flex items-center gap-1.5 text-text-primary opacity-75 transition-opacity group-hover:font-medium group-hover:opacity-100">
                       {way.destination}
+                      <ExternalLinkIcon className="size-4" />
                     </p>
                   )}
                 </div>
@@ -40,7 +41,7 @@ export function OtherWays() {
                 {way.href && <RowChevron />}
               </>
             );
-            const classes = "flex flex-col gap-3 py-6 lg:flex-row lg:items-center lg:gap-0";
+            const classes = "group flex flex-col gap-3 py-6 lg:flex-row lg:items-center lg:gap-0";
             return (
               <li key={way.name}>
                 {!way.href ? (

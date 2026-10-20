@@ -94,7 +94,7 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
             "type-caption inline-flex h-6 items-center border bg-bg-page px-2 whitespace-nowrap transition-colors sm:ml-auto",
             filters.breakingOnly
               ? "border-light-edge text-text-primary"
-              : "border-line-default text-text-secondary hover:border-line-strong hover:text-text-primary",
+              : "border-line-default text-text-secondary hover:border-bg-page hover:bg-bg-surface", // "Filter" Hover (7348:3637)
           )}
         >
           Breaking only

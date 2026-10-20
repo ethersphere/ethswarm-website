@@ -313,7 +313,7 @@
   const STILL = B.ready[0] + 0.5;                // reduced motion: the whole tree, with its address
   window.pushSync = { draw: (t) => { resize(); draw(t); }, duration: T, beats: B, size: [W, H] };
   // waits on the finished tree; plays once, up to the closing fade (player.js)
-  window.swarmPlayer({ canvas: cv, frame: draw, resize, still: STILL, end: B.fade[0] });
+  window.swarmPlayer({ canvas: cv, frame: draw, resize, still: STILL, end: B.fade[0], marks: STEPS.filter((s) => s[2]).map((s) => B[s[0]][0]) });
 })();
 </script>
 </body>

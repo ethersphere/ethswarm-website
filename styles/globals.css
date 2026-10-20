@@ -283,15 +283,16 @@
       color-mix(in srgb, var(--color-text-primary) 90%, transparent)
     );
   }
-  /* A 0.3px line vanishes when the card's edge falls between pixels (three cards in a 1160
-     row do), so it is a full pixel at 0.3 strength: the same light, always drawn
-     (Andrea, 19 Oct: two cards missing their right edge). */
+  /* 0.3px, never rounded to 1px (Andrea, #21). Drawn as a 1px line scaled to 0.3 from the
+     right edge: a 0.3px box vanishes when the card's edge falls between pixels (three cards
+     in a 1160 row do), the scaled line is always painted at 0.3px. */
   .quiet-edges::after {
     top: 0;
     right: 0;
     width: 1px;
     height: 70%;
-    opacity: 0.3;
+    transform: scaleX(0.3);
+    transform-origin: right;
     background: linear-gradient(180deg, color-mix(in srgb, var(--color-text-primary) 90%, transparent), transparent);
   }
 }

@@ -32,7 +32,7 @@ export function Principles() {
                   <h3 className="type-h3 mt-2 text-text-primary">{row.title}</h3>
                 </div>
                 <p className="type-body text-text-secondary lg:ml-20 lg:w-[480px] lg:shrink-0">{row.text}</p>
-                <p className="type-link flex items-center gap-2 text-text-secondary transition-colors group-hover:font-medium group-hover:text-text-primary lg:ml-auto lg:pr-4">
+                <p className="type-link flex items-center gap-1.5 text-text-secondary transition-colors group-hover:font-medium group-hover:text-text-primary lg:ml-auto lg:pr-4">
                   {row.action.label}
                   {row.action.href && <Chevron />}
                 </p>

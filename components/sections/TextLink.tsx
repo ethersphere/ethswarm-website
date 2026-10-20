@@ -27,7 +27,7 @@ export function TextLink({ label, href, kind = "external", className }: { label:
   const body = (
     <>
       {label}
-      <DestinationMark kind={kind} className={cn("text-accent-default", href && "group-hover:text-accent-hover group-hover:[stroke-width:1.5]")} />
+      <DestinationMark kind={kind} className={kind === "github" ? "text-text-primary" : cn("text-accent-default", href && "group-hover:text-accent-hover group-hover:[stroke-width:1.5]")} />
     </>
   );
   if (!href) return <span className={classes}>{body}</span>;

@@ -152,8 +152,8 @@
   letter-spacing: 0.0325rem;
 }
 
-/* Figma sets this style in Inter, the only Inter style in the file; Geist until Andrea
- * confirms Inter is meant (it would be a fourth self-hosted font). */
+/* "Inline emphasis": Geist Medium 13, uppercase, 4px tracking (Andrea, #13: Inter was a
+ * leftover from the wireframe tier, never meant). A lead-in, so not the mono label. */
 @utility type-inline-emphasis {
   font-family: var(--font-sans);
   font-weight: 500;

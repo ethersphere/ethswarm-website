@@ -27,7 +27,7 @@ export function Community() {
           </div>
           <figure className="border-l-2 border-line-strong px-8 py-4">
             <figcaption className="type-label flex items-center gap-3 text-text-muted">
-              <DiscordIcon className="size-8 shrink-0" />
+              <DiscordIcon className="size-8 shrink-0 text-text-primary" />
               {community.quote.label}
             </figcaption>
             <blockquote className="type-body-small mt-2 text-text-secondary">{community.quote.text}</blockquote>

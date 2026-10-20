@@ -19,7 +19,7 @@ function ProjectCard({ project }: { project: Project }) {
         {project.role && <p className="type-label text-text-secondary">{project.role}</p>}
         <h4 className="type-h3 text-text-primary">
           {project.href ? (
-            <a href={project.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2.5 hover:text-text-primary">
+            <a href={project.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 hover:text-text-primary">
               {/* Hover ("Project name + link", 7777:14584): the mark lighter and heavier. Figma also
                   takes the name to Vend Sans 600, which is not self-hosted. */}
               {project.name}

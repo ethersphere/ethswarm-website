@@ -124,7 +124,7 @@ function Operator() {
         {/* No left rule and no side padding: the Discord mark carries the block (#24). */}
         <div className="flex flex-col gap-2">
           <p className="type-label flex items-center gap-3 text-text-muted">
-            <DiscordIcon className="size-8 shrink-0 text-text-muted" />
+            <DiscordIcon className="size-8 shrink-0 text-text-primary" />
             {p.tooling.knowledge.label}
           </p>
           <p className="type-body-small text-text-secondary">{p.tooling.knowledge.text}</p>

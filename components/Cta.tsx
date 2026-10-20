@@ -16,7 +16,7 @@ const styles = {
   secondary:
     "h-9 px-5 border border-line-default text-text-primary hover:border-line-strong hover:bg-bg-surface active:border-line-default active:bg-bg-surface-hover focus-visible:outline-offset-[3px]",
   // A 30px hit area around the drawn 24px line, cancelled by negative margins (component note).
-  tertiary: "type-body-small! -mx-2 -my-1.5 gap-2 px-2 py-1.5 text-text-secondary hover:text-text-primary focus-visible:outline-offset-0",
+  tertiary: "type-body-small! -mx-2 -my-1.5 gap-1.5 px-2 py-1.5 text-text-secondary hover:text-text-primary focus-visible:outline-offset-0",
 };
 
 export function Cta({ href, variant = "primary", className, children }: { href?: string; variant?: keyof typeof styles; className?: string; children: string }) {
