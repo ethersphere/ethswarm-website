@@ -9,13 +9,14 @@
 
 const URL = "https://sla.ethswarm.org/api/v1/all";
 const TIMEOUT_MS = 60_000;
-const BARS = 24;
+// The server keeps one reading every 6 hours (each already a 24-hour average): four a day.
+const BARS = 4;
 
 export type SlaFigure = {
   /** The latest rolling 24-hour value. */
   value: number;
   unit: string;
-  /** One sample per hour over the last 24 hours, oldest first (0–1, for the bar heights). */
+  /** The readings of the last 24 hours, oldest first (0–1, for the bar heights); a missing one is 0. */
   bars: number[];
 };
 
@@ -35,14 +36,9 @@ function figure(series: Series | undefined, scale: (value: number, max: number) 
     .filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v) && v >= 0);
   if (points.length === 0) return null;
   const last = points[points.length - 1];
-  // The last sample in each of the 24 hours before the latest one.
-  const bars: number[] = [];
-  let i = points.length - 1;
-  for (let h = 0; h < BARS; h++) {
-    const end = last[0] - h * 3_600_000;
-    while (i > 0 && points[i][0] > end) i--;
-    bars.unshift(points[i][0] <= end && last[0] - points[i][0] < 25 * 3_600_000 ? points[i][1] : NaN);
-  }
+  // The real readings only, not each repeated to fill an hourly row (Andrea, #29).
+  const bars = points.filter(([t]) => last[0] - t < 24 * 3_600_000).slice(-BARS).map(([, v]) => v);
+  while (bars.length < BARS) bars.unshift(NaN);
   const max = Math.max(...bars.filter(Number.isFinite), last[1]);
   return {
     value: last[1],

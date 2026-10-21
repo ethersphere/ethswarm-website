@@ -1,7 +1,7 @@
 /* Footer content. Wording from the Figma footer component; links from the current site. */
 
 export const mission =
-  "Swarm provides censorship resistant storage and communication infrastructure for a sovereign digital society.";
+  "Swarm provides storage and communication infrastructure for a sovereign digital society.";
 
 export const foundationLinks = [
   { name: "Swarm Foundation", href: "/foundation" },

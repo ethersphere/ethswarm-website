@@ -5,7 +5,11 @@ const percent = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 const speed = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const stamp = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
 
-/* Twenty-four bars, one per hour, 1.5px wide across the figure's 180px (7669:10639); a missing hour stays empty. */
+/*
+ * One bar per SLA reading of the last 24 hours (four, 6 hours apart), 1.5px wide across the
+ * figure's 180px (7669:10639); a missing reading stays empty. The frame draws 24 hourly bars,
+ * but the server has no hourly values (Andrea, #29: four real readings).
+ */
 function Bars({ bars }: { bars: number[] }) {
   return (
     <div aria-hidden="true" className="flex h-[26px] w-[180px] items-end justify-between">
