@@ -30,8 +30,8 @@ const diagrams = {
 
 /*
  * "Diagram viewer" (Components 7647:6072…): the diagram fitted to its well; the expand
- * control opens it full height in a dialog (State=Open). Trim marks at the top right and
- * bottom left, and the figure label under it.
+ * control opens it full height in a dialog (State=Open). Two trim marks, off the top right
+ * and the bottom left (.diagram-marks), and the figure label under it.
  */
 function DiagramViewer({ index, title, label, kind }: { index: number; title: string; label: string; kind: keyof typeof diagrams }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -46,9 +46,10 @@ function DiagramViewer({ index, title, label, kind }: { index: number; title: st
   }, []);
   return (
     <figure className="flex flex-col gap-2 pb-2 lg:w-[576px] lg:shrink-0">
-      <div className={cn("trim-marks group relative bg-bg-surface [--mark:var(--color-light-edge)] transition-colors hover:bg-bg-surface-hover", set.well)}>
-        <div className={cn("absolute flex justify-center", set.fit)}>
-          <img src={src} alt={alt} loading="lazy" className="h-full w-auto object-contain" />
+      <div className={cn("diagram-marks group relative bg-bg-surface transition-colors hover:bg-bg-surface-hover", set.well)}>
+        {/* The picture fills its fit box and is contained in it, so its size never follows the column's height. */}
+        <div className={cn("absolute", set.fit)}>
+          <img src={src} alt={alt} loading="lazy" className="size-full object-contain" />
         </div>
         <button
           type="button"

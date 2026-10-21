@@ -157,3 +157,4 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 | Clients, Bee: its description starts "A Swarm node wrapped in a desktop app", the Swarm Desktop card's text | as written | `data/developer-hub.ts` (`clients`) |
 | Specs and Book of Swarm go to Paper Library pages that don't exist yet (`/papers/…`) | linked; the build warns until those pages exist | `data/developer-hub.ts` (`resources`) |
 | Layout below 1440 not defined (#23) | stacks; the catalog band is sticky from 1024 up only | |
+| Story card's Build state switch (Claimed / Yours to take): on this frame it is filled (bg/surface, no outline), a local change to its instance; the component and the Landing, Vision and Inside Swarm frames have the outline | outlined, as the component, on all four pages (question for Andrea) | `components/sections/Possibility.tsx` (`BuildState`) |
