@@ -1579,6 +1579,11 @@
       "source": "/foundation/c/tutorials{/}?",
       "destination": "https://ethswarm.org/blog/tutorials/",
       "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://ethswarm.org/blog/",
+      "permanent": true
     }
   ]
 }
