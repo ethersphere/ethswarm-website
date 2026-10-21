@@ -136,10 +136,9 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 
 | What | Built as | Where |
 |---|---|---|
-| Swarm Desktop row: the frame names `docs.ethswarm.org/desktop`, which is a 404 (20 Oct) | shows that text, opens `docs.ethswarm.org/docs/desktop/introduction` | `data/access.ts` (`direct`) |
+| Swarm Desktop row (and Run a Node's Tools row): the frame names `docs.ethswarm.org/desktop`, which is a 404 (20 Oct); the link is the docs introduction (Gasper, 21 Oct), the visible text is open | shows that text, opens `docs.ethswarm.org/docs/desktop/introduction` | `data/access.ts` (`direct`), `data/run-a-node.ts` (`tools`) |
 | In-browser clients: no destination until those clients ship (#28) | "—" as plain text, no mark, no hover | `data/access.ts` (`browser`) |
 | Direct access intro: "store, retrieve and share" flagged by Andrea, "upload, download and share" suggested; copy signed off (#28) | as written | `data/access.ts` (`direct`) |
 | Nook: no description beyond "Independently built", on the copy owner's instruction (#28) | as written | `data/access.ts` |
 | The callout on node operation and Swarm Desktop: unresolved between design and copy (#28) | as written | `data/access.ts` (`direct.note`) |
-| Run a Node's Tools row still links `desktop.ethswarm.org`, as its frame does; #28 says not to use it | as its frame | `data/run-a-node.ts` |
 

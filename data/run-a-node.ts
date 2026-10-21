@@ -431,8 +431,10 @@ export const tools = {
     {
       name: "Swarm Desktop",
       text: "The easiest way to run a node. Installs and manages a Bee node for you — no terminal needed. The right starting point for hobbyists and anyone wanting to get running in 10 minutes.",
-      destination: "desktop.ethswarm.org",
-      href: "https://desktop.ethswarm.org/",
+      // The frame names desktop.ethswarm.org, which redirects to the old site's Desktop page;
+      // the docs introduction is the right link (Gasper, 21 Oct), shown as on Access.
+      destination: "docs.ethswarm.org/desktop",
+      href: "https://docs.ethswarm.org/docs/desktop/introduction",
       kind: "external" as Destination,
     },
     {
