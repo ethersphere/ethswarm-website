@@ -93,7 +93,7 @@ function VisionGraphic({ index, title, label }: { index: number; title: string; 
           className="absolute -top-[5.49%] -left-[4.69%] h-[110.98%] w-[109.38%] max-w-none"
         />
       </div>
-      <figcaption className="pl-2.5 font-mono text-[0.5rem] leading-3 text-text-muted">{label}</figcaption>
+      <figcaption className="pl-2.5 font-mono text-[0.5rem] leading-3 whitespace-pre text-text-muted">{label}</figcaption>
     </figure>
   );
 }
