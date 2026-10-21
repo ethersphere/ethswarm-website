@@ -102,6 +102,8 @@
   .art-landing-book { background-image: url("./images/landing-book.webp"); }
   .art-possibility-signature { background-image: url("./images/possibility-signature.webp"); }
   .art-access-hero { background-image: url("./images/access-hero.webp"); }
+  .art-devhub-hero { background-image: url("./images/devhub-hero.webp"); }
+  .art-devhub-band { background-image: url("./images/devhub-band.webp"); }
   .art-run-hero { background-image: url("./images/run-hero.webp"); }
   .art-run-glance { background-image: url("./images/run-glance.webp"); }
   .art-run-band { background-image: url("./images/run-band.webp"); }
@@ -130,6 +132,8 @@
     .art-landing-book { background-image: url("./images/landing-book-2x.webp"); }
     .art-possibility-signature { background-image: url("./images/possibility-signature-2x.webp"); }
     .art-access-hero { background-image: url("./images/access-hero-2x.webp"); }
+    .art-devhub-hero { background-image: url("./images/devhub-hero-2x.webp"); }
+    .art-devhub-band { background-image: url("./images/devhub-band-2x.webp"); }
     .art-run-hero { background-image: url("./images/run-hero-2x.webp"); }
     .art-run-glance { background-image: url("./images/run-glance-2x.webp"); }
     .art-run-band { background-image: url("./images/run-band-2x.webp"); }
@@ -202,7 +206,8 @@
  * .telemetry-band  the well the figures sit in, dark at the left and open to the right.
  * .story-divider   the rule between "The problem" and "Swarm's answer", fading downward.
  * .quiet-edges     an Ecosystem card's two lit hairlines: 0.5px along the top, brightening
- *                  to the right, and 0.3px down the right edge, gone after 170 of 243.
+ *                  to the right, and 0.3px down the right edge, gone after 170 of 243
+ *                  (--quiet-edge sets that length; Developer Hub's boxed cards run 75.5%).
  *                  Hairlines on purpose (#16): don't round them to 1px.
  */
 @layer components {
@@ -350,7 +355,7 @@
     top: 0;
     right: 0;
     width: 1px;
-    height: 70%;
+    height: var(--quiet-edge, 70%);
     transform: scaleX(0.3);
     transform-origin: right;
     background: linear-gradient(180deg, color-mix(in srgb, var(--color-text-primary) 90%, transparent), transparent);
@@ -470,6 +475,18 @@
       color-mix(in srgb, var(--color-paper-text-primary) 35%, transparent) 50%,
       color-mix(in srgb, var(--color-paper-text-primary) 95%, transparent)
     );
+  }
+  /* The diagram viewer's corner marks (Figma "trim mark", Inside Swarm and Developer Hub): off
+     the bottom left a quiet rule 32–8 out, 1 below, and an upright 10–24 below. The frame's
+     top-right pair lies outside its clipped row, so it never shows (Gasper, 21 Oct). */
+  .diagram-marks::before {
+    content: "";
+    position: absolute;
+    inset: -12px -22px -24px -32px;
+    pointer-events: none;
+    background:
+      linear-gradient(color-mix(in srgb, var(--color-line-default) 60%, transparent), color-mix(in srgb, var(--color-line-default) 60%, transparent)) left 0 bottom 23px / 24px 1px no-repeat,
+      linear-gradient(color-mix(in srgb, var(--color-line-default) 60%, transparent), color-mix(in srgb, var(--color-line-default) 60%, transparent)) left 32px bottom 0 / 1px 14px no-repeat;
   }
   .trim-marks {
     position: relative;

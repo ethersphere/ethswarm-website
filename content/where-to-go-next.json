@@ -127,28 +127,28 @@
     "tone": "surface",
     "cards": [
       {
+        "label": "Discord",
+        "href": "https://discord.ethswarm.org",
+        "text": "The #develop-on-swarm channel on Discord, where developers building right now ask questions and compare notes with the team.",
+        "link": "Join the conversation"
+      },
+      {
         "label": "Collaborations",
         "href": "/collaborations",
         "text": "See who is building on Swarm right now, grouped by what they solve - streaming, agent memory, identity, data provenance.",
-        "link": "See who's building"
+        "link": "Find your use case"
       },
       {
         "label": "Research Hub",
         "href": "/research-hub",
         "text": "Where the protocol primitives on this page came from, what is still open, and what the research is heading toward next.",
-        "link": "Understand the protocol"
+        "link": "Watch the protocol change"
       },
       {
         "label": "Grants",
         "href": "/grants",
         "text": "Funding for projects that push Swarm's capabilities further - open year-round, no minimum team size, no deadlines.",
-        "link": "Learn about grants"
-      },
-      {
-        "label": "Discord",
-        "href": "https://discord.ethswarm.org",
-        "text": "The #develop-on-swarm channel, where developers building right now ask questions and compare notes with the team.",
-        "link": "Join the Discord"
+        "link": "Propose what you’d build"
       }
     ]
   },

@@ -142,3 +142,20 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 | Nook: no description beyond "Independently built", on the copy owner's instruction (#28) | as written | `data/access.ts` |
 | The callout on node operation and Swarm Desktop: unresolved between design and copy (#28) | as written | `data/access.ts` (`direct.note`) |
 
+
+## Developer Hub (`/developer-hub/`, #23)
+
+| What | Built as | Where |
+|---|---|---|
+| Swarmy: its maturity reads "??", not settled (#23) | no label; shown under All only | `data/developer-hub.ts` (`dApps`) |
+| Beekeeper, Etherproxy, IPFS: descriptions read XXX (implementation note) | name and links only | `data/developer-hub.ts` (`tools`) |
+| "See what's live": the note says it scrolls to Build with; the link inventory (#20) says `/collaborations/` | scrolls to Build with | `data/developer-hub.ts` (`hero`) |
+| Catalog links with no destination yet (devrel / ecosystem projects, #20). Open: bChan, OpenStreetMap on Swarm, Multimedia streaming & chat, Shiny App, StorageBeat, Chat, Identity Management, Forum, Key-Value Store, File Manager, Streaming, Bee‑wasm, Mobile node, weeb-3, Vertex. Code: OpenStreetMap on Swarm, Swarmy, Shiny App, Identity Management, Forum, Key-Value Store | the label in muted text, no mark, not a link | `data/developer-hub.ts` |
+| SwarmScan Code: the inventory says hidden, "do not build" (only public repo is from 2021); the frame shows it | Open only | `data/developer-hub.ts` (`tools`) |
+| Swarm Desktop and Beeport Open (dApps), Swarm Desktop Open (Clients): no row in the inventory | the Desktop docs introduction and beeport.ethswarm.org, as on Access | `data/developer-hub.ts` |
+| Devcon.buzz Open: the inventory notes devcon.buzz now redirects to the Budapest Blockchain Week app | devcon.buzz, as the inventory gives | `data/developer-hub.ts` (`dApps`) |
+| Clients, Bee: its description starts "A Swarm node wrapped in a desktop app", the Swarm Desktop card's text | as written | `data/developer-hub.ts` (`clients`) |
+| Specs and Book of Swarm go to Paper Library pages that don't exist yet (`/papers/…`) | linked; the build warns until those pages exist | `data/developer-hub.ts` (`resources`) |
+| Layout below 1440 not defined (#23) | stacks; the catalog band is sticky from 1024 up only | |
+| Story card's Build state switch (Claimed / Yours to take): on this frame it is filled (bg/surface, no outline), a local change to its instance; the component and the Landing, Vision and Inside Swarm frames have the outline | outlined, as the component, on all four pages (question for Andrea) | `components/sections/Possibility.tsx` (`BuildState`) |
+| Story diagrams when the reading is opened ("Continue reading", State=Open; also Inside Swarm): the frames size each story by hand (most 544 wide, some narrower) and crop what overflows | one rule: 544 wide, a taller diagram scrolls inside the well from its middle (Gasper, 21 Oct); question whether the per-story sizes matter | `components/sections/LeadStory.tsx` (`DiagramViewer`) |

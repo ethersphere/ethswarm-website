@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "@/components/Link";
 import { Container } from "@/components/layout/Container";
 import { DownloadIcon } from "@/components/icons";
@@ -132,6 +132,17 @@ export function Possibility({
   const Card = card;
   const [index, setIndex] = useState(0);
   const story = stories[index];
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Arrow keys step the stories: right advances, left from the first wraps to the last (implementation notes).
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const next = (index + step + stories.length) % stories.length;
+    setIndex(next);
+    tabs.current[next]?.focus();
+  };
 
   // Open the story named in the address (#decentralized-frontend), on arrival and on a later jump.
   useEffect(() => {
@@ -146,8 +157,8 @@ export function Possibility({
 
   return (
     <section className={cn("relative overflow-x-clip py-20", className)} aria-labelledby="possibility-spaces">
-      {/* On the content column's right edge (at 1440: x 1300), also when the window is narrower. */}
-      <div aria-hidden="true" className="column-edge absolute top-0 left-[min(calc(50%+580px),calc(100%-16px))] hidden h-100 lg:block" />
+      {/* On the content column's right edge (at 1440: x 1300), also when the window is narrower: below 1280 the column keeps a 16px gutter. */}
+      <div aria-hidden="true" className="column-edge absolute top-0 left-[min(calc(50%+564px),calc(100%-16px))] xl:left-[calc(50%+580px)] hidden h-100 lg:block" />
       <Container>
         <div className="flex flex-col gap-11 lg:flex-row lg:items-start">
           <div className="max-w-[32.5rem] lg:shrink-0">
@@ -162,14 +173,18 @@ export function Possibility({
 
         <div className="mt-6">
           <div aria-hidden="true" className="tapering-rule" />
-          <div role="tablist" aria-label="Stories" className="relative mt-5 flex gap-10 overflow-x-auto pb-[3px]">
+          <div role="tablist" aria-label="Stories" onKeyDown={onKeyDown} className="relative mt-5 flex gap-10 overflow-x-auto pb-[3px]">
             {stories.map((s, i) => (
               <button
                 key={s.title}
+                ref={(element) => {
+                  tabs.current[i] = element;
+                }}
                 id={storyId(s)}
                 type="button"
                 role="tab"
                 aria-selected={i === index}
+                tabIndex={i === index ? 0 : -1}
                 aria-controls="possibility-story"
                 title={s.title}
                 onClick={() => setIndex(i)}
