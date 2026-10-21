@@ -29,7 +29,7 @@ export function News({ tabs }: { tabs: NewsTab[] }) {
   return (
     <section className="relative py-20" aria-labelledby="swarm-news">
       {/* The frame's vertical stroke on the column's right edge, from the tab band down into the footer. */}
-      <div aria-hidden="true" className="vertical-rule pointer-events-none absolute top-[195.5px] left-[min(calc(50%+580px),calc(100%-16px))] z-10 hidden h-[944px] lg:block" />
+      <div aria-hidden="true" className="vertical-rule pointer-events-none absolute top-[195.5px] left-[min(calc(50%+564px),calc(100%-16px))] xl:left-[calc(50%+580px)] z-10 hidden h-[944px] lg:block" />
       <Container>
         <h2 id="swarm-news" className="type-h2 py-2.5 text-text-primary">
           Swarm news

@@ -157,8 +157,8 @@ export function Possibility({
 
   return (
     <section className={cn("relative overflow-x-clip py-20", className)} aria-labelledby="possibility-spaces">
-      {/* On the content column's right edge (at 1440: x 1300), also when the window is narrower. */}
-      <div aria-hidden="true" className="column-edge absolute top-0 left-[min(calc(50%+580px),calc(100%-16px))] hidden h-100 lg:block" />
+      {/* On the content column's right edge (at 1440: x 1300), also when the window is narrower: below 1280 the column keeps a 16px gutter. */}
+      <div aria-hidden="true" className="column-edge absolute top-0 left-[min(calc(50%+564px),calc(100%-16px))] xl:left-[calc(50%+580px)] hidden h-100 lg:block" />
       <Container>
         <div className="flex flex-col gap-11 lg:flex-row lg:items-start">
           <div className="max-w-[32.5rem] lg:shrink-0">
