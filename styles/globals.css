@@ -476,17 +476,15 @@
       color-mix(in srgb, var(--color-paper-text-primary) 95%, transparent)
     );
   }
-  /* The diagram viewer's two corner marks (Figma "trim mark", Inside Swarm and Developer Hub):
-     off the top right a light-edge rule 6–22 past the edge and an upright 12–4 above it;
-     off the bottom left a quiet rule 32–8 out, 1 below, and an upright 10–24 below. */
+  /* The diagram viewer's corner marks (Figma "trim mark", Inside Swarm and Developer Hub): off
+     the bottom left a quiet rule 32–8 out, 1 below, and an upright 10–24 below. The frame's
+     top-right pair lies outside its clipped row, so it never shows (Gasper, 21 Oct). */
   .diagram-marks::before {
     content: "";
     position: absolute;
     inset: -12px -22px -24px -32px;
     pointer-events: none;
     background:
-      linear-gradient(90deg, color-mix(in srgb, var(--color-light-edge) 35%, transparent), color-mix(in srgb, var(--color-light-edge) 55%, transparent)) right 0 top 12px / 16px 1px no-repeat,
-      linear-gradient(color-mix(in srgb, var(--color-light-edge) 55%, transparent), color-mix(in srgb, var(--color-light-edge) 55%, transparent)) right 22px top 0 / 1px 8px no-repeat,
       linear-gradient(color-mix(in srgb, var(--color-line-default) 60%, transparent), color-mix(in srgb, var(--color-line-default) 60%, transparent)) left 0 bottom 23px / 24px 1px no-repeat,
       linear-gradient(color-mix(in srgb, var(--color-line-default) 60%, transparent), color-mix(in srgb, var(--color-line-default) 60%, transparent)) left 32px bottom 0 / 1px 14px no-repeat;
   }
