@@ -11,18 +11,19 @@ export type Resource = { name: string; text: string; destination: string; href?:
  * is the link. The tag is white, not orange (#23, #24): text/primary at 75% at rest, full
  * and heavier on hover, when the rules above and below the row light up (.row-lit).
  * Figma sets the hover tag in JetBrains Mono Bold; only 400–500 are self-hosted, so it is
- * Medium here.
+ * Medium here. A row that stays on the site ends in the chevron (Developer Hub's Paper Library rows, #19).
  */
-/* `meta`: the description as a short uppercase label line (Access) instead of body text. */
-export function ResourceRow({ resource, meta = false, className }: { resource: Resource; meta?: boolean; className?: string }) {
+/* `meta`: the description as a short uppercase label line (Access) instead of body text.
+   `large`: the name as H3 (Developer Hub's Resources), not body. */
+export function ResourceRow({ resource, meta = false, large = false, className }: { resource: Resource; meta?: boolean; large?: boolean; className?: string }) {
   const { name, text, destination, href, kind, noMark } = resource;
   const body = (
     <>
-      <p className="type-body text-text-primary lg:w-[220px] lg:shrink-0">{name}</p>
+      <p className={cn("text-text-primary lg:w-[220px] lg:shrink-0", large ? "type-h3" : "type-body")}>{name}</p>
       <p className={cn("min-w-0 flex-1 text-text-secondary", meta ? "type-label uppercase" : "type-body-small")}>{text}</p>
       <p className="type-link flex items-center gap-1.5 text-text-primary opacity-75 transition-opacity group-hover:font-medium group-hover:opacity-100 lg:w-[300px] lg:shrink-0 lg:justify-end">
         {destination}
-        {noMark ? <span aria-hidden="true" className="size-4 shrink-0" /> : kind !== "internal" && <DestinationMark kind={kind} />}
+        {noMark ? <span aria-hidden="true" className="size-4 shrink-0" /> : <DestinationMark kind={kind} />}
       </p>
     </>
   );
