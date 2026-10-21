@@ -21,7 +21,8 @@ function Picture({ post, className }: { post: NewsPost; className: string }) {
  * posts from our blog. The frame's tabs (Network, Events, Ecosystem, Media, All) are
  * placeholders for categories; these are the blog's own, All first selected as in the
  * frame. Without JavaScript the All tab shows. The frame's "Author" is left out: posts
- * have no author (docs/missing-content.md).
+ * have no author (docs/missing-content.md). The lead's headline sits under its picture, not
+ * on it: blog banners carry their own title (Andrea, #29).
  */
 export function News({ tabs }: { tabs: NewsTab[] }) {
   const [current, setCurrent] = useState(tabs.length - 1);
@@ -29,7 +30,7 @@ export function News({ tabs }: { tabs: NewsTab[] }) {
   return (
     <section className="relative py-20" aria-labelledby="swarm-news">
       {/* The frame's vertical stroke on the column's right edge, from the tab band down into the footer. */}
-      <div aria-hidden="true" className="vertical-rule pointer-events-none absolute top-[195.5px] left-[min(calc(50%+564px),calc(100%-16px))] xl:left-[calc(50%+580px)] z-10 hidden h-[944px] lg:block" />
+      <div aria-hidden="true" className="vertical-rule pointer-events-none absolute top-[195.5px] left-[min(calc(50%+564px),calc(100%-16px))] xl:left-[calc(50%+580px)] -bottom-[1.5px] z-10 hidden lg:block" />
       <Container>
         <h2 id="swarm-news" className="type-h2 py-2.5 text-text-primary">
           Swarm news
@@ -37,11 +38,9 @@ export function News({ tabs }: { tabs: NewsTab[] }) {
         <CategoryTabs className="mt-12" label="News by category" tabs={tabs.map((t) => t.name)} current={current} onSelect={setCurrent} panel="swarm-news-posts" />
         <div id="swarm-news-posts" role="tabpanel" aria-live="polite" className="mt-12">
           {lead && (
-            <Link href={lead.path} className="relative block h-[420px] outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary">
-              <Picture post={lead} className="absolute inset-0 size-full" />
-              {/* The frame's shade: the lower 320, clear to 96% page black. */}
-              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-80 bg-linear-to-b from-transparent via-bg-page/75 via-55% to-bg-page/96" />
-              <span className="absolute bottom-10 left-10 flex max-w-[860px] flex-col gap-3 pr-10">
+            <Link href={lead.path} className="flex flex-col gap-6 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary">
+              <Picture post={lead} className="h-[420px] w-full" />
+              <span className="flex max-w-[860px] flex-col gap-3">
                 {lead.category && <span className="type-label text-green-name">{lead.category}</span>}
                 <span className="type-h1 text-text-primary">{lead.title}</span>
                 <time dateTime={lead.date} className="type-caption text-text-muted">

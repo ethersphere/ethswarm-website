@@ -1,57 +1,51 @@
 // Playback for the Swarm website animations (Inside Swarm, Run a Node), shared by every file.
-// An animation waits on its finished picture, dimmed under a large play control, and plays once
-// when asked: no loop (Gasper, 19 Oct). It ends on the finished picture with "Play again"; while
-// it plays, the corner carries the step it is on ("3 / 5"), a way back one step, and pause. Off screen or in a hidden tab it holds where
-// it is. `?t=<seconds>` still draws that one frame, without controls, for stills and exports.
+// An animation waits on its finished picture, dimmed under a play control, and plays once when
+// asked: no loop (Gasper, 19 Oct). The control is Andrea's (#29): a black disc with a 1px white
+// edge, centred, with no label and nothing in the corner. While it plays the control is gone;
+// hovering brings up pause in the same disc, and a paused one shows play on hover. It ends on
+// the finished picture with a replay mark. The dim arrives and leaves with the control. A tap
+// on the picture plays and pauses, since a phone has no hover. Off screen or in a hidden tab it
+// holds where it is. `?t=<seconds>` still draws that one frame, without controls, for stills.
 //
 // The graphic supplies: canvas, frame(t) to draw time t, resize(), still (the finished picture)
-// and end (the last moment before its closing fade).
+// and end (the last moment before its closing fade). `marks` (the step starts) is no longer used.
 (() => {
   const ICONS = {
-    play: '<path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/>',
-    pause: '<path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.5"/>',
-    back: '<path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+    // Its box centred on the disc, then 4 to the right: centred mathematically, a triangle reads
+    // as sitting left (Andrea, #29).
+    play: '<path d="M4.25 3.5v9l7.5-4.5z" fill="currentColor" transform="translate(3.2 0)"/>',
+    pause: '<path d="M5.5 4v8M10.5 4v8" stroke="currentColor" stroke-width="1.5"/>',
     replay: '<path d="M3.5 8a4.5 4.5 0 1 0 1.32-3.18M3.5 3v2.5H6" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>',
   };
-  // What the big control says while the animation is not playing: icon, text, accessible name.
+  // The control in each state: icon and accessible name.
   const CUE = {
-    ready: ['play', 'Play', 'Play the animation'],
-    paused: ['play', 'Resume', 'Resume the animation'],
-    ended: ['replay', 'Play again', 'Play the animation again'],
+    ready: ['play', 'Play the animation'],
+    playing: ['pause', 'Pause the animation'],
+    paused: ['play', 'Resume the animation'],
+    ended: ['replay', 'Play the animation again'],
   };
 
-  // Colours are the site's tokens written out: this page is a standalone file shown in a frame.
-  // The big control sits centred on a dimmed picture so it reads as "this is a video", drawn
-  // like the site's secondary action: page black, a line/strong edge, text/primary mark; on
-  // hover bg/surface and a light/edge border (Gasper, 19 Oct: subtle, no orange; Andrea to design).
+  // Colours are the site's tokens written out (this page is a standalone file shown in a frame):
+  // white is text/primary. The dim leaves the still at 35%.
   const style = document.createElement('style');
   style.textContent = `
     .sp-player { position:relative; }
-    .sp-cue { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-      gap:12px; padding:0; border:0; background:rgba(0,0,0,0.45); color:#B5B5B5; cursor:pointer;
-      font:500 12px/16px "JetBrains Mono", ui-monospace, monospace; letter-spacing:0.04em; text-transform:uppercase; }
-    .sp-cue[hidden] { display:none; }
-    .sp-disc { width:56px; height:56px; display:grid; place-items:center; background:#000; color:#F2F2F2;
-      border:1px solid #6F7872; transition:background-color 150ms, border-color 150ms; }
-    .sp-cue:hover { color:#F2F2F2; }
-    .sp-cue:hover .sp-disc { background:#101411; border-color:#979E7C; }
-    .sp-cue:active .sp-disc { background:#1E2621; }
-    .sp-cue:focus-visible { outline:none; }
+    .sp-cue { position:absolute; inset:0; display:grid; place-items:center; padding:0; border:0;
+      background:rgba(0,0,0,0.65); cursor:pointer; opacity:1; transition:opacity 150ms; }
+    .sp-player[data-state=playing] .sp-cue, .sp-player[data-state=paused] .sp-cue { opacity:0; }
+    @media (hover:hover) {
+      .sp-player[data-state=playing]:hover .sp-cue, .sp-player[data-state=paused]:hover .sp-cue { opacity:1; }
+    }
+    @media (hover:none) { .sp-player[data-state=paused] .sp-cue { opacity:1; } }
+    .sp-player[data-quiet] .sp-cue { opacity:0; }
+    .sp-cue:focus-visible { outline:none; opacity:1 !important; }
+    .sp-disc { width:56px; height:56px; display:grid; place-items:center; border-radius:50%;
+      background:#000; color:#F2F2F2; border:1px solid #F2F2F2; }
     .sp-cue:focus-visible .sp-disc { outline:2px solid #F2F2F2; outline-offset:3px; }
-    .sp-disc svg { width:20px; height:20px; display:block; }
-    .sp-bar { position:absolute; right:12px; bottom:12px; display:flex; align-items:center; gap:8px; }
-    .sp-bar[hidden] { display:none; }
-    .sp-step { font:400 12px/16px "JetBrains Mono", ui-monospace, monospace; color:#B5B5B5; padding:0 4px;
-      background:#000; font-variant-numeric:tabular-nums; }
-    .sp-btn { width:32px; height:32px; display:grid; place-items:center;
-      padding:0; border:1px solid #313A34; background:#000; color:#F2F2F2; cursor:pointer; }
-    .sp-btn:hover { border-color:#6F7872; background:#101411; }
-    .sp-btn:focus-visible { outline:2px solid #F2F2F2; outline-offset:2px; }
-    .sp-btn svg { width:16px; height:16px; display:block; }
-    .sp-player canvas { cursor:pointer; }`;
+    .sp-disc svg { width:20px; height:20px; display:block; overflow:visible; }`;
   document.head.appendChild(style);
 
-  window.swarmPlayer = function swarmPlayer({ canvas, frame, resize, still, end, marks = [] }) {
+  window.swarmPlayer = function swarmPlayer({ canvas, frame, resize, still, end }) {
     const params = new URLSearchParams(location.search);
     const fixed = params.has('t') ? parseFloat(params.get('t')) : null;
     let state = 'ready'; // ready | playing | paused | ended
@@ -62,45 +56,14 @@
     const cue = document.createElement('button');
     cue.type = 'button';
     cue.className = 'sp-cue';
-    // While it plays, the corner shows where it is and a way back (Andrea, #22): "3 / 5" is the
-    // numbered caption on screen, and the back mark returns to the start of that step, or to
-    // the step before when it has only just begun.
-    const button = (label, icon) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'sp-btn';
-      b.setAttribute('aria-label', label);
-      b.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true">${ICONS[icon]}</svg>`;
-      return b;
-    };
-    const bar = document.createElement('div');
-    bar.className = 'sp-bar';
-    const back = button('Back one step', 'back');
-    const step = document.createElement('span');
-    step.className = 'sp-step';
-    step.setAttribute('aria-live', 'off');
-    const pause = button('Pause the animation', 'pause');
-    if (marks.length > 1) bar.append(back, step);
-    bar.append(pause);
-    const at = () => { let i = 0; marks.forEach((m, k) => { if (clock >= m - 0.01) i = k; }); return i; };
-    let shown = -1;
-    const position = () => {
-      if (marks.length < 2) return;
-      const i = at();
-      if (i !== shown) { shown = i; step.textContent = `${i + 1} / ${marks.length}`; }
-    };
 
     const paint = () => frame(state === 'ready' ? still : state === 'ended' ? end : clock);
     function controls() {
-      const playing = state === 'playing';
-      cue.hidden = playing;
-      bar.hidden = !playing;
-      position();
-      if (!playing) {
-        const [icon, text, label] = CUE[state];
-        cue.innerHTML = `<span class="sp-disc"><svg viewBox="0 0 16 16" aria-hidden="true">${ICONS[icon]}</svg></span><span>${text}</span>`;
-        cue.setAttribute('aria-label', label);
-      }
+      holder.dataset.state = state;
+      if (state === 'ended') delete holder.dataset.quiet;
+      const [icon, label] = CUE[state];
+      cue.innerHTML = `<span class="sp-disc"><svg viewBox="0 0 16 16" aria-hidden="true">${ICONS[icon]}</svg></span>`;
+      cue.setAttribute('aria-label', label);
     }
     const loop = (now) => {
       if (last !== null) clock += Math.min(0.1, (now - last) / 1000);
@@ -110,7 +73,6 @@
         return;
       }
       frame(clock);
-      position();
       raf = requestAnimationFrame(loop);
     };
     const start = () => { if (!raf) { last = null; raf = requestAnimationFrame(loop); } };
@@ -121,25 +83,21 @@
       if (state === 'playing' && visible && !document.hidden) start(); else paint();
     }
     function toggle() {
-      const focused = document.activeElement === cue || document.activeElement === pause;
       if (state === 'playing') state = 'paused';
       else { if (state !== 'paused') clock = 0; state = 'playing'; }
       controls(); update();
-      // keep the keyboard on whichever control is now showing
-      if (focused) (state === 'playing' ? pause : cue).focus();
     }
-    cue.addEventListener('click', toggle);
-    pause.addEventListener('click', (event) => { event.stopPropagation(); toggle(); });
-    back.addEventListener('click', (event) => {
-      event.stopPropagation();
-      const i = at();
-      clock = clock - marks[i] > 1.2 ? marks[i] : marks[Math.max(0, i - 1)];
-      last = null;
-      position();
-      if (!raf) paint();
+    // The control covers the picture, so a click or tap anywhere on it plays and pauses. The
+    // click itself makes the control go; it comes back once the pointer moves on the picture.
+    let from = null;
+    cue.addEventListener('click', (event) => {
+      toggle();
+      if (event.detail > 0 && state !== 'ended') { holder.dataset.quiet = ''; from = [event.clientX, event.clientY]; }
     });
-    bar.addEventListener('click', (event) => event.stopPropagation());
-    canvas.addEventListener('click', toggle);
+    holder.addEventListener('pointermove', (event) => {
+      if (from && Math.hypot(event.clientX - from[0], event.clientY - from[1]) > 8) { delete holder.dataset.quiet; from = null; }
+    });
+    holder.addEventListener('pointerleave', () => { delete holder.dataset.quiet; from = null; });
 
     const ready = document.fonts && document.fonts.load ? document.fonts.load('12px "JetBrains Mono"').catch(() => {}) : Promise.resolve();
     ready.then(() => {
@@ -152,7 +110,7 @@
       }).observe(canvas);
       if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; update(); }).observe(canvas);
       document.addEventListener('visibilitychange', update);
-      if (fixed === null) { controls(); holder.append(cue, bar); }
+      if (fixed === null) { controls(); holder.append(cue); }
       update();
       document.documentElement.dataset.ready = '1';
     });

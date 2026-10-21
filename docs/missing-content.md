@@ -69,12 +69,10 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 
 | Missing | Now | Fill in |
 |---|---|---|
-| Hero primary CTA "needs white edge light" (annotation): no edge light drawn in the frame or the CTA component yet | plain orange button | `components/Cta.tsx` |
 | *Content:* the "Full use case (PDF)" files for the 11 stories (#20: `/papers/<use case>.pdf`) | shown as plain text on Landing, Inside Swarm and Vision; a link once the file is set | `data/possibility.ts` (`pdf`) |
 | *Content:* the Book of Swarm PDF ("Read the book", #20: `/papers/book-of-swarm.pdf`) | drawn as a button, not a link | `data/landing.ts` (`book`) |
 | *Content:* Swarm news "Author" under each headline: blog posts have no author | left out | `components/landing/News.tsx` |
 | Swarm news tabs: the frame's Network / Events / Ecosystem / Media / All are not our blog's categories | the blog's categories + All | `pages/index.tsx` (`newsTabs`) |
-| Swarm news lead: blog banners carry their own title text, which the overlaid headline sits on | banner as it is, under the frame's shade | `components/landing/News.tsx` |
 | Swarm news items: no hover state in the frame | none | `components/landing/News.tsx` |
 | Story 4–8 answers are `text/secondary` in the component, stories 1–3 `text/primary` | all `text/primary`, as story 1 | `components/landing/WhyCarousel.tsx` |
 | "Last 24 hours" figures are captured at build (sla.ethswarm.org sends its whole 23 MB history); the frame has no place for their time | the time follows the label, muted | `components/landing/Telemetry.tsx` |
@@ -120,9 +118,8 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 
 | Missing | Now | Fill in |
 |---|---|---|
-| Bandwidth price: no single figure. Bee prices bandwidth through the SWAP price oracle (Gnosis `0xA57A…bd94`, `getPrice()`: 100,000 PLUR per accounting unit) at `(32 − proximity) × 10,000` units a chunk, so per GB it runs from ~0.026 BZZ (closest peer) to ~0.84 (farthest). Which figure the card shows needs Andrea or the Bee team | dash, "unavailable" | `components/tokenomics/Glance.tsx`, `lib/live/sources.ts` |
+| Bandwidth price: no single figure. Bee prices bandwidth through the SWAP price oracle (Gnosis `0xA57A…bd94`, `getPrice()`: 100,000 PLUR per accounting unit) at `(32 − proximity) × 10,000` units a chunk, so per GB it runs from ~0.026 BZZ (closest peer) to ~0.84 (farthest). Andrea (#29): stakeholders want this figure, so it needs working out: a representative figure for a typical retrieval, with the range noted if it has to be one | dash, "unavailable" | `components/tokenomics/Glance.tsx`, `lib/live/sources.ts` |
 | Redistribution pot reads swarmscan's latest reward, as the current Get BZZ page does; Run a Node shows the same figure as "Last paid to one node" | live | `components/tokenomics/Glance.tsx` |
-| Exchanges under DEXs and CEXs (not decided, #25) | the six from the current Get BZZ page: Uniswap, CoW Swap, Jumper; CoinMarketCap, CoinGecko, Messari (the CEX column lists market trackers, not exchanges) | `data/tokenomics.ts` (`getBzz.exchanges`) |
 | "CoW Swap (xDAI)": the label says xDAI, the current page's link opens CoW Swap on Ethereum (WETH to BZZ) | label and link as on the current page | `data/tokenomics.ts` |
 | BZZ address: the current page's swap widget passes `0xdBF3…68da` (xBZZ on Gnosis) on Ethereum, where there is no contract; checked on-chain 19 Oct | swap panel uses BZZ on Ethereum, `0x1906…F8Cb` (16 decimals) | `data/tokenomics.ts` |
 | Field-note reference links still reading "Reference" (both under the first question, the second under the second) | left out | `data/tokenomics.ts` (`fieldNotes`) |
@@ -136,7 +133,6 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 
 | What | Built as | Where |
 |---|---|---|
-| Swarm Desktop row (and Run a Node's Tools row): the frame names `docs.ethswarm.org/desktop`, which is a 404 (20 Oct); the link is the docs introduction (Gasper, 21 Oct), the visible text is open | shows that text, opens `docs.ethswarm.org/docs/desktop/introduction` | `data/access.ts` (`direct`), `data/run-a-node.ts` (`tools`) |
 | In-browser clients: no destination until those clients ship (#28) | "—" as plain text, no mark, no hover | `data/access.ts` (`browser`) |
 | Direct access intro: "store, retrieve and share" flagged by Andrea, "upload, download and share" suggested; copy signed off (#28) | as written | `data/access.ts` (`direct`) |
 | Nook: no description beyond "Independently built", on the copy owner's instruction (#28) | as written | `data/access.ts` |
