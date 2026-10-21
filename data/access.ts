@@ -28,7 +28,7 @@ export const direct = {
   rows: [
     // The frame names docs.ethswarm.org/desktop (not desktop.ethswarm.org, which redirects to
     // the page this replaces), but that path is a 404: the docs keep Desktop under
-    // /docs/desktop/, so the row opens its introduction (checked 20 Oct; question in #29).
+    // /docs/desktop/, so the row opens its introduction (the right link, Gasper, 21 Oct).
     { name: "Swarm Desktop App", text: "Swarm Foundation built • Easiest start", destination: "docs.ethswarm.org/desktop", href: "https://docs.ethswarm.org/docs/desktop/introduction" },
     { name: "Nook", text: "Independently built • Still in beta", destination: "nook-drive.eth.limo", href: "https://nook-drive.eth.limo/" },
   ] as Resource[],
