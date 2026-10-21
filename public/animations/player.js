@@ -1,7 +1,7 @@
 // Playback for the Swarm website animations (Inside Swarm, Run a Node), shared by every file.
 // An animation waits on its finished picture, dimmed under a play control, and plays once when
 // asked: no loop (Gasper, 19 Oct). The control is Andrea's (#29): a black disc with a 1px white
-// edge, centred, with no label and nothing in the corner. While it plays the control is gone;
+// edge, centred, with no label and nothing in the corner (Hi-fi Pages 7986:5069). While it plays the control is gone;
 // hovering brings up pause in the same disc, and a paused one shows play on hover. It ends on
 // the finished picture with a replay mark. The dim arrives and leaves with the control. A tap
 // on the picture plays and pauses, since a phone has no hover. Off screen or in a hidden tab it
@@ -10,12 +10,12 @@
 // The graphic supplies: canvas, frame(t) to draw time t, resize(), still (the finished picture)
 // and end (the last moment before its closing fade). `marks` (the step starts) is no longer used.
 (() => {
+  // Andrea's "Animation control" (Hi-fi Pages 7986:5069), drawn on its 72px disc: the triangle's
+  // box sits 4 right of centre, since centred mathematically it reads as sitting left.
   const ICONS = {
-    // Its box centred on the disc, then 4 to the right: centred mathematically, a triangle reads
-    // as sitting left (Andrea, #29).
-    play: '<path d="M4.25 3.5v9l7.5-4.5z" fill="currentColor" transform="translate(3.2 0)"/>',
-    pause: '<path d="M5.5 4v8M10.5 4v8" stroke="currentColor" stroke-width="1.5"/>',
-    replay: '<path d="M3.5 8a4.5 4.5 0 1 0 1.32-3.18M3.5 3v2.5H6" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>',
+    play: '<path d="M28 22 52 36 28 50Z" fill="currentColor"/>',
+    pause: '<path d="M29 26h4v20h-4zM39 26h4v20h-4z" fill="currentColor"/>',
+    replay: '<path d="M38.26 23.2C44.47 24.29 49 29.69 49 36s-4.53 11.71-10.74 12.8c-6.22 1.1-12.32-2.43-14.48-8.35-2.15-5.93.26-12.55 5.72-15.71" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M23.786 22.845 32.964 22.742 28.286 30.639Z" fill="currentColor"/>',
   };
   // The control in each state: icon and accessible name.
   const CUE = {
@@ -26,12 +26,14 @@
   };
 
   // Colours are the site's tokens written out (this page is a standalone file shown in a frame):
-  // white is text/primary. The dim leaves the still at 35%.
+  // white is text/primary, the hovered disc bg/surface. The dim is page black at 35%, and every
+  // change of state fades over 0.18s, ease in and out, as the prototype.
   const style = document.createElement('style');
   style.textContent = `
     .sp-player { position:relative; }
     .sp-cue { position:absolute; inset:0; display:grid; place-items:center; padding:0; border:0;
-      background:rgba(0,0,0,0.65); cursor:pointer; opacity:1; transition:opacity 150ms; }
+      background:rgba(0,0,0,0.35); color:#F2F2F2; cursor:pointer; opacity:1;
+      transition:opacity 180ms cubic-bezier(0.42,0,0.58,1); }
     .sp-player[data-state=playing] .sp-cue, .sp-player[data-state=paused] .sp-cue { opacity:0; }
     @media (hover:hover) {
       .sp-player[data-state=playing]:hover .sp-cue, .sp-player[data-state=paused]:hover .sp-cue { opacity:1; }
@@ -39,10 +41,10 @@
     @media (hover:none) { .sp-player[data-state=paused] .sp-cue { opacity:1; } }
     .sp-player[data-quiet] .sp-cue { opacity:0; }
     .sp-cue:focus-visible { outline:none; opacity:1 !important; }
-    .sp-disc { width:56px; height:56px; display:grid; place-items:center; border-radius:50%;
-      background:#000; color:#F2F2F2; border:1px solid #F2F2F2; }
-    .sp-cue:focus-visible .sp-disc { outline:2px solid #F2F2F2; outline-offset:3px; }
-    .sp-disc svg { width:20px; height:20px; display:block; overflow:visible; }`;
+    .sp-disc { width:72px; height:72px; display:block; overflow:visible; }
+    .sp-disc circle { fill:#000; stroke:#F2F2F2; transition:fill 180ms cubic-bezier(0.42,0,0.58,1); }
+    @media (hover:hover) { .sp-player:not([data-state=ended]) .sp-cue:hover .sp-disc circle { fill:#101411; } }
+    .sp-cue:focus-visible .sp-disc { outline:2px solid #F2F2F2; outline-offset:3px; border-radius:50%; }`;
   document.head.appendChild(style);
 
   window.swarmPlayer = function swarmPlayer({ canvas, frame, resize, still, end }) {
@@ -62,7 +64,7 @@
       holder.dataset.state = state;
       if (state === 'ended') delete holder.dataset.quiet;
       const [icon, label] = CUE[state];
-      cue.innerHTML = `<span class="sp-disc"><svg viewBox="0 0 16 16" aria-hidden="true">${ICONS[icon]}</svg></span>`;
+      cue.innerHTML = `<svg class="sp-disc" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="35.5"/>${ICONS[icon]}</svg>`;
       cue.setAttribute('aria-label', label);
     }
     const loop = (now) => {
