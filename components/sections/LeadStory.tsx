@@ -21,15 +21,23 @@ function ExpandIcon() {
   );
 }
 
+/* The two diagram sets: Inside Swarm's (576x482 well) and Developer Hub's ("Diagram viewer /
+   NN development": a 466 well, the diagram fitted into 402 by 390 at its centre). */
+const diagrams = {
+  Architecture: { folder: "inside-swarm", alt: "Architecture diagram", well: "h-[482px]", fit: "inset-6" },
+  Development: { folder: "developer-hub", alt: "Development diagram", well: "h-[466px]", fit: "inset-x-[87px] inset-y-[38px]" },
+};
+
 /*
- * "Diagram viewer" (Components 7647:6072…): the diagram fitted to its 576x482 well; the
- * expand control opens it full height in a dialog (State=Open). Trim marks at the top
- * right and bottom left, and the figure label under it.
+ * "Diagram viewer" (Components 7647:6072…): the diagram fitted to its well; the expand
+ * control opens it full height in a dialog (State=Open). Trim marks at the top right and
+ * bottom left, and the figure label under it.
  */
-function DiagramViewer({ index, title, label }: { index: number; title: string; label: string }) {
+function DiagramViewer({ index, title, label, kind }: { index: number; title: string; label: string; kind: keyof typeof diagrams }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const src = sitePath(`/images/inside-swarm/diagram-${String(index + 1).padStart(2, "0")}.webp`);
-  const alt = `Architecture diagram: ${title}`;
+  const set = diagrams[kind];
+  const src = sitePath(`/images/${set.folder}/diagram-${String(index + 1).padStart(2, "0")}.webp`);
+  const alt = `${set.alt}: ${title}`;
   useEffect(() => {
     const d = dialog.current;
     const close = (event: MouseEvent) => event.target === d && d?.close();
@@ -38,8 +46,8 @@ function DiagramViewer({ index, title, label }: { index: number; title: string; 
   }, []);
   return (
     <figure className="flex flex-col gap-2 pb-2 lg:w-[576px] lg:shrink-0">
-      <div className="trim-marks group relative h-[482px] bg-bg-surface [--mark:var(--color-light-edge)] transition-colors hover:bg-bg-surface-hover">
-        <div className="absolute inset-6 flex justify-center">
+      <div className={cn("trim-marks group relative bg-bg-surface [--mark:var(--color-light-edge)] transition-colors hover:bg-bg-surface-hover", set.well)}>
+        <div className={cn("absolute flex justify-center", set.fit)}>
           <img src={src} alt={alt} loading="lazy" className="h-full w-auto object-contain" />
         </div>
         <button
@@ -91,15 +99,17 @@ function VisionGraphic({ index, title, label }: { index: number; title: string; 
 
 /*
  * A story card that leads with one reading (Components "Possibility carousel", Page=Inside
- * Swarm and Page=Vision, Collapsed and Expanded): the other readings as closed rows, the
- * lead reading open beside its figure. The text is clamped until "Continue reading". On
- * Inside Swarm the building blocks follow as chips ("Pill / Kind=Chip": 0.5 border, #19)
- * and the figure is the diagram viewer; on Vision it is the story's graphic.
+ * Swarm, Vision and Developer Hub, Collapsed and Expanded): the other readings as closed
+ * rows, the lead reading open beside its figure. The text is clamped until "Continue
+ * reading". On Inside Swarm and Developer Hub the building blocks or tools follow as chips
+ * ("Pill / Kind=Chip": 0.5 border, #19) and the figure is the diagram viewer; on Vision it
+ * is the story's graphic.
  */
-function LeadStory({ story, index, lead }: { story: PossibilityStory; index: number; lead: "Architecture" | "Vision" }) {
+function LeadStory({ story, index, lead }: { story: PossibilityStory; index: number; lead: "Architecture" | "Vision" | "Development" }) {
   const [open, setOpen] = useState(false);
   const closed = story.registers.filter((r) => r.label !== lead);
-  const reading = lead === "Architecture" ? story.architecture : story.vision;
+  const reading = lead === "Architecture" ? story.architecture : lead === "Development" ? story.development : story.vision;
+  const chips = lead === "Vision" ? null : lead === "Architecture" ? { label: "Building blocks", items: story.architecture.chips } : { label: "Tools", items: story.development.chips };
   return (
     <>
       <StoryHead story={story} twoLines />
@@ -142,18 +152,19 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
                 onClick={() => setOpen(!open)}
                 aria-expanded={open}
                 className={cn(
-                  "type-body-small cursor-pointer text-left text-text-primary", // no hover state, on purpose (#26)
+                  "type-body-small cursor-pointer text-left text-text-primary underline", // underlined in all three frames; no hover state, on purpose (#26)
                   open ? "mt-3" : "absolute right-0 bottom-0 w-[360px] max-w-full bg-linear-to-r from-transparent via-bg-page via-8% to-bg-page pl-7",
                 )}
               >
                 {open ? "Show less" : "Continue reading"}
               </button>
             </div>
-            {lead === "Architecture" && (
+            {chips && (
               <>
                 <hr className="hairline-t mt-4 h-px w-[518px] max-w-full border-0" />
-                <ul className="mt-4 flex flex-wrap content-start gap-2 lg:min-h-[106px]" aria-label="Building blocks">
-                  {story.architecture.chips.map((chip) => (
+                {/* Inside Swarm's chips sit at the top of their 106 row; Developer Hub's "Tool row" centres them. */}
+                <ul className={cn("mt-4 flex flex-wrap gap-2 lg:min-h-[106px]", lead === "Development" ? "content-center" : "content-start")} aria-label={chips.label}>
+                  {chips.items.map((chip) => (
                     <li key={chip} className="type-caption hairline px-3 py-1.5 text-text-muted">
                       {chip}
                     </li>
@@ -163,8 +174,8 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
             )}
             <PdfLink href={story.pdf} className="mt-4" />
           </div>
-          {lead === "Architecture" ? (
-            <DiagramViewer index={index} title={story.title} label={reading.figure} />
+          {lead !== "Vision" ? (
+            <DiagramViewer index={index} title={story.title} label={reading.figure} kind={lead} />
           ) : (
             <VisionGraphic index={index} title={story.title} label={reading.figure} />
           )}
@@ -180,4 +191,8 @@ export function ArchitectureStory(props: { story: PossibilityStory; index: numbe
 
 export function VisionStory(props: { story: PossibilityStory; index: number }) {
   return <LeadStory {...props} lead="Vision" />;
+}
+
+export function DevelopmentStory(props: { story: PossibilityStory; index: number }) {
+  return <LeadStory {...props} lead="Development" />;
 }
