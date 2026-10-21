@@ -6,17 +6,15 @@ import { glance } from "@/data/tokenomics";
 import type { LiveState } from "@/lib/live/fetch";
 import { rewardStats, storagePrice } from "@/lib/live/sources";
 import { useLive } from "@/lib/live/useLive";
-import { cn } from "@/utils/cn";
 
 const bzz = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-/** `notesWidth`: the frame sets the circulating note in a 174 box, so it wraps after "or". */
-function Fixed({ label, value, notes, notesWidth }: { label: string; value: string; notes: string[]; notesWidth?: string }) {
+function Fixed({ label, value, notes }: { label: string; value: string; notes: string[] }) {
   return (
-    <div className="md:w-[280px] md:shrink-0">
+    <div>
       <p className="type-label text-green-name">{label}</p>
       <p className="type-h3 mt-2 text-text-primary">{value}</p>
-      <div className={cn("type-body-small mt-1 space-y-1 text-text-secondary", notesWidth)}>
+      <div className="type-body-small mt-1 space-y-1 text-text-secondary">
         {notes.map((note) => (
           <p key={note}>{note}</p>
         ))}
@@ -27,9 +25,9 @@ function Fixed({ label, value, notes, notesWidth }: { label: string; value: stri
 
 /*
  * A live figure on the card: a dash while loading (and with JavaScript off), the value when
- * it arrives, a dash marked unavailable on failure. The "live" dot beside the source says
- * the figure is read from the network, as on the frame; it goes once the figure is known to
- * be unavailable. `state` is absent where no source is wired yet (bandwidth price).
+ * it arrives, a dash marked unavailable on failure. No "live" dot: the dash alone is the
+ * placeholder (Andrea, #25, 20 Oct; don't reinstate it). `state` is absent where no source
+ * is wired yet (bandwidth price).
  */
 function Live({ label, unit, source, state }: { label: string; unit: string; source: string; state?: LiveState<number> }) {
   const status = state?.status ?? "error";
@@ -41,14 +39,7 @@ function Live({ label, unit, source, state }: { label: string; unit: string; sou
       </p>
       <p className="type-body-small mt-1 flex items-center gap-2 text-text-secondary">
         {source}
-        {status === "error" ? (
-          <span className="text-text-muted">· unavailable</span>
-        ) : (
-          <span className="flex items-center gap-2 text-text-primary">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-line-strong" />
-            live
-          </span>
-        )}
+        {status === "error" && <span className="text-text-muted">· unavailable</span>}
       </p>
     </div>
   );
@@ -77,10 +68,11 @@ export function Glance() {
       </div>
       <Container className="relative flex justify-center py-20">
         <InfoCard shadow className="w-full max-w-[62.5rem] p-6 sm:p-10">
-          <div className="flex flex-col gap-8 md:flex-row">
-            <div className="flex items-start gap-8">
+          {/* The header sits on the same three columns as the blocks below (40 / 357 / 675). */}
+          <div className="grid gap-8 md:grid-cols-3">
+            <div className="flex items-start gap-4">
               <GlanceIcon />
-              <div className="md:w-[280px]">
+              <div className="min-w-0">
                 <h2 id="at-a-glance-bzz" className="type-h2 text-text-primary uppercase">
                   {glance.title}
                 </h2>
@@ -88,7 +80,7 @@ export function Glance() {
               </div>
             </div>
             <Fixed {...glance.supply} />
-            <Fixed {...glance.circulating} notesWidth="md:max-w-[174px]" />
+            <Fixed {...glance.circulating} />
           </div>
           <hr className="mt-7 border-line-default" />
           <ul className="mt-8 grid gap-8 md:grid-cols-3">

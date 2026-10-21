@@ -106,7 +106,6 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 |---|---|---|
 | "Recently connected" in the hero (three places with "n min ago", a roll that keeps going): no source. Swarmscan's node list has a city per node but no "first seen" time and no sorting, and is ~25 MB across 40 pages | left out; the two reward figures are live from swarmscan (`/v1/redistribution/stats`) | `components/run-a-node/Hero.tsx`, `lib/live/sources.ts` |
 | Economics wells: 548 × 250 in the frame; the two animations are drawn at 600 × 310, so at 548 wide they stand 283 tall | the animation's own ratio, as on Inside Swarm (#22) | `components/run-a-node/Economics.tsx` |
-| "Download Swarm Desktop" (three branches): no destination (#20: the Access page decides; Tools' Swarm Desktop row goes to desktop.ethswarm.org) | drawn as a link, not linked | `data/run-a-node.ts` (`DOWNLOAD_DESKTOP`) |
 | Operator channel ("Join the channel" ×2, "Meet the operators"): channel ID from a Discord admin (#20) | the Discord invite | `data/run-a-node.ts` (`OPERATOR_CHANNEL`) |
 | Field-note reference links still reading "Reference": both under "What happens if the node goes offline", both under "VPS or bare metal", the second under "Should I run one node or several" | left out | `data/run-a-node.ts` (`notes`) |
 | Field-note link "Staking troubleshooting": no destination in #20 | drawn as a link, not linked | `data/run-a-node.ts` (`notes.mistakes`) |
@@ -132,3 +131,15 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 | "Try Swarm" goes to the Access page, not built yet | link to `/access/` | — |
 | Responsive intent below 1440 (#25: desktop only) | columns stack below 768 | — |
 | Search description supplied by the designer | ours | `pages/tokenomics.tsx` |
+
+## Access (`/access/`, #28)
+
+| What | Built as | Where |
+|---|---|---|
+| Swarm Desktop row: the frame names `docs.ethswarm.org/desktop`, which is a 404 (20 Oct) | shows that text, opens `docs.ethswarm.org/docs/desktop/introduction` | `data/access.ts` (`direct`) |
+| In-browser clients: no destination until those clients ship (#28) | "—" as plain text, no mark, no hover | `data/access.ts` (`browser`) |
+| Direct access intro: "store, retrieve and share" flagged by Andrea, "upload, download and share" suggested; copy signed off (#28) | as written | `data/access.ts` (`direct`) |
+| Nook: no description beyond "Independently built", on the copy owner's instruction (#28) | as written | `data/access.ts` |
+| The callout on node operation and Swarm Desktop: unresolved between design and copy (#28) | as written | `data/access.ts` (`direct.note`) |
+| Run a Node's Tools row still links `desktop.ethswarm.org`, as its frame does; #28 says not to use it | as its frame | `data/run-a-node.ts` |
+

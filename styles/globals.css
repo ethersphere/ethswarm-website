@@ -101,6 +101,7 @@
   .art-inside-incentives { background-image: url("./images/inside-incentives.webp"); }
   .art-landing-book { background-image: url("./images/landing-book.webp"); }
   .art-possibility-signature { background-image: url("./images/possibility-signature.webp"); }
+  .art-access-hero { background-image: url("./images/access-hero.webp"); }
   .art-run-hero { background-image: url("./images/run-hero.webp"); }
   .art-run-glance { background-image: url("./images/run-glance.webp"); }
   .art-run-band { background-image: url("./images/run-band.webp"); }
@@ -128,6 +129,7 @@
     .art-inside-incentives { background-image: url("./images/inside-incentives-2x.webp"); }
     .art-landing-book { background-image: url("./images/landing-book-2x.webp"); }
     .art-possibility-signature { background-image: url("./images/possibility-signature-2x.webp"); }
+    .art-access-hero { background-image: url("./images/access-hero-2x.webp"); }
     .art-run-hero { background-image: url("./images/run-hero-2x.webp"); }
     .art-run-glance { background-image: url("./images/run-glance-2x.webp"); }
     .art-run-band { background-image: url("./images/run-band-2x.webp"); }
@@ -243,6 +245,40 @@
       var(--color-light-edge),
       color-mix(in srgb, var(--color-light-edge) 25%, transparent) 55%,
       transparent
+    );
+  }
+  /* The Access hero's two fades ("artwork fade", 7940:5320): page black easing out over
+     180px, under the nav (.fade-from-top) and at the foot (.fade-from-bottom). */
+  .fade-from-top {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg-page) 100%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg-page) 97%, transparent) 10%,
+      color-mix(in srgb, var(--color-bg-page) 90%, transparent) 20%,
+      color-mix(in srgb, var(--color-bg-page) 78%, transparent) 30%,
+      color-mix(in srgb, var(--color-bg-page) 65%, transparent) 40%,
+      color-mix(in srgb, var(--color-bg-page) 50%, transparent) 50%,
+      color-mix(in srgb, var(--color-bg-page) 35%, transparent) 60%,
+      color-mix(in srgb, var(--color-bg-page) 22%, transparent) 70%,
+      color-mix(in srgb, var(--color-bg-page) 10%, transparent) 80%,
+      color-mix(in srgb, var(--color-bg-page) 3%, transparent) 90%,
+      color-mix(in srgb, var(--color-bg-page) 0%, transparent) 100%
+    );
+  }
+  .fade-from-bottom {
+    background: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-bg-page) 100%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg-page) 97%, transparent) 10%,
+      color-mix(in srgb, var(--color-bg-page) 90%, transparent) 20%,
+      color-mix(in srgb, var(--color-bg-page) 78%, transparent) 30%,
+      color-mix(in srgb, var(--color-bg-page) 65%, transparent) 40%,
+      color-mix(in srgb, var(--color-bg-page) 50%, transparent) 50%,
+      color-mix(in srgb, var(--color-bg-page) 35%, transparent) 60%,
+      color-mix(in srgb, var(--color-bg-page) 22%, transparent) 70%,
+      color-mix(in srgb, var(--color-bg-page) 10%, transparent) 80%,
+      color-mix(in srgb, var(--color-bg-page) 3%, transparent) 90%,
+      color-mix(in srgb, var(--color-bg-page) 0%, transparent) 100%
     );
   }
   .persona-edge {

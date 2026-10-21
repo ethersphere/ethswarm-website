@@ -25,7 +25,7 @@ import { cn } from "@/utils/cn";
 /** The page belongs to this item (its path, or a page under it). */
 function isCurrentItem(item: NavItem, path: string) {
   if (item.external || item.planned) return false;
-  const href = item.href.replace(/\/$/, "");
+  const href = item.href.split("#")[0].replace(/\/$/, "");
   return path === href || path.startsWith(`${href}/`);
 }
 

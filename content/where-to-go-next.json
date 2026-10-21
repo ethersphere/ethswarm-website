@@ -241,5 +241,35 @@
         "link": "Meet the rest of the swarm"
       }
     ]
+  },
+  "/access": {
+    "title": "Clients are one part of the picture",
+    "tone": "surface",
+    "cards": [
+      {
+        "label": "Vision",
+        "href": "/vision",
+        "text": "The argument for infrastructure that nobody owns, and why Swarm was built the way it is.",
+        "link": "Why any of this exists"
+      },
+      {
+        "label": "Inside Swarm",
+        "href": "/inside-swarm",
+        "text": "Swarm's answer to centralization is an architecture, not a policy. See how content addressing, storage, and incentives work together.",
+        "link": "Follow a chunk through"
+      },
+      {
+        "label": "Collaborations",
+        "href": "/collaborations",
+        "text": "Decentralized video, censorship-resistant publishing, AI agent storage. See what teams have in production today.",
+        "link": "Find it in the wild"
+      },
+      {
+        "label": "Blog",
+        "href": "/blog",
+        "text": "State of the Network reports, development updates and community calls — the public record, month by month.",
+        "link": "Read the network updates"
+      }
+    ]
   }
 }

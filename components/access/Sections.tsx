@@ -1,0 +1,71 @@
+import Link from "@/components/Link";
+import { Container } from "@/components/layout/Container";
+import { type Resource, ResourceRow } from "@/components/sections/ResourceRow";
+import { SectionHeading } from "@/components/sections/SectionHeading";
+import { browser, direct, indirect } from "@/data/access";
+import { cn } from "@/utils/cn";
+
+/* "Section / Resource list" rows: lines between rows only; the description as a label line. */
+function Rows({ rows, label }: { rows: Resource[]; label: string }) {
+  return (
+    <ul className="mt-12 divide-y divide-line-default" aria-label={label}>
+      {rows.map((row) => (
+        <li key={row.name}>
+          <ResourceRow resource={row} meta className="lg:pr-0" />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/*
+ * Direct access (Figma "Section / Resource list", 7940:5320): the header beside the
+ * right-column note (2px rule; its Run a Node link rests at text/secondary, underlined,
+ * and raises to text/primary on hover, keeping the underline), then the client rows.
+ * "Let your browser run the client" is a subhead inside this section, not a section of its
+ * own (implementation note): browser clients are a kind of direct access.
+ */
+export function Direct() {
+  const { note } = direct;
+  return (
+    <section id={direct.id} className="scroll-mt-9" aria-labelledby={`${direct.id}-title`}>
+      <Container className="pt-20">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+          <div className="lg:w-[656px]">
+            <SectionHeading id={`${direct.id}-title`} label={direct.label} title={direct.title} />
+            <p className="type-body mt-3 max-w-[600px] text-text-secondary">{direct.text}</p>
+          </div>
+          <aside className="border-l-2 border-green-name px-4 lg:w-[440px] lg:shrink-0">
+            <p className="type-caption text-text-muted uppercase">{note.label}</p>
+            <p className="type-body-small mt-2 text-text-secondary">
+              {note.before}
+              <Link href={note.link.href} className="underline underline-offset-2 transition-colors hover:text-text-primary">
+                {note.link.label}
+              </Link>
+              {note.after}
+            </p>
+          </aside>
+        </div>
+        <Rows rows={direct.rows} label="Clients you install" />
+      </Container>
+      <Container className="pt-16 pb-20">
+        <h3 className="type-h3 text-text-primary">{browser.title}</h3>
+        <p className="type-body mt-3 max-w-[600px] text-text-secondary">{browser.text}</p>
+        <Rows rows={browser.rows} label="Clients in the browser" />
+      </Container>
+    </section>
+  );
+}
+
+/* Indirect access: on-ramps run by a service. */
+export function Indirect({ className }: { className?: string }) {
+  return (
+    <section id={indirect.id} className={cn("scroll-mt-9", className)} aria-labelledby={`${indirect.id}-title`}>
+      <Container className="py-20">
+        <SectionHeading id={`${indirect.id}-title`} label={indirect.label} title={indirect.title} />
+        <p className="type-body mt-3 max-w-[600px] text-text-secondary">{indirect.text}</p>
+        <Rows rows={indirect.rows} label="On-ramps" />
+      </Container>
+    </section>
+  );
+}
