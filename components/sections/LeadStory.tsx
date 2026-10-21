@@ -29,12 +29,24 @@ const diagrams = {
 };
 
 /*
- * "Diagram viewer" (Components 7647:6072…): the diagram fitted to its well; the expand
- * control opens it full height in a dialog (State=Open). Two trim marks, off the top right
- * and the bottom left (.diagram-marks), and the figure label under it.
+ * "Diagram viewer" (Components 7647:6072…): the diagram fitted to its well (State=Fit). When
+ * the reading is opened ("Continue reading") the carousel shows State=Open: the diagram at
+ * the well's width less 16 a side. Andrea's frames size each story by hand and crop what
+ * overflows; here one rule holds for every story, and a diagram taller than the well scrolls
+ * inside it, starting at its middle as the frames show it (Gasper, 21 Oct). The expand control
+ * opens it full height in a dialog. Two trim marks, off the top right and the bottom left
+ * (.diagram-marks), and the figure label under it.
  */
-function DiagramViewer({ index, title, label, kind }: { index: number; title: string; label: string; kind: keyof typeof diagrams }) {
+function DiagramViewer({ index, title, label, kind, open }: { index: number; title: string; label: string; kind: keyof typeof diagrams; open: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const pane = useRef<HTMLDivElement>(null);
+  const centre = () => {
+    const p = pane.current;
+    if (p) p.scrollTop = (p.scrollHeight - p.clientHeight) / 2;
+  };
+  useEffect(() => {
+    if (open) centre();
+  }, [open]);
   const set = diagrams[kind];
   const src = sitePath(`/images/${set.folder}/diagram-${String(index + 1).padStart(2, "0")}.webp`);
   const alt = `${set.alt}: ${title}`;
@@ -47,10 +59,18 @@ function DiagramViewer({ index, title, label, kind }: { index: number; title: st
   return (
     <figure className="flex flex-col gap-2 pb-2 lg:w-[576px] lg:shrink-0">
       <div className={cn("diagram-marks group relative bg-bg-surface transition-colors hover:bg-bg-surface-hover", set.well)}>
-        {/* The picture fills its fit box and is contained in it, so its size never follows the column's height. */}
-        <div className={cn("absolute", set.fit)}>
-          <img src={src} alt={alt} loading="lazy" className="size-full object-contain" />
-        </div>
+        {open ? (
+          <div ref={pane} className="absolute inset-0 overflow-y-auto [scrollbar-width:thin]">
+            <div className="flex min-h-full items-center px-4">
+              <img src={src} alt={alt} onLoad={centre} className="h-auto w-full" />
+            </div>
+          </div>
+        ) : (
+          // The picture fills its fit box and is contained in it, so its size never follows the column's height.
+          <div className={cn("absolute", set.fit)}>
+            <img src={src} alt={alt} loading="lazy" className="size-full object-contain" />
+          </div>
+        )}
         <button
           type="button"
           onClick={() => dialog.current?.showModal()}
@@ -176,7 +196,7 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
             <PdfLink href={story.pdf} className="mt-4" />
           </div>
           {lead !== "Vision" ? (
-            <DiagramViewer index={index} title={story.title} label={reading.figure} kind={lead} />
+            <DiagramViewer index={index} title={story.title} label={reading.figure} kind={lead} open={open} />
           ) : (
             <VisionGraphic index={index} title={story.title} label={reading.figure} />
           )}
