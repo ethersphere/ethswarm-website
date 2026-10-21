@@ -179,7 +179,9 @@ export function Possibility({
                 )}
               >
                 {pad(i + 1)}
-                {i === index && <span aria-hidden="true" className="absolute -bottom-[3px] left-0 h-[1.5px] w-6 bg-text-primary" />}
+                {/* Its own element, inset 1px each side: the numeral's box is 17 but its glyphs
+                    fill 1–16 of it, so a border on the tab would overhang them (Andrea, #21). */}
+                {i === index && <span aria-hidden="true" className="absolute right-px -bottom-[3px] left-px h-[1.5px] bg-text-primary" />}
               </button>
             ))}
           </div>
