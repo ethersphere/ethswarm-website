@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/devupdate0926.webp"
-images = [ "/uploads/devupdate0926.webp" ]
+banner = "/uploads/devupdate-september-2026.webp"
+images = [ "/uploads/devupdate-september-2026.webp" ]
 categories = [ "Development updates" ]
 date = 2026-10-05T00:00:00.000Z
 description = "September brought work on faster syncing, greater operator control and reliability as the Bee team prepared the next release. Research set a firm direction for moving stamp handling to Ethereum, while SDK and app updates improved feeds, file management and video streaming."
