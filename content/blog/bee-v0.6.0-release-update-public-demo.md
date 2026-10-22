@@ -4,7 +4,6 @@ images = [ "" ]
 categories = [ "Development updates" ]
 date = 2021-04-26T04:00:00.000Z
 description = "Bee v0.5.3 has been spinning for a while now, but our dev team have not been idling. In the background, we have been working on the v0.6.0 release, which is almost ready for a test drive."
-draft = true
 references_and_footnotes = [ ]
 title = "Bee v0.6.0 Release Update & Public Demo"
 _template = "post"
