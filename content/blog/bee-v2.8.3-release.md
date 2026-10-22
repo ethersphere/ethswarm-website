@@ -1,7 +1,7 @@
 +++
 slug = "bee-2-8-3-release"
-banner = "/uploads/bee-2-8-3.webp"
-images = [ "/uploads/bee-2-8-3.webp" ]
+banner = "/uploads/bee-v2-8-3-release.webp"
+images = [ "/uploads/bee-v2-8-3-release.webp" ]
 categories = [ "Development updates" ]
 date = 2026-10-15T00:00:00.000Z
 description = "Bee v2.8.3 is now available. It includes security fixes, and all node operators should upgrade as soon as possible. It also lets operators pause redistribution without a restart, fixes a bug that could silently stop uploads, and makes reserve sampling much lighter on memory."
