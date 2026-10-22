@@ -80,6 +80,9 @@ npm run check      # typecheck + lint + token check — run before every commit
   `lib/events.ts`. The page features the next event and moves ended ones to Past events by
   itself. **Adding a call or its agenda:** use the `add-event` skill
   (`.claude/skills/add-event/SKILL.md`).
+- `content/streams.json` — the streams from streamoverswarm.eth.limo (copied from its Swarm
+  feed, posters in `public/images/events/streams/`). **Updating them:** `npm run streams`, via
+  the `update-streams` skill (`.claude/skills/update-streams/SKILL.md`).
 - **New blog images:** add them full size to `public/uploads/` and link them as usual
   (`/uploads/name.png`). The pre-commit hook (installed by `npm install`) runs
   `npm run images`, which converts PNG/JPG over 300 KB or wider than 2400px to WebP and
