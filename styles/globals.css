@@ -102,6 +102,7 @@
   .art-landing-book { background-image: url("./images/landing-book.webp"); }
   .art-possibility-signature { background-image: url("./images/possibility-signature.webp"); }
   .art-access-hero { background-image: url("./images/access-hero.webp"); }
+  .art-events-hero { background-image: url("./images/events-hero.webp"); }
   .art-devhub-hero { background-image: url("./images/devhub-hero.webp"); }
   .art-devhub-band { background-image: url("./images/devhub-band.webp"); }
   .art-run-hero { background-image: url("./images/run-hero.webp"); }
@@ -111,6 +112,7 @@
   .art-tokenomics-glance { background-image: url("./images/tokenomics-glance.webp"); }
   @media (min-resolution: 1.5dppx) {
     .art-grants-hero { background-image: url("./images/grants-hero-2x.webp"); }
+    .art-events-hero { background-image: url("./images/events-hero-2x.webp"); }
     .art-dots-glance { background-image: url("./images/dot-field-glance-2x.webp"); }
     .art-dots-next { background-image: url("./images/dot-field-next-2x.webp"); }
     .art-dots-funded { background-image: url("./images/dot-field-funded-2x.webp"); }

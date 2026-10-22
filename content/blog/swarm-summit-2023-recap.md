@@ -39,7 +39,7 @@ Everyone interested in making the Swarm network even better and richer with feat
 
 #### Impending roll out of the local store and decentralised price oracle
 
-Regarding the near future, Callum pointed out the mainnet roll out of the updated localstore, which will be a breaking release, happening this week. The next big thing coming to Swarm in about five weeks is the decentralised price oracle (Phase 3), which will mark the completion of the [core components of the storage incentives mechanism](https://blog.ethswarm.org/foundation/2022/towards-the-world-computer.-the-swarm-network-upgrade-has-started./), along with the completion of Phase 4.
+Regarding the near future, Callum pointed out the mainnet roll out of the updated localstore, which will be a breaking release, happening this week. The next big thing coming to Swarm in about five weeks is the decentralised price oracle (Phase 3), which will mark the completion of the [core components of the storage incentives mechanism](/blog/2022/towards-the-world-computer.-the-swarm-network-upgrade-has-started./), along with the completion of Phase 4.
 
 ### New partnerships
 
@@ -50,7 +50,7 @@ During the first day of the summit the Swarm Foundation also announced four new 
 
 [Watch video](https://swarm.streameth.org/session/Y7MWQ9)
 
-- [Kiwix](https://www.kiwix.org/en/) – stores and provides internet content for people without internet access. Stephane Coillet-Matillon pointed out the problem of trust that AI will introduce and the need for establishing and verifying trust. In this kind of environment it is also important to have projects like [Wikipedia on Swarm](https://blog.ethswarm.org/hive/2022/announcing-50k-dai-prize-to-make-wikipedia-unstoppable/) that people can trust and reference.
+- [Kiwix](https://www.kiwix.org/en/) – stores and provides internet content for people without internet access. Stephane Coillet-Matillon pointed out the problem of trust that AI will introduce and the need for establishing and verifying trust. In this kind of environment it is also important to have projects like [Wikipedia on Swarm](/blog/2022/announcing-50k-dai-prize-to-make-wikipedia-unstoppable/) that people can trust and reference.
 
 [Watch video](https://swarm.streameth.org/session/88NEY8)
 

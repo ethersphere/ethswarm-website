@@ -76,16 +76,16 @@ In the last stretch before the release, our focus areas have been directory uplo
 
 
 #### Content 
-* [Swarm Community Call, 25 September – Recap](https://blog.ethswarm.org/foundation/2025/swarm-community-call-25-september-recap/)
-* [Monthly Development Update – August 2025](https://blog.ethswarm.org/foundation/2025/monthly-development-update-august-2025/)
-* [State of the Network: August 2025](https://blog.ethswarm.org/foundation/2025/state-of-the-network-august-2025/)
+* [Swarm Community Call, 25 September – Recap](/blog/2025/swarm-community-call-25-september-recap/)
+* [Monthly Development Update – August 2025](/blog/2025/monthly-development-update-august-2025/)
+* [State of the Network: August 2025](/blog/2025/state-of-the-network-august-2025/)
 
 
 ### Events 
 #### **Swarm Community Call – 25 September**
 The [September Swarm Community Call](https://x.com/i/broadcasts/1MYGNlbpVoXxw) highlighted major progress on the upcoming Bee 2.7 release, an update on incentive system research, and ecosystem presentations including the new File Manager demo and MetaProvide’s introduction of IPSH (Interplanetary Swarm Hive).
 
-You are welcome to read the [recap here](https://blog.ethswarm.org/foundation/2025/swarm-community-call-25-september-recap/) or listen to the [recording here](https://x.com/i/broadcasts/1MYGNlbpVoXxw). 
+You are welcome to read the [recap here](/blog/2025/swarm-community-call-25-september-recap/) or listen to the [recording here](https://x.com/i/broadcasts/1MYGNlbpVoXxw). 
 
 
 ### Upcoming events

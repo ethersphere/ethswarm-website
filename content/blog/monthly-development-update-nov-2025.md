@@ -58,7 +58,7 @@ Mark **21 December** in your calendar, when a **[Solstice edition Community Call
 * [The Evolution of Streaming on Swarm: Introducing MSRS](https://solarpunk.buzz/msrs-decentralized-streaming-swarm/)
 
 ### Partnership
-* [Swarm Foundation Partners with CryptoMondays](https://blog.ethswarm.org/foundation/2025/cryptomondays-partnership/)
+* [Swarm Foundation Partners with CryptoMondays](/blog/2025/cryptomondays-partnership/)
 
 ### DevRel 
 
@@ -66,9 +66,9 @@ Mark **21 December** in your calendar, when a **[Solstice edition Community Call
 * New sections of the Develop on Swarm page have been drafted (see [PR# 758](https://github.com/ethersphere/bee-docs/pull/758) of the bee-docs repo), introducing readers to manifests and webpage routing on Swarm. These sections are set to be published the first week of December.
 
 #### Content 
-* [Swarm Community Call, 30 October – Recap](https://blog.ethswarm.org/foundation/2025/swarm-community-call-30-october-recap/)
-* [Monthly Development Update – October 2025](https://blog.ethswarm.org/foundation/2025/monthly-development-update-october-2025/)
-* [State of the Network: October 2025](https://blog.ethswarm.org/foundation/2025/state-of-the-network-october-2025/)
+* [Swarm Community Call, 30 October – Recap](/blog/2025/swarm-community-call-30-october-recap/)
+* [Monthly Development Update – October 2025](/blog/2025/monthly-development-update-october-2025/)
+* [State of the Network: October 2025](/blog/2025/state-of-the-network-october-2025/)
 
 
 ### Events 

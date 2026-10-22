@@ -69,8 +69,6 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 
 | Missing | Now | Fill in |
 |---|---|---|
-| *Content:* the "Full use case (PDF)" files for the 11 stories (#20: `/papers/<use case>.pdf`) | shown as plain text on Landing, Inside Swarm and Vision; a link once the file is set | `data/possibility.ts` (`pdf`) |
-| *Content:* the Book of Swarm PDF ("Read the book", #20: `/papers/book-of-swarm.pdf`) | drawn as a button, not a link | `data/landing.ts` (`book`) |
 | *Content:* Swarm news "Author" under each headline: blog posts have no author | left out | `components/landing/News.tsx` |
 | Swarm news tabs: the frame's Network / Events / Ecosystem / Media / All are not our blog's categories | the blog's categories + All | `pages/index.tsx` (`newsTabs`) |
 | Swarm news items: no hover state in the frame | none | `components/landing/News.tsx` |
@@ -102,7 +100,7 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 
 | Missing | Now | Fill in |
 |---|---|---|
-| "Recently connected" in the hero (three places with "n min ago", a roll that keeps going): no source. Swarmscan's node list has a city per node but no "first seen" time and no sorting, and is ~25 MB across 40 pages | left out; the two reward figures are live from swarmscan (`/v1/redistribution/stats`) | `components/run-a-node/Hero.tsx`, `lib/live/sources.ts` |
+| "Recently connected" in the hero: the list of newly connected nodes exists only inside swarmscan.io (`/i/network/nodes/latest`, closed to other sites); asked the swarmscan author to publish it on api.swarmscan.io | "Recently active": the nodes that last proved their storage, from the public API (Gasper, 22 Oct) | `lib/live/recent.ts`, `components/run-a-node/Hero.tsx` |
 | Economics wells: 548 × 250 in the frame; the two animations are drawn at 600 × 310, so at 548 wide they stand 283 tall | the animation's own ratio, as on Inside Swarm (#22) | `components/run-a-node/Economics.tsx` |
 | Operator channel ("Join the channel" ×2, "Meet the operators"): channel ID from a Discord admin (#20) | the Discord invite | `data/run-a-node.ts` (`OPERATOR_CHANNEL`) |
 | Field-note reference links still reading "Reference": both under "What happens if the node goes offline", both under "VPS or bare metal", the second under "Should I run one node or several" | left out | `data/run-a-node.ts` (`notes`) |
@@ -151,7 +149,49 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 | Swarm Desktop and Beeport Open (dApps), Swarm Desktop Open (Clients): no row in the inventory | the Desktop docs introduction and beeport.ethswarm.org, as on Access | `data/developer-hub.ts` |
 | Devcon.buzz Open: the inventory notes devcon.buzz now redirects to the Budapest Blockchain Week app | devcon.buzz, as the inventory gives | `data/developer-hub.ts` (`dApps`) |
 | Clients, Bee: its description starts "A Swarm node wrapped in a desktop app", the Swarm Desktop card's text | as written | `data/developer-hub.ts` (`clients`) |
-| Specs and Book of Swarm go to Paper Library pages that don't exist yet (`/papers/…`) | linked; the build warns until those pages exist | `data/developer-hub.ts` (`resources`) |
 | Layout below 1440 not defined (#23) | stacks; the catalog band is sticky from 1024 up only | |
 | Story card's Build state switch (Claimed / Yours to take): on this frame it is filled (bg/surface, no outline), a local change to its instance; the component and the Landing, Vision and Inside Swarm frames have the outline | outlined, as the component, on all four pages (question for Andrea) | `components/sections/Possibility.tsx` (`BuildState`) |
 | Story diagrams when the reading is opened ("Continue reading", State=Open; also Inside Swarm): the frames size each story by hand (most 544 wide, some narrower) and crop what overflows | one rule: 544 wide, a taller diagram scrolls inside the well from its middle (Gasper, 21 Oct); question whether the per-story sizes matter | `components/sections/LeadStory.tsx` (`DiagramViewer`) |
+
+## Paper Library (`/papers/`, `/papers/<paper>/`)
+
+Built 22 Oct from the lo-fi frames (papers_wireframe 7127:4598, paper – detail 7155:6164);
+there is no hi-fi frame. Papers, PDFs and descriptions from papers.ethswarm.org
+(ethersphere/research-papers).
+
+| Missing | Now | Fill in |
+|---|---|---|
+| Hi-fi design for both pages | drawn as the blog: the dot-field masthead over the paper surface; the detail page as a post | `pages/papers/`, `components/papers/` |
+| "Search inside papers" (search results frame 7127:4752: page hits open `/papers/<paper>.pdf#page=N`) | not built | — |
+| Cover graphic on the detail page ("to be designed") | left out; the facts and "Open the PDF" sit in the rail | `pages/papers/[slug].tsx` |
+| *Content:* papers in the wireframe with no PDF: Future-proof Storage, Generalized Swap Swear and Swindle Games, Cold Storage & Durability (draft), Continuity Services (draft), Email (draft), Pub/Sub (draft), Proximity Order Tries, Beeson; so no "Structured data" topic yet | left out | `data/papers.ts` |
+| *Content:* "In Bee since …" for Batch Utilisation and Non-local Redundancy (XXX in the frame) | left out | `data/papers.ts` |
+| *Content:* the editor's note on how current a paper is: written for the whitepaper only | whitepaper only | `data/papers.ts` (`note`) |
+| *Content:* abstracts: the whitepaper, Non-local Redundancy and DREAM have their own; the others show papers.ethswarm.org's description as "About this paper" | as described | `data/papers.ts` (`abstract`) |
+| Where to go next: the frame's Research Hub and Media Archive cards (pages not built) | left out: Developer Hub and Grants only | `content/where-to-go-next.json` |
+
+## Events (`/events/`)
+
+Built 22 Oct from the lo-fi frame "events_wireframe" (4351:8419); no hi-fi frame. Community calls
+from scc.swarm.bzz.link, workshops from workshops.swarm.bzz.link (posters copied into the site),
+all in `content/events.json`.
+
+| Missing | Now | Fill in |
+|---|---|---|
+| Hi-fi design | the hero with an artwork of its own (Andrea's render, unused elsewhere; Gasper 22 Oct), the listing on the paper surface | `components/events/Hero.tsx`, `pages/events.tsx` |
+| *Content:* the frame's other events (conferences, meetups, summit, hackathons: CryptoMondays, ETHPrague, Berlin Blockchain Festival, …) have lorem ipsum and no source | only Swarm's community calls and workshops are listed | `content/events.json` |
+| *Content:* the next calls have to be added to `content/events.json` as they are announced; the page moves each one to Past events by itself once it has ended | as announced | `content/events.json` |
+| Grants: the Bounties row was to come back once the Events page exists | still hidden | `data/grants.ts` (`otherWays`) |
+
+## Foundation (`/foundation/`), Jobs (`/jobs/`), Privacy policy (`/privacy/`)
+
+Built 22 Oct from the lo-fi frame "about foundation + jobs" (6709:8261); no hi-fi frame, and
+none at all for the privacy policy. Copy word for word from www.ethswarm.org/foundation, /jobs
+and /privacy.
+
+| Missing | Now | Fill in |
+|---|---|---|
+| Hi-fi design for the three pages | drawn like the Reading Room: the dot-field masthead (reference pages use dots, story pages their own picture) over the paper surface; the policy as a blog post | `pages/foundation.tsx`, `pages/jobs.tsx`, `pages/privacy.tsx` |
+| *Content:* Council of the Foundation: names and roles (no portraits, Gasper 22 Oct) | five "Name Surname / Role" placeholders | `data/foundation.ts` (`council`) |
+| *Legal:* the effective date still reads 10 May 2021, though the Google Web Fonts section was removed (Gasper, 22 Oct: the site self-hosts its fonts) | as on the current site | `content/privacy.md` |
+| *Legal:* the policy names Matomo on "www.ethswarm.org"; previews and staging send no analytics (see CLAUDE.md) | word for word | `content/privacy.md` |

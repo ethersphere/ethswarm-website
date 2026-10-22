@@ -1536,12 +1536,92 @@
       "permanent": true
     },
     {
+      "source": "/hive/2020/come-together-swarm-beta-wave-grant-recipients{/}?",
+      "destination": "https://www.ethswarm.org/blog/2020/come-together-swarm-beta-wave-grant-recipients/",
+      "permanent": true
+    },
+    {
+      "source": "/hive/2021/bzz-tokenomics{/}?",
+      "destination": "https://www.ethswarm.org/blog/2021/bzz-tokenomics/",
+      "permanent": true
+    },
+    {
+      "source": "/hive/2021/deep-dive-dapplets{/}?",
+      "destination": "https://www.ethswarm.org/blog/2021/deep-dive-dapplets/",
+      "permanent": true
+    },
+    {
+      "source": "/hive/2021/deep-dive-grassroots-economics{/}?",
+      "destination": "https://www.ethswarm.org/blog/2021/deep-dive-grassroots-economics/",
+      "permanent": true
+    },
+    {
+      "source": "/hive/2021/deep-dive-zoomerok{/}?",
+      "destination": "https://www.ethswarm.org/blog/2021/deep-dive-zoomerok/",
+      "permanent": true
+    },
+    {
+      "source": "/hive/2021/live-long-and-prosper-announcing-the-third-round-of-swarm-grant-recipients{/}?",
+      "destination": "https://www.ethswarm.org/blog/2021/live-long-and-prosper-announcing-the-third-round-of-swarm-grant/",
+      "permanent": true
+    },
+    {
+      "source": "/hive/2021/retro-chic-is-always-cool.-so-is-winamp-on-swarm.{/}?",
+      "destination": "https://www.ethswarm.org/blog/2021/retro-chic-is-always-cool.-so-is-winamp-on-swarm./",
+      "permanent": true
+    },
+    {
+      "source": "/hive/2021/the-final-countdown-announcing-the-4th-round-of-swarm-grant-recipients{/}?",
+      "destination": "https://www.ethswarm.org/blog/2021/the-final-countdown-announcing-the-4th-round-of-swarm-grant-recipients/",
+      "permanent": true
+    },
+    {
+      "source": "/hive/2021/to-build-a-project-on-swarm-plan-for-what-features-swarm-will-provide-in-three-years-time-a-talk-by-elad-verbin{/}?",
+      "destination": "https://www.ethswarm.org/blog/2021/to-build-a-project-on-swarm-plan-for-what-features-swarm-will-provide/",
+      "permanent": true
+    },
+    {
+      "source": "/hive/2022/announcing-50k-dai-prize-to-make-wikipedia-unstoppable{/}?",
+      "destination": "https://www.ethswarm.org/blog/2022/announcing-50k-dai-prize-to-make-wikipedia-unstoppable/",
+      "permanent": true
+    },
+    {
+      "source": "/hive/2022/kiwix-and-swarm-partner-up-to-preserve-free-online-access-to-information{/}?",
+      "destination": "https://www.ethswarm.org/blog/2022/kiwix-and-swarm-partner-up-to-preserve-free-online-access-to/",
+      "permanent": true
+    },
+    {
+      "source": "/hive/2022/swarm-as-a-platform-for-a-self-sovereign-digital-society{/}?",
+      "destination": "https://www.ethswarm.org/blog/2022/swarm-as-a-platform-for-a-self-sovereign-digital-society/",
+      "permanent": true
+    },
+    {
+      "source": "/hive/2023/swarm-association-announces-phase-2-of-the-wikipedia-on-swarm-prize.{/}?",
+      "destination": "https://www.ethswarm.org/blog/2023/swarm-association-announces-phase-2-of-the-wikipedia-on-swarm-prize./",
+      "permanent": true
+    },
+    {
+      "source": "/hive/2024/depin-helps-onboard-the-next-million-crypto-users{/}?",
+      "destination": "https://www.ethswarm.org/blog/2024/depin-helps-onboard-the-next-million-crypto-users/",
+      "permanent": true
+    },
+    {
+      "source": "/hive/2024/the-origins-of-swarm{/}?",
+      "destination": "https://www.ethswarm.org/blog/2024/the-origins-of-swarm/",
+      "permanent": true
+    },
+    {
       "source": "/",
       "destination": "https://www.ethswarm.org/blog/",
       "permanent": true
     },
     {
       "source": "/foundation{/}?",
+      "destination": "https://www.ethswarm.org/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/hive{/}?",
       "destination": "https://www.ethswarm.org/blog/",
       "permanent": true
     },

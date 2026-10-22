@@ -13,11 +13,11 @@ _template = "post"
 
 ## Moving to a data-driven approach
 
-The Swarm Community Call began with a round of updates. According to **Callum Toner** from the Research Track, the research and development teams are making good progress towards the completion of the [storage incentives roadmap](https://blog.ethswarm.org/foundation/2022/towards-the-world-computer.-the-swarm-network-upgrade-has-started./).
+The Swarm Community Call began with a round of updates. According to **Callum Toner** from the Research Track, the research and development teams are making good progress towards the completion of the [storage incentives roadmap](/blog/2022/towards-the-world-computer.-the-swarm-network-upgrade-has-started./).
 
 In about a month the rewrite of the localstore (the part of the network dedicated to the actual storing of data) should be completed, strengthening the network even further. At the same time, they are working on Phase 4 and continuously modelling and testing the price oracle, which is one of the core components of the storage incentives mechanism.
 
-Callum shared some insights gained through this newly available data on how the network has been behaving since the [substantial increase of the storage price in February](https://blog.ethswarm.org/foundation/2023/postage-stamp-price-increases-as-swarm-network-reaches-milestone-of-self-sustainability/). The increase rendered invalid some of the postage stamp batches (each data upload in the Swarm network has a related postage stamp batch that proves the upload has been paid for). As a consequence, those batches were “evicted” from the network.
+Callum shared some insights gained through this newly available data on how the network has been behaving since the [substantial increase of the storage price in February](/blog/2023/postage-stamp-price-increases-as-swarm-network-reaches-milestone-of/). The increase rendered invalid some of the postage stamp batches (each data upload in the Swarm network has a related postage stamp batch that proves the upload has been paid for). As a consequence, those batches were “evicted” from the network.
 
 _“Basically, the storage incentives mechanism locks, if that's happening widely across the network, which it obviously was with such a drastic price increase. So when you're getting massive, massive fluctuations like that … then the storage incentives lock until the network basically stabilises itself again,”_ Callum explained. The lock lasted approximately three hours before the mechanism restarted itself. This did not affect data availability.
 
@@ -43,9 +43,9 @@ If you would like to comment on the paper, you can do that on the [Swarm Foundat
 
 Another item on the event's agenda was the recap from [Fair Data Society’s graduation event titled New Day](https://m.youtube.com/watch?v=5oMKsbK_iak). Fair Data Society (FDS) has been supported by Swarm since 2020 and, just like Swarm, graduated from the Ethereum Foundation. FDS is now embarking on its own journey.
 
-The event showed that the Fair Data Society ecosystem has grown over the course of the last four years. It showcased its ambitious vision and the projects that form the foundation of this vision: [Web3 PC](https://blog.ethswarm.org/foundation/2022/swarm-networks-storage-rewards-go-live-as-it-moves-towards-a-web3-pc/), [Fairdrive](https://fairdrive.fairdatasociety.org/), [Fairdrive Desktop App](https://fairdatasociety.github.io/fairdrive-desktop-app/), [FairOS](https://docs.fairos.fairdatasociety.org/docs/) and [Smail](https://fairos.staging.fairdatasociety.org/public/3d70d86a08a9e6c92e826d16aaec3ee1fbfbcc34decbca977a66d8efb5476464/).
+The event showed that the Fair Data Society ecosystem has grown over the course of the last four years. It showcased its ambitious vision and the projects that form the foundation of this vision: [Web3 PC](/blog/2022/swarm-networks-storage-rewards-go-live-as-it-moves-towards-a-web3-pc/), [Fairdrive](https://fairdrive.fairdatasociety.org/), [Fairdrive Desktop App](https://fairdatasociety.github.io/fairdrive-desktop-app/), [FairOS](https://docs.fairos.fairdatasociety.org/docs/) and [Smail](https://fairos.staging.fairdatasociety.org/public/3d70d86a08a9e6c92e826d16aaec3ee1fbfbcc34decbca977a66d8efb5476464/).
 
-To help FDS continue to support and promote privacy, interoperability and data sovereignty, the [Swarm Foundation pledged 2,000,000 BZZ](https://blog.ethswarm.org/foundation/2023/swarm-commits-2-million-bzz-to-drive-privacy-interoperability-and-data-sovereignty/) to the initiative.
+To help FDS continue to support and promote privacy, interoperability and data sovereignty, the [Swarm Foundation pledged 2,000,000 BZZ](/blog/2023/swarm-commits-2-million-bzz-to-drive-privacy-interoperability-and/) to the initiative.
 
 ## Time to host your own gateway
 

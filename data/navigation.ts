@@ -31,7 +31,7 @@ export const navigation: NavGroup[] = [
       { name: "Inside Swarm", description: "See how Swarm works under the hood", href: "/inside-swarm" },
       { name: "Tokenomics", description: "What BZZ is and how to use it", href: "/tokenomics" },
       { name: "Collaborations", description: "Meet the projects shaping the network", href: "/collaborations" },
-      { name: "Events", description: "Bee there: upcoming events", href: "/events", planned: true },
+      { name: "Events", description: "Bee there: upcoming events", href: "/events" },
     ],
   },
   {
@@ -70,7 +70,7 @@ export const navigation: NavGroup[] = [
     description: "News, docs, papers, and media",
     // "Reading Room open" variant: Docs and Media Archive dropped (Docs stays in the strip).
     items: [
-      { name: "Papers", description: "Swarm's formalized research output", href: "/papers", planned: true },
+      { name: "Papers", description: "Swarm's formalized research output", href: "/papers" },
       { name: "Research Hub", description: "Explore the ideas powering change", href: "/research-hub", planned: true },
       { name: "Blog", description: "News and updates from the ecosystem", href: "/blog" },
     ],

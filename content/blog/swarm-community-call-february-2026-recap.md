@@ -15,7 +15,7 @@ _template = "post"
 
 ### Core Development Updates
 
-The call opened with an update on **[Bee 2.7.0, released ](https://blog.ethswarm.org/foundation/2026/bee-2-7-0-release/)** on 11 February. The release was framed as a **safe drop-in upgrade**: no migrations, no required configuration changes, and all new features remaining opt-in. Bálint noted that adoption had already moved quickly, with **nearly 90% of nodes upgraded** by the time of the call.
+The call opened with an update on **[Bee 2.7.0, released ](/blog/2026/bee-2-7-0-release/)** on 11 February. The release was framed as a **safe drop-in upgrade**: no migrations, no required configuration changes, and all new features remaining opt-in. Bálint noted that adoption had already moved quickly, with **nearly 90% of nodes upgraded** by the time of the call.
 
 The release itself introduced groundwork in **peer-to-peer connectivity**, especially around improving compatibility across different network setups. Browser nodes can now address peers more effectively, **TLS connections** are supported, and automatic, verifiable certificates are included. Alongside this, the release emphasized **stability and long-term predictability**.
 

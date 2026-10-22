@@ -13,7 +13,7 @@ _template = "post"
 
 
 
-The Swarm protocol is at a pivotal moment with an [upcoming vote on the future of the bonding curve mechanism](https://blog.ethswarm.org/foundation/2024/swarms-community-governance-the-bonding-curve-vote/). Here's everything you need to know to participate in this critical decision-making process.
+The Swarm protocol is at a pivotal moment with an [upcoming vote on the future of the bonding curve mechanism](/blog/2024/swarms-community-governance-the-bonding-curve-vote/). Here's everything you need to know to participate in this critical decision-making process.
 
 This blogpost will help you navigate the voting process, and contains information regarding: 
 * Summary of the voting
@@ -121,19 +121,19 @@ Further instructions will come on how to vote if you’re staking BZZ, so stay t
 
 *The Swarm Foundation invites the community to decide on the future of the bonding curve mechanism, as several community members expressed concerns about the current relevance of the Swarm bonding curve design.*
 
-*You can read more about the voting and the reasons behind it [here](https://blog.ethswarm.org/foundation/2024/swarms-community-governance-the-bonding-curve-vote/).*
+*You can read more about the voting and the reasons behind it [here](/blog/2024/swarms-community-governance-the-bonding-curve-vote/).*
 
 
 **What is the Bonding Curve?**
 
-*The bonding curve is a mathematical function designed to automatically adjust the token price based on its supply, offering a transparent and predictable pricing mechanism. Initially deployed to enhance resilience against price manipulation and establish a fair distribution system that discourages inflation, the bonding curve ensures token availability for purchase regardless of market supply and demand (more info [here](https://blog.ethswarm.org/foundation/2021/swarm-and-its-bzzaar-bonding-curve/)).*
+*The bonding curve is a mathematical function designed to automatically adjust the token price based on its supply, offering a transparent and predictable pricing mechanism. Initially deployed to enhance resilience against price manipulation and establish a fair distribution system that discourages inflation, the bonding curve ensures token availability for purchase regardless of market supply and demand (more info [here](/blog/2021/swarm-and-its-bzzaar-bonding-curve/)).*
 
 *However, after almost three years, it’s now time for the community of token holders to determine the direction they wish Swarm to pursue.*
 
 *More information can be found at these links:*
-* *Bonding curve description [blogpost](https://blog.ethswarm.org/foundation/2021/swarm-and-its-bzzaar-bonding-curve/).*
-* *Voting announcement [blogpost](https://blog.ethswarm.org/foundation/2024/swarms-community-governance-the-bonding-curve-vote/).*
-* *“Rethinking Bonding Curves” an expert debate. Watch the YouTube video [here](https://www.youtube.com/watch?v=43x-GxCO9K8), or read the summary [here](https://blog.ethswarm.org/foundation/2024/rethinking-bonding-curves/).* 
+* *Bonding curve description [blogpost](/blog/2021/swarm-and-its-bzzaar-bonding-curve/).*
+* *Voting announcement [blogpost](/blog/2024/swarms-community-governance-the-bonding-curve-vote/).*
+* *“Rethinking Bonding Curves” an expert debate. Watch the YouTube video [here](https://www.youtube.com/watch?v=43x-GxCO9K8), or read the summary [here](/blog/2024/rethinking-bonding-curves/).* 
 * *“Are Bonding Curves good or bad?” Twitter space with Web3 and DeFi experts, listen to it [here](https://twitter.com/i/spaces/1yNxaZdRdaDKj?s=20).*
 
 **Voting options:**
@@ -163,9 +163,9 @@ Further instructions will come on how to vote if you’re staking BZZ, so stay t
 ## Further reading
 If you need more information in order to cast your vote, in the past weeks, several panels have taken place and materials have been disseminated, some of which you can find here: 
 
-* Bonding curve description [blogpost](https://blog.ethswarm.org/foundation/2021/swarm-and-its-bzzaar-bonding-curve/). 
-* Voting announcement [blogpost](https://blog.ethswarm.org/foundation/2024/swarms-community-governance-the-bonding-curve-vote/). 
-* “Rethinking Bonding Curves” an expert debate. Watch the YouTube video [here](https://www.youtube.com/watch?v=43x-GxCO9K8), or read the summary [here](https://blog.ethswarm.org/foundation/2024/rethinking-bonding-curves/). 
+* Bonding curve description [blogpost](/blog/2021/swarm-and-its-bzzaar-bonding-curve/). 
+* Voting announcement [blogpost](/blog/2024/swarms-community-governance-the-bonding-curve-vote/). 
+* “Rethinking Bonding Curves” an expert debate. Watch the YouTube video [here](https://www.youtube.com/watch?v=43x-GxCO9K8), or read the summary [here](/blog/2024/rethinking-bonding-curves/). 
 * “Are Bonding Curves good or bad?” Twitter space with Web3 and DeFi experts, listen to it [here](https://twitter.com/i/spaces/1yNxaZdRdaDKj?s=20). 
 
  Also, please feel free to come to our [discord server](https://discord.gg/Ycpj8gstQP)’s channel #bzz-tokenomics to discuss the subject with other community members. 

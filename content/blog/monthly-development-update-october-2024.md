@@ -96,8 +96,8 @@ As Devcon approaches, the bulk of October’s Swarm Community Call was dedicated
 
 
 #### Content 
-* [Swarm Community Call, 26 September – Recap](https://blog.ethswarm.org/foundation/2024/swarm-community-call-26-september-recap/)
-* [Monthly Development Update – September 2024](https://blog.ethswarm.org/foundation/2024/monthly-development-update-september-2024/)
+* [Swarm Community Call, 26 September – Recap](/blog/2024/swarm-community-call-26-september-recap/)
+* [Monthly Development Update – September 2024](/blog/2024/monthly-development-update-september-2024/)
 
 
 ### Events 

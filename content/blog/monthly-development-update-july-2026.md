@@ -80,9 +80,9 @@ The [Bee documentation](https://docs.ethswarm.org/) has been updated to reflect 
 
 #### Content 
 
-* [Monthly Development Update \- June 2026](https://blog.ethswarm.org/foundation/2026/monthly-development-update-june-2026/)  
-* [State of the Network: June 2026](https://blog.ethswarm.org/foundation/2026/swarm-state-of-the-network-june-2026/)  
-* [Swarm Community Call, 30 July \- Recap](https://blog.ethswarm.org/foundation/2026/swarm-community-call-30-july-recap/)
+* [Monthly Development Update \- June 2026](/blog/2026/monthly-development-update-june-2026/)  
+* [State of the Network: June 2026](/blog/2026/swarm-state-of-the-network-june-2026/)  
+* [Swarm Community Call, 30 July \- Recap](/blog/2026/swarm-community-call-30-july-recap/)
 
 ### Events 
 

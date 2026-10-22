@@ -15,7 +15,7 @@ Web3 is sometimes difficult for the end user because of the underlying reimagine
 
 ## Bee 2.5.0: performance, stability, and transparency
 
-Niki Papadatou kicked off the call by [announcing Bee 2.5.0](https://blog.ethswarm.org/foundation/2025/bee-2-5-0-pre-release/), a new release scheduled for 11 March. This update is all about making Swarm faster, more stable, and easier to use. Key highlights include:
+Niki Papadatou kicked off the call by [announcing Bee 2.5.0](/blog/2025/bee-2-5-0-pre-release/), a new release scheduled for 11 March. This update is all about making Swarm faster, more stable, and easier to use. Key highlights include:
 
 
 

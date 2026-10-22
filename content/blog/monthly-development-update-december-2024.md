@@ -18,7 +18,7 @@ There is also exciting news from the Research Track. Multichain support is movin
 
 The release of Bee 2.3 has also had an impact on Swarm’s documentation. The documentation has been updated to include instructions on [reserve doubling ](https://github.com/ethersphere/bee-docs/pull/674/files)as well as the updated [OpenAPI specifications](https://github.com/ethersphere/bee-docs/pull/672) and the [address of the staking contract](https://github.com/ethersphere/bee-docs/pull/673). The logging section has also been completely revamped.
 
-[The Swarm Winter Solstice Event 2024](https://blog.ethswarm.org/foundation/2024/swarm-winter-solstice-event-2024-time-for-real-world-impact/) marked Swarm’s transition to real-world impact, highlighting its feature-completeness as the backbone of Web3. The event featured ambitious 2025 goals presented by COO Sándor A. Nagy, showcased ecosystem applications in decentralised AI and community-building, and included valuable insights from Web3Privacy Now.
+[The Swarm Winter Solstice Event 2024](/blog/2024/swarm-winter-solstice-event-2024-time-for-real-world-impact/) marked Swarm’s transition to real-world impact, highlighting its feature-completeness as the backbone of Web3. The event featured ambitious 2025 goals presented by COO Sándor A. Nagy, showcased ecosystem applications in decentralised AI and community-building, and included valuable insights from Web3Privacy Now.
 
 
 ### Bee Track
@@ -51,15 +51,15 @@ The release of Bee 2.3 has also had an impact on Swarm’s documentation. The do
 
 
 #### Content 
-* [Swarm Winter Solstice Event 2024: Time for real-world impact](https://blog.ethswarm.org/foundation/2024/swarm-winter-solstice-event-2024-time-for-real-world-impact/)
-* [Monthly Development Update – November 2024](https://blog.ethswarm.org/foundation/2024/monthly-development-update-november-2024/)
-* [Swarm Community Call, 28 November – Recap](https://blog.ethswarm.org/foundation/2024/swarm-community-call-28-november-recap/)
+* [Swarm Winter Solstice Event 2024: Time for real-world impact](/blog/2024/swarm-winter-solstice-event-2024-time-for-real-world-impact/)
+* [Monthly Development Update – November 2024](/blog/2024/monthly-development-update-november-2024/)
+* [Swarm Community Call, 28 November – Recap](/blog/2024/swarm-community-call-28-november-recap/)
 
 
 ### Events 
 ##### **Swarm Winter Solstice Event**
 
-[The Swarm Winter Solstice Event 2024](https://x.com/ethswarm/status/1870454428320584129) marked a pivotal shift, celebrating Swarm's evolution from infrastructure building to real-world impact, with feature-completeness positioning it as the backbone of Web3. Newly appointed COO Sándor A. Nagy revealed ambitious goals for 2025. The event also showcased ecosystem applications in decentralised AI, streaming, and community-building, as well as a community partners Web3Privacy Now’s address. You are welcome to read the [full recap here](https://blog.ethswarm.org/foundation/2024/swarm-winter-solstice-event-2024-time-for-real-world-impact/). 
+[The Swarm Winter Solstice Event 2024](https://x.com/ethswarm/status/1870454428320584129) marked a pivotal shift, celebrating Swarm's evolution from infrastructure building to real-world impact, with feature-completeness positioning it as the backbone of Web3. Newly appointed COO Sándor A. Nagy revealed ambitious goals for 2025. The event also showcased ecosystem applications in decentralised AI, streaming, and community-building, as well as a community partners Web3Privacy Now’s address. You are welcome to read the [full recap here](/blog/2024/swarm-winter-solstice-event-2024-time-for-real-world-impact/). 
 
 
 ### Upcoming events

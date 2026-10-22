@@ -1,9 +1,11 @@
-import { useId } from "react";
+import { useEffect, useId, useState } from "react";
 import { Cta } from "@/components/Cta";
 import { LiveFigure } from "@/components/LiveFigure";
 import { Container } from "@/components/layout/Container";
 import { OvalStops } from "@/components/sections/shade";
 import { hero } from "@/data/run-a-node";
+import type { LiveState } from "@/lib/live/fetch";
+import { RECENT_ROWS, fetchRecentlyActive, type RecentNode } from "@/lib/live/recent";
 import { rewardStats } from "@/lib/live/sources";
 import { useLive } from "@/lib/live/useLive";
 
@@ -72,8 +74,6 @@ function Figure({ label, children, note }: { label: string; children: React.Reac
 /*
  * The network figures (7802:6842): storage rewards from swarmscan, fetched in the browser.
  * A dash while loading and with JavaScript off, a dash marked unavailable on failure.
- * "Recently connected" (7802:6853) is left out: no source gives the latest connections
- * with a place (docs/missing-content.md).
  */
 function NetworkFigures() {
   const stats = useLive(rewardStats);
@@ -87,6 +87,67 @@ function NetworkFigures() {
       <Figure label="Paid to node operators" note={ok ? "since launch" : unavailable}>
         <LiveFigure state={stats} format={(v) => `${bzzWhole.format(v.total)} BZZ`} className="min-w-[11.375rem]" />
       </Figure>
+    </div>
+  );
+}
+
+/** "2 min ago", "just now", "1 h ago": how long before `now`. */
+function ago(time: Date, now: number) {
+  const minutes = Math.floor((now - time.getTime()) / 60_000);
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes} min ago`;
+  return `${Math.floor(minutes / 60)} h ago`;
+}
+
+/*
+ * "Recently connected" (7802:6853) as "Recently active" (Gasper, 22 Oct): the nodes that
+ * last proved their storage, with their place and how long ago (lib/live/recent.ts). Three
+ * rows, place and time in two columns as the figures above; the frame's fade over the
+ * last rows says the roll keeps going. Dashes in the same rows while loading and with
+ * JavaScript off; one dashed row marked unavailable on failure. The times count on.
+ */
+function RecentlyActive() {
+  const [state, setState] = useState<LiveState<RecentNode[]>>({ status: "loading" });
+  const [now, setNow] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    fetchRecentlyActive().then((result) => {
+      if (!active) return;
+      setNow(Date.now());
+      setState(result);
+    });
+    const tick = setInterval(() => setNow(Date.now()), 30_000);
+    return () => {
+      active = false;
+      clearInterval(tick);
+    };
+  }, []);
+
+  const rows: [string, string][] =
+    state.status === "ok"
+      ? state.value.map((node) => [node.place, ago(node.time, now)])
+      : state.status === "error"
+        ? [["—", "unavailable"]]
+        : Array.from({ length: RECENT_ROWS }, () => ["—", "—"]);
+  return (
+    <div className="flex flex-col gap-6 lg:w-[550px]">
+      <p className="type-label whitespace-nowrap text-text-secondary">Recently active</p>
+      <div>
+        {/* The frame's fade (page black, 0 → 85% → 100% from 40 to 88 down), as a mask on the
+            rows themselves so the dot field behind stays whole. */}
+        <ul
+          className="flex min-h-[72px] flex-col gap-3 [mask-image:linear-gradient(to_bottom,black_40px,color-mix(in_srgb,black_15%,transparent)_70px,transparent_88px)]"
+          aria-busy={state.status === "loading"}
+        >
+          {rows.map(([where, when], i) => (
+            <li key={i} className="type-caption grid grid-cols-2 gap-8 text-text-muted">
+              <span className="truncate">{where}</span>
+              <span className="tabular-nums">{when}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
@@ -108,7 +169,10 @@ export function Hero() {
             </Cta>
           </div>
         </div>
-        <NetworkFigures />
+        <div className="flex flex-col gap-[84px]">
+          <NetworkFigures />
+          <RecentlyActive />
+        </div>
       </Container>
     </section>
   );

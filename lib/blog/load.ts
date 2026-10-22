@@ -149,10 +149,15 @@ function decodeEntities(html: string): string {
   });
 }
 
+/*
+ * A heading's id, by the Hugo blog's own rule (Goldmark's GitHub-style ids), so links
+ * written for blog.ethswarm.org still land: lower case, each space a "-", letters, digits,
+ * "-" and "_" kept, everything else dropped (" & " gives "--"); a repeat gets "-1", "-2".
+ */
 function headingId(text: string, used: Set<string>): string {
-  const base = text.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "section";
+  const base = decodeEntities(text.replace(/<[^>]+>/g, "")).toLowerCase().replace(/\s/g, "-").replace(/[^\p{L}\p{N}\p{M}_-]/gu, "") || "section";
   let id = base;
-  for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+  for (let n = 1; used.has(id); n++) id = `${base}-${n}`;
   used.add(id);
   return id;
 }

@@ -18,7 +18,7 @@ The Bee-JS track released version 8.3.1, addressing a key issue in browsers wher
 
 Moving over to Swarm’s documentation, the “Learn” section has been renamed to “[Concepts](https://docs.ethswarm.org/docs/concepts/introduction)” and a new “References” section was added to contain reference material from the “Learn” section.
 
-To wrap it all up, the latest [Swarm Community Call recap is out](https://blog.ethswarm.org/foundation/2024/swarm-community-call-28-november-recap/) and you’re warmly invited to join the Swarm team for the traditional [Winter Solstice event](https://www.addevent.com/event/yR24028303) on 21 December. This year it will take place a little earlier at 14:00 CET. Don’t miss out on seeing all the amazing things the team has built in 2024 and what lies just around the corner in 2025.
+To wrap it all up, the latest [Swarm Community Call recap is out](/blog/2024/swarm-community-call-28-november-recap/) and you’re warmly invited to join the Swarm team for the traditional [Winter Solstice event](https://www.addevent.com/event/yR24028303) on 21 December. This year it will take place a little earlier at 14:00 CET. Don’t miss out on seeing all the amazing things the team has built in 2024 and what lies just around the corner in 2025.
 
 
 
@@ -74,16 +74,16 @@ To wrap it all up, the latest [Swarm Community Call recap is out](https://blog.e
 
 
 #### Content 
-* [Swarm & Fair Data Protocol: From Data Silos to Decentralised Control](https://blog.ethswarm.org/foundation/2024/swarm-fair-data-protocol-from-data-silos-to-decentralised-control/)
-* [Bee Version 2.3.0 - Pre-release Notice](https://blog.ethswarm.org/foundation/2024/bee-2-3-pre-release/)
-* [State of the Network: October](https://blog.ethswarm.org/foundation/2024/state-of-the-network-october-2024/)
-* [Monthly Development Update – October 2024](https://blog.ethswarm.org/foundation/2024/monthly-development-update-october-2024/)
+* [Swarm & Fair Data Protocol: From Data Silos to Decentralised Control](/blog/2024/swarm-fair-data-protocol-from-data-silos-to-decentralised-control/)
+* [Bee Version 2.3.0 - Pre-release Notice](/blog/2024/bee-2-3-pre-release/)
+* [State of the Network: October](/blog/2024/state-of-the-network-october-2024/)
+* [Monthly Development Update – October 2024](/blog/2024/monthly-development-update-october-2024/)
 
 
 ### Events 
 
 ##### Swarm Community Call – 28 November 2024
-The November Swarm Community Call featured updates on the [Bee 2.3.0 release](https://github.com/ethersphere/bee/releases/tag/v2.3.0), including reserve size doubling and the GSOC feature. The team showcased new integrations in the [Desktop App](https://www.ethswarm.org/build/desktop), like decentralised Wikipedia, Open Street Maps and the Datafund App, along with updates on the progress on multi-chain integration and price oracle improvements. Community Talk featured Nicola Ceornea from[ EthOS](https://x.com/EthereumPhone) and Aata from DeBoot, who talked about open hardware, mobile operating systems, decentralised storage, reducing storage friction and  blockchain data accessibility. You can read the whole [Recap here](https://blog.ethswarm.org/foundation/2024/swarm-community-call-28-november-recap/). 
+The November Swarm Community Call featured updates on the [Bee 2.3.0 release](https://github.com/ethersphere/bee/releases/tag/v2.3.0), including reserve size doubling and the GSOC feature. The team showcased new integrations in the [Desktop App](https://www.ethswarm.org/build/desktop), like decentralised Wikipedia, Open Street Maps and the Datafund App, along with updates on the progress on multi-chain integration and price oracle improvements. Community Talk featured Nicola Ceornea from[ EthOS](https://x.com/EthereumPhone) and Aata from DeBoot, who talked about open hardware, mobile operating systems, decentralised storage, reducing storage friction and  blockchain data accessibility. You can read the whole [Recap here](/blog/2024/swarm-community-call-28-november-recap/). 
 
 
 ### Upcoming events

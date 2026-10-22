@@ -11,7 +11,7 @@ title = "Monthly Development Update –  February 2023"
 _template = "post"
 +++
 
-February was a big month for the Swarm network. The price of postage stamps has been recalibrated with the release of Bee [**1.12.0**](https://github.com/ethersphere/bee/releases/tag/v1.12.0), which marks a major milestone for Swarm's self-sustaining network. The Research Track has also completed **the documentation for** [**Phase 4**](https://blog.ethswarm.org/foundation/2022/towards-the-world-computer.-the-swarm-network-upgrade-has-started./), which details the work of this phase of the Storage incentives roadmap.
+February was a big month for the Swarm network. The price of postage stamps has been recalibrated with the release of Bee [**1.12.0**](https://github.com/ethersphere/bee/releases/tag/v1.12.0), which marks a major milestone for Swarm's self-sustaining network. The Research Track has also completed **the documentation for** [**Phase 4**](/blog/2022/towards-the-world-computer.-the-swarm-network-upgrade-has-started./), which details the work of this phase of the Storage incentives roadmap.
 
 The JS Track has released **a new version of Swarm Desktop** ([**0.19.2**](https://github.com/ethersphere/swarm-desktop/releases/tag/v0.19.2)), which adds experimental support for staking when Bee is already a full-node, and BeeJS (5.2.0)
 

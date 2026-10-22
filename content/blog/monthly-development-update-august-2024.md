@@ -76,8 +76,8 @@ To round things off, the Swarm Community Call in August provided insights into t
 
 
 #### Content 
-* [Monthly Development Update – July 2024](https://blog.ethswarm.org/foundation/2024/monthly-development-update-july-2024/)
-* [State of the Network: July](https://blog.ethswarm.org/foundation/2024/state-of-the-network-july-2024/)
+* [Monthly Development Update – July 2024](/blog/2024/monthly-development-update-july-2024/)
+* [State of the Network: July](/blog/2024/state-of-the-network-july-2024/)
 
 
 
@@ -87,7 +87,7 @@ To round things off, the Swarm Community Call in August provided insights into t
 
 #### **Swarm Community Call – 29 August 2024**
 
-In August’s Community Call, we learned in detail about the upcoming Bee 2.2 release, as well as what improvements and features are planned for the following upgrade. A new service was presented, Swarmy, which enables uploading and downloading content to/from Swarm without having to install anything. In Community Talk, a 1-minute Bee set-up was demonstrated by Latitude.sh team members, and Solar Punk achievements and plans for the future were revealed. You are welcome to read the whole Recap [here](https://blog.ethswarm.org/foundation/2024/swarm-community-call-29-august-recap/). 
+In August’s Community Call, we learned in detail about the upcoming Bee 2.2 release, as well as what improvements and features are planned for the following upgrade. A new service was presented, Swarmy, which enables uploading and downloading content to/from Swarm without having to install anything. In Community Talk, a 1-minute Bee set-up was demonstrated by Latitude.sh team members, and Solar Punk achievements and plans for the future were revealed. You are welcome to read the whole Recap [here](/blog/2024/swarm-community-call-29-august-recap/). 
 
 
 ### Upcoming events

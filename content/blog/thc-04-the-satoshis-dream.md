@@ -12,15 +12,15 @@ _template = "post"
 
 This article is part of [The Hivemaker's Code](https://toolkit.ethswarm.org/) series:
 
-- Article 1: [Introduction](https://blog.ethswarm.org/foundation/2023/the-hivemakers-code-introduction/)
-- Article 2: [How do Ecosystems Grow?](https://blog.ethswarm.org/foundation/2023/the-hivemakers-code-how-do-ecosystems-grow/)
-- Article 3: [Cooperating on Blockchain](https://blog.ethswarm.org/foundation/2023/cooperating-on-blockchain/)
+- Article 1: [Introduction](/blog/2023/the-hivemakers-code-introduction/)
+- Article 2: [How do Ecosystems Grow?](/blog/2023/the-hivemakers-code-how-do-ecosystems-grow/)
+- Article 3: [Cooperating on Blockchain](/blog/2023/cooperating-on-blockchain/)
 - Article 4: The Satoshi’s Dream
-- Article 5: [Anonymity in the Cryptosphere](https://blog.ethswarm.org/foundation/2023/anonymity-in-the-cryptosphere/)
-- Article 6: [Democracy and Decentralization](https://blog.ethswarm.org/foundation/2023/democracy-and-decentralization/)
-- Article 7: [Is Net Neutrality Important for Blockchains?](https://blog.ethswarm.org/foundation/2023/is-net-neutrality-important-for-blockchains/)
-- Article 8: [Why Interoperability is the Bedrock of Digital Freedom](https://blog.ethswarm.org/foundation/2023/why-interoperability-is-the-bedrock-of-digital-freedom/)
-- [Article 9: The Way Forward](https://blog.ethswarm.org/foundation/2023/the-way-forward/)
+- Article 5: [Anonymity in the Cryptosphere](/blog/2023/anonymity-in-the-cryptosphere/)
+- Article 6: [Democracy and Decentralization](/blog/2023/democracy-and-decentralization/)
+- Article 7: [Is Net Neutrality Important for Blockchains?](/blog/2023/is-net-neutrality-important-for-blockchains/)
+- Article 8: [Why Interoperability is the Bedrock of Digital Freedom](/blog/2023/why-interoperability-is-the-bedrock-of-digital-freedom/)
+- [Article 9: The Way Forward](/blog/2023/the-way-forward/)
 
 ## Is Blockchain Really Zero-Trust?
 

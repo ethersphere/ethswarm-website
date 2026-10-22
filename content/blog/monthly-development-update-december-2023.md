@@ -17,7 +17,7 @@ The UI in the Fairdrive Web App has been updated, with a separation between the 
 
 **Swarm also has a [new website](https://www.ethswarm.org/)** and there’s a new dedicated subpage for **[Swarm Research Papers](https://papers.ethswarm.org/)**.
 
-The documentation includes **[a new section on erasure coding](https://docs.ethswarm.org/docs/develop/access-the-swarm/erasure-coding)** and a new guide on [starting a blog on Swarm](https://docs.ethswarm.org/docs/desktop/start-a-blog). In addition, four new blogs are available for reading, including the recap of the [Swarm 2.0 event](https://blog.ethswarm.org/foundation/2023/swarm-2.0-swarm-is-production-ready-time-to-build/).
+The documentation includes **[a new section on erasure coding](https://docs.ethswarm.org/docs/develop/access-the-swarm/erasure-coding)** and a new guide on [starting a blog on Swarm](https://docs.ethswarm.org/docs/desktop/start-a-blog). In addition, four new blogs are available for reading, including the recap of the [Swarm 2.0 event](/blog/2023/swarm-2.0-swarm-is-production-ready-time-to-build/).
 
 Don’t forget that the next **Swarm Community Call** is on **25 January at 17:00 CET**. **[Save the date](https://www.addevent.com/event/iH19625610)** and stay on track with all the latest news in Swarm.
 
@@ -36,7 +36,7 @@ Don’t forget that the next **Swarm Community Call** is on **25 January at 17:0
 
 - Ph3 and Ph4 are released and after some weeks are continuing to perform as expected, which brings about a new level of security and decentralisation to the system.
 - The [Swarm specifications](https://papers.ethswarm.org/p/swarm-specification/) have been delivered and published which bring us another step closer to being able to independently recreate and understand Swarm.
-- The [erasure codes](https://blog.ethswarm.org/foundation/2023/erasure-coding-supercharges-swarm/) are on the testnet and we will be gearing up for the 2.0 release to mainnet after we get community testing feedback and due process.
+- The [erasure codes](/blog/2023/erasure-coding-supercharges-swarm/) are on the testnet and we will be gearing up for the 2.0 release to mainnet after we get community testing feedback and due process.
 
 ### JS Track
 
@@ -124,10 +124,10 @@ Don’t forget that the next **Swarm Community Call** is on **25 January at 17:0
 
 #### Content
 
-- [Swarm Community Call, 30 November – Recap](https://blog.ethswarm.org/foundation/2023/swarm-community-call-30-november-recap/)
-- [Monthly Development Update – November 2023](https://blog.ethswarm.org/foundation/2023/monthly-development-update-november-2023/)
-- [State of the Network: November](https://blog.ethswarm.org/foundation/2023/state-of-the-network-november/)
-- [Swarm 2.0: Swarm is production ready, time to build](https://blog.ethswarm.org/foundation/2023/swarm-2.0-swarm-is-production-ready-time-to-build/)
+- [Swarm Community Call, 30 November – Recap](/blog/2023/swarm-community-call-30-november-recap/)
+- [Monthly Development Update – November 2023](/blog/2023/monthly-development-update-november-2023/)
+- [State of the Network: November](/blog/2023/state-of-the-network-november/)
+- [Swarm 2.0: Swarm is production ready, time to build](/blog/2023/swarm-2.0-swarm-is-production-ready-time-to-build/)
 
 ### People & Culture team:
 
@@ -138,7 +138,7 @@ Don’t forget that the next **Swarm Community Call** is on **25 January at 17:0
 
 ##### **Swarm 2.0 - #generate freedom:** the annual winter solstice event
 
-- The Swarm 2.0 virtual event was held on 21 December, unveiling the production ready network. You can read a recap blog post about the event [here](https://blog.ethswarm.org/foundation/2023/swarm-2.0-swarm-is-production-ready-time-to-build/).
+- The Swarm 2.0 virtual event was held on 21 December, unveiling the production ready network. You can read a recap blog post about the event [here](/blog/2023/swarm-2.0-swarm-is-production-ready-time-to-build/).
 
 ### Upcoming events
 

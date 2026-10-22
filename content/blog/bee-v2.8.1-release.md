@@ -105,7 +105,7 @@ Bee v2.8.1 fixes this: the node now signs its address record **once and reuses t
 
 ## Bee v2.6.0 Support Removed
 
-The network's minimum supported version has been **v2.8.0** since the [v2.8.0 release](https://blog.ethswarm.org/foundation/2026/bee-2-8-release/#updated-p2p-protocol-compatibility), which introduced breaking p2p protocol changes. Bee v2.8.1 now removes the remaining v2.6.0 backward-compatibility code, so nodes still on v2.6.0 or earlier also lose the ability to upgrade directly to v2.8.1.
+The network's minimum supported version has been **v2.8.0** since the [v2.8.0 release](/blog/2026/bee-2-8-release/#updated-p2p-protocol-compatibility), which introduced breaking p2p protocol changes. Bee v2.8.1 now removes the remaining v2.6.0 backward-compatibility code, so nodes still on v2.6.0 or earlier also lose the ability to upgrade directly to v2.8.1.
 
 {{< admonition warning >}}
 **If you are still running a Bee v2.6.0 (or older) node:** upgrade to **v2.8.0** first, then to **v2.8.1**, or re-install the node fresh on **v2.8.1**.

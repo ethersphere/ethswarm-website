@@ -70,9 +70,9 @@ We have released 4 new minor versions since the beginning of the year. Update to
 
 
 #### Content 
-* [State of the Network: December 2025](https://blog.ethswarm.org/foundation/2026/state-of-the-network-december-2025/)
-* [Swarm Community Call December - Solstice Edition – Recap](https://blog.ethswarm.org/foundation/2026/swarm-community-call-december-solstice-edition-recap/)
-* [Monthly Development Update – December 2025](https://blog.ethswarm.org/foundation/2026/monthly-development-update-december-2025/)
+* [State of the Network: December 2025](/blog/2026/state-of-the-network-december-2025/)
+* [Swarm Community Call December - Solstice Edition – Recap](/blog/2026/swarm-community-call-december-solstice-edition-recap/)
+* [Monthly Development Update – December 2025](/blog/2026/monthly-development-update-december-2025/)
 
 
 ### Events 

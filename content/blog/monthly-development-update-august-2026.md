@@ -16,7 +16,7 @@ TL;DR: August was a month of hardening the foundations while pushing more of Swa
 
 * The main event for the Bee team in August was the release of [Bee v2.8.2](https://github.com/ethersphere/bee/releases/tag/v2.8.2), a security-hardening release focused on making nodes resilient to untrusted or corrupted input. Malformed peer messages, corrupted local state, or a misbehaving RPC provider could previously panic a node — and a node that crashes stops serving and syncing chunks, drops its peers, and can't take part in a redistribution round. The team added bounds and validity checks across manifest decoding, file assembly, chunk storage, and chain revert data, fixed several nil-pointer and data-race issues, and wrapped background workers in panic recovery so a single bug no longer takes down a whole node. The release is backward compatible with v2.8.1 and needs no network-wide coordination; all operators are encouraged to upgrade promptly.
 * Also in the release: tracing migrated from Jaeger/OpenTracing to OpenTelemetry (OTLP) — existing tracing configs must be repointed or they will silently export nothing; a new `--light-node-limit` option for the light node connection cap, previously fixed at 100; a pullsync rate metric for better visibility into historical syncing; addressbook pruning of stale peers; and tighter data-directory permissions (`0700`/`0600`), which may affect scripts reading the data dir as another user.
-* [Release announcement](https://blog.ethswarm.org/foundation/2026/bee-2-8-2-release/)
+* [Release announcement](/blog/2026/bee-2-8-2-release/)
 * [Full changelog](https://github.com/ethersphere/bee/compare/v2.8.1...v2.8.2)
 
 
@@ -77,10 +77,10 @@ Released version 3.6.0, which adds support for new features released in Bee.
 
 #### Content
 
-* [Swarm Community Call, 27 August – Recap](https://blog.ethswarm.org/foundation/2026/swarm-community-call-27-august-recap/)
-* [Bee Version 2.8.2 Release Announcement](https://blog.ethswarm.org/foundation/2026/bee-2-8-2-release/)
-* [State of the Network: July 2026](https://blog.ethswarm.org/foundation/2026/swarm-state-of-the-network-july-2026/)
-* [Swarm Community Call, 30 July – Recap](https://blog.ethswarm.org/foundation/2026/swarm-community-call-30-july-recap/)
+* [Swarm Community Call, 27 August – Recap](/blog/2026/swarm-community-call-27-august-recap/)
+* [Bee Version 2.8.2 Release Announcement](/blog/2026/bee-2-8-2-release/)
+* [State of the Network: July 2026](/blog/2026/swarm-state-of-the-network-july-2026/)
+* [Swarm Community Call, 30 July – Recap](/blog/2026/swarm-community-call-30-july-recap/)
 
 
 ### Events
@@ -89,7 +89,7 @@ Released version 3.6.0, which adds support for new features released in Bee.
 
 For the first time, the **[Swarm Community Call](https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/b882a334-7146-4daa-a3ec-99b3f8be02e8) was streamed over Swarm itself**. The public stream ran alongside the usual X and YouTube broadcasts, while behind the scenes the team successfully opened the same stream through a Swarm node running directly in the browser – a milestone after months of work on decentralized multimedia streaming.
 
-The call moved through the usual development layers: Elad covered the security-focused **[Bee 2.8.2 release](https://blog.ethswarm.org/foundation/2026/bee-2-8-2-release/)** and ongoing work to harden the network, while Áron introduced **[Etherchunk](https://github.com/Cafe137/etherchunk)**, an experiment that tackles a deceptively ordinary problem for immutable storage: how to let users “delete” files by reclaiming the postage-batch capacity they occupy. From securing the network to making storage more manageable and finally using Swarm for a live broadcast, August’s call put several pieces of the infrastructure into practice at once.
+The call moved through the usual development layers: Elad covered the security-focused **[Bee 2.8.2 release](/blog/2026/bee-2-8-2-release/)** and ongoing work to harden the network, while Áron introduced **[Etherchunk](https://github.com/Cafe137/etherchunk)**, an experiment that tackles a deceptively ordinary problem for immutable storage: how to let users “delete” files by reclaiming the postage-batch capacity they occupy. From securing the network to making storage more manageable and finally using Swarm for a live broadcast, August’s call put several pieces of the infrastructure into practice at once.
 
 You are welcome to watch the full event [recording here](https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/b882a334-7146-4daa-a3ec-99b3f8be02e8).
 

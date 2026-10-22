@@ -15,8 +15,8 @@ _template = "post"
 The Swarm Foundation is proud to announce the second phase of its
 partnership with [Kiwix](https://www.kiwix.org/en/), an offline data storer, marking another decisive
 step in creating a thriving and value-driven ecosystem. Kiwix and the
-Swarm Foundation [initially partnered](/hive/2022/kiwix-and-swarm-partner-up-to-preserve-free-online-access-to-information/) in 2022 to [bring an offline copy of
-Wikipedia](/hive/2022/announcing-50k-dai-prize-to-make-wikipedia-unstoppable/) on to the Swarm Network. Now the time has come to extend the
+Swarm Foundation [initially partnered](/blog/2022/kiwix-and-swarm-partner-up-to-preserve-free-online-access-to/) in 2022 to [bring an offline copy of
+Wikipedia](/blog/2022/announcing-50k-dai-prize-to-make-wikipedia-unstoppable/) on to the Swarm Network. Now the time has come to extend the
 partnership to preserve and democratise access to important and publicly
 available data.
 

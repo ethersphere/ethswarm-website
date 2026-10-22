@@ -12,7 +12,7 @@ _template = "post"
 
 The September Swarm Community Call started with Niki Papadatou and Esad Akar presenting the core updates and setting the stage for an information-packed call.
 
-In the past month, the most notable release was **[Bee 1.17.4.](https://blog.ethswarm.org/foundation/2023/bee-1-17-4-pre-announcement/)** It features an advanced Bee logging system for the pushsync and the retrieval protocols, vital components responsible for syncing chunks among nodes. Since this is a breaking change, all node operators should **update to the latest version of Bee** as soon as possible, if they haven't yet.
+In the past month, the most notable release was **[Bee 1.17.4.](/blog/2023/bee-1-17-4-pre-announcement/)** It features an advanced Bee logging system for the pushsync and the retrieval protocols, vital components responsible for syncing chunks among nodes. Since this is a breaking change, all node operators should **update to the latest version of Bee** as soon as possible, if they haven't yet.
 
 Other improvements include the introduction of an immutable default batch type, which ensures that any tampering with the node doesn’t accidentally override stored data. Additionally, a new configuration enables a fresh Bee install to initiate the node in ultra-light mode, sidestepping potential errors. On the data upload front, uploads are made to the local Bee node first, rather than directly to the Swarm network.
 
@@ -20,17 +20,17 @@ The main focus of development teams is now on the ongoing hardening phase, while
 
 ## The price oracle is on the testnet
 
-But the call’s main news was that the long-awaited [decentralised price oracle](https://blog.ethswarm.org/foundation/2023/oracle-overview/) is now in the testing phase. As Callum Toner explained, the oracle aims to ensure that the price of storage in Swarm isn't volatile, preventing sudden spikes or drops that could impact users. Even under extreme conditions, the price cannot more than double in less than a year.
+But the call’s main news was that the long-awaited [decentralised price oracle](/blog/2023/oracle-overview/) is now in the testing phase. As Callum Toner explained, the oracle aims to ensure that the price of storage in Swarm isn't volatile, preventing sudden spikes or drops that could impact users. Even under extreme conditions, the price cannot more than double in less than a year.
 
 As the network grows and more data is stored, the system will naturally become more stable, allowing for potential adjustments to the oracle's sensitivity.
 
-The primary advantage of this decentralised price oracle is that the storage price in Swarm will be determined purely by its internal supply and demand. Any questions, feedback or observations can be directed at the team on the [Swarm Foundation Discord](https://discord.com/channels/799027393297514537/801438093927776286), while you are welcome to read more about the price oracle and its mechanics [here](https://blog.ethswarm.org/foundation/2023/oracle-overview/).
+The primary advantage of this decentralised price oracle is that the storage price in Swarm will be determined purely by its internal supply and demand. Any questions, feedback or observations can be directed at the team on the [Swarm Foundation Discord](https://discord.com/channels/799027393297514537/801438093927776286), while you are welcome to read more about the price oracle and its mechanics [here](/blog/2023/oracle-overview/).
 
 ## Making the most out of Swarm
 
-While working with Web3 can be tricky at times, Swarm offers developers a plethora of tools to ease their work. During the call, Noah Maizels delved into the various [JS tools available](https://blog.ethswarm.org/foundation/2023/swarm-ecosystem-tools-update/#ethercomb-status--under-development) for working with Bee and building on Swarm, as well as providing a sneak peek at tools still under development.
+While working with Web3 can be tricky at times, Swarm offers developers a plethora of tools to ease their work. During the call, Noah Maizels delved into the various [JS tools available](/blog/2023/swarm-ecosystem-tools-update/#ethercomb-status--under-development) for working with Bee and building on Swarm, as well as providing a sneak peek at tools still under development.
 
-Here are some [tools](https://blog.ethswarm.org/foundation/2023/swarm-ecosystem-tools-update/#ethercomb-status--under-development) you can already use (check out the [GitHub repo](https://github.com/ethersphere) too):
+Here are some [tools](/blog/2023/swarm-ecosystem-tools-update/#ethercomb-status--under-development) you can already use (check out the [GitHub repo](https://github.com/ethersphere) too):
 
 - **[BeeJS](https://github.com/ethersphere/bee-js):** A Node.js package that allows developers to seamlessly interact with a Bee node, bypassing the need to directly interact with an HTTP API.
 - **[Swarm CLI](https://github.com/ethersphere/swarm-cli):** A command-line tool designed for an intuitive node interaction. A new feature, the “status” command, provides pertinent information about the node's current state.
@@ -48,7 +48,7 @@ Here are some [tools](https://blog.ethswarm.org/foundation/2023/swarm-ecosystem-
 
 Recently, the Swarm network again doubled in capacity, the number of chunks and also the number of neighbourhoods, signalling a strong demand for the network’s services.
 
-This also has left some neighbourhoods underpopulated but Bee 1.17.4 brings node operators a great feature where they can choose less populated neighbourhoods to increase their chances of [winning rewards](https://blog.ethswarm.org/foundation/2023/state-of-the-network-august/) in the Schelling game. There’s also a new page in [Swarm scan](https://swarmscan.io/) which shows the list of underpopulated neighbourhoods that can serve as a guide for node operators.
+This also has left some neighbourhoods underpopulated but Bee 1.17.4 brings node operators a great feature where they can choose less populated neighbourhoods to increase their chances of [winning rewards](/blog/2023/state-of-the-network-august/) in the Schelling game. There’s also a new page in [Swarm scan](https://swarmscan.io/) which shows the list of underpopulated neighbourhoods that can serve as a guide for node operators.
 
 ## The Full Moon grants wave is here
 

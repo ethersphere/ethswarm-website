@@ -17,7 +17,7 @@ The July 2025 Swarm Community Call covered key updates in core development, intr
 
 ## Core Development: Bee 2.6.0 Released & Roadmap for Bee 2.7 
 
-Niki Papadatou shared insights on the successful launch of[ Bee 2.6.0](https://blog.ethswarm.org/foundation/2025/bee-2-6-0-release/) on 22 July, which delivered major improvements in node startup times, faster syncing, and overall performance. Node operators are reminded to migrate their stakes due to protocol changes introduced in this update.
+Niki Papadatou shared insights on the successful launch of[ Bee 2.6.0](/blog/2025/bee-2-6-0-release/) on 22 July, which delivered major improvements in node startup times, faster syncing, and overall performance. Node operators are reminded to migrate their stakes due to protocol changes introduced in this update.
 
 Looking ahead, development for Bee 2.7 is already underway, promising further enhancements such as automatic TLS handling for browser-native nodes, new metrics for pull-sync improvements, fixes to erasure coding, improved feed update responsiveness, better transaction fee management, and sampling logic optimisations. Community feedback continues to be instrumental in guiding these developments.
 

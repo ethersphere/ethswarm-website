@@ -13,6 +13,7 @@
     "check": "npm run typecheck && npm run lint && npm run check:tokens && npm run check:images",
     "check:tokens": "node scripts/check-tokens.mjs",
     "images": "node scripts/images.mjs",
+    "streams": "node scripts/fetch-streams.mjs",
     "check:images": "node scripts/check-images.mjs",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "test:e2e": "playwright test --grep-invert @external",

@@ -69,7 +69,7 @@ a machine needs the browser: `npx playwright install chromium`.
   `<FaqSection page="/…" />` shows the ones for that page. Answers are paragraphs of plain
   text with `[label](https://…)` links. Seeded from spindle `knowledge/faq.md`.
 - `content/where-to-go-next.json` — per page: title, optional description, background
-  `tone`, and exactly 4 cards (`label`, `href`, `text`, `link`), transcribed from that
+  `tone`, and 4 cards (`label`, `href`, `text`, `link`; 2 where the others aren't built), transcribed from that
   page's wireframe. Only pages whose wireframe has the section get an entry.
 - Both are checked at build time: unknown pages or missing fields fail the build.
 
@@ -82,12 +82,23 @@ a machine needs the browser: `npx playwright install chromium`.
   the posts (decided 24 Sep).
 - **Adding a post or changing featured posts:** use the `add-blog-post` skill
   (`.claude/skills/add-blog-post/SKILL.md`).
+- `content/events.json` — the Events page (community calls, workshops), checked by
+  `lib/events.ts`. The page features the next event and moves ended ones to Past events by
+  itself. **Adding a call or its agenda:** use the `add-event` skill
+  (`.claude/skills/add-event/SKILL.md`).
+- `content/streams.json` — the streams from streamoverswarm.eth.limo (copied from its Swarm
+  feed, posters in `public/images/events/streams/`). **Updating them:** `npm run streams`, via
+  the `update-streams` skill (`.claude/skills/update-streams/SKILL.md`).
 - **New blog images:** add them full size to `public/uploads/` and link them as usual
   (`/uploads/name.png`). The pre-commit hook (installed by `npm install`) runs
   `npm run images`, which converts PNG/JPG over 300 KB or wider than 2400px to WebP and
   updates the links; run it by hand any time. `npm run check` fails on any image over
   500 KB (PNG/JPG) or wider than 2400px. Rules live in `scripts/image-rules.mjs`. `docs/blog-redirects.csv` maps every live
-  blog.ethswarm.org URL to its new path. `docs/blog-redirects.vercel.json` is the same list as a `redirects`
+  blog.ethswarm.org URL to its new path.
+- `docs/papers-redirects.vercel.json` — the redirect block for papers.ethswarm.org's Vercel
+  project at the switch: its home, each `/p/<paper>/` page and each PDF go to `/papers/` on
+  www.ethswarm.org, anything else to `/papers/`. Hand-written: add a line when a paper's
+  slug changes. New papers are added here (`data/papers.ts`), not in ethersphere/research-papers. `docs/blog-redirects.vercel.json` is the same list as a `redirects`
   block for the old blog's Vercel project. Both are rewritten by the import script.
 
 ## Links and paths

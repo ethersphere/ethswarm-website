@@ -24,7 +24,8 @@ function check(entries: Record<string, RawEntry>): Record<string, NextSteps> {
     if (!isText(entry.title)) throw new Error(`${where}: missing title`);
     if (entry.description !== undefined && !isText(entry.description)) throw new Error(`${where}: empty description`);
     if (entry.tone !== "page" && entry.tone !== "surface") throw new Error(`${where}: tone must be "page" or "surface"`);
-    if (!Array.isArray(entry.cards) || entry.cards.length !== 4) throw new Error(`${where}: needs exactly 4 cards`);
+    // Four as drawn; two where the frame's other destinations aren't built yet (Papers).
+    if (!Array.isArray(entry.cards) || ![2, 4].includes(entry.cards.length)) throw new Error(`${where}: needs 4 cards (or 2)`);
 
     out[page] = {
       title: entry.title,

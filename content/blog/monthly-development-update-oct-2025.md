@@ -63,9 +63,9 @@ Finally, in the ecosystem track, the Solar Punk team continued advancing Swarm�
 ### DevRel 
 
 #### Content 
-* [State of the Network: September 2025](https://blog.ethswarm.org/foundation/2025/state-of-the-network-september-2025/)
-* [Monthly Development Update – September 2025](https://blog.ethswarm.org/foundation/2025/monthly-development-update-september-2025/)
-* [Swarm Community Call, 25 September – Recap](https://blog.ethswarm.org/foundation/2025/swarm-community-call-25-september-recap/)
+* [State of the Network: September 2025](/blog/2025/state-of-the-network-september-2025/)
+* [Monthly Development Update – September 2025](/blog/2025/monthly-development-update-september-2025/)
+* [Swarm Community Call, 25 September – Recap](/blog/2025/swarm-community-call-25-september-recap/)
 
 
 ### Events 
@@ -80,7 +80,7 @@ The call featured the **official launch of [Beeport](https://beeport.ethswarm.or
 
 Finally, a demo showcased how **AI tools paired with Context-7** can help developers query Swarm docs and generate code more efficiently.
 
-You are welcome to read the [recap here](https://blog.ethswarm.org/foundation/2025/swarm-community-call-30-october-recap/) or listen to the [recording here](https://x.com/i/broadcasts/1ynKOMeyPkXJR). 
+You are welcome to read the [recap here](/blog/2025/swarm-community-call-30-october-recap/) or listen to the [recording here](https://x.com/i/broadcasts/1ynKOMeyPkXJR). 
 
 
 ### Upcoming events

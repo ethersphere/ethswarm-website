@@ -18,7 +18,7 @@ _template = "post"
 
 ### **Bee 2.8.0 — breaking release, security hardening**
 
-The Bee team [shipped Bee 2.8.0](https://blog.ethswarm.org/foundation/2026/bee-2-8-release/) as a **breaking release focused on security hardening**, and node operators were again urged to **upgrade as soon as possible** to remain on the network. Elad outlined an overhaul of the handshake / hive gossip path, including **stronger handshake validation** and protections aimed at mitigating classes of attacks (e.g., Sybil / eclipse / replay), with additional fields and checks introduced as part of the new handshake. He noted that not all nodes had upgraded yet (a few hundred lagging), but replication levels were still sufficient to avoid immediate integrity concerns; operators can also monitor version distribution via SwarmScan.
+The Bee team [shipped Bee 2.8.0](/blog/2026/bee-2-8-release/) as a **breaking release focused on security hardening**, and node operators were again urged to **upgrade as soon as possible** to remain on the network. Elad outlined an overhaul of the handshake / hive gossip path, including **stronger handshake validation** and protections aimed at mitigating classes of attacks (e.g., Sybil / eclipse / replay), with additional fields and checks introduced as part of the new handshake. He noted that not all nodes had upgraded yet (a few hundred lagging), but replication levels were still sufficient to avoid immediate integrity concerns; operators can also monitor version distribution via SwarmScan.
 
 
 ### **Research updates**
@@ -31,7 +31,7 @@ Callum framed research work as “protocol overhauls and improvements across the
 
 ### **Swarm Collab App: real-time collaborative editing on Swarm**
 
-The first [Hackweek](https://blog.ethswarm.org/foundation/2026/swarm-accelerator-2026-hackdays-eleven-projects-one-decentralized-stack/) spotlight was a proof-of-concept “**Google Docs, but decentralized**”: documents and metadata persist on Swarm, while real-time updates are delivered via **Swarm PubSub** (a publish/subscribe relay mechanism implemented in Bee). The demo showed multiple users joining a shared document link, live cursor tracking, and near-instant text sync. The team also demonstrated a code-editor mode (VS Code core features like syntax highlighting / IntelliSense) and discussed longer-term plans like commenting, version history, wallet sign-in, and optional encryption/ACT-based access control.
+The first [Hackweek](/blog/2026/swarm-accelerator-2026-hackdays-eleven-projects-one-decentralized/) spotlight was a proof-of-concept “**Google Docs, but decentralized**”: documents and metadata persist on Swarm, while real-time updates are delivered via **Swarm PubSub** (a publish/subscribe relay mechanism implemented in Bee). The demo showed multiple users joining a shared document link, live cursor tracking, and near-instant text sync. The team also demonstrated a code-editor mode (VS Code core features like syntax highlighting / IntelliSense) and discussed longer-term plans like commenting, version history, wallet sign-in, and optional encryption/ACT-based access control.
 
 Nugaon also previewed protocol-direction work: reducing reliance on manually specified “brokers” by adding discovery (so the network can figure out who should serve you), and aligning broker incentives with Swarm’s bandwidth incentives so relaying messages becomes economically legible.
 
@@ -44,7 +44,7 @@ The call also highlighted progress on the **in-browser light client**: Abel demo
 ## **Community Talk — EthPrague + Hackathon report**
 
 
-### **[EthPrague overview](https://blog.ethswarm.org/foundation/2026/swarm-at-ethprague-2026/) and what changed in hackathons**
+### **[EthPrague overview](/blog/2026/swarm-at-ethprague-2026/) and what changed in hackathons**
 
 Migle described [EthPrague](https://ethprague2026.devfolio.co/projects?show_winners=true) as a value-aligned, ethics-and-privacy-heavy gathering, and noted a noticeable shift in the hacker profile: more university blockchain clubs and younger entrants, plus a wider diversity of presentation styles. The team also reflected on AI’s impact: hackathons are faster, but judging becomes harder when some teams can pitch well while shipping less, or ship more while struggling to explain and validate what’s in the repo.
 

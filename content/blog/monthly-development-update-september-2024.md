@@ -61,7 +61,7 @@ The September Swarm Community Call covered the new node management features intr
 
 
 #### Swarm Fellowship
-* [Announcing Fellowship: Data and Model Provenance for Decentralised AI](https://blog.ethswarm.org/foundation/2024/announcing-fellowship-data-and-model-provenance-for-decentralised-ai/)
+* [Announcing Fellowship: Data and Model Provenance for Decentralised AI](/blog/2024/announcing-fellowship-data-and-model-provenance-for-decentralised-ai/)
 
 
 ### DevRel 
@@ -76,22 +76,22 @@ The September Swarm Community Call covered the new node management features intr
 
 
 #### Content 
-* [Swarm Community Call, 29 August – Recap](https://blog.ethswarm.org/foundation/2024/swarm-community-call-29-august-recap/)
-* [Monthly Development Update – August 2024](https://blog.ethswarm.org/foundation/2024/monthly-development-update-august-2024/)
-* [State of the Network: August](https://blog.ethswarm.org/foundation/2024/state-of-the-network-august-2024/)
-* [Bee Version 2.2.0 - One Week Notice](https://blog.ethswarm.org/foundation/2024/bee-2-2-pre-release/)
-* [Bee Version 2.2.0 - Node Operators' Guide](https://blog.ethswarm.org/foundation/2024/bee-2-2-guide/)
+* [Swarm Community Call, 29 August – Recap](/blog/2024/swarm-community-call-29-august-recap/)
+* [Monthly Development Update – August 2024](/blog/2024/monthly-development-update-august-2024/)
+* [State of the Network: August](/blog/2024/state-of-the-network-august-2024/)
+* [Bee Version 2.2.0 - One Week Notice](/blog/2024/bee-2-2-pre-release/)
+* [Bee Version 2.2.0 - Node Operators' Guide](/blog/2024/bee-2-2-guide/)
 * Demo video: [Swarm & Fair Data Protocol: Interoperable Data Control](https://www.youtube.com/watch?v=_9bypBE5kOM)
 
 
 ### Events 
 ##### **Swarm Community Call – 26 September 2024**
 
-The September Swarm Community Call covered new developments in node management introduced with[Bee 2.2.0](https://blog.ethswarm.org/foundation/2024/bee-2-2-guide/), and previewed upcoming features such as a [reserve size doubling mechanism](https://github.com/ethersphere/SWIPs/pull/56) to increase profitability by expanding storage capacity, and a new price hierarchy feature that will be included in the forthcoming Bee 2.3 release. 
+The September Swarm Community Call covered new developments in node management introduced with[Bee 2.2.0](/blog/2024/bee-2-2-guide/), and previewed upcoming features such as a [reserve size doubling mechanism](https://github.com/ethersphere/SWIPs/pull/56) to increase profitability by expanding storage capacity, and a new price hierarchy feature that will be included in the forthcoming Bee 2.3 release. 
 
-The In Focus section showcased Beest, a CLI toolkit that simplifies the management of multiple Bee nodes with automated features for both mainnet and testnet. The first Community Talk explored [decentralised data management](https://www.youtube.com/watch?v=_9bypBE5kOM) via the Fair Data Protocol, while the second highlighted DeBoot’s prototype for integrating Swarm into Litegrav’s microgravity research. In the Announcements, a [Swarm Fellowship](https://blog.ethswarm.org/foundation/2024/announcing-fellowship-data-and-model-provenance-for-decentralised-ai/) supporting a decentralised data provenance toolkit for AI was introduced, and the Call concluded with an invitation to a live demo and meet-up at EthSofia on 17 October. 
+The In Focus section showcased Beest, a CLI toolkit that simplifies the management of multiple Bee nodes with automated features for both mainnet and testnet. The first Community Talk explored [decentralised data management](https://www.youtube.com/watch?v=_9bypBE5kOM) via the Fair Data Protocol, while the second highlighted DeBoot’s prototype for integrating Swarm into Litegrav’s microgravity research. In the Announcements, a [Swarm Fellowship](/blog/2024/announcing-fellowship-data-and-model-provenance-for-decentralised-ai/) supporting a decentralised data provenance toolkit for AI was introduced, and the Call concluded with an invitation to a live demo and meet-up at EthSofia on 17 October. 
 
-You are welcome to read the whole Recap [here](https://blog.ethswarm.org/foundation/2024/swarm-community-call-26-september-recap/).
+You are welcome to read the whole Recap [here](/blog/2024/swarm-community-call-26-september-recap/).
 
 
 ### Upcoming events

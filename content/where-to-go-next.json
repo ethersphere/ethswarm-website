@@ -271,5 +271,23 @@
         "link": "Read the network updates"
       }
     ]
+  },
+  "/papers": {
+    "title": "From reading to building",
+    "tone": "surface",
+    "cards": [
+      {
+        "label": "Developer Hub",
+        "href": "/developer-hub",
+        "text": "The specifications on this page, implemented: Bee, the APIs, and the libraries built on them. Where protocol becomes working code.",
+        "link": "Go to Developer Hub"
+      },
+      {
+        "label": "Grants and Funding",
+        "href": "/grants",
+        "text": "Several of these papers describe open problems. The grants programme funds work on them, year-round, with no minimum team size.",
+        "link": "See the Grants"
+      }
+    ]
   }
 }
