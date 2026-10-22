@@ -1,7 +1,7 @@
 +++
 slug = "monthly-development-update-january-2026"
-banner = "/uploads/DevUpate022026.webp"
-images = [ "/uploads/DevUpate022026.webp" ]
+banner = "/uploads/devupdate-january-2026.webp"
+images = [ "/uploads/devupdate-january-2026.webp" ]
 categories = [ "Development updates" ]
 date = 2026-02-05T00:00:00.000Z
 description = "This month’s update covers progress across the Bee, Research, and JS tracks. On the Bee side, the 2.7 implementation is complete, key issues found during testing have been fixed, and final validation is now underway ahead of rollout."

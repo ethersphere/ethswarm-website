@@ -1,6 +1,6 @@
 +++
-banner = "/uploads/devupdate0626.webp"
-images = [ "/uploads/devupdate0626.webp" ]
+banner = "/uploads/devupdate-june-2026.webp"
+images = [ "/uploads/devupdate-june-2026.webp" ]
 categories = [ "Development updates" ]
 date = 2026-07-05T00:00:00.000Z
 description = "June was a month of steady, practical progress across the Swarm stack: Bee v2.8.1 was locked in and announced for July 7, Swarm-CLI v3.3.0 redesigned ACT access control, Bee Factory and Gateway kept maturing as developer infrastructure, and Swarm spent a full week at Berlin Blockchain Week..."
