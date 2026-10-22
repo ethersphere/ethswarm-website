@@ -22,8 +22,16 @@ const month = (d: string) => MONTHS[Number(d.slice(5, 7)) - 1];
 const day = (d: string) => d.slice(8, 10);
 const longDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
-/** An agenda or topic line: "<strong>…</strong>" lead words in the primary colour. */
-function Item({ text }: { text: string }) {
+/**
+ * An agenda or topic line with its lead words in the primary colour: "<strong>…</strong>" where
+ * the source marks them, otherwise the words before the first " — " or ": " (the calls' lines).
+ */
+function Item({ text: raw }: { text: string }) {
+  let text = raw;
+  if (!text.includes("<strong>")) {
+    const m = text.match(/^(.{2,60}?)( — |: )/);
+    if (m) text = `<strong>${m[1]}${m[2] === ": " ? ":" : ""}</strong>${m[2] === ": " ? " " : " — "}${text.slice(m[0].length)}`;
+  }
   return (
     <>
       {text.split(/(<strong>.*?<\/strong>)/).map((part, i) => {
@@ -43,7 +51,7 @@ function Item({ text }: { text: string }) {
 /* The date block from the frame: month over day, in a box. */
 function DateBadge({ date }: { date: string }) {
   return (
-    <time dateTime={date} className="flex w-14 shrink-0 flex-col items-center border border-paper-line-strong py-1.5" aria-label={longDate(date)}>
+    <time dateTime={date} className="flex size-14 shrink-0 flex-col items-center justify-center self-start border border-paper-line-strong" aria-label={longDate(date)}>
       <span className="type-label text-paper-text-muted">{month(date)}</span>
       <span className="type-h3 text-paper-text-primary tabular-nums">{day(date)}</span>
     </time>
@@ -71,12 +79,12 @@ function Heading({ e, big }: { e: SwarmEvent; big?: boolean }) {
       <div className="min-w-0">
         <p className="type-label text-paper-text-muted">
           {e.host} · {e.kind}
-          {e.level ? ` · ${e.level}` : ""}
         </p>
         <h3 className={cn("mt-1 text-paper-text-primary", big ? "type-h2" : "type-h3")}>{e.title}</h3>
-        {e.subtitle && <p className="type-body-small mt-1 text-paper-text-secondary">{e.subtitle}</p>}
+        {big && e.subtitle && <p className="type-body-small mt-1 text-paper-text-secondary">{e.subtitle}</p>}
         <p className="type-label-value mt-2 text-paper-text-muted">
           {e.place.toUpperCase()} · {e.time}
+          {e.level ? ` · ${e.level.toUpperCase()}` : ""}
         </p>
       </div>
     </div>
@@ -115,9 +123,9 @@ function Card({ e }: { e: SwarmEvent }) {
       <img src={sitePath(e.image)} alt="" loading="lazy" className="aspect-video w-full object-cover" />
       <div className="flex flex-1 flex-col gap-4 p-5">
         <Heading e={e} />
-        <ul className="flex flex-col gap-1.5">
+        <ul className="flex list-disc flex-col gap-1.5 pl-5 marker:text-paper-text-muted">
           {e.items.slice(0, 3).map((it) => (
-            <li key={it} className="type-body-small line-clamp-2 text-paper-text-secondary">
+            <li key={it} className="type-body-small text-paper-text-secondary">
               <Item text={it} />
             </li>
           ))}

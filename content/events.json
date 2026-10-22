@@ -7,7 +7,7 @@
       "date": "2026-11-26",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call — November",
+      "title": "Swarm Community Call — November 2026",
       "intro": "This month’s agenda:",
       "items": [
         "<strong>Core Development Updates</strong> — TBD",
@@ -44,7 +44,7 @@
       "date": "2026-10-29",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call — October",
+      "title": "Swarm Community Call — October 2026",
       "intro": "This month’s agenda:",
       "items": [
         "<strong>Core Development Updates</strong> — Bee 2.8.3 release and what’s ahead with Elad Nachmias",
@@ -81,7 +81,7 @@
       "date": "2026-09-24",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 24 September",
+      "title": "Swarm Community Call — September 2026",
       "items": [
         "Core Development Updates — Bee development with Elad",
         "In Focus: SwarmID + ETHRome with Kelly",
@@ -110,7 +110,7 @@
       "date": "2026-08-27",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 27 August",
+      "title": "Swarm Community Call — August 2026",
       "items": [
         "Core Development Updates — Bee 2.8.2 with Elad",
         "In Focus: Etherchunk with Áron",
@@ -139,7 +139,7 @@
       "date": "2026-07-30",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 30 July",
+      "title": "Swarm Community Call — July 2026",
       "items": [
         "Core Development Updates — Bee 2.8.1, core client and research updates with Elad and Callum",
         "Community Talk: Vertex — a Rust implementation of a Swarm node, with mfw78",
@@ -163,7 +163,7 @@
       "date": "2026-06-25",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 25 June",
+      "title": "Swarm Community Call — June 2026",
       "items": [
         "Core Development Updates — Bee 2.8.1 and research updates with Elad & Callum",
         "In Focus & Community Talk: Berlin Blockchain Week report with Mina, Migle, Koss & special guest Alaska",
@@ -187,7 +187,7 @@
       "date": "2026-05-28",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 28 May",
+      "title": "Swarm Community Call — May 2026",
       "items": [
         "Core Development Updates — Bee 2.8.0 Release (Elad)",
         "In Focus: Hackweek Report — Swarm Collab App (Balint and Nugaon) + In-Browser Node progress (Abel)",
@@ -267,7 +267,7 @@
       "date": "2026-04-30",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 30 April",
+      "title": "Swarm Community Call — April 2026",
       "items": [
         "Swarm Accelerator Hackweek Report",
         "Announcements",
@@ -329,7 +329,7 @@
       "date": "2026-03-26",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 26 March",
+      "title": "Swarm Community Call — March 2026",
       "items": [
         "Core Development Updates — with Ljubiša Gačević",
         "In Focus: Protocol Reshaping — with Andrew Macpherson",
@@ -380,7 +380,7 @@
       "date": "2026-02-26",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 26 February",
+      "title": "Swarm Community Call — February 2026",
       "items": [
         "Core Development Updates — Bee 2.7 release & what’s coming next",
         "In Focus: New Developer Guides — Clear paths for builders on Swarm infrastructure",
@@ -401,7 +401,7 @@
       "date": "2026-01-30",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 30 January",
+      "title": "Swarm Community Call — January 2026",
       "items": [
         "Bee 2.7 — AutoTLS, browser connectivity foundations, and opt-in multi-underlay support",
         "Hedera × Swarm — desktop integration demo: stamps, uploads, and Feeds via a Hashgraph agent",
@@ -421,7 +421,7 @@
       "date": "2025-12-21",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 21 December",
+      "title": "Swarm Community Call — December 2025",
       "items": [
         "Network & UX — node spin-up from 40 min to under 5; Beeport multichain, Desktop file manager",
         "Ecosystem — MSRS decentralised streaming, Swarm MCP for AI agents, identity model PoC",
@@ -441,7 +441,7 @@
       "date": "2025-11-27",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 27 November",
+      "title": "Swarm Community Call — November 2025",
       "items": [
         "Bee 2.7 RC — live on public testnet with multi-underlay and AutoTLS support",
         "Devconnect BA — streaming with CryptoMondays, MCP for ElizaOS, DeSci health data MVP",
@@ -461,7 +461,7 @@
       "date": "2025-10-30",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 30 October",
+      "title": "Swarm Community Call — October 2025",
       "items": [
         "Bee 2.7 — final testing: multiple underlay addresses, Auto-TLS, SOC replica feature complete",
         "Beeport launched — upload from any wallet, ENS linking; live demo including full website deploy",
@@ -481,7 +481,7 @@
       "date": "2025-09-25",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 25 September",
+      "title": "Swarm Community Call — September 2025",
       "items": [
         "Bee 2.7 — erasure coding, SOC replica, AutoTLS finalised; bandwidth incentive benchmarking",
         "File Manager — Solar Punk's drive-based UX with versioning, drag-and-drop, and Spotlight search",
@@ -501,7 +501,7 @@
       "date": "2025-08-28",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 28 August",
+      "title": "Swarm Community Call — August 2025",
       "items": [
         "Bee 2.6 — 80% faster node sync; 2.7 targets WebAssembly browser nodes with AutoTLS",
         "Ecosystem — Swarmy updates, Beeport in testing, Solar Punk MCP proof of concept",
@@ -521,7 +521,7 @@
       "date": "2025-07-31",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 31 July",
+      "title": "Swarm Community Call — July 2025",
       "items": [
         "Bee 2.6.0 — faster startup and sync; node operators must migrate stakes after upgrade",
         "Bee 2.7 plans — AutoTLS for browser nodes, pull-sync metrics, feed update responsiveness",
@@ -541,7 +541,7 @@
       "date": "2025-06-26",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 26 June",
+      "title": "Swarm Community Call — June 2025",
       "items": [
         "Bee 2.6 — delayed for security review; faster spin-up, improved test environment with isolated clusters",
         "Swarmonomics — Shtuka Research year-long study of BZZ market dynamics and incentive design",
@@ -561,7 +561,7 @@
       "date": "2025-05-19",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 19 May",
+      "title": "Swarm Community Call — May 2025",
       "items": [
         "Fast node startup — pre-synced snapshots eliminate batch syncing; multichain app enters beta",
         "WebAssembly Bee — in-browser client by Pavel/ENS: peer connections and API calls already working",
@@ -581,7 +581,7 @@
       "date": "2025-04-24",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 24 April",
+      "title": "Swarm Community Call — April 2025",
       "items": [
         "Bee 2.6 — faster onboarding, improved postage sync, new Swarm Scan metrics for node behaviour",
         "Multichain beta — buy Swarm storage with any EVM wallet; no node, no stamps complexity needed",
@@ -601,7 +601,7 @@
       "date": "2025-03-27",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 27 March",
+      "title": "Swarm Community Call — March 2025",
       "items": [
         "Bee 2.5.0 — better GC, faster retrieval; ~70% of nodes upgraded with stable early results",
         "Multichain MVP — cross-chain stamp purchase via gateway; open for community beta testing",
@@ -621,7 +621,7 @@
       "date": "2025-02-27",
       "time": "17:00 CET",
       "place": "Online",
-      "title": "Swarm Community Call, 27 February",
+      "title": "Swarm Community Call — February 2025",
       "items": [
         "Bee 2.5.0 — shipping March 11; improved GC, faster uploads/downloads, voluntary network metrics tool",
         "Multichain app — all EVM chains + Solana; select size and duration, pay in any token",
