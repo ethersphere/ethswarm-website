@@ -8,11 +8,11 @@ export const foundationLinks = [
   { name: "Jobs", href: "/jobs" },
 ];
 
-export type SocialName = "Discord" | "Twitter/X" | "LinkedIn" | "Reddit" | "YouTube";
+export type SocialName = "Discord" | "X" | "LinkedIn" | "Reddit" | "YouTube";
 
 export const community: { name: SocialName; href: string }[] = [
   { name: "Discord", href: "https://discord.ethswarm.org" },
-  { name: "Twitter/X", href: "https://x.com/ethswarm" },
+  { name: "X", href: "https://x.com/ethswarm" },
   { name: "LinkedIn", href: "https://www.linkedin.com/company/ethereum-swarm" },
   { name: "Reddit", href: "https://www.reddit.com/r/ethswarm/" },
   { name: "YouTube", href: "https://www.youtube.com/@ethswarm" },

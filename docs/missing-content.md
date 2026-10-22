@@ -169,3 +169,16 @@ there is no hi-fi frame. Papers, PDFs and descriptions from papers.ethswarm.org
 | *Content:* the editor's note on how current a paper is: written for the whitepaper only | whitepaper only | `data/papers.ts` (`note`) |
 | *Content:* abstracts: the whitepaper, Non-local Redundancy and DREAM have their own; the others show papers.ethswarm.org's description as "About this paper" | as described | `data/papers.ts` (`abstract`) |
 | Where to go next: the frame's Research Hub and Media Archive cards (pages not built) | left out: Developer Hub and Grants only | `content/where-to-go-next.json` |
+
+## Events (`/events/`)
+
+Built 22 Oct from the lo-fi frame "events_wireframe" (4351:8419); no hi-fi frame. Community calls
+from scc.swarm.bzz.link, workshops from workshops.swarm.bzz.link (posters copied into the site),
+all in `content/events.json`.
+
+| Missing | Now | Fill in |
+|---|---|---|
+| Hi-fi design | the hero with an artwork of its own (Andrea's render, unused elsewhere; Gasper 22 Oct), the listing on the paper surface | `components/events/Hero.tsx`, `pages/events.tsx` |
+| *Content:* the frame's other events (conferences, meetups, summit, hackathons: CryptoMondays, ETHPrague, Berlin Blockchain Festival, …) have lorem ipsum and no source | only Swarm's community calls and workshops are listed | `content/events.json` |
+| *Content:* the next calls have to be added to `content/events.json` as they are announced; the page moves each one to Past events by itself once it has ended | as announced | `content/events.json` |
+| Grants: the Bounties row was to come back once the Events page exists | still hidden | `data/grants.ts` (`otherWays`) |
