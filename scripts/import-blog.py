@@ -18,11 +18,12 @@ Re-runnable until the switch: posts keep being written in the Hugo repo until th
   rewritten to the new names.
 - Writes docs/blog-redirects.csv: live blog.ethswarm.org URL (and Hugo aliases) ->
   new URL, for the forwarding pages. The live URL is reproduced with Hugo's own rules (url field,
-  then slug, then the title made into a path). Each old URL is listed once; a URL with a `#`
-  in it is left out (the browser never sends what follows the `#`, so it never worked). The
-  blog home and category pages are added at the end.
+  then slug, then the title made into a path). Each old URL is listed once; a `#` in it is
+  written %23, as the old blog's own links send it. The blog home and category pages are
+  added at the end.
 - Writes docs/blog-redirects.vercel.json: the same list as a `redirects` block for the
-  old blog's Vercel project (blog.ethswarm.org), pointing at ethswarm.org.
+  old blog's Vercel project (blog.ethswarm.org), pointing at www.ethswarm.org, then a
+  catch-all to /blog/. Never edit it by hand: re-run this script.
 """
 import csv
 import json
@@ -45,10 +46,17 @@ OUT_POSTS = ROOT / "content/blog"
 OUT_UPLOADS = ROOT / "public/uploads"
 REDIRECTS = ROOT / "docs/blog-redirects.csv"
 VERCEL_REDIRECTS = ROOT / "docs/blog-redirects.vercel.json"
-NEW_BASE = "https://ethswarm.org"
+# www is the canonical host: the bare domain redirects to it, so pointing there saves a hop (#32).
+NEW_BASE = "https://www.ethswarm.org"
 MAX_WIDTH = 2400
 WEBP_QUALITY = 90
 OLD_BASE = "https://blog.ethswarm.org"
+# Marked draft in the Hugo repo, yet blog.ethswarm.org serves them (checked 22 Oct, #32):
+# they are public, so they are published here too.
+LIVE_DRAFTS = {"bee-v0.6.0-release-update-public-demo", "swarm-community-call-23-february-recap"}
+# Two posts share an old URL and the old blog shows the one named here (its text checked
+# against the live page, 22 Oct); otherwise the first file in url_first order keeps it.
+LIVE_OWNER = {"/foundation/2021/#1-meanwhile-in-swarm/": "swarm-state-of-the-network"}
 # Longest URL ending that keeps every built file path within Swarm's 100-character limit
 # (_next/data/b/blog/<year>/<slug>.json), with a 2-character margin. Longer ones are
 # cut at a word boundary.
@@ -111,9 +119,9 @@ def main() -> None:
     shutil.copy2(SRC / "content/_index.md", OUT_POSTS / "_index.md")
 
     used_urls: dict[str, str] = {}
-    old_urls: set[str] = set()
+    old_urls: dict[str, tuple[str, str, str]] = {}
     categories: set[str] = set()
-    rows, missing_images, images = [], set(), set()
+    missing_images, images = set(), set()
 
     # A file whose name matches its URL goes first, so it keeps that URL if two posts
     # shared one on the old blog; the other then falls back to its own file name.
@@ -152,7 +160,7 @@ def main() -> None:
             if skipping:
                 skipping = "]" not in line
                 continue
-            if re.match(r"^(url|aliases|slug)\s*=", line):
+            if re.match(r"^(url|aliases|slug)\s*=", line) or (name in LIVE_DRAFTS and re.match(r"^draft\s*=", line)):
                 skipping = line.count("[") > line.count("]")
                 continue
             lines.append(line)
@@ -164,16 +172,16 @@ def main() -> None:
             rel = ref[len("/uploads/"):]
             (images if (UPLOADS / rel).is_file() else missing_images).add(rel)
 
-        if not meta.get("draft"):
+        if not meta.get("draft") or name in LIVE_DRAFTS:
             new_path = f"/blog/{year}/{slug}/"
             categories.update(meta.get("categories", []))
             # Hugo aliases are older URLs that still work on the live blog.
             for path in [old_path] + ["/" + a.strip("/") + "/" for a in meta.get("aliases", [])]:
-                # First post wins when two shared an old URL (the old blog shows only one).
-                if "#" in path or path in old_urls:
+                # One row per old URL: the post the old blog shows there (LIVE_OWNER), else the
+                # first. A `#` is sent encoded (%23), as the old blog's own links do.
+                if path in old_urls and LIVE_OWNER.get(path) != name:
                     continue
-                old_urls.add(path)
-                rows.append((OLD_BASE + quote(path, safe="/"), new_path, name))
+                old_urls[path] = (OLD_BASE + quote(path, safe="/"), new_path, name)
 
     # Images: start from an empty folder so renamed files do not linger.
     shutil.rmtree(OUT_UPLOADS, ignore_errors=True)
@@ -191,7 +199,7 @@ def main() -> None:
     for category in sorted(categories):
         segment = hugo_path(category)
         listings += [(f"/c/{segment}/", f"/blog/{segment}/"), (f"/foundation/c/{segment}/", f"/blog/{segment}/")]
-    rows = sorted(rows) + [(OLD_BASE + quote(old, safe="/"), new, "") for old, new in listings]
+    rows = sorted(old_urls.values()) + [(OLD_BASE + quote(old, safe="/"), new, "") for old, new in listings]
 
     with REDIRECTS.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f, lineterminator="\n")
@@ -207,6 +215,9 @@ def main() -> None:
         }
         for old, new, _ in rows
     ]
+    # Last, any other old address (the /zh/, /hive/ and /foundation/posts/ forms already 404
+    # there today) goes to the blog home rather than a 404.
+    redirects.append({"source": "/:path*", "destination": NEW_BASE + "/blog/", "permanent": True})
     VERCEL_REDIRECTS.write_text(json.dumps({"redirects": redirects}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # Same rules as for new images (e.g. scales down WebP that arrived oversized).
