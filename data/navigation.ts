@@ -70,7 +70,7 @@ export const navigation: NavGroup[] = [
     description: "News, docs, papers, and media",
     // "Reading Room open" variant: Docs and Media Archive dropped (Docs stays in the strip).
     items: [
-      { name: "Papers", description: "Swarm's formalized research output", href: "/papers", planned: true },
+      { name: "Papers", description: "Swarm's formalized research output", href: "/papers" },
       { name: "Research Hub", description: "Explore the ideas powering change", href: "/research-hub", planned: true },
       { name: "Blog", description: "News and updates from the ecosystem", href: "/blog" },
     ],

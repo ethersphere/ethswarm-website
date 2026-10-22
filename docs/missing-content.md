@@ -69,7 +69,6 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 
 | Missing | Now | Fill in |
 |---|---|---|
-| *Content:* the Book of Swarm PDF ("Read the book", #20: `/papers/book-of-swarm.pdf`) | drawn as a button, not a link | `data/landing.ts` (`book`) |
 | *Content:* Swarm news "Author" under each headline: blog posts have no author | left out | `components/landing/News.tsx` |
 | Swarm news tabs: the frame's Network / Events / Ecosystem / Media / All are not our blog's categories | the blog's categories + All | `pages/index.tsx` (`newsTabs`) |
 | Swarm news items: no hover state in the frame | none | `components/landing/News.tsx` |
@@ -150,7 +149,23 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 | Swarm Desktop and Beeport Open (dApps), Swarm Desktop Open (Clients): no row in the inventory | the Desktop docs introduction and beeport.ethswarm.org, as on Access | `data/developer-hub.ts` |
 | Devcon.buzz Open: the inventory notes devcon.buzz now redirects to the Budapest Blockchain Week app | devcon.buzz, as the inventory gives | `data/developer-hub.ts` (`dApps`) |
 | Clients, Bee: its description starts "A Swarm node wrapped in a desktop app", the Swarm Desktop card's text | as written | `data/developer-hub.ts` (`clients`) |
-| Specs and Book of Swarm go to Paper Library pages that don't exist yet (`/papers/…`) | linked; the build warns until those pages exist | `data/developer-hub.ts` (`resources`) |
 | Layout below 1440 not defined (#23) | stacks; the catalog band is sticky from 1024 up only | |
 | Story card's Build state switch (Claimed / Yours to take): on this frame it is filled (bg/surface, no outline), a local change to its instance; the component and the Landing, Vision and Inside Swarm frames have the outline | outlined, as the component, on all four pages (question for Andrea) | `components/sections/Possibility.tsx` (`BuildState`) |
 | Story diagrams when the reading is opened ("Continue reading", State=Open; also Inside Swarm): the frames size each story by hand (most 544 wide, some narrower) and crop what overflows | one rule: 544 wide, a taller diagram scrolls inside the well from its middle (Gasper, 21 Oct); question whether the per-story sizes matter | `components/sections/LeadStory.tsx` (`DiagramViewer`) |
+
+## Paper Library (`/papers/`, `/papers/<paper>/`)
+
+Built 22 Oct from the lo-fi frames (papers_wireframe 7127:4598, paper – detail 7155:6164);
+there is no hi-fi frame. Papers, PDFs and descriptions from papers.ethswarm.org
+(ethersphere/research-papers).
+
+| Missing | Now | Fill in |
+|---|---|---|
+| Hi-fi design for both pages | drawn as the blog: category masthead (its artwork, a stand-in) over the paper surface; the detail page as a post | `pages/papers/`, `components/papers/` |
+| "Search inside papers" (search results frame 7127:4752: page hits open `/papers/<paper>.pdf#page=N`) | not built | — |
+| Cover graphic on the detail page ("to be designed") | left out; the facts and "Open the PDF" sit in the rail | `pages/papers/[slug].tsx` |
+| *Content:* papers in the wireframe with no PDF: Future-proof Storage, Generalized Swap Swear and Swindle Games, Cold Storage & Durability (draft), Continuity Services (draft), Email (draft), Pub/Sub (draft), Proximity Order Tries, Beeson; so no "Structured data" topic yet | left out | `data/papers.ts` |
+| *Content:* "In Bee since …" for Batch Utilisation and Non-local Redundancy (XXX in the frame) | left out | `data/papers.ts` |
+| *Content:* the editor's note on how current a paper is: written for the whitepaper only | whitepaper only | `data/papers.ts` (`note`) |
+| *Content:* abstracts: the whitepaper, Non-local Redundancy and DREAM have their own; the others show papers.ethswarm.org's description as "About this paper" | as described | `data/papers.ts` (`abstract`) |
+| Where to go next: the frame's Research Hub and Media Archive cards (pages not built) | left out: Developer Hub and Grants only | `content/where-to-go-next.json` |
