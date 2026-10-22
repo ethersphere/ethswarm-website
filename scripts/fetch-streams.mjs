@@ -11,7 +11,7 @@ const GATEWAY = "https://api.gateway.ethswarm.org";
 // streamoverswarm.eth.limo/config.js: VITE_STREAM_STATE_OWNER and VITE_STREAM_STATE_TOPIC "swarm-stream"
 const OWNER = "352eabdea9cb05e984a8828d2a6df3d3b5023260";
 const TOPIC = "cfbbc155d709547b198638d0fb11d733359561538d8bd606a9ab257354d13bcc"; // keccak256("swarm-stream")
-const WATCH = "https://streamoverswarm.eth.limo/watch";
+const WATCH = "https://streamoverswarm.eth.limo/#/watch"; // the stream site uses a hash router
 const OUT = "content/streams.json";
 const IMAGES = "public/images/events/streams";
 
