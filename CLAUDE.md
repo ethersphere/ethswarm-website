@@ -81,7 +81,11 @@ npm run check      # typecheck + lint + token check — run before every commit
   `npm run images`, which converts PNG/JPG over 300 KB or wider than 2400px to WebP and
   updates the links; run it by hand any time. `npm run check` fails on any image over
   500 KB (PNG/JPG) or wider than 2400px. Rules live in `scripts/image-rules.mjs`. `docs/blog-redirects.csv` maps every live
-  blog.ethswarm.org URL to its new path. `docs/blog-redirects.vercel.json` is the same list as a `redirects`
+  blog.ethswarm.org URL to its new path.
+- `docs/papers-redirects.vercel.json` — the redirect block for papers.ethswarm.org's Vercel
+  project at the switch: its home, each `/p/<paper>/` page and each PDF go to `/papers/` on
+  www.ethswarm.org, anything else to `/papers/`. Hand-written: add a line when a paper's
+  slug changes. New papers are added here (`data/papers.ts`), not in ethersphere/research-papers. `docs/blog-redirects.vercel.json` is the same list as a `redirects`
   block for the old blog's Vercel project. Both are rewritten by the import script.
 
 ## Links and paths
