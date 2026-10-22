@@ -69,9 +69,9 @@ export const navigation: NavGroup[] = [
     label: "Reading Room",
     description: "News, docs, papers, and media",
     // "Reading Room open" variant: Docs and Media Archive dropped (Docs stays in the strip).
+    // Research Hub left out until its page exists (Gasper, 22 Oct).
     items: [
       { name: "Papers", description: "Swarm's formalized research output", href: "/papers" },
-      { name: "Research Hub", description: "Explore the ideas powering change", href: "/research-hub", planned: true },
       { name: "Blog", description: "News and updates from the ecosystem", href: "/blog" },
     ],
   },
