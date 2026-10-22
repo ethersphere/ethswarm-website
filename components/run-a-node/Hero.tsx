@@ -61,7 +61,8 @@ function paidAt(time: Date) {
 
 function Figure({ label, children, note }: { label: string; children: React.ReactNode; note: string }) {
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-2">
+    // Below desktop width a figure keeps its number's width, so the second one moves under the first rather than off the screen.
+    <div className="flex flex-1 flex-col gap-2 lg:min-w-0">
       <p className="type-label whitespace-nowrap text-text-secondary">{label}</p>
       <div>
         <p className="type-h2 whitespace-nowrap text-text-primary">{children}</p>
