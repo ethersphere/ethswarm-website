@@ -14,7 +14,9 @@
     "check:tokens": "node scripts/check-tokens.mjs",
     "images": "node scripts/images.mjs",
     "check:images": "node scripts/check-images.mjs",
-    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
+    "test:e2e": "playwright test --grep-invert @external",
+    "test:external": "playwright test --grep @external --project root --project remote"
   },
   "dependencies": {
     "clsx": "2.1.1",
@@ -26,6 +28,7 @@
     "tailwind-merge": "3.4.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@tailwindcss/postcss": "4.1.18",
     "@types/node": "25.0.3",
     "@types/react": "19.2.7",
