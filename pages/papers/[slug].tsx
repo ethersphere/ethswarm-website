@@ -27,7 +27,11 @@ export const getStaticProps: GetStaticProps<Props, { slug: string }> = async ({ 
   return { props: { paper, size: fileSize(paper.slug) } };
 };
 
-/** "Open the PDF" and the facts above it: version, length, file. */
+/*
+ * Version, length and file between two hairlines, then "Open the PDF" (frame 7155:6164: the
+ * row and the button sit under the title, on the dark masthead where the primary action
+ * is drawn).
+ */
 function Facts({ paper, size }: Props) {
   const facts: [string, string][] = [
     ["Version", paper.version],
@@ -35,16 +39,16 @@ function Facts({ paper, size }: Props) {
     ["File", `PDF, ${size}`],
   ];
   return (
-    <div className="border border-paper-line-strong bg-paper-surface p-6">
-      <dl className="flex flex-col gap-4">
+    <div className="mt-8 max-w-[36rem]">
+      <dl className="grid grid-cols-1 gap-x-10 gap-y-4 border-y border-line-default py-4 sm:grid-cols-[auto_auto_auto] sm:justify-start">
         {facts.map(([term, value]) => (
           <div key={term}>
-            <dt className="type-label text-paper-text-muted">{term}</dt>
-            <dd className="type-body mt-1 text-paper-text-primary">{value}</dd>
+            <dt className="type-label text-text-muted">{term}</dt>
+            <dd className="type-body mt-1 text-text-primary">{value}</dd>
           </div>
         ))}
       </dl>
-      <Cta href={paperPdf(paper.slug)} className="mt-6 w-full">
+      <Cta href={paperPdf(paper.slug)} className="mt-6">
         Open the PDF
       </Cta>
     </div>
@@ -53,9 +57,10 @@ function Facts({ paper, size }: Props) {
 
 /*
  * A paper's page, from the lo-fi frame "paper – detail" (7155:6164), drawn like a blog post:
- * the dot-field masthead with the way back, topic, title and the paper's own subtitle; on
- * paper, the editor's note (where there is one), the abstract and what's inside, beside the
- * facts and "Open the PDF". The frame's cover graphic is still to be designed and is left out.
+ * the dot-field masthead with the way back, topic, title, the paper's own subtitle, its facts
+ * and "Open the PDF"; on
+ * paper, the editor's note (where there is one), the abstract and what's inside. The frame's
+ * cover graphic is still to be designed and is left out.
  */
 export default function PaperPage({ paper, size }: Props) {
   return (
@@ -79,12 +84,13 @@ export default function PaperPage({ paper, size }: Props) {
               {paper.subtitle ? `${paper.subtitle} ` : ""}
               {paper.authors}.
             </p>
+            <Facts paper={paper} size={size} />
           </header>
         </Masthead>
 
         <div className="overflow-x-clip bg-paper-bg">
-          <Container className="flex flex-col gap-12 py-20 lg:flex-row lg:items-start lg:gap-[120px]">
-            <div className="order-2 flex min-w-0 flex-col gap-14 lg:order-none lg:w-[720px] lg:shrink-0">
+          <Container className="py-20">
+            <div className="flex max-w-[720px] min-w-0 flex-col gap-14">
               {paper.note && (
                 <aside className="border-l-2 border-paper-green-name pl-4">
                   <p className="type-body text-paper-text-secondary">
@@ -125,9 +131,6 @@ export default function PaperPage({ paper, size }: Props) {
                 </section>
               )}
             </div>
-            <aside className="order-1 lg:sticky lg:top-24 lg:order-none lg:w-[320px] lg:shrink-0">
-              <Facts paper={paper} size={size} />
-            </aside>
           </Container>
         </div>
       </article>
