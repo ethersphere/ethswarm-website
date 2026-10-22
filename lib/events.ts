@@ -8,6 +8,13 @@ import raw from "@/content/events.json";
 import streamsRaw from "@/content/streams.json";
 import type { CalendarEvent } from "@/lib/calendar";
 
+/** The filters on /events/ (as the blog's categories): one page per kind, /events/<slug>/. */
+export const EVENT_KINDS = [
+  { kind: "Community call", name: "Community calls", slug: "community-calls" },
+  { kind: "Workshop", name: "Workshops", slug: "workshops" },
+  { kind: "Stream", name: "Streams", slug: "streams" },
+] as const;
+
 export type EventLink = { label: string; href: string };
 export type SwarmEvent = {
   kind: "Community call" | "Workshop" | "Stream";

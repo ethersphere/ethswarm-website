@@ -1,6 +1,6 @@
-import type { GetStaticProps } from "next";
 import Head from "next/head";
 import { Fragment, useEffect, useState } from "react";
+import { Filters } from "@/components/blog/Filters";
 import { SectionHead } from "@/components/blog/PostRows";
 import { CalendarPicker } from "@/components/events/CalendarPicker";
 import { Countdown } from "@/components/events/Countdown";
@@ -8,15 +8,16 @@ import { Hero } from "@/components/events/Hero";
 import { Container } from "@/components/layout/Container";
 import { sitePath } from "@/components/Link";
 import { splitAt } from "@/lib/event-times";
-import { allEvents, type SwarmEvent } from "@/lib/events";
+import { EVENT_KINDS, type SwarmEvent } from "@/lib/events";
 import { cn } from "@/utils/cn";
 
-type Props = { events: SwarmEvent[]; builtAt: number };
+/** What each Events page gets at build time: its events (all, or one kind) and when it was built. */
+export type EventsProps = { events: SwarmEvent[]; builtAt: number; active: string | null };
+
+const FILTERS = [{ name: "All", href: "/events/", slug: null as string | null }, ...EVENT_KINDS.map((k) => ({ name: k.name, href: `/events/${k.slug}/`, slug: k.slug as string | null }))];
 
 /** Past events shown before "Show all". */
 const FIRST = 9;
-
-export const getStaticProps: GetStaticProps<Props> = async () => ({ props: { events: allEvents(), builtAt: Date.now() } });
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 const month = (d: string) => MONTHS[Number(d.slice(5, 7)) - 1];
@@ -150,7 +151,8 @@ function Card({ e }: { e: SwarmEvent }) {
  * placeholders with lorem ipsum and have no source: only Swarm's own calls and workshops are
  * listed (docs/missing-content.md).
  */
-export default function EventsPage({ events, builtAt }: Props) {
+export function EventsView({ events, builtAt, active }: EventsProps) {
+  const kind = EVENT_KINDS.find((k) => k.slug === active);
   // Served as it stood when the site was built; in the browser the clock takes over, so an
   // event moves to Past events once it has ended and the next one is featured (checked every minute).
   const [now, setNow] = useState(builtAt);
@@ -167,7 +169,7 @@ export default function EventsPage({ events, builtAt }: Props) {
   return (
     <>
       <Head>
-        <title>Events · Swarm</title>
+        <title>{kind ? `${kind.name} · Events · Swarm` : "Events · Swarm"}</title>
         <meta name="description" content="Monthly community calls, annual summit, conference appearances, workshops, and hackathons. Online and in person — all in one place." />
       </Head>
       <Hero />
@@ -176,16 +178,21 @@ export default function EventsPage({ events, builtAt }: Props) {
         {/* One page, as streamoverswarm.eth.limo (Gasper): the next event featured, then the
             ones after it, then the past ones. */}
         <Container className="flex flex-col gap-20 pt-14 pb-24">
-          <section aria-labelledby="next-title">
-            <SectionHead id="next-title">Next</SectionHead>
-            <div className="mt-8">
-              {upcoming.length > 0 ? (
-                <Featured e={upcoming[0]} />
-              ) : (
-                <p className="type-body text-paper-text-secondary">The next community call is on the last Thursday of the month.</p>
-              )}
-            </div>
-          </section>
+          {/* As the blog's filters: All and one page per kind, so each works without JavaScript and can be linked to. */}
+          <Filters active={active} filters={FILTERS} label="Kinds of events" />
+
+          {(upcoming.length > 0 || !kind || kind.slug === "community-calls") && (
+            <section aria-labelledby="next-title">
+              <SectionHead id="next-title">Next</SectionHead>
+              <div className="mt-8">
+                {upcoming.length > 0 ? (
+                  <Featured e={upcoming[0]} />
+                ) : (
+                  <p className="type-body text-paper-text-secondary">The next community call is on the last Thursday of the month.</p>
+                )}
+              </div>
+            </section>
+          )}
 
           {upcoming.length > 1 && (
             <section id="upcoming" aria-labelledby="upcoming-title" className="scroll-mt-16">
