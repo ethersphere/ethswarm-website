@@ -1,7 +1,7 @@
 /*
  * Foundation (/foundation/) and Jobs (/jobs/), from the lo-fi frame "about foundation + jobs"
  * (6709:8261); no hi-fi frame yet. The copy is today's www.ethswarm.org/foundation and /jobs,
- * word for word (22 Oct 2026). Gaps (portraits, the council's own lines) are in
+ * word for word (22 Oct 2026). Gaps (the council's names and roles) are in
  * docs/missing-content.md.
  */
 
@@ -32,17 +32,11 @@ export const foundation = {
       ] as Paragraph[],
     },
   ],
-  /** Names and roles as the current site lists them. Portraits are not supplied yet. */
+  /** Placeholders (Gasper, 22 Oct): the members' names and roles are to be supplied. */
   council: {
     id: "council",
     title: "Council of Foundation",
-    members: [
-      { name: "Viktor Tron", role: "President of Swarm Foundation" },
-      { name: "Edina Lovas", role: "Vice-President of Swarm Foundation" },
-      { name: "Gregor Žavcer", role: "Member of the Council" },
-      { name: "Alexis Roussel", role: "Member of the Council" },
-      { name: "Vero Estrada-Galiñanes", role: "Member of the Council" },
-    ],
+    members: Array.from({ length: 5 }, () => ({ name: "Name Surname", role: "Role" })),
   },
   connect: {
     id: "connect",

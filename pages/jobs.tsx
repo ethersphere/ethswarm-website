@@ -17,7 +17,7 @@ export default function JobsPage() {
         <title>Jobs · Swarm</title>
         <meta name="description" content={jobs.text} />
       </Head>
-      <Masthead art="category">
+      <Masthead art="post">
         <div className="max-w-[29.5rem]">
           <p className="type-label text-green-name">{jobs.label}</p>
           <h1 className="type-h1 mt-2 text-text-primary">{jobs.title}</h1>

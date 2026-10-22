@@ -161,7 +161,7 @@ there is no hi-fi frame. Papers, PDFs and descriptions from papers.ethswarm.org
 
 | Missing | Now | Fill in |
 |---|---|---|
-| Hi-fi design for both pages | drawn as the blog: category masthead (its artwork, a stand-in) over the paper surface; the detail page as a post | `pages/papers/`, `components/papers/` |
+| Hi-fi design for both pages | drawn as the blog: the dot-field masthead over the paper surface; the detail page as a post | `pages/papers/`, `components/papers/` |
 | "Search inside papers" (search results frame 7127:4752: page hits open `/papers/<paper>.pdf#page=N`) | not built | — |
 | Cover graphic on the detail page ("to be designed") | left out; the facts and "Open the PDF" sit in the rail | `pages/papers/[slug].tsx` |
 | *Content:* papers in the wireframe with no PDF: Future-proof Storage, Generalized Swap Swear and Swindle Games, Cold Storage & Durability (draft), Continuity Services (draft), Email (draft), Pub/Sub (draft), Proximity Order Tries, Beeson; so no "Structured data" topic yet | left out | `data/papers.ts` |
@@ -178,8 +178,7 @@ and /privacy.
 
 | Missing | Now | Fill in |
 |---|---|---|
-| Hi-fi design for the three pages | drawn like the Reading Room (masthead over the paper surface); the policy as a blog post | `pages/foundation.tsx`, `pages/jobs.tsx`, `pages/privacy.tsx` |
-| *Content:* Council of the Foundation portraits (5) | a placeholder with the member's initials | `pages/foundation.tsx`, `data/foundation.ts` (`council`) |
-| *Content:* a line per council member (the frame and the current site give name and role only) | name and role | `data/foundation.ts` (`council`) |
+| Hi-fi design for the three pages | drawn like the Reading Room: the dot-field masthead (reference pages use dots, story pages their own picture) over the paper surface; the policy as a blog post | `pages/foundation.tsx`, `pages/jobs.tsx`, `pages/privacy.tsx` |
+| *Content:* Council of the Foundation: names and roles (no portraits, Gasper 22 Oct) | five "Name Surname / Role" placeholders | `data/foundation.ts` (`council`) |
 | *Legal:* the policy's "Google Web Fonts" section: this site self-hosts its fonts and loads nothing from Google; the effective date is still 10 May 2021 | word for word | `content/privacy.md` |
 | *Legal:* the policy names Matomo on "www.ethswarm.org"; previews and staging send no analytics (see CLAUDE.md) | word for word | `content/privacy.md` |

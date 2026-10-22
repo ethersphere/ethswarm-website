@@ -6,8 +6,8 @@ import { library } from "@/data/papers";
 
 /*
  * Paper Library, from the lo-fi frame "papers_wireframe" (7127:4598); no hi-fi frame yet,
- * so it is drawn as the Reading Room's other pages are: the blog's category masthead over
- * the paper surface (stand-in artwork, docs/missing-content.md).
+ * so it is drawn as the Reading Room's other pages are: the dot-field masthead over the paper
+ * surface (reference pages use the dot field; the chrome pictures belong to the story pages).
  */
 export default function PapersPage() {
   return (
@@ -16,7 +16,7 @@ export default function PapersPage() {
         <title>Paper Library · Swarm</title>
         <meta name="description" content={library.text} />
       </Head>
-      <Masthead art="category">
+      <Masthead art="post">
         <div className="max-w-[29.5rem]">
           <p className="type-label text-green-name">{library.label}</p>
           <h1 className="type-h1 mt-2 text-text-primary">{library.title}</h1>

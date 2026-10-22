@@ -6,19 +6,11 @@ import { Container } from "@/components/layout/Container";
 import { TextLink } from "@/components/sections/TextLink";
 import { foundation } from "@/data/foundation";
 
-/** The member's initials, standing in for the portrait until one is supplied. */
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("");
-
 /*
  * Foundation, from the lo-fi frame "about foundation + jobs" (6709:8261): the hero, then the
  * sections in the frame's order. No hi-fi frame yet, so it is drawn like the Reading Room
- * pages (Papers, the blog): the masthead over the paper surface. The council cards hold a
- * placeholder where each portrait goes (docs/missing-content.md).
+ * pages (Papers, the blog): the dot-field masthead over the paper surface. The council is five
+ * placeholders until the names and roles are supplied (docs/missing-content.md).
  */
 export default function FoundationPage() {
   const { council, connect } = foundation;
@@ -28,7 +20,7 @@ export default function FoundationPage() {
         <title>Swarm Foundation · Swarm</title>
         <meta name="description" content={foundation.text} />
       </Head>
-      <Masthead art="category">
+      <Masthead art="post">
         <div className="max-w-[29.5rem]">
           <p className="type-label text-green-name">{foundation.label}</p>
           <h1 className="type-h1 mt-2 text-text-primary">{foundation.title}</h1>
@@ -53,19 +45,10 @@ export default function FoundationPage() {
 
           <section id={council.id} aria-labelledby="council-title" className="scroll-mt-16">
             <SectionHead id="council-title">{council.title}</SectionHead>
-            <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-              {council.members.map((m) => (
-                <li key={m.name} className="flex flex-col">
-                  <div
-                    role="img"
-                    aria-label={`Portrait of ${m.name} to come`}
-                    className="flex aspect-[4/5] items-center justify-center border border-paper-line-strong bg-paper-surface"
-                  >
-                    <span aria-hidden="true" className="type-h2 text-paper-text-muted">
-                      {initials(m.name)}
-                    </span>
-                  </div>
-                  <p className="type-h3 mt-4 text-paper-text-primary">{m.name}</p>
+            <ul className="mt-8 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+              {council.members.map((m, i) => (
+                <li key={i}>
+                  <p className="type-h3 text-paper-text-muted">{m.name}</p>
                   <p className="type-label-value mt-1 text-paper-text-muted">{m.role}</p>
                 </li>
               ))}
