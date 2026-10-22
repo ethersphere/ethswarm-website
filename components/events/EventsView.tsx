@@ -101,7 +101,7 @@ function Heading({ e, big }: { e: SwarmEvent; big?: boolean }) {
 /* "Community call" featured card (the frame's wide card): poster left, details right. */
 /*
  * The links of an event still to come: Watch on Swarm as the main button beside Add to
- * Calendar, X and YouTube under it as "Also on" (Gasper). Without a Swarm stream, plain links.
+ * Calendar, X and YouTube under it as "Watch on" (Gasper). Without a Swarm stream, plain links.
  */
 /* `stacked`: in a narrow card the two buttons go full width, one above the other. */
 function Actions({ e, className, stacked }: { e: SwarmEvent; className?: string; stacked?: boolean }) {
@@ -119,7 +119,7 @@ function Actions({ e, className, stacked }: { e: SwarmEvent; className?: string;
           </div>
           {others.length > 0 && (
             <p className="type-label-value flex flex-wrap items-center gap-x-3 gap-y-1 text-paper-text-muted">
-              <span>Also on</span>
+              <span>Watch on</span>
               {others.map((l) => (
                 <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-paper-text-secondary underline-offset-2 hover:text-paper-text-primary hover:underline">
                   {l.label.replace(/^Watch on /, "")} <span aria-hidden="true" className="text-accent-default">→</span>
