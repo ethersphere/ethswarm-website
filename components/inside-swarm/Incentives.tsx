@@ -14,7 +14,7 @@ export function Incentives() {
         <p className="type-label text-green-name">{incentives.label}</p>
         <div className="mt-3 flex flex-col gap-12 lg:flex-row lg:gap-15">
           <div className="lg:w-[480px] lg:shrink-0">
-            <h2 id="incentive-design" className="type-h2 text-text-primary">
+            <h2 id="incentive-design" className="type-h2 scroll-mt-28 text-text-primary">
               {incentives.title}
             </h2>
             <p className="type-body-small mt-9 text-text-secondary">{incentives.text}</p>
