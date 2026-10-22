@@ -74,9 +74,9 @@ We have patched the CORS headers in our gateway tooling so that presigned (stamp
 
 #### Content
 
-* [State of the Network: March 2026](https://blog.ethswarm.org/foundation/2026/swarm-state-of-the-network-march-2026/)
-* [Monthly Development Update – March 2026](https://blog.ethswarm.org/foundation/2026/monthly-development-update-march-2026/)
-* [Swarm Community Call, 26 March – Recap](https://blog.ethswarm.org/foundation/2026/swarm-community-call-26-march-recap/)
+* [State of the Network: March 2026](/blog/2026/swarm-state-of-the-network-march-2026/)
+* [Monthly Development Update – March 2026](/blog/2026/monthly-development-update-march-2026/)
+* [Swarm Community Call, 26 March – Recap](/blog/2026/swarm-community-call-26-march-recap/)
 
 
 ### Events

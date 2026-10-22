@@ -46,7 +46,7 @@ András introduced a proof-of-concept identity model designed to decouple identi
 
 ### **Streaming: Web2 features, Web3 guarantees**
 
-András returned with the [Multimedia Streaming Restricted Solution](https://solarpunk.buzz/msrs-decentralized-streaming-swarm/) (MSRS), now positioned as a B2B-ready stack rather than a demo. The key claim is ambitious: fully decentralized live + VOD streaming with chat and social features, without cloud dependencies. Daniel Weber, BizDev Lead, then grounded this in real adoption: MSRS already underpins the collaboration with [CryptoMondays](https://blog.ethswarm.org/foundation/2025/cryptomondays-partnership/), aimed at building a censorship-resistant Web3 multimedia library. The direction is clear: experiences on par with Web2, but with user sovereignty intact.
+András returned with the [Multimedia Streaming Restricted Solution](https://solarpunk.buzz/msrs-decentralized-streaming-swarm/) (MSRS), now positioned as a B2B-ready stack rather than a demo. The key claim is ambitious: fully decentralized live + VOD streaming with chat and social features, without cloud dependencies. Daniel Weber, BizDev Lead, then grounded this in real adoption: MSRS already underpins the collaboration with [CryptoMondays](/blog/2025/cryptomondays-partnership/), aimed at building a censorship-resistant Web3 multimedia library. The direction is clear: experiences on par with Web2, but with user sovereignty intact.
 
 
 ### **AI readiness: agents need memory that can’t be unplugged**

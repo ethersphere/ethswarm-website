@@ -10,11 +10,11 @@ title = "Swarm network’s storage rewards go live as it moves towards a Web3 PC
 _template = "post"
 +++
 
-The Swarm Foundation announced exciting updates at its [**recent semi-annual solstice event**](https://www.youtube.com/watch?v=8cILZnmIf3Q). [**Phase 2 of its ambitious network upgrade**](https://blog.ethswarm.org/foundation/2022/towards-the-world-computer.-the-swarm-network-upgrade-has-started./) **is now live on mainnet, allowing Swarm’s storage node operators to be compensated for their contributions.**
+The Swarm Foundation announced exciting updates at its [**recent semi-annual solstice event**](https://www.youtube.com/watch?v=8cILZnmIf3Q). [**Phase 2 of its ambitious network upgrade**](/blog/2022/towards-the-world-computer.-the-swarm-network-upgrade-has-started./) **is now live on mainnet, allowing Swarm’s storage node operators to be compensated for their contributions.**
 
 ## Introduction of staking and +1000x storage rent fee increase
 
-[**Staking has been introduced**](https://blog.ethswarm.org/foundation/2022/the-mechanics-of-swarm-networks-storage-incentives/) to enable participation in the redistribution mechanism. The mechanism **resembles Ethereum’s POS (Proof of Stake**), where nodes are chosen to receive all network storage fees periodically. **In the coming weeks, storage rent fees will be updated by up to more than 1000x from the current price point.**
+[**Staking has been introduced**](/blog/2022/the-mechanics-of-swarm-networks-storage-incentives/) to enable participation in the redistribution mechanism. The mechanism **resembles Ethereum’s POS (Proof of Stake**), where nodes are chosen to receive all network storage fees periodically. **In the coming weeks, storage rent fees will be updated by up to more than 1000x from the current price point.**
 
 ## Fully decentralised rent price oracle is coming in Phase 3
 

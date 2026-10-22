@@ -15,7 +15,7 @@ _template = "post"
 
 The Swarm Community Call in September was filled with updates and new ideas, most of which were driven by community input, covering topics from advancements developments in node management to innovative projects that use Swarm technology for decentralised research and artificial intelligence.
 
-As usual, Niki Papadatou opened the Call and provided an update on the latest Bee 2.2.0 release, with the main highlights being neighbourhood hopping and transferable stakes. Node operators can now move nodes across neighbourhoods while keeping their stakes. They also have the option to withdraw appreciated stakes. This provides more flexibility in node management and increases the potential for profitability. She urged operators to[ follow instructions closely when upgrading and moving nodes](https://blog.ethswarm.org/foundation/2024/bee-2-2-guide/) to ensure a smooth update of the neighbourhood population.
+As usual, Niki Papadatou opened the Call and provided an update on the latest Bee 2.2.0 release, with the main highlights being neighbourhood hopping and transferable stakes. Node operators can now move nodes across neighbourhoods while keeping their stakes. They also have the option to withdraw appreciated stakes. This provides more flexibility in node management and increases the potential for profitability. She urged operators to[ follow instructions closely when upgrading and moving nodes](/blog/2024/bee-2-2-guide/) to ensure a smooth update of the neighbourhood population.
 
 Looking ahead, Bee 2.3 promises new features such as a [reserve size doubling mechanism](https://github.com/ethersphere/SWIPs/pull/56) to increase profitability by expanding storage capacity. In addition, a new price hierarchy feature will dynamically adjust node prices to follow supply and demand, creating a fairer market for all operators.
 
@@ -55,7 +55,7 @@ In the future, the DeBoot team plans to make the system even more flexible so th
 
 ### Swarm Fellowship for decentralised data provenance tracing
 
-As part of the Announcement segment, Črt Ahlin gave a quick rundown of the recent [Swarm Fellowship grant for Datafund](https://blog.ethswarm.org/foundation/2024/announcing-fellowship-data-and-model-provenance-for-decentralised-ai/). The Fellowship will support the development of a decentralised data provenance toolkit. The toolkit will focus on tracking and verifying the provenance of data and AI models, ensuring that all changes and modifications are always available in a transparent and immutable fashion on Swarm. 
+As part of the Announcement segment, Črt Ahlin gave a quick rundown of the recent [Swarm Fellowship grant for Datafund](/blog/2024/announcing-fellowship-data-and-model-provenance-for-decentralised-ai/). The Fellowship will support the development of a decentralised data provenance toolkit. The toolkit will focus on tracking and verifying the provenance of data and AI models, ensuring that all changes and modifications are always available in a transparent and immutable fashion on Swarm. 
 
 The toolkit aims to address growing concerns around data and model ownership, particularly in cases where models have been trained on data without the proper permissions. Additionally, the project aligns with emerging regulations that require AI models to be more transparent and traceable. By building an open-source toolkit, Datafund plans to make it easier for AI applications to integrate data provenance solutions, ensuring compliance with legal requirements and fostering greater trust in AI systems.
 

@@ -16,7 +16,7 @@ The Research Track launched the [Multichain App in beta](https://app.ethswarm.or
 
 The JS Track shipped Bee-JS 9.1.0 and 9.1.1 with security fixes, Sepolia support, and improved documentation. Swarm-CLI added a command for creating external postage batches, and the new Swarm Gateway project now uses SQL-based rule management and includes moderation tools for safer operation.
 
-April’s Swarm Community Call covered all of this and more. You can [read the recap](https://blog.ethswarm.org/foundation/2025/swarm-community-call-24-april-recap/) or [watch the recording](https://x.com/i/broadcasts/1vOxwXQrXzgKB).
+April’s Swarm Community Call covered all of this and more. You can [read the recap](/blog/2025/swarm-community-call-24-april-recap/) or [watch the recording](https://x.com/i/broadcasts/1vOxwXQrXzgKB).
 
 
 ### Bee Track 
@@ -35,7 +35,7 @@ As always, release notes will be available just before launch.
 * [SWIPs](https://github.com/ethersphere/SWIPs) are being reorganised and prioritised to align with upcoming development goals.
 * Proposed updates to enhance network stability are under review.
 * Introducing DREAM: Deletion in Decentralised Storage—Deletion by Revoking Encryption Access for Mutable resources, a design proposal tackling data deletion in Web3 by revoking access instead of removing data.
-    * Learn more: [https://blog.ethswarm.org/foundation/2025/swarm-dream/](https://blog.ethswarm.org/foundation/2025/swarm-dream/)
+    * Learn more: [https://blog.ethswarm.org/foundation/2025/swarm-dream/](/blog/2025/swarm-dream/)
     * Read the paper: [https://papers.ethswarm.org/p/dream/](https://papers.ethswarm.org/p/dream/)
     * Contribute: https://www.overleaf.com/4677157878yvwrxwnzkbdt#df6abe
 
@@ -67,10 +67,10 @@ As always, release notes will be available just before launch.
 * The docs website at [https://bee-js.ethswarm.org/](https://bee-js.ethswarm.org/) received a massive overhaul and now contains up-to-date information for the latest Bee-JS versions.
 
 #### Content 
-* [Introducing DREAM: Deletion in Decentralised Storage](https://blog.ethswarm.org/foundation/2025/swarm-dream/)
-* [Swarm Community Call, 27 March – Recap](https://blog.ethswarm.org/foundation/2025/swarm-community-call-27-march-recap/)
-* [Monthly Development Update – February 2025](https://blog.ethswarm.org/foundation/2025/monthly-development-update-february-2025/)
-* [State of the Network: February 2025](https://blog.ethswarm.org/foundation/2025/state-of-the-network-february-2025/)
+* [Introducing DREAM: Deletion in Decentralised Storage](/blog/2025/swarm-dream/)
+* [Swarm Community Call, 27 March – Recap](/blog/2025/swarm-community-call-27-march-recap/)
+* [Monthly Development Update – February 2025](/blog/2025/monthly-development-update-february-2025/)
+* [State of the Network: February 2025](/blog/2025/state-of-the-network-february-2025/)
 
 
 ### Events 
@@ -78,7 +78,7 @@ As always, release notes will be available just before launch.
 
 [April’s Swarm Community Call](https://x.com/i/broadcasts/1vOxwXQrXzgKB) brought major updates: Bee 2.6.0 is coming with faster node onboarding, improved postage handling, and clearer documentation. A new multichain app has been launched in beta—feedback desired! This app simplifies Swarm’s storage use across multiple EVM chains. The team will attend ETHPrague and ETHGlobal, while the Swarm network also joined Hivello to expand its DePIN platform and boost user accessibility.
 
-You are welcome to read the recap [here](https://blog.ethswarm.org/foundation/2025/swarm-community-call-24-april-recap/) or watch the [recording here](https://x.com/i/broadcasts/1vOxwXQrXzgKB). 
+You are welcome to read the recap [here](/blog/2025/swarm-community-call-24-april-recap/) or watch the [recording here](https://x.com/i/broadcasts/1vOxwXQrXzgKB). 
 
 
 ### Upcoming events

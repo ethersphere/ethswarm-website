@@ -12,15 +12,15 @@ _template = "post"
 
 This article is part of [The Hivemaker's Code](https://toolkit.ethswarm.org/) series:
 
-- Article 1: [Introduction](https://blog.ethswarm.org/foundation/2023/the-hivemakers-code-introduction/)
-- Article 2: [How do Ecosystems Grow?](https://blog.ethswarm.org/foundation/2023/the-hivemakers-code-how-do-ecosystems-grow/)
-- Article 3: [Cooperating on Blockchain](https://blog.ethswarm.org/foundation/2023/cooperating-on-blockchain/)
-- Article 4: [The Satoshi’s Dream](https://blog.ethswarm.org/foundation/2023/the-satoshis-dream/)
-- Article 5: [Anonymity in the Cryptosphere](https://blog.ethswarm.org/foundation/2023/anonymity-in-the-cryptosphere/)
+- Article 1: [Introduction](/blog/2023/the-hivemakers-code-introduction/)
+- Article 2: [How do Ecosystems Grow?](/blog/2023/the-hivemakers-code-how-do-ecosystems-grow/)
+- Article 3: [Cooperating on Blockchain](/blog/2023/cooperating-on-blockchain/)
+- Article 4: [The Satoshi’s Dream](/blog/2023/the-satoshis-dream/)
+- Article 5: [Anonymity in the Cryptosphere](/blog/2023/anonymity-in-the-cryptosphere/)
 - Article 6: Democracy and Decentralization
-- Article 7: [Is Net Neutrality Important for Blockchains?](https://blog.ethswarm.org/foundation/2023/is-net-neutrality-important-for-blockchains/)
-- Article 8: [Why Interoperability is the Bedrock of Digital Freedom](https://blog.ethswarm.org/foundation/2023/why-interoperability-is-the-bedrock-of-digital-freedom/)
-- [Article 9: The Way Forward](https://blog.ethswarm.org/foundation/2023/the-way-forward/)
+- Article 7: [Is Net Neutrality Important for Blockchains?](/blog/2023/is-net-neutrality-important-for-blockchains/)
+- Article 8: [Why Interoperability is the Bedrock of Digital Freedom](/blog/2023/why-interoperability-is-the-bedrock-of-digital-freedom/)
+- [Article 9: The Way Forward](/blog/2023/the-way-forward/)
 
 ## How Do They Fit Together?
 
@@ -156,7 +156,7 @@ While progressive staking looks like a promising alternative to existing consens
 
 It turns out this question touches upon one of the challenges of the crypto world as a whole. With time, it became clear that the way blockchains work can’t be entirely separated from the complex realities of human relationships.
 
-Many social interactions can’t be based purely on trusting the trustless network but include the factors of reputation and commitment (see previous article in the series, “[Satoshi’s Dream](https://blog.ethswarm.org/foundation/2023/the-satoshis-dream/)”. They require specific people (or entities) that a person can trust. They also need that a person can trust that a particular entity they interact with stays the same over time. That there’s the same person or organization behind it.
+Many social interactions can’t be based purely on trusting the trustless network but include the factors of reputation and commitment (see previous article in the series, “[Satoshi’s Dream](/blog/2023/the-satoshis-dream/)”. They require specific people (or entities) that a person can trust. They also need that a person can trust that a particular entity they interact with stays the same over time. That there’s the same person or organization behind it.
 
 In the recent[ paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4105763), “Decentralized Society: Finding Web3’s Soul”, coauthored by Vitalik Buterin, the authors suggest a solution to this challenge. The solution has a form of so-called “souls” and “soulbound tokens.”
 

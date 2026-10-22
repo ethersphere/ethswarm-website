@@ -19,7 +19,7 @@ Swarm’s community is faced with a major decision – voting on the fate of the
 
 The **Fair Data Protocol** team released several updates across its suite, with the Fairdrive Web App getting some significant ones, including Metamask auto-login, the introduction of Creator Pods for direct access to subscribed pods, and expanded capacity for unlimited storage. 
 
-**Swarm’s documentation** now boasts two new sections: on erasure coding costs and neighbourhoods. There are [three new educational videos available](https://www.youtube.com/channel/UCu6ywn9MTqdREuE6xuRkskA), along with a [transition guide](https://blog.ethswarm.org/foundation/2024/bee-2-0-transition-guide/) to help node operators navigate the latest version of Swarm.
+**Swarm’s documentation** now boasts two new sections: on erasure coding costs and neighbourhoods. There are [three new educational videos available](https://www.youtube.com/channel/UCu6ywn9MTqdREuE6xuRkskA), along with a [transition guide](/blog/2024/bee-2-0-transition-guide/) to help node operators navigate the latest version of Swarm.
 
 Don’t forget to join the April Swarm Community Call ([add to calendar](https://www.addevent.com/event/fx21028312)) when the vote on the fate of the bonding curve will be closed. 
 
@@ -62,10 +62,10 @@ Don’t forget to join the April Swarm Community Call ([add to calendar](https:/
 
 #### Bonding curve vote 
 
-* [Swarm’s Community Governance: The Bonding Curve Vote](https://blog.ethswarm.org/foundation/2024/swarms-community-governance-the-bonding-curve-vote/)
-* [Rethinking Bonding Curves](https://blog.ethswarm.org/foundation/2024/rethinking-bonding-curves/)
-* [How to Participate in the Bonding Curve Vote](https://blog.ethswarm.org/foundation/2024/how-to-participate-in-the-bonding-curve-vote/)
-* [Bonding curve voting - AMA](https://blog.ethswarm.org/foundation/2024/bonding-curve-voting-ama/)
+* [Swarm’s Community Governance: The Bonding Curve Vote](/blog/2024/swarms-community-governance-the-bonding-curve-vote/)
+* [Rethinking Bonding Curves](/blog/2024/rethinking-bonding-curves/)
+* [How to Participate in the Bonding Curve Vote](/blog/2024/how-to-participate-in-the-bonding-curve-vote/)
+* [Bonding curve voting - AMA](/blog/2024/bonding-curve-voting-ama/)
 
 
 #### Swarm Grants 
@@ -112,10 +112,10 @@ Don’t forget to join the April Swarm Community Call ([add to calendar](https:/
 
 
 #### Content
-* The [2.0 release blog post](https://blog.ethswarm.org/foundation/2024/announcing-bee-2.0-pioneering-next-gen-decentralised-storage/) was published to usher in this major new client version.
-* A [transition guide](https://blog.ethswarm.org/foundation/2024/bee-2-0-transition-guide/) was also published to help ensure a smooth transition for node operators and other Bee users.
-* [State of the Network: February](https://blog.ethswarm.org/foundation/2024/state-of-the-network-february/)
-* [Swarm Community Call, 29 February – Recap](https://blog.ethswarm.org/foundation/2024/swarm-community-call-29-february-recap/)
+* The [2.0 release blog post](/blog/2024/announcing-bee-2.0-pioneering-next-gen-decentralised-storage/) was published to usher in this major new client version.
+* A [transition guide](/blog/2024/bee-2-0-transition-guide/) was also published to help ensure a smooth transition for node operators and other Bee users.
+* [State of the Network: February](/blog/2024/state-of-the-network-february/)
+* [Swarm Community Call, 29 February – Recap](/blog/2024/swarm-community-call-29-february-recap/)
 
 
 
@@ -128,7 +128,7 @@ Don’t forget to join the April Swarm Community Call ([add to calendar](https:/
 
 ### Events:
 ##### Swarm Community Call – 28 March: the monthly “stay up to date” event
-* With Bee 2.0 released on 26 March and the bonding curve put to community vote, the March Community Call was packed with information, on top of which it also featured two Community talks, one from the Blobscan team and another from Solarpunks on videostreaming on Swarm. Read the Recap [here](https://blog.ethswarm.org/foundation/2024/swarm-community-call-28-march-recap/)! 
+* With Bee 2.0 released on 26 March and the bonding curve put to community vote, the March Community Call was packed with information, on top of which it also featured two Community talks, one from the Blobscan team and another from Solarpunks on videostreaming on Swarm. Read the Recap [here](/blog/2024/swarm-community-call-28-march-recap/)! 
 
 
 ### Upcoming events

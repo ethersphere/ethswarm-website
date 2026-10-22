@@ -15,7 +15,7 @@ _template = "post"
 
 ## **Core Development: Focused on Building a More Robust Network**
 
-With [Bee 2.8.1 released](https://blog.ethswarm.org/foundation/2026/bee-2-8-1-release/), development has already shifted to the next set of protocol improvements.
+With [Bee 2.8.1 released](/blog/2026/bee-2-8-1-release/), development has already shifted to the next set of protocol improvements.
 
 Elad emphasized that the core team is working to make the network more robust and reduce friction during updates.
 

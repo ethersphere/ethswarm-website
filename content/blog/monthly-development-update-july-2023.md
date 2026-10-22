@@ -82,7 +82,7 @@ the forefront of these exciting developments!
 
 #### Educational content
 
-- [<u>How to Create an NFT and store metadata on Swarm</u>](https://blog.ethswarm.org/foundation/2023/how-to-create-an-nft-and-store-metadata-on-swarm/)
+- [<u>How to Create an NFT and store metadata on Swarm</u>](/blog/2023/how-to-create-an-nft-and-store-metadata-on-swarm/)
 
 #### Apps:
 
@@ -94,7 +94,7 @@ the forefront of these exciting developments!
 
 ##### Swarm Community Call – July 2023
 
-- The Swarm Community Call, our main monthly online event, was held on 27 July. You can [<u>read a recap blog post about it</u><u>here</u>](https://blog.ethswarm.org/foundation/2023/swarm-community-call-27-july-recap/).
+- The Swarm Community Call, our main monthly online event, was held on 27 July. You can [<u>read a recap blog post about it</u><u>here</u>](/blog/2023/swarm-community-call-27-july-recap/).
 
 ### **Upcoming events**
 

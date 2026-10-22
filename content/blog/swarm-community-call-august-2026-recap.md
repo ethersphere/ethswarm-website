@@ -12,12 +12,12 @@ _template = "post"
 
 [August’s Swarm Community Call](https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/b882a334-7146-4daa-a3ec-99b3f8be02e8) was, in part, its own demonstration. For the first time, the call was streamed over Swarm alongside the usual X and YouTube broadcasts. Behind the scenes, another test was running in parallel: the team was watching the same stream through an in-browser Swarm node. Both worked. It was a small but consequential moment – Swarm was no longer only the subject of the broadcast, but part of the infrastructure delivering it.
 
-The call also covered the security-focused [Bee 2.8.2 release](https://blog.ethswarm.org/foundation/2026/bee-2-8-2-release/) and introduced [Etherchunk](https://github.com/Cafe137/etherchunk), a practical form of “deletion” without changing the underlying immutability of Swarm itself.
+The call also covered the security-focused [Bee 2.8.2 release](/blog/2026/bee-2-8-2-release/) and introduced [Etherchunk](https://github.com/Cafe137/etherchunk), a practical form of “deletion” without changing the underlying immutability of Swarm itself.
 
 
 ## **Bee 2.8.2: Hardening the Network**
 
-[Bee 2.8.2 was released the day before the Call](https://blog.ethswarm.org/foundation/2026/bee-2-8-2-release/), with node operators asked to upgrade promptly. The release followed a security review by a Swarm community contributor that identified several **code-hygiene issues** and one exploitable **vulnerability**, all of which **have now been patched**.
+[Bee 2.8.2 was released the day before the Call](/blog/2026/bee-2-8-2-release/), with node operators asked to upgrade promptly. The release followed a security review by a Swarm community contributor that identified several **code-hygiene issues** and one exploitable **vulnerability**, all of which **have now been patched**.
 
 Elad explained that the work does not end with the patch. **The team is adding fuzz testing and stricter automated code checks** to the development process, helping surface similar problems earlier, alongside improvements to tracing, panic recovery, and general code safety.
 

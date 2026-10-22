@@ -9,7 +9,7 @@ title = "Monthly Development Update – September 2023"
 _template = "post"
 +++
 
-September saw a fresh stream of new releases, announcements and publications that reflect Swarm’s evolving vitality. A new [Bee 1.17.4](https://blog.ethswarm.org/foundation/2023/bee-1-17-4-pre-announcement/) is out and it comes with a sizable changelog, a **breaking change** (make sure to update your node) and **improved user experience for node operators**.
+September saw a fresh stream of new releases, announcements and publications that reflect Swarm’s evolving vitality. A new [Bee 1.17.4](/blog/2023/bee-1-17-4-pre-announcement/) is out and it comes with a sizable changelog, a **breaking change** (make sure to update your node) and **improved user experience for node operators**.
 
 The **[Price Oracle](https://blog.staging.ethswarm.org/foundation/2023/oracle-overview/)** and deliverables from **Phase 4** of the storage incentives roadmap are now **on testnet**. A new version of [Swarm Desktop](https://www.ethswarm.org/build/desktop) has also been released to sync with the changes of the new Bee.
 
@@ -129,16 +129,16 @@ Logging has been improved, offering benefits in two key aspects:
 
 ##### Content
 
-- [State of the Network: August](https://blog.ethswarm.org/foundation/2023/state-of-the-network-august/)
-- [Swarm Tools Overview and Updates](https://blog.ethswarm.org/foundation/2023/swarm-ecosystem-tools-update/)
-- [Oracle Boosts Swarm's Self-sustainability](https://blog.ethswarm.org/foundation/2023/oracle-overview/)
-- [Bee v1.17.4 Pre-release Notice](https://blog.ethswarm.org/foundation/2023/bee-1-17-4-pre-announcement/)
+- [State of the Network: August](/blog/2023/state-of-the-network-august/)
+- [Swarm Tools Overview and Updates](/blog/2023/swarm-ecosystem-tools-update/)
+- [Oracle Boosts Swarm's Self-sustainability](/blog/2023/oracle-overview/)
+- [Bee v1.17.4 Pre-release Notice](/blog/2023/bee-1-17-4-pre-announcement/)
 
 #### Events:
 
 ##### Swarm Community Call – September 2023
 
-- The Swarm Community Call, our main monthly online event, was held on 28 September. You can read a recap blog post about it [here](https://blog.ethswarm.org/foundation/2023/swarm-community-call-28-september-recap/).
+- The Swarm Community Call, our main monthly online event, was held on 28 September. You can read a recap blog post about it [here](/blog/2023/swarm-community-call-28-september-recap/).
 
 ### People&Culutre
 

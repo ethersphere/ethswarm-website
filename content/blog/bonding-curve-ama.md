@@ -17,12 +17,12 @@ As the voting on the bonding curve is ongoing until April 25th 2024, many questi
 
 #### 1. What is a bonding curve?
 
-A bonding curve is a mathematical formula of the price of a token and its supply. A bonding curve smart contract acts as an automated vending machine where one can acquire tokens or return them in exchange for some DAI that the smart contract holds in its reserve, as in the case of the Swarm bonding curve (also called “Bzzaar”). You can read more about the Swarm bonding curve [here](https://blog.ethswarm.org/foundation/2021/swarm-and-its-bzzaar-bonding-curve/).
+A bonding curve is a mathematical formula of the price of a token and its supply. A bonding curve smart contract acts as an automated vending machine where one can acquire tokens or return them in exchange for some DAI that the smart contract holds in its reserve, as in the case of the Swarm bonding curve (also called “Bzzaar”). You can read more about the Swarm bonding curve [here](/blog/2021/swarm-and-its-bzzaar-bonding-curve/).
 
 
 #### 2. How does the Bzzaar's bonding curve work?
 
-The Bzzaar's bonding curve automatically adjusts the price of BZZ tokens based on the current supply. When tokens are acquired from the bonding curve, new ones are minted, increasing the supply and the cost per token. Conversely, when tokens are sold back to the bonding curve, they are burnt, reducing the supply and lowering the price per token. You can read more about the Swarm bonding curve [here](https://blog.ethswarm.org/foundation/2021/swarm-and-its-bzzaar-bonding-curve/).
+The Bzzaar's bonding curve automatically adjusts the price of BZZ tokens based on the current supply. When tokens are acquired from the bonding curve, new ones are minted, increasing the supply and the cost per token. Conversely, when tokens are sold back to the bonding curve, they are burnt, reducing the supply and lowering the price per token. You can read more about the Swarm bonding curve [here](/blog/2021/swarm-and-its-bzzaar-bonding-curve/).
 
 
 #### 3. What is the maximum supply of BZZ tokens?
@@ -108,9 +108,9 @@ If the bonding curve is shut down, smart contracts interacting with it won’t b
 #### 16. Where can I find more information about the shutdown and its implications?
 
 While the Foundation and its members cannot foresee nor speculate on the implications of the bonding curve's potential shutdown, several panels have taken place and materials are available, some of which you can find here: 
-* Bonding curve description [blogpost](https://blog.ethswarm.org/foundation/2021/swarm-and-its-bzzaar-bonding-curve/). 
-* Voting announcement [blogpost](https://blog.ethswarm.org/foundation/2024/swarms-community-governance-the-bonding-curve-vote/). 
-* “Rethinking Bonding Curves” an expert debate. Watch the YouTube video [here](https://www.youtube.com/watch?v=43x-GxCO9K8), or read the summary [here](https://blog.ethswarm.org/foundation/2024/rethinking-bonding-curves/). 
+* Bonding curve description [blogpost](/blog/2021/swarm-and-its-bzzaar-bonding-curve/). 
+* Voting announcement [blogpost](/blog/2024/swarms-community-governance-the-bonding-curve-vote/). 
+* “Rethinking Bonding Curves” an expert debate. Watch the YouTube video [here](https://www.youtube.com/watch?v=43x-GxCO9K8), or read the summary [here](/blog/2024/rethinking-bonding-curves/). 
 * “Are Bonding Curves good or bad?” Twitter space with Web3 and DeFi experts, listen to it [here](https://twitter.com/i/spaces/1yNxaZdRdaDKj?s=20). 
 
 The [discord server](https://discord.gg/Ycpj8gstQP)’s channel #tokenomics is where the community discusses this subject.

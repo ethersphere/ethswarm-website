@@ -53,7 +53,7 @@ But that is not all. Swarm Foundation is delighted to extend an invitation to th
 
 The community call concluded with a community talk on DevOps for beginners, led by Noah Maizels. Noah introduced a new two-part article series focused on DevOps for beginners. The main purpose of this guide is to make Bee and Swarm more accessible to a wider range of people by targeting potential node operators who may lack the basic knowledge needed to run a node. This beginner’s DevOps guide aims to bridge that knowledge gap.
 
-You can read part one of the series here: [DevOps Guide For Beginners](https://blog.ethswarm.org/foundation/2024/devops-for-beginners-pt-one/).
+You can read part one of the series here: [DevOps Guide For Beginners](/blog/2024/devops-for-beginners-pt-one/).
 
 The next Community Call is scheduled for 30 May—[add to the calendar](https://www.addevent.com/event/vq21267049). 
 

@@ -113,9 +113,9 @@ To wrap it all up, the Swarm Community Call was back on the agenda after a brief
 
 
 
-* [Swarm Summit 2024: Upload the future - RECAP](https://blog.ethswarm.org/foundation/2024/swarm-summit-2024-upload-the-future-recap/)
-* [Monthly Development Update – June 2024](https://blog.ethswarm.org/foundation/2024/monthly-development-update-june-2024/)
-* [State of the Network: June](https://blog.ethswarm.org/foundation/2024/state-of-the-network-june-2024/)
+* [Swarm Summit 2024: Upload the future - RECAP](/blog/2024/swarm-summit-2024-upload-the-future-recap/)
+* [Monthly Development Update – June 2024](/blog/2024/monthly-development-update-june-2024/)
+* [State of the Network: June](/blog/2024/state-of-the-network-june-2024/)
 
 
 ### Events 
@@ -123,7 +123,7 @@ To wrap it all up, the Swarm Community Call was back on the agenda after a brief
 
 ##### **Swarm Community Call – 25 July 2024**
 
-In July’s Community Call, we learned that the upcoming Bee 2.2 release will introduce an important stake withdrawal mechanism as well as the so-called neighbourhood hopping feature, while the plans for Swarm’s multi-chain support have been revealed, becoming a new major milestone for the network. Community members demonstrated a new tooling for optimising postage batch usage and improving upload times in Swarm which they intend to develop further. You are welcome to read the whole [Recap here](https://blog.ethswarm.org/foundation/2024/swarm-community-call-25-july-recap/)! 
+In July’s Community Call, we learned that the upcoming Bee 2.2 release will introduce an important stake withdrawal mechanism as well as the so-called neighbourhood hopping feature, while the plans for Swarm’s multi-chain support have been revealed, becoming a new major milestone for the network. Community members demonstrated a new tooling for optimising postage batch usage and improving upload times in Swarm which they intend to develop further. You are welcome to read the whole [Recap here](/blog/2024/swarm-community-call-25-july-recap/)! 
 
 
 ### Upcoming events

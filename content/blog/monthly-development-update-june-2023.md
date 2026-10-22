@@ -11,7 +11,7 @@ _template = "post"
 
 June marked an important point in the Swarm network development. The new localstore was released on private and public testnet and the new revised and updated edition of the [Book of Swarm](https://www.ethswarm.org/The-Book-of-Swarm.pdf) is now available. The Research Track has also made it much easier to find nodes that couldn’t enter the storage incentives game and understand the circumstances.
 
-The [Swarm Virtual Summit](https://blog.ethswarm.org/foundation/2023/swarm-virtual-summit-swarm-is-ready.-ready-to-grow./) is successfully behind us. **Over 20 inspiring and educational presentations** on the use of Swarm and other decentralised technologies are available for viewing. Grab yourself [early access to Fairdrive Web App](https://join.fairdrive.io/) and get some free storage while you’re at it. [Swarm docs have a great new look and feel](https://docs.ethswarm.org/) and if you’re interested in building value-driven digital ecosystems, the Hivemaker’s Code by theLivingCore and Swarm is [available here](https://toolkit.ethswarm.org/). There have also been numerous bug fixes and updates across the entire Swarm stack.
+The [Swarm Virtual Summit](/blog/2023/swarm-virtual-summit-swarm-is-ready.-ready-to-grow./) is successfully behind us. **Over 20 inspiring and educational presentations** on the use of Swarm and other decentralised technologies are available for viewing. Grab yourself [early access to Fairdrive Web App](https://join.fairdrive.io/) and get some free storage while you’re at it. [Swarm docs have a great new look and feel](https://docs.ethswarm.org/) and if you’re interested in building value-driven digital ecosystems, the Hivemaker’s Code by theLivingCore and Swarm is [available here](https://toolkit.ethswarm.org/). There have also been numerous bug fixes and updates across the entire Swarm stack.
 
 ## Bee Track
 
@@ -101,7 +101,7 @@ In collaboration with theLivingCore, Swarm published the Hivemaker's Code. This 
 ### Content
 
 - Explainer Video: [how to publish a website on Swarm](https://www.youtube.com/watch?v=HiiM1SLo-0I)
-- [State of the Network – June 2023](https://blog.ethswarm.org/foundation/2023/state-of-the-network-june-2023/)
+- [State of the Network – June 2023](/blog/2023/state-of-the-network-june-2023/)
 - [New blog posts in Mandarin](https://blog.ethswarm.org/c/%E4%B8%AD%E6%96%87). This expansion aims to cater to the Chinese community, providing valuable content and resources in their native language.
 
 ### Apps:
@@ -116,7 +116,7 @@ In collaboration with theLivingCore, Swarm published the Hivemaker's Code. This 
 
 ### Events
 
-#### [Swarm Virtual Summit 21–23 June 2023](https://blog.ethswarm.org/foundation/2023/swarm-virtual-summit-swarm-is-ready.-ready-to-grow./)
+#### [Swarm Virtual Summit 21–23 June 2023](/blog/2023/swarm-virtual-summit-swarm-is-ready.-ready-to-grow./)
 
 - The summit featured an array of experts, enthusiasts and trailblazers who shared their insights, experience and visions for the future of Swarm. From hands-on workshops to engaging talks, from surprise announcements to cosy fireside chats – it all happened at the Swarm Summit 2023
 - You can watch the entire summit on [StreamEth](https://swarm.streameth.org/archive). See the presentations you missed or watch them again.

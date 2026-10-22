@@ -12,17 +12,17 @@ _template = "post"
 
 
 
-***UPDATE (26/03/24):** Bee 2.0 is now live! Make sure to read the [transition guide](https://blog.ethswarm.org/foundation/2024/bee-2-0-transition-guide/) and [update](https://docs.ethswarm.org/docs/bee/working-with-bee/upgrading-bee) your node to experience all the enhancements introduced in 2.0. As a next step, get started [learning about erasure coding](https://docs.ethswarm.org/docs/develop/access-the-swarm/erasure-coding) and how it can help protect your data. See the [release notes](https://github.com/ethersphere/bee/releases/tag/v2.0.0) for a detailed list of changes.*
+***UPDATE (26/03/24):** Bee 2.0 is now live! Make sure to read the [transition guide](/blog/2024/bee-2-0-transition-guide/) and [update](https://docs.ethswarm.org/docs/bee/working-with-bee/upgrading-bee) your node to experience all the enhancements introduced in 2.0. As a next step, get started [learning about erasure coding](https://docs.ethswarm.org/docs/develop/access-the-swarm/erasure-coding) and how it can help protect your data. See the [release notes](https://github.com/ethersphere/bee/releases/tag/v2.0.0) for a detailed list of changes.*
 
 With just a week left until the launch of Bee 2.0 on March 26th, now is a time of great anticipation for the Swarm community and decentralised storage enthusiasts around the globe. **This release is not just an update**; it signifies a major leap forward in our journey towards creating a more fair, censorship-resistant, and user-driven internet. 
 
-Bee 2.0 reinforces Swarm's position as a trailblazer in decentralised storage by introducing world-class data retrievability through the incorporation of [erasure coding—a powerful and cost effective data protection technology](https://blog.ethswarm.org/foundation/2023/erasure-coding-supercharges-swarm/). Additionally, the 2.0 update enhances the user experience with comprehensive changes aimed at improving stability, security, and privacy across the board. 
+Bee 2.0 reinforces Swarm's position as a trailblazer in decentralised storage by introducing world-class data retrievability through the incorporation of [erasure coding—a powerful and cost effective data protection technology](/blog/2023/erasure-coding-supercharges-swarm/). Additionally, the 2.0 update enhances the user experience with comprehensive changes aimed at improving stability, security, and privacy across the board. 
 
 ## The Journey So Far
 
 Bee 2.0 marks the culmination of months of significant technical advancements and the broader growth of the Swarm ecosystem. On the technical side, the development of the Bee client has undergone substantial refactoring to improve code maintainability and facilitate the development of new features. These efforts laid the foundation for the substantial upgrades introduced in the 2.0 release, including the new erasure coding feature serving as its cornerstone.
 
-Parallel to the refactoring efforts, the rollout of the [postage stamp price oracle](https://blog.ethswarm.org/foundation/2023/oracle-overview/) has been underway. This feature enables dynamic pricing based on network usage, constituting a key component for Swarm's self-sustaining economic system. The release of the price oracle also marks the completion of [Swarm's storage incentives system](https://blog.ethswarm.org/foundation/2022/the-mechanics-of-swarm-networks-storage-incentives/).
+Parallel to the refactoring efforts, the rollout of the [postage stamp price oracle](/blog/2023/oracle-overview/) has been underway. This feature enables dynamic pricing based on network usage, constituting a key component for Swarm's self-sustaining economic system. The release of the price oracle also marks the completion of [Swarm's storage incentives system](/blog/2022/the-mechanics-of-swarm-networks-storage-incentives/).
 
 The above technological developments have unfolded amidst rapid growth of the Swarm network. [Thousands of staking nodes](https://swarmscan.io/) are actively contributing to a vibrant, expanding global community, alongside the [continuously evolving storage incentives economy](https://blog.staging.ethswarm.org/foundation/2024/state-of-the-network-february/). The same period also witnessed the growing prominence of [SWIPs (Swarm Improvement Proposals)](https://github.com/ethersphere/SWIPs/pulls), highlighting the shift to a more decentralised, community-driven development process.
 
@@ -43,7 +43,7 @@ The localstore is a vital component which is responsible for managing the data s
 
 As the Goerli testnet winds down, Swarm is shifting to the newer Sepolia testnet. Users are urged to promptly update their testnet nodes to use Sepolia. This is a routine but vital upgrade for the the continuation of Bee development.
 
-⚠️ *[See the 2.0 transition guide for more info on the transition process.](https://blog.ethswarm.org/foundation/2024/bee-2-0-transition-guide/)* 
+⚠️ *[See the 2.0 transition guide for more info on the transition process.](/blog/2024/bee-2-0-transition-guide/)* 
 
 ### **4. Encryption Vulnerability Fix**
 
@@ -51,7 +51,7 @@ A vulnerability reported through a bug bounty by developers in the process of im
 
 The fix involves a simple one-line change but is not backwards compatible. To mitigate this issue, uploaders of encrypted files prior to the 2.0 release should back up their uploaded files, allow the associated postage stamps to expire, and then perform another encrypted upload of the files using a post-2.0 client to guarantee the security of the uploaded data. 
 
-⚠️ *[See the 2.0 transition guide for more info on protecting your encrypted uploads.](https://blog.ethswarm.org/foundation/2024/bee-2-0-transition-guide/)*
+⚠️ *[See the 2.0 transition guide for more info on protecting your encrypted uploads.](/blog/2024/bee-2-0-transition-guide/)*
 
 ## Major Improvements to User Experience
 

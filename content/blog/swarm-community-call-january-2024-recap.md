@@ -28,11 +28,11 @@ According to Callum Toner, it goes beyond that. **One could cut the Swarm networ
 
 ## Earth Observation Manifesto and new partnerships
 
-Swarm is continuously expanding its ecosystem and an important part of those efforts is to store the world’s valuable public data in the Swarm network (The Great Data Upload initiative). A part of this effort is also the recently forged partnership with **[Polygon Village and the European Space Agency that resulted in the Decentralised Earth Observation Manifesto](https://blog.ethswarm.org/foundation/2024/the-swarm-foundation-announces-groundbreaking-decentralised-eo-manifesto/)**. 
+Swarm is continuously expanding its ecosystem and an important part of those efforts is to store the world’s valuable public data in the Swarm network (The Great Data Upload initiative). A part of this effort is also the recently forged partnership with **[Polygon Village and the European Space Agency that resulted in the Decentralised Earth Observation Manifesto](/blog/2024/the-swarm-foundation-announces-groundbreaking-decentralised-eo/)**. 
 
 _“It was truly an exciting moment, not only for the Swarm Foundation, but for the entire community because I think it's one of the first times that such an important institution has opened up to the public,”_ Costanza Gallo explained.
 
-No less important is the growing network of projects that have chosen Swarm as their partner to store data on. The latest such additions to our growing web of partners are **[H-farm](https://blog.ethswarm.org/foundation/2024/swarm-foundation-partners-with-futured-in-the-national-accelerator-network/)**, **[ColdStack](https://blog.ethswarm.org/foundation/2024/swarm-unveils-partnership-with-coldstack/)** and **[Context Protocol](https://blog.ethswarm.org/foundation/2024/context-protocol-integrates-the-swarm-network/)**. 
+No less important is the growing network of projects that have chosen Swarm as their partner to store data on. The latest such additions to our growing web of partners are **[H-farm](/blog/2024/swarm-foundation-partners-with-futured-in-the-national-accelerator/)**, **[ColdStack](/blog/2024/swarm-unveils-partnership-with-coldstack/)** and **[Context Protocol](/blog/2024/context-protocol-integrates-the-swarm-network/)**. 
 
 Alex Puig from Context Protocol joined the call to explain how they’ve implemented Swarm. Using their solution, you can employ standard JSON schemas to store a document on Swarm and then use Polygon to create a registry that points to that data, creating a permanent storage for documents. An SDK is available, so feel free to give it a try. 
 

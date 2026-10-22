@@ -69,9 +69,9 @@ This month’s [Swarm Community Call](https://x.com/i/broadcasts/1ynJOldpDgwxR) 
 
 
 #### Content 
-* [Swarm Community Call, 24 April – Recap](https://blog.ethswarm.org/foundation/2025/swarm-community-call-24-april-recap/)
-* [Monthly Development Update – April 2025](https://blog.ethswarm.org/foundation/2025/monthly-development-update-april-2025/)
-* [State of the Network: April 2025](https://blog.ethswarm.org/foundation/2025/state-of-the-network-april-2025/)
+* [Swarm Community Call, 24 April – Recap](/blog/2025/swarm-community-call-24-april-recap/)
+* [Monthly Development Update – April 2025](/blog/2025/monthly-development-update-april-2025/)
+* [State of the Network: April 2025](/blog/2025/state-of-the-network-april-2025/)
 
 #### Demo apps
 * [Bchan](https://bchan.bzz.limo/) - A private message board allowing users to post images, text, and links across various threads 
@@ -103,7 +103,7 @@ This month’s [Swarm Community Call](https://x.com/i/broadcasts/1ynJOldpDgwxR) 
 
 The Community Talk section was a special treat: Pavel discussed his in-browser Bee client development, mfw78 updated us on his Rust client version, and Aata joined the conversation to lead a discussion on network topology, client diversity, and the challenges of porting Bee.
 
-You are welcome to read the recap [here](https://blog.ethswarm.org/foundation/2025/swarm-community-call-24-april-recap/) or listen to the [recording here](https://x.com/i/broadcasts/1vOxwXQrXzgKB). 
+You are welcome to read the recap [here](/blog/2025/swarm-community-call-24-april-recap/) or listen to the [recording here](https://x.com/i/broadcasts/1vOxwXQrXzgKB). 
 
 
 ### Upcoming events

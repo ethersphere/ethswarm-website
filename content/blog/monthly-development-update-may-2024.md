@@ -17,7 +17,7 @@ The Research Track finished the development and planning SWIP for Bee 2.2 that w
 
 Bee-JS is now on version 7 and it will return an error when attempting to create a postage batch with a low amount. New versions of Swarm CLI, Bee Dashboard and Swarm Desktop are also out to reflect changes in the new version of Bee. 
 
-On the Ecosystem side, there’s a new [Swarm x Digital Ocean partnership](https://blog.ethswarm.org/foundation/2024/swarm-unveils-a-partnership-with-digital-ocean/) and a new section in Docs for the [Gateway Proxy tool](https://docs.ethswarm.org/docs/develop/tools-and-features/gateway-proxy).
+On the Ecosystem side, there’s a new [Swarm x Digital Ocean partnership](/blog/2024/swarm-unveils-a-partnership-with-digital-ocean/) and a new section in Docs for the [Gateway Proxy tool](https://docs.ethswarm.org/docs/develop/tools-and-features/gateway-proxy).
 
 To wrap it all up, Swarm Summit is coming on 20 June, but the action will actually start on 18 June with dedicated hackdays. [Join the event live in Ljubljana](https://www.meetup.com/ethereum-swarm/events/301034793/), Slovenia, or tune in via live stream on [StreamETH](https://streameth.org/swarm).
 
@@ -70,10 +70,10 @@ To wrap it all up, Swarm Summit is coming on 20 June, but the action will actual
 ### Ecosystem
 
 #### Partnerships
-* [Swarm unveils a partnership with Digital Ocean](https://blog.ethswarm.org/foundation/2024/swarm-unveils-a-partnership-with-digital-ocean/)
+* [Swarm unveils a partnership with Digital Ocean](/blog/2024/swarm-unveils-a-partnership-with-digital-ocean/)
 
 #### Bonding curve vote 
-* [Bonding curve shutdown](https://blog.ethswarm.org/foundation/2024/bonding-curve-shutdown/)
+* [Bonding curve shutdown](/blog/2024/bonding-curve-shutdown/)
 
 
 
@@ -94,10 +94,10 @@ To wrap it all up, Swarm Summit is coming on 20 June, but the action will actual
 
 
 #### Content
-* [Swarm Summit 2024: Upload the future](https://blog.ethswarm.org/foundation/2024/swarm-summit-2024-upload-the-future/)
-* [Bee Version 2.1 – Two Weeks’ Notice](https://blog.ethswarm.org/foundation/2024/bee-2-1-pre-release/)
-* [Monthly Development Update – April 2024](https://blog.ethswarm.org/foundation/2024/monthly-development-update-april-2024/)
-* [State of the Network: April](https://blog.ethswarm.org/foundation/2024/state-of-the-network-april/)
+* [Swarm Summit 2024: Upload the future](/blog/2024/swarm-summit-2024-upload-the-future/)
+* [Bee Version 2.1 – Two Weeks’ Notice](/blog/2024/bee-2-1-pre-release/)
+* [Monthly Development Update – April 2024](/blog/2024/monthly-development-update-april-2024/)
+* [State of the Network: April](/blog/2024/state-of-the-network-april/)
 
 
 
@@ -109,7 +109,7 @@ To wrap it all up, Swarm Summit is coming on 20 June, but the action will actual
 
 ### Events
 ##### **Swarm Community Call – 30 May:** the monthly “stay up to date” event
-* May’s Community Call provided insights on the latest release of Bee 2.1 and what’s coming next, a more detailed look into what to expect at the [Swarm Summit](https://blog.ethswarm.org/foundation/2024/swarm-summit-2024-upload-the-future/), and a demo of the [bmt-js library wrapped up in a new Python package](https://github.com/aviksaikat/bmt-py), courtesy of community member Avik Saikat. You are welcome to read the full recap [here](https://blog.ethswarm.org/foundation/2024/swarm-community-call-30-may-recap/).
+* May’s Community Call provided insights on the latest release of Bee 2.1 and what’s coming next, a more detailed look into what to expect at the [Swarm Summit](/blog/2024/swarm-summit-2024-upload-the-future/), and a demo of the [bmt-js library wrapped up in a new Python package](https://github.com/aviksaikat/bmt-py), courtesy of community member Avik Saikat. You are welcome to read the full recap [here](/blog/2024/swarm-community-call-30-may-recap/).
 * Next Swarm Community Call: 25 July!
 
 
@@ -131,4 +131,4 @@ The majority of the event will be brought to you [online as well](https://stream
     <a href="https://www.meetup.com/ethereum-swarm/events/301034793/" style="display: inline-block; padding: 10px 20px; font-size: 16px; color: white; background-color: #F7931A; text-align: center; text-decoration: none; border-radius: 5px;">RSVP Now</a>
 </div>
 
-You can read more about the Summit and Hackdays in [this blog ](https://blog.ethswarm.org/foundation/2024/swarm-summit-2024-upload-the-future/)and stay alert for posts revealing the full schedule in the coming days.
+You can read more about the Summit and Hackdays in [this blog ](/blog/2024/swarm-summit-2024-upload-the-future/)and stay alert for posts revealing the full schedule in the coming days.

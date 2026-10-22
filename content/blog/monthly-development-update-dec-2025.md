@@ -15,7 +15,7 @@ December closed out a focused month of release readiness and ecosystem momentum 
 
 On the JS and ecosystem side, we shipped meaningful Beeport improvements, advanced key Solar Punk initiatives across AI, file management, identity, and mobile node research, and closed the month with the special Solstice edition of the [Swarm Community Call](https://x.com/i/broadcasts/1ZkJzZdLAAdJv). The event helped align the community around stability, predictability, and clear priorities heading into 2026.
 
-In December, the Swarm Foundation also published its [Strategic Focus Framework for 2026](https://blog.ethswarm.org/foundation/2025/swarm-strategic-focus-framework-2026/), outlining how the project is approaching the year ahead in terms of direction and priorities.
+In December, the Swarm Foundation also published its [Strategic Focus Framework for 2026](/blog/2025/swarm-strategic-focus-framework-2026/), outlining how the project is approaching the year ahead in terms of direction and priorities.
 
 
 ### Bee Track 
@@ -59,10 +59,10 @@ In December, the Swarm Foundation also published its [Strategic Focus Framework 
     * Website Routing on Swarm
 
 #### Content 
-* [Swarm Strategic Focus Framework (2026)](https://blog.ethswarm.org/foundation/2025/swarm-strategic-focus-framework-2026/)
-* [State of the Network: November 2025](https://blog.ethswarm.org/foundation/2025/state-of-the-network-november-2025/)
-* [Swarm Community Call, 27 November – Recap](https://blog.ethswarm.org/foundation/2025/swarm-community-call-27-november-recap/)
-* [Monthly Development Update – November 2025](https://blog.ethswarm.org/foundation/2025/monthly-development-update-november-2025/)
+* [Swarm Strategic Focus Framework (2026)](/blog/2025/swarm-strategic-focus-framework-2026/)
+* [State of the Network: November 2025](/blog/2025/state-of-the-network-november-2025/)
+* [Swarm Community Call, 27 November – Recap](/blog/2025/swarm-community-call-27-november-recap/)
+* [Monthly Development Update – November 2025](/blog/2025/monthly-development-update-november-2025/)
 
 
 ### Events 

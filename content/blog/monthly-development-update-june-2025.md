@@ -63,7 +63,7 @@ Documentation now includes clear, dedicated [instructions for stake migration](h
 ### Ecosystem 
 
 #### Partnership
-* [Programme announcement: Swarmonomics](https://blog.ethswarm.org/foundation/2025/shtuka-partnership/)
+* [Programme announcement: Swarmonomics](/blog/2025/shtuka-partnership/)
 
 
 #### Content
@@ -80,9 +80,9 @@ Documentation now includes clear, dedicated [instructions for stake migration](h
 
 
 #### Content 
-* [Swarm Community Call, 19 May – Recap](https://blog.ethswarm.org/foundation/2025/swarm-community-call-19-may-recap/)
-* [Monthly Development Update – May 2025](https://blog.ethswarm.org/foundation/2025/monthly-development-update-may-2025/)
-* [State of the Network: May 2025](https://blog.ethswarm.org/foundation/2025/state-of-the-network-may-2025/)
+* [Swarm Community Call, 19 May – Recap](/blog/2025/swarm-community-call-19-may-recap/)
+* [Monthly Development Update – May 2025](/blog/2025/monthly-development-update-may-2025/)
+* [State of the Network: May 2025](/blog/2025/state-of-the-network-may-2025/)
 
 
 
@@ -103,7 +103,7 @@ The June's [Swarm Community Call](https://x.com/i/broadcasts/1vOxwXQrXzgKB) prov
 
 Andrew and Aata from Shtuka Research introduced a new research programme aimed at advancing the Swarm economy through rigorous econometric and mechanism design studies. Finally, Mirko da Corte from Etherna presented performance and UX innovations developed through Bee.net and Beehive, sharing findings from their 8-month research into enhancing Swarm's user experience.
 
-You are welcome to read the recap [here](https://blog.ethswarm.org/foundation/2025/swarm-community-call-26-june-recap/) or listen to the [recording here](https://x.com/i/broadcasts/1vAxRDNzWQZGl). 
+You are welcome to read the recap [here](/blog/2025/swarm-community-call-26-june-recap/) or listen to the [recording here](https://x.com/i/broadcasts/1vAxRDNzWQZGl). 
 
 
 ### Upcoming events

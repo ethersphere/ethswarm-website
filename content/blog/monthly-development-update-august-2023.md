@@ -15,7 +15,7 @@ The **Research Track** is addressing the last issues before Phase 4 of the stora
 
 On the Ecosystem side, the Fair Data Protocol team poured additional effort into the general user experience with several fixes and improvements. In the **DevRel** section, Swarm’s documentation has been the subject of some significant cleaning to enhance the developer experience.
 
-In case you missed it, you can read the recap from the latest August **Swarm Community Call** [here](https://blog.ethswarm.org/foundation/2023/swarm-community-call-31-august-recap/). You are also warmly invited to [join the upcoming Swarm Community Call scheduled for 28 September](https://www.addevent.com/event/Yb18513288) for another great round of updates and discussions about the latest developments in the Swarm network.
+In case you missed it, you can read the recap from the latest August **Swarm Community Call** [here](/blog/2023/swarm-community-call-31-august-recap/). You are also warmly invited to [join the upcoming Swarm Community Call scheduled for 28 September](https://www.addevent.com/event/Yb18513288) for another great round of updates and discussions about the latest developments in the Swarm network.
 
 ## Tracks
 
@@ -87,7 +87,7 @@ In case you missed it, you can read the recap from the latest August **Swarm Com
 
 ##### Swarm Community Call – August 2023
 
-- The Swarm Community Call, our main monthly online event, was held on 31 August. You can read a recap blog post about it [here](https://blog.ethswarm.org/foundation/2023/swarm-community-call-31-august-recap/).
+- The Swarm Community Call, our main monthly online event, was held on 31 August. You can read a recap blog post about it [here](/blog/2023/swarm-community-call-31-august-recap/).
 
 ### **Upcoming events**
 

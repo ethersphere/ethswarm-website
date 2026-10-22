@@ -65,9 +65,9 @@ Beeport version 1.1.8 has been released to production to address the previous st
 
 
 #### Content 
-* [Swarm Community Call, 26 February – Recap](https://blog.ethswarm.org/foundation/2026/swarm-community-call-26-february-recap/)
-* [Bee Version 2.7.1 Release Announcement](https://blog.ethswarm.org/foundation/2026/bee-2-7-1-release/)
-* [State of the Network: February 2026](https://blog.ethswarm.org/foundation/2026/state-of-the-network-february-2026/)
+* [Swarm Community Call, 26 February – Recap](/blog/2026/swarm-community-call-26-february-recap/)
+* [Bee Version 2.7.1 Release Announcement](/blog/2026/bee-2-7-1-release/)
+* [State of the Network: February 2026](/blog/2026/state-of-the-network-february-2026/)
 
 
 ### Events 

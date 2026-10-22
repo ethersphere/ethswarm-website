@@ -59,7 +59,7 @@ The minimum BZZ required to vote is 10, and your vote V is calculated as:
 * If you hold 1000 $BZZ tokens: Voting Weight = √(1000-9) ≈ 31
 * If you hold 10000 $BZZ tokens: Voting Weight = √(10000-9) ≈ 100
 
-*You can find more information on voting calculation and Quadratic voting [here](https://blog.ethswarm.org/foundation/2024/how-to-participate-in-the-bonding-curve-vote/).
+*You can find more information on voting calculation and Quadratic voting [here](/blog/2024/how-to-participate-in-the-bonding-curve-vote/).
 
 
 ### Before you vote
@@ -110,15 +110,15 @@ Here are some blogposts that will give further details about the bonding curve a
 
 
 1. Swarm and its “Bzzaar” Bonding Curve \
-[https://blog.ethswarm.org/foundation/2021/swarm-and-its-bzzaar-bonding-curve/](https://blog.ethswarm.org/foundation/2021/swarm-and-its-bzzaar-bonding-curve/)
+[https://blog.ethswarm.org/foundation/2021/swarm-and-its-bzzaar-bonding-curve/](/blog/2021/swarm-and-its-bzzaar-bonding-curve/)
 2. Rethinking Bonding Curves \
-[https://blog.ethswarm.org/foundation/2024/rethinking-bonding-curves/](https://blog.ethswarm.org/foundation/2024/rethinking-bonding-curves/)
+[https://blog.ethswarm.org/foundation/2024/rethinking-bonding-curves/](/blog/2024/rethinking-bonding-curves/)
 3. Swarm’s Community Governance: The Bonding Curve Vote \
-[https://blog.ethswarm.org/foundation/2024/swarms-community-governance-the-bonding-curve-vote/](https://blog.ethswarm.org/foundation/2024/swarms-community-governance-the-bonding-curve-vote/)
+[https://blog.ethswarm.org/foundation/2024/swarms-community-governance-the-bonding-curve-vote/](/blog/2024/swarms-community-governance-the-bonding-curve-vote/)
 4. How to Participate in the Bonding Curve Vote \
-[https://blog.ethswarm.org/foundation/2024/how-to-participate-in-the-bonding-curve-vote/](https://blog.ethswarm.org/foundation/2024/how-to-participate-in-the-bonding-curve-vote/)
+[https://blog.ethswarm.org/foundation/2024/how-to-participate-in-the-bonding-curve-vote/](/blog/2024/how-to-participate-in-the-bonding-curve-vote/)
 5. Bonding Curve voting AMA \
-[https://blog.ethswarm.org/foundation/2024/bonding-curve-voting-ama/](https://blog.ethswarm.org/foundation/2024/bonding-curve-voting-ama/)
+[https://blog.ethswarm.org/foundation/2024/bonding-curve-voting-ama/](/blog/2024/bonding-curve-voting-ama/)
 
 There is still plenty of time to vote. Voting closes on April-25-2024, at 11:59 PM UTC.
 

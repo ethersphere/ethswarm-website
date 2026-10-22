@@ -9,7 +9,7 @@ title = "Monthly Development Update – January 2023"
 _template = "post"
 +++
 
-In January, the **Bee Track** released a new version of the Bee client (1.11) that brings an **important update to uploads with mutable batches**. This update causes newer chunks in a batch to replace older ones on the network. The **Research Track**, on the other hand, is **nearing completion of** [**Phase 3**](https://blog.ethswarm.org/foundation/2022/towards-the-world-computer.-the-swarm-network-upgrade-has-started./) of the storage incentives and is making **great progress in producing documentation for Phases 4 and 5**.
+In January, the **Bee Track** released a new version of the Bee client (1.11) that brings an **important update to uploads with mutable batches**. This update causes newer chunks in a batch to replace older ones on the network. The **Research Track**, on the other hand, is **nearing completion of** [**Phase 3**](/blog/2022/towards-the-world-computer.-the-swarm-network-upgrade-has-started./) of the storage incentives and is making **great progress in producing documentation for Phases 4 and 5**.
 
 The **JS Track** has also released [**a new version of Swarm Desktop** ](https://www.ethswarm.org/build/desktop)(0.18.1). If you have it installed on Windows or macOS, the update will happen automatically. A lot has happened with regard to the **Fair Data Protocol**: a new version of the Swarm-compatible [Blossom](https://github.com/fairDataSociety/blossom) is available, and important changes and steps have been taken to make both the [Fairdrive Desktop App](https://fairdatasociety.github.io/fairdrive-desktop-app/) and the web app more powerful.
 

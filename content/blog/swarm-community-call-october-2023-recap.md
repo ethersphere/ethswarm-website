@@ -16,7 +16,7 @@ After releasing [1.17.5](https://github.com/ethersphere/bee/releases/tag/v1.17.5
 
 ## Core research milestones to be soon delivered all at once
 
-Meanwhile, the focal point of the research team’s efforts is channelled towards rigorous testing of the[ Price Oracle](https://blog.ethswarm.org/foundation/2023/oracle-overview/) **and meeting major milestones in the following weeks**. After increasing the internal testnet and thus improving on the accuracy of price data, the team is confident in moving the testing to the public testnet next week, expecting to see great behaviour there as well and progressing apace to soon reaching several massive research milestones all at once. **“We have everything right where we want it to be,”** said Callum Toner, praising also the community which has proved to be instrumental by providing valuable feedback and aiding the research team in identifying and addressing potential hurdles.
+Meanwhile, the focal point of the research team’s efforts is channelled towards rigorous testing of the[ Price Oracle](/blog/2023/oracle-overview/) **and meeting major milestones in the following weeks**. After increasing the internal testnet and thus improving on the accuracy of price data, the team is confident in moving the testing to the public testnet next week, expecting to see great behaviour there as well and progressing apace to soon reaching several massive research milestones all at once. **“We have everything right where we want it to be,”** said Callum Toner, praising also the community which has proved to be instrumental by providing valuable feedback and aiding the research team in identifying and addressing potential hurdles.
 
 What remains after concluding Phases 3 and 4 are erasure codes; development in that area is already under way. \
 Last but not least, the long anticipated and needed **move to the Sepolia testnet will be happening this week**, while additional testing environments will also be kept and maintained to provide a better testing process overall.
@@ -41,7 +41,7 @@ Post-session, **recordings can be stored** in either local or cloud storage, inc
 
 ## Become part of the Swarm, run a full node on Dappnode
 
-For those ready to take the plunge into the world of decentralisation, you can now easily run your [Swarm node on Dappnode](https://blog.ethswarm.org/foundation/2023/swarm-and-dappnode-joining-forces-to-empower-decentralised-storage/). From 1 November on, every Dappnode shipped will also come with a flyer that will give buyers enough BZZ to stake and run a full Bee node, enabling them to actively contribute to and benefit from the network, both through providing vital storage resources and participating in Swarm’s reward redistribution game. More information and a **chance to win some prizes** will be given during our upcoming **Twitter/X Spaces AMA happening soon.**
+For those ready to take the plunge into the world of decentralisation, you can now easily run your [Swarm node on Dappnode](/blog/2023/swarm-and-dappnode-joining-forces-to-empower-decentralised-storage/). From 1 November on, every Dappnode shipped will also come with a flyer that will give buyers enough BZZ to stake and run a full Bee node, enabling them to actively contribute to and benefit from the network, both through providing vital storage resources and participating in Swarm’s reward redistribution game. More information and a **chance to win some prizes** will be given during our upcoming **Twitter/X Spaces AMA happening soon.**
 
 ## Next Swarm Community Call is 30 November
 

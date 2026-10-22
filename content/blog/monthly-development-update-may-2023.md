@@ -23,7 +23,7 @@ In **JS Track**, Bee JS [v6.0.0](https://github.com/ethersphere/bee-js/releases/
 
 **DevOps Track** created a 1,000-node private cluster for testing and released Beekeeper ([0.12.3](https://github.com/ethersphere/beekeeper/releases/tag/v0.12.3)).
 
-Big news on the **DevRel** side. [New and updated Swarm documentation ](https://docs.ethswarm.org/)is out. It's more comprehensive and user-friendly than the previous editions and is aimed at anyone who wants to take a deep dive into the world of Swarm. The latest addition to our resources is the [Bee Node Hardware Requirements and Performance Benchmarking Guide](https://blog.ethswarm.org/foundation/2023/bee-node-hardware-requirements/), now available on the Swarm. It's a great read for anyone looking to benchmark their node. A new Mandarin language section was also added to Swarm News to bring Swarm closer to audiences in China. [Etherjot](https://github.com/Cafe137/etherjot) has received various improvements to make it more potent.
+Big news on the **DevRel** side. [New and updated Swarm documentation ](https://docs.ethswarm.org/)is out. It's more comprehensive and user-friendly than the previous editions and is aimed at anyone who wants to take a deep dive into the world of Swarm. The latest addition to our resources is the [Bee Node Hardware Requirements and Performance Benchmarking Guide](/blog/2023/bee-node-hardware-requirements/), now available on the Swarm. It's a great read for anyone looking to benchmark their node. A new Mandarin language section was also added to Swarm News to bring Swarm closer to audiences in China. [Etherjot](https://github.com/Cafe137/etherjot) has received various improvements to make it more potent.
 
 ## Tracks
 
@@ -135,12 +135,12 @@ Big news on the **DevRel** side. [New and updated Swarm documentation ](https://
 
 #### Educational content
 
-- [Bee Node Hardware Requirements and Performance Benchmarking Guide](https://blog.ethswarm.org/foundation/2023/bee-node-hardware-requirements/)
+- [Bee Node Hardware Requirements and Performance Benchmarking Guide](/blog/2023/bee-node-hardware-requirements/)
 - [New Mandarin language section added to Swarm News](https://blog.ethswarm.org/c/%E4%B8%AD%E6%96%87). There will be more blog posts translated into Mandarin over time.
 
 #### Swarm Community Call
 
-- Swarm Community Call, our main monthly online event, was held on 25 May. You can read a recap blog post about it [here](https://blog.ethswarm.org/foundation/2023/swarm-community-call-25-may-recap/).
+- Swarm Community Call, our main monthly online event, was held on 25 May. You can read a recap blog post about it [here](/blog/2023/swarm-community-call-25-may-recap/).
 
 #### Apps:
 

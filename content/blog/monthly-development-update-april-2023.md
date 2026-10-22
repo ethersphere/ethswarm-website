@@ -17,7 +17,7 @@ The **JS Track** released a [new Swarm Desktop version](https://github.com/ether
 
 The entire **Fair Data Protocol** stack underwent some important changes as well, including a batch of changes to the **[Fairdrive Web App](https://app.fairdrive.fairdatasociety.org/)**, the launch of the **[Fair Portal](https://fairdrive.fairdatasociety.org/apps/fportal)** and a new release of the **[Blossom](https://github.com/fairDataSociety/blossom)** browser extension that fixes several issues and adds new functionality.
 
-Shifting to the community side, the **[Bee installation section](https://docs.ethswarm.org/docs/installation/quick-start)** is now more user-friendly, and an accompanying [blog explaining how to easily run a Bee node for testing and development](https://blog.ethswarm.org/foundation/2023/build-on-swarm-how-to-run-a-bee-node-for-testing-and-development/) is available on the [official Swarm blog](https://blog.ethswarm.org/). There are also a couple of active bounties still in progress ([here](https://app.zenhub.com/workspaces/bounties-6305d6269c97be273b00e01a/issues/gh/fairdatasociety/bounties-internal/46) & [here](https://bounties.gitcoin.co/issue/29842)).
+Shifting to the community side, the **[Bee installation section](https://docs.ethswarm.org/docs/installation/quick-start)** is now more user-friendly, and an accompanying [blog explaining how to easily run a Bee node for testing and development](/blog/2023/build-on-swarm-how-to-run-a-bee-node-for-testing-and-development/) is available on the [official Swarm blog](https://blog.ethswarm.org/). There are also a couple of active bounties still in progress ([here](https://app.zenhub.com/workspaces/bounties-6305d6269c97be273b00e01a/issues/gh/fairdatasociety/bounties-internal/46) & [here](https://bounties.gitcoin.co/issue/29842)).
 
 Mark 21 June on your calendar, because that’s when the Swarm Foundation will hold the three-day **[Swarm Virtual Summit](https://summit.ethswarm.org/)**. If you are using Swarm to power your project, **submit a paper and present your work with a talk**. More details will be revealed at the next **Swarm Community Call on 25 May**, so make sure to join. In the meantime, you can keep yourself busy with Daniel A. Nagy’s presentation from Ethereum Zürich, titled “[Storage Incentives in the Swarm Network](https://www.youtube.com/watch?v=MyINf__6e6o)”.
 
@@ -106,7 +106,7 @@ Mark 21 June on your calendar, because that’s when the Swarm Foundation will h
 
 #### Educational content
 
-- [Build on Swarm: How to Run a Bee Node for Testing and Development](https://blog.ethswarm.org/foundation/2023/build-on-swarm-how-to-run-a-bee-node-for-testing-and-development/)
+- [Build on Swarm: How to Run a Bee Node for Testing and Development](/blog/2023/build-on-swarm-how-to-run-a-bee-node-for-testing-and-development/)
 
 #### Swarm Community Call
 

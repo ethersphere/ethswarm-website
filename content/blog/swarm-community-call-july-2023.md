@@ -98,6 +98,6 @@ multimedia.
 
 So, as a playful challenge, [check out this blog to learn how to store
 NFT metadata on
-Swarm.](https://blog.ethswarm.org/foundation/2023/how-to-create-an-nft-and-store-metadata-on-swarm/)
+Swarm.](/blog/2023/how-to-create-an-nft-and-store-metadata-on-swarm/)
 
 See you on 31 August at the next Swarm Community Call!

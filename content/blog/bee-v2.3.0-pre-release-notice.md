@@ -45,7 +45,7 @@ The Bee v2.3.0 guide is divided into two sections. Section 1 contains a detailed
 
 ### Section 1: Updating to 2.3.0
 
-Since the v2.3.0 update includes a new staking contract, node operators must manually withdraw and re-stake their xBZZ before updating their nodes, [as they did for the v2.2.0  update](https://blog.ethswarm.org/foundation/2024/bee-2-2-guide/). 
+Since the v2.3.0 update includes a new staking contract, node operators must manually withdraw and re-stake their xBZZ before updating their nodes, [as they did for the v2.2.0  update](/blog/2024/bee-2-2-guide/). 
 
 {{< admonition info >}}
 Stake should be withdrawn ***before*** updating to 2.3.0.
