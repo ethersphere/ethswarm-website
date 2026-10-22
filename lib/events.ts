@@ -1,8 +1,8 @@
 /*
  * Events (content/events.json), checked at build time: a bad entry fails the build.
  * Community calls from scc.swarm.bzz.link, workshops from workshops.swarm.bzz.link.
- * An event counts as upcoming until its date has passed; the site is static, so that is
- * decided when the site is built (each new call is a content update and a rebuild anyway).
+ * Which are next, upcoming or past is worked out from their start and end times
+ * (lib/event-times.ts): at build time for the page as served, then again in the browser.
  */
 import raw from "@/content/events.json";
 import type { CalendarEvent } from "@/lib/calendar";
@@ -50,10 +50,5 @@ function check(entries: unknown[]): SwarmEvent[] {
 
 const events = check((raw as { events: unknown[] }).events).sort((a, b) => b.date.localeCompare(a.date));
 
-/** Upcoming (soonest first) and past (newest first), as of the build. */
-export function splitEvents(today = new Date().toISOString().slice(0, 10)) {
-  return {
-    upcoming: events.filter((e) => e.date >= today).reverse(),
-    past: events.filter((e) => e.date < today),
-  };
-}
+/** Every event, newest first. Which are upcoming or past is worked out in lib/event-times.ts. */
+export const allEvents = () => events;

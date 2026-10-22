@@ -180,5 +180,5 @@ all in `content/events.json`.
 |---|---|---|
 | Hi-fi design | the hero with an artwork of its own (Andrea's render, unused elsewhere; Gasper 22 Oct), the listing on the paper surface | `components/events/Hero.tsx`, `pages/events.tsx` |
 | *Content:* the frame's other events (conferences, meetups, summit, hackathons: CryptoMondays, ETHPrague, Berlin Blockchain Festival, …) have lorem ipsum and no source | only Swarm's community calls and workshops are listed | `content/events.json` |
-| "Upcoming" is decided when the site is built; after a call has happened it stays under Upcoming until the next build | rebuild with each monthly update | `lib/events.ts` |
+| *Content:* the next calls have to be added to `content/events.json` as they are announced; the page moves each one to Past events by itself once it has ended | as announced | `content/events.json` |
 | Grants: the Bounties row was to come back once the Events page exists | still hidden | `data/grants.ts` (`otherWays`) |

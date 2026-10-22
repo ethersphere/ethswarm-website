@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
+import { utcMs as toMs } from "@/lib/event-times";
 
 const pad = (n: number) => String(n).padStart(2, "0");
-
-/** "20261029T160000Z" → milliseconds since 1970. */
-const toMs = (t: string) => Date.UTC(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8), +t.slice(9, 11), +t.slice(11, 13), +t.slice(13, 15));
 
 /*
  * "Starts in DD Days HH Hours MM Minutes", as on streamoverswarm and scc.swarm.bzz.link,

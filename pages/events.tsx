@@ -1,21 +1,22 @@
 import type { GetStaticProps } from "next";
 import Head from "next/head";
-import { Fragment } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { SectionHead } from "@/components/blog/PostRows";
 import { CalendarPicker } from "@/components/events/CalendarPicker";
 import { Countdown } from "@/components/events/Countdown";
 import { Hero } from "@/components/events/Hero";
 import { Container } from "@/components/layout/Container";
 import { sitePath } from "@/components/Link";
-import { splitEvents, type SwarmEvent } from "@/lib/events";
+import { splitAt } from "@/lib/event-times";
+import { allEvents, type SwarmEvent } from "@/lib/events";
 import { cn } from "@/utils/cn";
 
-type Props = { upcoming: SwarmEvent[]; past: SwarmEvent[] };
+type Props = { events: SwarmEvent[]; builtAt: number };
 
 /** Past events shown before "Show all". */
 const FIRST = 9;
 
-export const getStaticProps: GetStaticProps<Props> = async () => ({ props: splitEvents() });
+export const getStaticProps: GetStaticProps<Props> = async () => ({ props: { events: allEvents(), builtAt: Date.now() } });
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 const month = (d: string) => MONTHS[Number(d.slice(5, 7)) - 1];
@@ -148,7 +149,20 @@ function Card({ e }: { e: SwarmEvent }) {
  * placeholders with lorem ipsum and have no source: only Swarm's own calls and workshops are
  * listed (docs/missing-content.md).
  */
-export default function EventsPage({ upcoming, past }: Props) {
+export default function EventsPage({ events, builtAt }: Props) {
+  // Served as it stood when the site was built; in the browser the clock takes over, so an
+  // event moves to Past events once it has ended and the next one is featured (checked every minute).
+  const [now, setNow] = useState(builtAt);
+  useEffect(() => {
+    const tick = () => setNow(Date.now());
+    const first = setTimeout(tick, 0);
+    const every = setInterval(tick, 60_000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(every);
+    };
+  }, []);
+  const { upcoming, past } = splitAt(events, now);
   return (
     <>
       <Head>
