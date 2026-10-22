@@ -76,6 +76,10 @@ npm run check      # typecheck + lint + token check — run before every commit
   the posts (decided 24 Sep).
 - **Adding a post or changing featured posts:** use the `add-blog-post` skill
   (`.claude/skills/add-blog-post/SKILL.md`).
+- `content/events.json` — the Events page (community calls, workshops), checked by
+  `lib/events.ts`. The page features the next event and moves ended ones to Past events by
+  itself. **Adding a call or its agenda:** use the `add-event` skill
+  (`.claude/skills/add-event/SKILL.md`).
 - **New blog images:** add them full size to `public/uploads/` and link them as usual
   (`/uploads/name.png`). The pre-commit hook (installed by `npm install`) runs
   `npm run images`, which converts PNG/JPG over 300 KB or wider than 2400px to WebP and
