@@ -100,7 +100,7 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 
 | Missing | Now | Fill in |
 |---|---|---|
-| "Recently connected" in the hero (three places with "n min ago", a roll that keeps going): no source. Swarmscan's node list has a city per node but no "first seen" time and no sorting, and is ~25 MB across 40 pages | left out; the two reward figures are live from swarmscan (`/v1/redistribution/stats`) | `components/run-a-node/Hero.tsx`, `lib/live/sources.ts` |
+| "Recently connected" in the hero: the list of newly connected nodes exists only inside swarmscan.io (`/i/network/nodes/latest`, closed to other sites); asked the swarmscan author to publish it on api.swarmscan.io | "Recently active": the nodes that last proved their storage, from the public API (Gasper, 22 Oct) | `lib/live/recent.ts`, `components/run-a-node/Hero.tsx` |
 | Economics wells: 548 × 250 in the frame; the two animations are drawn at 600 × 310, so at 548 wide they stand 283 tall | the animation's own ratio, as on Inside Swarm (#22) | `components/run-a-node/Economics.tsx` |
 | Operator channel ("Join the channel" ×2, "Meet the operators"): channel ID from a Discord admin (#20) | the Discord invite | `data/run-a-node.ts` (`OPERATOR_CHANNEL`) |
 | Field-note reference links still reading "Reference": both under "What happens if the node goes offline", both under "VPS or bare metal", the second under "Should I run one node or several" | left out | `data/run-a-node.ts` (`notes`) |
