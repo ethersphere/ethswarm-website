@@ -99,9 +99,43 @@ function Heading({ e, big }: { e: SwarmEvent; big?: boolean }) {
 }
 
 /* "Community call" featured card (the frame's wide card): poster left, details right. */
-function Featured({ e }: { e: SwarmEvent }) {
+/*
+ * The links of an event still to come: Watch on Swarm as the main button beside Add to
+ * Calendar, X and YouTube under it as "Also on" (Gasper). Without a Swarm stream, plain links.
+ */
+function Actions({ e, className }: { e: SwarmEvent; className?: string }) {
   const swarm = e.links.find((l) => l.label === SWARM);
   const others = e.links.filter((l) => l !== swarm);
+  return (
+    <div className={cn("flex flex-col items-start gap-4", className)}>
+      {swarm ? (
+        <>
+          <div className="flex flex-wrap items-center gap-3">
+            <Cta href={swarm.href}>{SWARM}</Cta>
+            {e.calendar && <CalendarPicker event={e.calendar} />}
+          </div>
+          {others.length > 0 && (
+            <p className="type-label-value flex flex-wrap items-center gap-x-3 gap-y-1 text-paper-text-muted">
+              <span>Also on</span>
+              {others.map((l) => (
+                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-paper-text-secondary underline-offset-2 hover:text-paper-text-primary hover:underline">
+                  {l.label.replace(/^Watch on /, "")} <span aria-hidden="true" className="text-accent-default">→</span>
+                </a>
+              ))}
+            </p>
+          )}
+        </>
+      ) : (
+        <>
+          <Links links={e.links} />
+          {e.calendar && <CalendarPicker event={e.calendar} />}
+        </>
+      )}
+    </div>
+  );
+}
+
+function Featured({ e }: { e: SwarmEvent }) {
   return (
     <article className="grid border border-paper-line-strong bg-paper-surface lg:grid-cols-[1.4fr_1fr]">
       {/* The poster with the countdown under it (Gasper). */}
@@ -124,38 +158,14 @@ function Featured({ e }: { e: SwarmEvent }) {
             </li>
           ))}
         </ul>
-        <div className="mt-auto flex flex-col items-start gap-4 pt-2">
-          {swarm ? (
-            <>
-              <div className="flex flex-wrap items-center gap-3">
-                <Cta href={swarm.href}>{SWARM}</Cta>
-                {e.calendar && <CalendarPicker event={e.calendar} />}
-              </div>
-              {others.length > 0 && (
-                <p className="type-label-value flex flex-wrap items-center gap-x-3 gap-y-1 text-paper-text-muted">
-                  <span>Also on</span>
-                  {others.map((l) => (
-                    <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-paper-text-secondary underline-offset-2 hover:text-paper-text-primary hover:underline">
-                      {l.label.replace(/^Watch on /, "")} <span aria-hidden="true" className="text-accent-default">→</span>
-                    </a>
-                  ))}
-                </p>
-              )}
-            </>
-          ) : (
-            <>
-              <Links links={e.links} />
-              {e.calendar && <CalendarPicker event={e.calendar} />}
-            </>
-          )}
-        </div>
+        <Actions e={e} className="mt-auto pt-2" />
       </div>
     </article>
   );
 }
 
 /* A past event in the grid: poster, then the head, the first lines of the agenda, the recordings. */
-function Card({ e }: { e: SwarmEvent }) {
+function Card({ e, upcoming }: { e: SwarmEvent; upcoming?: boolean }) {
   return (
     <article className="flex flex-col border border-paper-line-strong bg-paper-surface">
       <img src={sitePath(e.image)} alt="" loading="lazy" className="aspect-video w-full object-cover" />
@@ -169,11 +179,15 @@ function Card({ e }: { e: SwarmEvent }) {
             </li>
           ))}
         </ul>
-        {(e.links.length > 0 || e.calendar) && (
-          <div className="mt-auto flex flex-col items-start gap-4 pt-1">
-            {e.links.length > 0 && <Links links={e.links} />}
-            {e.calendar && <CalendarPicker event={e.calendar} />}
-          </div>
+        {upcoming ? (
+          <Actions e={e} className="mt-auto pt-1" />
+        ) : (
+          (e.links.length > 0 || e.calendar) && (
+            <div className="mt-auto flex flex-col items-start gap-4 pt-1">
+              {e.links.length > 0 && <Links links={e.links} />}
+              {e.calendar && <CalendarPicker event={e.calendar} />}
+            </div>
+          )
         )}
       </div>
     </article>
@@ -254,7 +268,7 @@ export function EventsView({ events: all, builtAt, active: built }: EventsProps)
               <SectionHead id="upcoming-title">Upcoming</SectionHead>
               <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {upcoming.slice(1).map((e) => (
-                  <Card key={e.date + e.title} e={e} />
+                  <Card key={e.date + e.title} e={e} upcoming />
                 ))}
               </div>
             </section>
