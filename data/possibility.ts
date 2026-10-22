@@ -2,7 +2,7 @@
  * "Possibility spaces": the stories shared by Landing (#16), Inside Swarm (#18) and Vision
  * (#17), written once. A register row opens the same story on that register's page (Andrea's
  * link inventory, #20): /vision/, /inside-swarm/ or /developer-hub/, at the story's title,
- * lowercase-hyphenated. No PDF has been given yet.
+ * lowercase-hyphenated. Each story's full use case is a PDF in public/papers/ (Gasper, 22 Oct).
  */
 
 export type Register = "Vision" | "Architecture" | "Development";
@@ -25,7 +25,7 @@ export type PossibilityStory = {
   state: "claimed" | "open";
   lead: string;
   registers: { label: Register; sub: string; text: string }[];
-  /** "Full use case (PDF)": no file recorded yet. */
+  /** "Full use case (PDF)": the file in public/papers/, as a site path. */
   pdf?: string;
   /** Inside Swarm: the architecture reading in full, its building blocks and its diagram label. */
   architecture: { text: string; chips: string[]; figure: string };
@@ -43,6 +43,7 @@ export type PossibilityStory = {
 export const possibilityStories: PossibilityStory[] = [
   {
     title: "Decentralized Frontend",
+    pdf: "/papers/01-unstoppable-frontend.pdf",
     state: "claimed",
     lead: "Decentralized hosting — no server to run, no middleman to depend on.",
     registers: [
@@ -79,6 +80,7 @@ export const possibilityStories: PossibilityStory[] = [
   },
   {
     title: "An agent that remembers, and can prove it",
+    pdf: "/papers/02-ai-agent-persistent-verifiable-memory.pdf",
     state: "open",
     lead: "A memory the agent keeps outside any app, where every entry is signed and every past entry stays readable.",
     registers: [
@@ -115,6 +117,7 @@ export const possibilityStories: PossibilityStory[] = [
   },
   {
     title: "The conversation nobody can prove happened",
+    pdf: "/papers/03-signal-on-swarm.pdf",
     state: "open",
     lead: "A private messenger where the network can't see who is talking, when, or that a message was sent at all.",
     registers: [
@@ -151,6 +154,7 @@ export const possibilityStories: PossibilityStory[] = [
   },
   {
     title: "Live, with nobody holding the switch",
+    pdf: "/papers/04-decentralized-streaming.pdf",
     state: "claimed",
     lead: "A broadcast that runs from the network itself, with no platform able to end it mid-sentence or delete the recording afterwards.",
     registers: [
@@ -187,6 +191,7 @@ export const possibilityStories: PossibilityStory[] = [
   },
   {
     title: "The community that outlives its app",
+    pdf: "/papers/05-social-network-owned-by-users.pdf",
     state: "open",
     lead: "Posts and replies that anyone can rebuild from public data, so no single app holds the community together.",
     registers: [
@@ -223,6 +228,7 @@ export const possibilityStories: PossibilityStory[] = [
   },
   {
     title: "History nobody has to host",
+    pdf: "/papers/06-permanent-public-archives.pdf",
     state: "open",
     lead: "A blockchain's entire past, and public datasets like it, kept reachable by the people who use them instead of by whoever can afford the servers.",
     registers: [
@@ -259,6 +265,7 @@ export const possibilityStories: PossibilityStory[] = [
   },
   {
     title: "Sign in without handing anything over",
+    pdf: "/papers/07-decentralized-identity-and-access-control.pdf",
     state: "claimed",
     lead: "One identity across many apps, where the data stays with the person and each app only sees the slice it is lent.",
     registers: [
@@ -295,6 +302,7 @@ export const possibilityStories: PossibilityStory[] = [
   },
   {
     title: "A market anyone can enter, and anyone can check",
+    pdf: "/papers/08-ai-agent-economy.pdf",
     state: "open",
     lead: "Agents buying and selling from each other directly, where the only reviews that count are the ones a real purchase paid for.",
     registers: [
@@ -331,6 +339,7 @@ export const possibilityStories: PossibilityStory[] = [
   },
   {
     title: "Nobody gets to redo the paperwork",
+    pdf: "/papers/09-verifiable-provenance.pdf",
     state: "open",
     lead: "Every party in a shipment's history signs what it saw, and any single fact can be proved without opening the rest.",
     registers: [
@@ -367,6 +376,7 @@ export const possibilityStories: PossibilityStory[] = [
   },
   {
     title: "Look it up without asking anyone",
+    pdf: "/papers/10-verifiable-index.pdf",
     state: "open",
     lead: "The lookup table is an object in the network, so an answer comes with a proof instead of a promise.",
     registers: [
@@ -410,6 +420,7 @@ export const possibilityStories: PossibilityStory[] = [
   },
   {
     title: "Ask for everything and know you got it",
+    pdf: "/papers/11-verifiable-queries.pdf",
     state: "open",
     lead: "A query comes back as a set, a count and a proof for each, so a missing row is something you catch rather than suspect.",
     registers: [
