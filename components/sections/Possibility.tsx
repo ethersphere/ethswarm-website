@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import Link from "@/components/Link";
+import Link, { sitePath } from "@/components/Link";
 import { Container } from "@/components/layout/Container";
 import { DownloadIcon } from "@/components/icons";
 import { registerHref, storyId, type PossibilityStory } from "@/data/possibility";
@@ -33,9 +33,9 @@ export function RowChevron({ center = false, className }: { center?: boolean; cl
 
 /*
  * "Full use case (PDF)" ("Text link / pdf" 7788:7932) in the 36px box the frames give it.
- * Until the story's file exists (#20: /papers/<use case>.pdf, awaiting sign-off) it is
- * plain text, as every link without a destination; with a file it is the download link,
- * the mark lighter and drawn heavier on hover.
+ * The story's PDF in public/papers/ (#20). A story without a file shows it as plain text,
+ * as every link without a destination; with a file it is the download link, the mark
+ * lighter and drawn heavier on hover.
  */
 export function PdfLink({ href, className }: { href?: string; className?: string }) {
   const body = (
@@ -47,7 +47,7 @@ export function PdfLink({ href, className }: { href?: string; className?: string
   return (
     <div className={cn("flex h-9 items-center", className)}>
       {href ? (
-        <a href={href} className="group type-link inline-flex items-center gap-1.5 text-text-secondary hover:font-medium hover:text-text-primary">
+        <a href={sitePath(href)} className="group type-link inline-flex items-center gap-1.5 text-text-secondary hover:font-medium hover:text-text-primary">
           {body}
         </a>
       ) : (
