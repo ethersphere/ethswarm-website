@@ -161,7 +161,7 @@ there is no hi-fi frame. Papers, PDFs and descriptions from papers.ethswarm.org
 
 | Missing | Now | Fill in |
 |---|---|---|
-| Hi-fi design for both pages | drawn as the blog: category masthead (its artwork, a stand-in) over the paper surface; the detail page as a post | `pages/papers/`, `components/papers/` |
+| Hi-fi design for both pages | drawn as the blog: the dot-field masthead over the paper surface; the detail page as a post | `pages/papers/`, `components/papers/` |
 | "Search inside papers" (search results frame 7127:4752: page hits open `/papers/<paper>.pdf#page=N`) | not built | — |
 | Cover graphic on the detail page ("to be designed") | left out; the facts and "Open the PDF" sit in the rail | `pages/papers/[slug].tsx` |
 | *Content:* papers in the wireframe with no PDF: Future-proof Storage, Generalized Swap Swear and Swindle Games, Cold Storage & Durability (draft), Continuity Services (draft), Email (draft), Pub/Sub (draft), Proximity Order Tries, Beeson; so no "Structured data" topic yet | left out | `data/papers.ts` |
@@ -182,3 +182,16 @@ all in `content/events.json`.
 | *Content:* the frame's other events (conferences, meetups, summit, hackathons: CryptoMondays, ETHPrague, Berlin Blockchain Festival, …) have lorem ipsum and no source | only Swarm's community calls and workshops are listed | `content/events.json` |
 | *Content:* the next calls have to be added to `content/events.json` as they are announced; the page moves each one to Past events by itself once it has ended | as announced | `content/events.json` |
 | Grants: the Bounties row was to come back once the Events page exists | still hidden | `data/grants.ts` (`otherWays`) |
+
+## Foundation (`/foundation/`), Jobs (`/jobs/`), Privacy policy (`/privacy/`)
+
+Built 22 Oct from the lo-fi frame "about foundation + jobs" (6709:8261); no hi-fi frame, and
+none at all for the privacy policy. Copy word for word from www.ethswarm.org/foundation, /jobs
+and /privacy.
+
+| Missing | Now | Fill in |
+|---|---|---|
+| Hi-fi design for the three pages | drawn like the Reading Room: the dot-field masthead (reference pages use dots, story pages their own picture) over the paper surface; the policy as a blog post | `pages/foundation.tsx`, `pages/jobs.tsx`, `pages/privacy.tsx` |
+| *Content:* Council of the Foundation: names and roles (no portraits, Gasper 22 Oct) | five "Name Surname / Role" placeholders | `data/foundation.ts` (`council`) |
+| *Legal:* the effective date still reads 10 May 2021, though the Google Web Fonts section was removed (Gasper, 22 Oct: the site self-hosts its fonts) | as on the current site | `content/privacy.md` |
+| *Legal:* the policy names Matomo on "www.ethswarm.org"; previews and staging send no analytics (see CLAUDE.md) | word for word | `content/privacy.md` |
