@@ -3,6 +3,7 @@ import { Fragment, useEffect, useState } from "react";
 import { Filters } from "@/components/blog/Filters";
 import { SectionHead } from "@/components/blog/PostRows";
 import { CalendarPicker } from "@/components/events/CalendarPicker";
+import { Cta } from "@/components/Cta";
 import { Countdown } from "@/components/events/Countdown";
 import { Hero } from "@/components/events/Hero";
 import { Container } from "@/components/layout/Container";
@@ -60,12 +61,16 @@ function DateBadge({ date }: { date: string }) {
   );
 }
 
+/** The stream on Swarm leads (Gasper): the main way to watch, X and YouTube are copies of it. */
+const SWARM = "Watch on Swarm";
+const swarmFirst = (links: SwarmEvent["links"]) => [...links].sort((a, b) => Number(b.label === SWARM) - Number(a.label === SWARM));
+
 function Links({ links }: Pick<SwarmEvent, "links">) {
-  const cls = "type-link text-paper-text-secondary underline-offset-2 hover:text-paper-text-primary hover:underline";
+  const cls = "type-link underline-offset-2 hover:text-paper-text-primary hover:underline";
   return (
     <div className="flex flex-wrap gap-x-5 gap-y-2">
-      {links.map((l) => (
-        <a key={l.href + l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={cls}>
+      {swarmFirst(links).map((l) => (
+        <a key={l.href + l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={cn(cls, l.label === SWARM ? "text-paper-text-primary" : "text-paper-text-secondary")}>
           {l.label} <span aria-hidden="true" className="text-accent-default">→</span>
         </a>
       ))}
@@ -95,6 +100,8 @@ function Heading({ e, big }: { e: SwarmEvent; big?: boolean }) {
 
 /* "Community call" featured card (the frame's wide card): poster left, details right. */
 function Featured({ e }: { e: SwarmEvent }) {
+  const swarm = e.links.find((l) => l.label === SWARM);
+  const others = e.links.filter((l) => l !== swarm);
   return (
     <article className="grid border border-paper-line-strong bg-paper-surface lg:grid-cols-[1.4fr_1fr]">
       {/* The poster with the countdown under it (Gasper). */}
@@ -118,8 +125,29 @@ function Featured({ e }: { e: SwarmEvent }) {
           ))}
         </ul>
         <div className="mt-auto flex flex-col items-start gap-4 pt-2">
-          <Links links={e.links} />
-          {e.calendar && <CalendarPicker event={e.calendar} />}
+          {swarm ? (
+            <>
+              <div className="flex flex-wrap items-center gap-3">
+                <Cta href={swarm.href}>{SWARM}</Cta>
+                {e.calendar && <CalendarPicker event={e.calendar} />}
+              </div>
+              {others.length > 0 && (
+                <p className="type-label-value flex flex-wrap items-center gap-x-3 gap-y-1 text-paper-text-muted">
+                  <span>Also on</span>
+                  {others.map((l) => (
+                    <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-paper-text-secondary underline-offset-2 hover:text-paper-text-primary hover:underline">
+                      {l.label.replace(/^Watch on /, "")} <span aria-hidden="true" className="text-accent-default">→</span>
+                    </a>
+                  ))}
+                </p>
+              )}
+            </>
+          ) : (
+            <>
+              <Links links={e.links} />
+              {e.calendar && <CalendarPicker event={e.calendar} />}
+            </>
+          )}
         </div>
       </div>
     </article>
