@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { utcMs as toMs } from "@/lib/event-times";
+import { OVERRUN, utcMs as toMs } from "@/lib/event-times";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -22,7 +22,7 @@ export function Countdown({ start, end }: { start: string; end: string }) {
   }, []);
   if (now === null) return null;
   const from = toMs(start);
-  const to = toMs(end);
+  const to = toMs(end) + OVERRUN; // "Live now" a little past the end, as the page keeps it featured
   if (now >= to) return null;
   if (now >= from)
     return (
