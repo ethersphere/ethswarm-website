@@ -97,11 +97,19 @@ function Heading({ e, big }: { e: SwarmEvent; big?: boolean }) {
 function Featured({ e }: { e: SwarmEvent }) {
   return (
     <article className="grid border border-paper-line-strong bg-paper-surface lg:grid-cols-[1.4fr_1fr]">
-      <img src={sitePath(e.image)} alt="" className="aspect-video w-full self-center object-cover" />
+      {/* The poster with the countdown under it (Gasper). */}
+      <div className="flex flex-col">
+        <img src={sitePath(e.image)} alt="" className="aspect-video w-full object-cover" />
+        {e.calendar && (
+          <div className="px-6 pt-6 sm:px-8 lg:pb-8">
+            <Countdown start={e.calendar.start} end={e.calendar.end} />
+          </div>
+        )}
+      </div>
       <div className="flex flex-col gap-5 p-6 sm:p-8">
         <Heading e={e} big />
-        {e.calendar && <Countdown start={e.calendar.start} end={e.calendar.end} />}
-        {e.intro && <p className="type-body-small text-paper-text-secondary">{e.intro}</p>}
+        {/* No "This month’s agenda:" over the list (Gasper); a stream without a list shows its description. */}
+        {e.items.length === 0 && e.intro && <p className="type-body-small text-paper-text-secondary">{e.intro}</p>}
         <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-paper-text-muted">
           {e.items.map((it) => (
             <li key={it} className="type-body-small text-paper-text-secondary">
