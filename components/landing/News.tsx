@@ -8,12 +8,14 @@ export type NewsPost = { title: string; date: string; banner: string | null; cat
 /** One tab: its name and its newest posts (the first leads, the next three follow). */
 export type NewsTab = { name: string; posts: NewsPost[] };
 
+/*
+ * A post's banner, whole: at the banners' own shape (1462 × 860, the social assets), so no
+ * title, date or logo is cut off; on the surface colour with a hairline, so a dark banner
+ * keeps its edge on the black page (Gasper, 22 Oct: trial, to show Andrea).
+ */
 function Picture({ post, className }: { post: NewsPost; className: string }) {
-  return post.banner ? (
-    <img src={sitePath(post.banner)} alt="" loading="lazy" className={`${className} object-cover`} />
-  ) : (
-    <div aria-hidden="true" className={`${className} bg-bg-surface`} />
-  );
+  const frame = `${className} aspect-[1462/860] border border-line-default bg-bg-surface`;
+  return post.banner ? <img src={sitePath(post.banner)} alt="" loading="lazy" className={`${frame} object-cover`} /> : <div aria-hidden="true" className={frame} />;
 }
 
 /*
@@ -39,7 +41,7 @@ export function News({ tabs }: { tabs: NewsTab[] }) {
         <div id="swarm-news-posts" role="tabpanel" aria-live="polite" className="mt-12">
           {lead && (
             <Link href={lead.path} className="flex flex-col gap-6 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary">
-              <Picture post={lead} className="h-[420px] w-full" />
+              <Picture post={lead} className="w-full" />
               <span className="flex max-w-[860px] flex-col gap-3">
                 {lead.category && <span className="type-label text-green-name">{lead.category}</span>}
                 <span className="type-h1 text-text-primary">{lead.title}</span>
@@ -54,7 +56,7 @@ export function News({ tabs }: { tabs: NewsTab[] }) {
               {rest.map((post) => (
                 <li key={post.path}>
                   <Link href={post.path} className="flex flex-col gap-4 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary">
-                    <Picture post={post} className="h-45 w-full" />
+                    <Picture post={post} className="w-full" />
                     <span className="flex flex-col gap-2">
                       {post.category && <span className="type-label text-green-name">{post.category}</span>}
                       <span className="type-h3 text-text-primary">{post.title}</span>

@@ -6,8 +6,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build && node scripts/relativize-build.mjs && node scripts/check-out-paths.mjs && node scripts/check-paths-anywhere.mjs",
+    "dev": "node scripts/og-images.mjs && next dev",
+    "build": "node scripts/og-images.mjs && next build && node scripts/relativize-build.mjs && node scripts/check-out-paths.mjs && node scripts/check-paths-anywhere.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run lint && npm run check:tokens && npm run check:images",

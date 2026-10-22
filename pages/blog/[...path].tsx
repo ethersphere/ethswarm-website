@@ -14,6 +14,7 @@ import { getPost, homeSelection, listPosts } from "@/lib/blog/load";
 import { CATEGORY_STRAND, firstRows, pageCount, pageOf, rest, strands, type Strand } from "@/lib/blog/pages";
 import { CATEGORIES, SERIES, categorySlug, type Post, type PostSummary } from "@/lib/blog/types";
 import { cn } from "@/utils/cn";
+import { OG_HEIGHT, OG_WIDTH, SITE_URL, ogImagePath } from "@/lib/og";
 
 /*
  * Every blog URL except /blog/ itself:
@@ -204,18 +205,20 @@ const templated = (post: PostSummary) => post.series !== null || /^Bee (Version|
 function PostPage({ post }: { post: Post }) {
   const category = post.categories[0];
   const sections = post.toc.filter((entry) => entry.level === 2);
-  const body = (html: string, first: boolean) => (
-    <div className="overflow-x-clip bg-paper-bg">
+  const several = post.html.length > 1;
+  const body = (html: string, part: number) => (
+    <div id={`post-part-${part}`} className="overflow-x-clip bg-paper-bg">
       <Container className="flex flex-col gap-12 py-20 lg:flex-row lg:items-start lg:gap-[120px]">
         <div className="min-w-0 lg:w-[720px] lg:shrink-0">
-          {first && post.banner && !templated(post) && <img src={sitePath(post.banner)} alt="" className="mb-10 w-full" />}
+          {part === 0 && post.banner && !templated(post) && <img src={sitePath(post.banner)} alt="" className="mb-10 w-full" />}
           <div className="post-body" dangerouslySetInnerHTML={{ __html: html }} />
         </div>
-        {first && (
-          <aside className="lg:sticky lg:top-24 lg:w-[320px] lg:shrink-0">
-            <Rail path={post.path} sections={sections} />
-          </aside>
-        )}
+        {/* Beside every part, not only the first (Gasper, 22 Oct: trial for Andrea; the frame draws it
+            beside the first part only): after the dot band a long post keeps its contents in reach.
+            Only the panel of the part being read shows, so the two never appear together. */}
+        <aside className="lg:sticky lg:top-24 lg:w-[320px] lg:shrink-0">
+          <Rail path={post.path} sections={sections} part={several ? `post-part-${part}` : undefined} />
+        </aside>
       </Container>
     </div>
   );
@@ -224,7 +227,17 @@ function PostPage({ post }: { post: Post }) {
       <Head>
         <title>{`${post.title} · Swarm`}</title>
         {post.description && <meta name="description" content={post.description} />}
-        {post.banner && <meta property="og:image" content={post.banner} />}
+        {/* Link previews: the post's own banner as a full address on the live site (lib/og.ts). */}
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Swarm" />
+        <meta property="og:title" content={post.title} />
+        {post.description && <meta property="og:description" content={post.description} />}
+        <meta property="og:url" content={`${SITE_URL}${post.path}`} />
+        {post.banner && <meta property="og:image" content={`${SITE_URL}${ogImagePath(post.banner)}`} />}
+        {post.banner && <meta property="og:image:width" content={String(OG_WIDTH)} />}
+        {post.banner && <meta property="og:image:height" content={String(OG_HEIGHT)} />}
+        <meta name="twitter:card" content={post.banner ? "summary_large_image" : "summary"} />
+        <meta name="twitter:site" content="@ethswarm" />
       </Head>
       <article>
         <Masthead art="post">
@@ -247,7 +260,7 @@ function PostPage({ post }: { post: Post }) {
         {post.html.map((part, i) => (
           <div key={i}>
             {i > 0 && <DotBand art="post" />}
-            {body(part, i === 0)}
+            {body(part, i)}
           </div>
         ))}
       </article>

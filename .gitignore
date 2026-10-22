@@ -20,3 +20,6 @@ npm-debug.log*
 # browser tests
 /test-results/
 /playwright-report/
+
+# link-preview images, made from the blog banners by scripts/og-images.mjs
+/public/og/

@@ -57,6 +57,9 @@ images = [ "/uploads/scc-2609-recap.png" ]
 - `draft = true` hides the post everywhere; remove it (or set `false`) to publish.
 - `categories`: one of the five above — anything else fails the build.
 - `banner` and `images`: same path.
+- The banner is also the post's link preview on X, LinkedIn, Slack, …: the build makes a
+  1200 × 630 JPG of it (`scripts/og-images.mjs`, `lib/og.ts`). Nothing to do by hand; keep the
+  banner's text and logo clear of its top and bottom edge, where that crop cuts a little.
 
 ### 3. Body
 
