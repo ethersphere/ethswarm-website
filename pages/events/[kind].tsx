@@ -7,7 +7,8 @@ export const getStaticPaths: GetStaticPaths = async () => ({ paths: EVENT_KINDS.
 
 export const getStaticProps: GetStaticProps<EventsProps> = async ({ params }) => {
   const kind = EVENT_KINDS.find((k) => k.slug === params?.kind)!;
-  return { props: { events: allEvents().filter((e) => e.kind === kind.kind), builtAt: Date.now(), active: kind.slug } };
+  // Every event, so the filters can switch in place; the view shows this kind's.
+  return { props: { events: allEvents(), builtAt: Date.now(), active: kind.slug } };
 };
 
 export default EventsView;

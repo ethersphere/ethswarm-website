@@ -159,8 +159,27 @@ function Card({ e }: { e: SwarmEvent }) {
  * placeholders with lorem ipsum and have no source: only Swarm's own calls and workshops are
  * listed (docs/missing-content.md).
  */
-export function EventsView({ events, builtAt, active }: EventsProps) {
+export function EventsView({ events: all, builtAt, active: built }: EventsProps) {
+  // The filters switch in place, so the page keeps its scroll position (Gasper); the address
+  // follows (/events/<kind>/), and Back goes to the previous filter. Each filter is also a
+  // page of its own, which is what a link or a visit without JavaScript gets.
+  const [active, setActive] = useState(built);
+  useEffect(() => {
+    // Our own history state (not Next's), so Next's router leaves Back and Forward to us.
+    history.replaceState({ events: built }, "");
+    const onPop = (e: PopStateEvent) => {
+      if (e.state && "events" in e.state) setActive(e.state.events);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [built]);
+  const choose = (filter: { href: string; slug: string | null }) => {
+    if (filter.slug === active) return;
+    setActive(filter.slug);
+    history.pushState({ events: filter.slug }, "", new URL(sitePath(filter.href), document.baseURI).href);
+  };
   const kind = EVENT_KINDS.find((k) => k.slug === active);
+  const events = kind ? all.filter((e) => e.kind === kind.kind) : all;
   // Served as it stood when the site was built; in the browser the clock takes over, so an
   // event moves to Past events once it has ended and the next one is featured (checked every minute).
   const [now, setNow] = useState(builtAt);
@@ -187,7 +206,7 @@ export function EventsView({ events, builtAt, active }: EventsProps) {
             ones after it, then the past ones. */}
         <Container className="flex flex-col gap-20 pt-14 pb-24">
           {/* As the blog's filters: All and one page per kind, so each works without JavaScript and can be linked to. */}
-          <Filters active={active} filters={FILTERS} label="Kinds of events" />
+          <Filters active={active} filters={FILTERS} label="Kinds of events" onSelect={choose} />
 
           {(upcoming.length > 0 || !kind || kind.slug === "community-calls") && (
             <section aria-labelledby="next-title">

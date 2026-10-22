@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react";
 import Link from "@/components/Link";
 import { CATEGORIES } from "@/lib/blog/types";
 import { cn } from "@/utils/cn";
@@ -10,7 +11,20 @@ const BLOG: Filter[] = [{ name: "All", href: "/blog/", slug: null }, ...CATEGORI
  * "Filters" (7595:735): All and one per category. The current one is ink on paper, inverted.
  * The blog's by default; Events passes its own (one page per kind of event).
  */
-export function Filters({ active, filters = BLOG, label = "Blog categories" }: { active: string | null; filters?: Filter[]; label?: string }) {
+type FiltersProps = {
+  active: string | null;
+  filters?: Filter[];
+  label?: string;
+  /** Switch in place instead of loading the filter's page (Events); a plain link without JavaScript. */
+  onSelect?: (filter: Filter) => void;
+};
+
+export function Filters({ active, filters = BLOG, label = "Blog categories", onSelect }: FiltersProps) {
+  const select = (filter: Filter) => (e: MouseEvent<HTMLAnchorElement>) => {
+    if (!onSelect || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // new tab etc.: a normal link
+    e.preventDefault();
+    onSelect(filter);
+  };
   return (
     <nav aria-label={label}>
       <ul className="flex flex-wrap gap-2">
@@ -20,6 +34,7 @@ export function Filters({ active, filters = BLOG, label = "Blog categories" }: {
             <li key={filter.name}>
               <Link
                 href={filter.href}
+                onClick={select(filter)}
                 aria-current={current ? "page" : undefined}
                 className={cn(
                   "type-label block border px-3.5 py-[9px] transition-colors",
