@@ -3,7 +3,6 @@ import Head from "next/head";
 import { Fragment } from "react";
 import { CalendarPicker } from "@/components/events/CalendarPicker";
 import { Hero } from "@/components/events/Hero";
-import { SectionHead } from "@/components/blog/PostRows";
 import { Container } from "@/components/layout/Container";
 import { sitePath } from "@/components/Link";
 import { splitEvents, type SwarmEvent } from "@/lib/events";
@@ -12,9 +11,6 @@ import { cn } from "@/utils/cn";
 type Props = { upcoming: SwarmEvent[]; past: SwarmEvent[] };
 
 export const getStaticProps: GetStaticProps<Props> = async () => ({ props: splitEvents() });
-
-/** Past events shown before "Show all". */
-const FIRST = 9;
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 const month = (d: string) => MONTHS[Number(d.slice(5, 7)) - 1];
@@ -147,52 +143,44 @@ export default function EventsPage({ upcoming, past }: Props) {
       <Hero />
 
       <div className="overflow-x-clip bg-paper-bg">
-        <Container className="flex flex-col gap-20 pt-14 pb-24">
+        {/* Upcoming / Past Events as the frame draws them: two tabs, Upcoming open. A plain link
+            to each panel; the open one is the panel in the address (#past), so the switch works
+            without JavaScript, can be linked to, and the back button undoes it. */}
+        <Container className="group/tabs pt-14 pb-24">
           <nav aria-label="Events" className="type-h2 flex gap-3">
-            <a href={sitePath("/events/#upcoming")} className="text-paper-text-primary hover:underline">
+            <a
+              href={sitePath("/events/#upcoming")}
+              className="text-paper-text-primary group-has-[#past:target]/tabs:text-paper-text-muted hover:text-paper-text-primary"
+            >
               Upcoming
             </a>
             <span aria-hidden="true" className="text-paper-text-muted">
               /
             </span>
-            <a href={sitePath("/events/#past")} className="text-paper-text-muted hover:text-paper-text-primary hover:underline">
-              Past events
+            <a
+              href={sitePath("/events/#past")}
+              className="text-paper-text-muted group-has-[#past:target]/tabs:text-paper-text-primary hover:text-paper-text-primary"
+            >
+              Past Events
             </a>
           </nav>
 
-          <section id="upcoming" aria-labelledby="upcoming-title" className="-mt-8 scroll-mt-16">
-            <SectionHead id="upcoming-title">Upcoming</SectionHead>
-            <div className="mt-8 flex flex-col gap-6">
+          <section id="upcoming" aria-label="Upcoming events" className="mt-10 scroll-mt-40 group-has-[#past:target]/tabs:hidden">
+            <div className="flex flex-col gap-6">
               {upcoming.length > 0 ? (
                 upcoming.map((e) => <Featured key={e.date + e.title} e={e} />)
               ) : (
-                <p className="type-body text-paper-text-secondary">
-                  The next community call is on the last Thursday of the month. Recordings of past calls and workshops are below.
-                </p>
+                <p className="type-body text-paper-text-secondary">The next community call is on the last Thursday of the month.</p>
               )}
             </div>
           </section>
 
-          <section id="past" aria-labelledby="past-title" className="scroll-mt-16">
-            <SectionHead id="past-title">Past events</SectionHead>
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {past.slice(0, FIRST).map((e) => (
+          <section id="past" aria-label="Past events" className="mt-10 hidden scroll-mt-40 group-has-[#past:target]/tabs:block">
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {past.map((e) => (
                 <Card key={e.date + e.title} e={e} />
               ))}
             </div>
-            {past.length > FIRST && (
-              <details className="group mt-5">
-                <summary className="type-action inline-flex cursor-pointer list-none items-center gap-2 border border-paper-line-strong px-5 py-2 text-paper-text-primary hover:bg-paper-surface-hover [&::-webkit-details-marker]:hidden">
-                  <span className="group-open:hidden">Show all past events ({past.length})</span>
-                  <span className="hidden group-open:inline">Show fewer</span>
-                </summary>
-                <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                  {past.slice(FIRST).map((e) => (
-                    <Card key={e.date + e.title} e={e} />
-                  ))}
-                </div>
-              </details>
-            )}
           </section>
         </Container>
       </div>

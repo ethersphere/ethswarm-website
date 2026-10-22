@@ -1,6 +1,43 @@
 {
-  "_source": "scc.swarm.bzz.link and workshops.swarm.bzz.link, 22 Oct 2026. Newest first. An event is upcoming until its date has passed.",
+  "_source": "scc.swarm.bzz.link (and the swarm-community-calls repo for the next call), workshops.swarm.bzz.link; 22 Oct 2026. Newest first. An event is upcoming until its date has passed.",
   "events": [
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2026-11-26",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call — November",
+      "intro": "This month’s agenda:",
+      "items": [
+        "<strong>Core Development Updates</strong> — TBD",
+        "<strong>In Focus:</strong> TBD",
+        "<strong>Community Talk:</strong> TBD",
+        "<strong>Community AMA & Open Space</strong> — TBD"
+      ],
+      "image": "/images/events/scc1126.webp",
+      "links": [
+        {
+          "label": "Watch on Swarm",
+          "href": "https://streamoverswarm.eth.limo/"
+        },
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1lKQRWDXwWnGE"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://youtube.com/live/-SVFMyqycAQ"
+        }
+      ],
+      "calendar": {
+        "start": "20261126T160000Z",
+        "end": "20261126T170000Z",
+        "title": "Swarm Community Call — November 2026",
+        "description": "Monthly community call for development updates, ecosystem news, and live Q&A.\n\nStreaming live on Swarm, X and YouTube:\n▸ Swarm: https://streamoverswarm.eth.limo/\n▸ X: https://x.com/i/broadcasts/1lKQRWDXwWnGE\n▸ YouTube: https://youtube.com/live/-SVFMyqycAQ\n\nAsk a question: https://airtable.com/appNS3aNAw7rihPeg/shrBRyrMkXFsJvLS3",
+        "location": "https://streamoverswarm.eth.limo/"
+      }
+    },
     {
       "kind": "Community call",
       "host": "Swarm-hosted",
