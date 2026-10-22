@@ -105,7 +105,7 @@ function Featured({ e }: { e: SwarmEvent }) {
 /* A past event in the grid: poster, then the head, the first lines of the agenda, the recordings. */
 function Card({ e }: { e: SwarmEvent }) {
   return (
-    <article className="flex flex-col overflow-hidden border border-paper-line-strong bg-paper-surface">
+    <article className="flex flex-col border border-paper-line-strong bg-paper-surface">
       <img src={sitePath(e.image)} alt="" loading="lazy" className="aspect-video w-full object-cover" />
       <div className="flex flex-1 flex-col gap-4 p-5">
         <Heading e={e} />
@@ -116,9 +116,10 @@ function Card({ e }: { e: SwarmEvent }) {
             </li>
           ))}
         </ul>
-        {e.links.length > 0 && (
-          <div className="mt-auto pt-1">
-            <Links links={e.links} />
+        {(e.links.length > 0 || e.calendar) && (
+          <div className="mt-auto flex flex-col items-start gap-4 pt-1">
+            {e.links.length > 0 && <Links links={e.links} />}
+            {e.calendar && <CalendarPicker event={e.calendar} />}
           </div>
         )}
       </div>
@@ -166,13 +167,21 @@ export default function EventsPage({ upcoming, past }: Props) {
           </nav>
 
           <section id="upcoming" aria-label="Upcoming events" className="mt-10 scroll-mt-40 group-has-[#past:target]/tabs:hidden">
-            <div className="flex flex-col gap-6">
-              {upcoming.length > 0 ? (
-                upcoming.map((e) => <Featured key={e.date + e.title} e={e} />)
-              ) : (
-                <p className="type-body text-paper-text-secondary">The next community call is on the last Thursday of the month.</p>
-              )}
-            </div>
+            {/* The next event as the frame's wide banner, the ones after it as cards below. */}
+            {upcoming.length > 0 ? (
+              <>
+                <Featured e={upcoming[0]} />
+                {upcoming.length > 1 && (
+                  <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                    {upcoming.slice(1).map((e) => (
+                      <Card key={e.date + e.title} e={e} />
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              <p className="type-body text-paper-text-secondary">The next community call is on the last Thursday of the month.</p>
+            )}
           </section>
 
           <section id="past" aria-label="Past events" className="mt-10 hidden scroll-mt-40 group-has-[#past:target]/tabs:block">
