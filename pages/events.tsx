@@ -12,6 +12,9 @@ import { cn } from "@/utils/cn";
 
 type Props = { upcoming: SwarmEvent[]; past: SwarmEvent[] };
 
+/** Past events shown before "Show all". */
+const FIRST = 9;
+
 export const getStaticProps: GetStaticProps<Props> = async () => ({ props: splitEvents() });
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -175,10 +178,23 @@ export default function EventsPage({ upcoming, past }: Props) {
           <section id="past" aria-labelledby="past-title" className="scroll-mt-16">
             <SectionHead id="past-title">Past events</SectionHead>
             <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {past.map((e) => (
+              {past.slice(0, FIRST).map((e) => (
                 <Card key={e.date + e.title} e={e} />
               ))}
             </div>
+            {past.length > FIRST && (
+              <details className="group mt-5">
+                <summary className="type-action inline-flex cursor-pointer list-none items-center gap-2 border border-paper-line-strong px-5 py-2 text-paper-text-primary hover:bg-paper-surface-hover [&::-webkit-details-marker]:hidden">
+                  <span className="group-open:hidden">Show all past events ({past.length})</span>
+                  <span className="hidden group-open:inline">Show fewer</span>
+                </summary>
+                <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                  {past.slice(FIRST).map((e) => (
+                    <Card key={e.date + e.title} e={e} />
+                  ))}
+                </div>
+              </details>
+            )}
           </section>
         </Container>
       </div>
