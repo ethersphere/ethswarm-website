@@ -1,5 +1,7 @@
 <!-- The privacy policy, copied word for word from www.ethswarm.org/privacy (22 Oct 2026).
-     Do not edit the wording here without the Foundation's sign-off. -->
+     Do not edit the wording here without the Foundation's sign-off.
+     22 Oct 2026 (Gasper): "Plugins and tools / Google Web Fonts" removed; this site self-hosts
+     its fonts and loads nothing from Google. -->
 
 This Privacy Policy sets out how we, Swarm, obtain, store and use your personal information. The effective date of this Privacy Policy is 10th May 2021.
 
@@ -48,18 +50,6 @@ The use of this analysis tool is based on Art. 6 Sect. 1 lit. f GDPR. The websit
 ### Completion of a data processing agreement
 
 We host Matomo on servers in Switzerland, so that all the data and analysis remains with us and is not passed on. The servers are provided by Exoscale and their Data Protection Agreement can be viewed at: <https://www.exoscale.com/dpa/>
-
-## Plugins and tools
-
-### Google Web Fonts
-
-For uniform representation of fonts, this page uses web fonts provided by Google. When you open a page, your browser loads the required web fonts into your browser cache to display texts and fonts correctly.
-
-When you call up a page of our website that contains a social plugin, your browser makes a direct connection with Google servers. Google thus becomes aware that our web page was accessed via your IP address. The use of Google Web fonts is done in the interest of a uniform and attractive presentation of our website. This constitutes a legitimate interest pursuant to Art. 6 (1) (f) GDPR.
-
-If your browser does not support web fonts, a standard font is used by your computer.
-
-Further information about handling user data, can be found at <https://developers.google.com/fonts/faq> and in Google’s privacy policy at <https://developers.google.com/fonts/faq>.
 
 ## Your right to object to the processing of your personal information for certain purposes
 

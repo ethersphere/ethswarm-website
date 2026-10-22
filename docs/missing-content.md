@@ -180,5 +180,5 @@ and /privacy.
 |---|---|---|
 | Hi-fi design for the three pages | drawn like the Reading Room: the dot-field masthead (reference pages use dots, story pages their own picture) over the paper surface; the policy as a blog post | `pages/foundation.tsx`, `pages/jobs.tsx`, `pages/privacy.tsx` |
 | *Content:* Council of the Foundation: names and roles (no portraits, Gasper 22 Oct) | five "Name Surname / Role" placeholders | `data/foundation.ts` (`council`) |
-| *Legal:* the policy's "Google Web Fonts" section: this site self-hosts its fonts and loads nothing from Google; the effective date is still 10 May 2021 | word for word | `content/privacy.md` |
+| *Legal:* the effective date still reads 10 May 2021, though the Google Web Fonts section was removed (Gasper, 22 Oct: the site self-hosts its fonts) | as on the current site | `content/privacy.md` |
 | *Legal:* the policy names Matomo on "www.ethswarm.org"; previews and staging send no analytics (see CLAUDE.md) | word for word | `content/privacy.md` |
