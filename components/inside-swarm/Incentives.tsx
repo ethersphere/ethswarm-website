@@ -27,7 +27,7 @@ export function Incentives() {
           </div>
           <dl className="flex-1 lg:pt-27">
             {incentives.rows.map((row, i) => (
-              <div key={row.label} className={i === 0 ? "flex gap-3 pb-6" : "flex gap-3 border-t border-line-default pt-[18px] pb-6"}>
+              <div key={row.label} className={i === 0 ? "flex gap-3 pb-6" : "flex gap-3 border-t border-line-default pt-4 pb-6"}>
                 <dt className="type-caption w-40 shrink-0 text-text-secondary uppercase">{row.label}</dt>
                 <dd>
                   <p className="type-h3 text-text-primary">{row.title}</p>

@@ -1,7 +1,7 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "@/components/Link";
 import { Container } from "@/components/layout/Container";
-import { ChevronRightIcon } from "@/components/icons";
+import { DownloadIcon } from "@/components/icons";
 import { registerHref, storyId, type PossibilityStory } from "@/data/possibility";
 import { cn } from "@/utils/cn";
 
@@ -20,15 +20,55 @@ function BuildState({ state }: { state: PossibilityStory["state"] }) {
   );
 }
 
-/** A story's title with its build state, and the line under it: the same on every page. */
-export function StoryHead({ story }: { story: PossibilityStory }) {
+/** The register rows' chevron ("Chevron", 8 by 16, a 1px accent stroke) in a 16px slot; `center` centres it (Inside Swarm, Vision). */
+export function RowChevron({ center = false, className }: { center?: boolean; className?: string }) {
+  return (
+    <span aria-hidden="true" className={cn("hidden w-4 shrink-0 self-center md:flex", center && "justify-center", className)}>
+      <svg viewBox="0 0 9 17" fill="none" stroke="currentColor" className="h-4 w-2 text-accent-default">
+        <path d="M.5.5 8.5 8.5.5 16.5" />
+      </svg>
+    </span>
+  );
+}
+
+/*
+ * "Full use case (PDF)" ("Text link / pdf" 7788:7932) in the 36px box the frames give it.
+ * Until the story's file exists (#20: /papers/<use case>.pdf, awaiting sign-off) it is
+ * plain text, as every link without a destination; with a file it is the download link,
+ * the mark lighter and drawn heavier on hover.
+ */
+export function PdfLink({ href, className }: { href?: string; className?: string }) {
+  const body = (
+    <>
+      Full use case (PDF)
+      <DownloadIcon className={cn("size-4 shrink-0 text-accent-default", href && "group-hover:text-accent-hover group-hover:[stroke-width:0.5]")} />
+    </>
+  );
+  return (
+    <div className={cn("flex h-9 items-center", className)}>
+      {href ? (
+        <a href={href} className="group type-link inline-flex items-center gap-1.5 text-text-secondary hover:font-medium hover:text-text-primary">
+          {body}
+        </a>
+      ) : (
+        <p className="type-link inline-flex items-center gap-1.5 text-text-secondary">{body}</p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * A story's title with its build state, and the line under it. `twoLines` keeps two lines
+ * for it whatever its length (Inside Swarm and Vision: a fixed 56 in the frame; Landing: 28).
+ */
+export function StoryHead({ story, twoLines = false }: { story: PossibilityStory; twoLines?: boolean }) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
         <h3 className="type-h2 text-text-primary">{story.title}</h3>
         <BuildState state={story.state} />
       </div>
-      <p className="type-body mt-3 text-text-secondary">{story.lead}</p>
+      <p className={cn("type-body mt-3 text-text-secondary", twoLines && "min-h-14")}>{story.lead}</p>
     </>
   );
 }
@@ -42,29 +82,24 @@ function LandingCard({ story }: { story: PossibilityStory }) {
       <ul className="mt-12">
         {story.registers.map((row) => {
           return (
-            <li key={row.label} className="border-t-[0.5px] border-line-strong">
+            <li key={row.label} className="hairline-t">
               <Link
                 href={registerHref(story, row.label)}
-                className="group flex flex-col gap-3 py-5 pr-4 outline-none focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:gap-5"
+                className="group row-lit flex min-h-24 flex-col gap-3 py-5 pr-4 outline-none [--row-gap:0px] after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:gap-10"
               >
-                <p className="type-label w-[280px] shrink-0 leading-5! text-text-muted transition-colors group-hover:text-text-primary">
-                  {row.label}
-                  <br />
-                  {row.sub}
+                {/* "Register row / Landing" (7865:10878, current file): "Read it as …" in a 140
+                    column, muted, lighting to text/primary with the rules on hover (#26). */}
+                <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary">
+                  Read it as {row.label.toLowerCase()}
                 </p>
-                <p className="type-body max-w-[43.75rem] text-text-secondary">{row.text}</p>
-                <ChevronRightIcon className="hidden size-4 shrink-0 self-center text-text-label md:ml-auto md:block" />
+                <p className="type-body-small flex-1 text-text-secondary md:mr-8">{row.text}</p>
+                <RowChevron className="md:ml-auto" />
               </Link>
             </li>
           );
         })}
       </ul>
-      {/* "Full use case (PDF)": shown once a file is given. */}
-      {story.pdf && (
-        <a href={story.pdf} className="type-link mt-12 inline-flex items-center gap-2 text-text-secondary hover:text-text-primary">
-          Full use case (PDF)
-        </a>
-      )}
+      <PdfLink href={story.pdf} className="mt-12" />
     </>
   );
 }
@@ -83,6 +118,7 @@ export function Possibility({
   text,
   stories,
   card = LandingCard,
+  className,
 }: {
   label: string;
   title: string;
@@ -90,10 +126,23 @@ export function Possibility({
   stories: PossibilityStory[];
   /** The story card: Landing's three registers by default; Inside Swarm leads with the architecture. */
   card?: (props: { story: PossibilityStory; index: number }) => ReactNode;
+  /** Extra classes for the section (Vision's frame leaves 120 under it, not 80). */
+  className?: string;
 }) {
   const Card = card;
   const [index, setIndex] = useState(0);
   const story = stories[index];
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Arrow keys step the stories: right advances, left from the first wraps to the last (implementation notes).
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const next = (index + step + stories.length) % stories.length;
+    setIndex(next);
+    tabs.current[next]?.focus();
+  };
 
   // Open the story named in the address (#decentralized-frontend), on arrival and on a later jump.
   useEffect(() => {
@@ -107,8 +156,9 @@ export function Possibility({
   }, [stories]);
 
   return (
-    <section className="relative overflow-x-clip py-20" aria-labelledby="possibility-spaces">
-      <div aria-hidden="true" className="column-edge absolute top-0 left-[calc(50%+580px)] hidden h-100 xl:block" />
+    <section className={cn("relative overflow-x-clip py-20", className)} aria-labelledby="possibility-spaces">
+      {/* On the content column's right edge (at 1440: x 1300), also when the window is narrower: below 1280 the column keeps a 16px gutter. */}
+      <div aria-hidden="true" className="column-edge absolute top-0 left-[min(calc(50%+564px),calc(100%-16px))] xl:left-[calc(50%+580px)] hidden h-100 lg:block" />
       <Container>
         <div className="flex flex-col gap-11 lg:flex-row lg:items-start">
           <div className="max-w-[32.5rem] lg:shrink-0">
@@ -123,14 +173,18 @@ export function Possibility({
 
         <div className="mt-6">
           <div aria-hidden="true" className="tapering-rule" />
-          <div role="tablist" aria-label="Stories" className="relative mt-5 flex gap-10 overflow-x-auto pb-[3px]">
+          <div role="tablist" aria-label="Stories" onKeyDown={onKeyDown} className="relative mt-5 flex gap-10 overflow-x-auto pb-[3px]">
             {stories.map((s, i) => (
               <button
                 key={s.title}
+                ref={(element) => {
+                  tabs.current[i] = element;
+                }}
                 id={storyId(s)}
                 type="button"
                 role="tab"
                 aria-selected={i === index}
+                tabIndex={i === index ? 0 : -1}
                 aria-controls="possibility-story"
                 title={s.title}
                 onClick={() => setIndex(i)}
@@ -140,14 +194,17 @@ export function Possibility({
                 )}
               >
                 {pad(i + 1)}
-                {i === index && <span aria-hidden="true" className="absolute -bottom-[3px] left-0 h-[1.5px] w-6 bg-text-primary" />}
+                {/* Its own element, inset 1px each side: the numeral's box is 17 but its glyphs
+                    fill 1–16 of it, so a border on the tab would overhang them (Andrea, #21). */}
+                {i === index && <span aria-hidden="true" className="absolute right-px -bottom-[3px] left-px h-[1.5px] bg-text-primary" />}
               </button>
             ))}
           </div>
           <div aria-hidden="true" className="tapering-rule mt-5" />
         </div>
 
-        <div id="possibility-story" role="tabpanel" aria-live="polite" className="mt-12">
+        {/* The carousel puts 48 between the rules and the card on Landing, 40 where a reading leads. */}
+        <div id="possibility-story" role="tabpanel" aria-live="polite" className={card === LandingCard ? "mt-12" : "mt-10"}>
           <Card key={index} story={story} index={index} />
         </div>
       </Container>

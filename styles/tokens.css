@@ -22,6 +22,8 @@
   --color-bg-surface: #101411;
   /* One step darker than bg/surface: a card implied rather than drawn (Landing, #16). */
   --color-bg-surface-quiet: #080a09;
+  /* The recommended card that stays on this site (Run a Node, Developer Hub: 7802:7288). */
+  --color-bg-surface-green: #11150a;
   --color-bg-surface-hover: #1e2621;
   --color-bg-read: #202327;
   --color-bg-section-alt: var(--color-bg-page);
@@ -37,6 +39,8 @@
   /* The dark foot of a telemetry bar (Landing, 7669:10575): a plain value in Figma. */
   --color-light-dim: #424a36;
   --color-line-hover: var(--color-line-default);
+  /* light/edge-hover (library variable on "Card / Destination" Hover): same value as light/edge today. */
+  --color-light-edge-hover: var(--color-light-edge);
   /* The tapering rules: one value ramped by opacity only, not a colour role (Andrea, #12). */
   --color-light-horizon: #d2d9d4;
 
@@ -150,8 +154,8 @@
   letter-spacing: 0.0325rem;
 }
 
-/* Figma sets this style in Inter, the only Inter style in the file; Geist until Andrea
- * confirms Inter is meant (it would be a fourth self-hosted font). */
+/* "Inline emphasis": Geist Medium 13, uppercase, 4px tracking (Andrea, #13: Inter was a
+ * leftover from the wireframe tier, never meant). A lead-in, so not the mono label. */
 @utility type-inline-emphasis {
   font-family: var(--font-sans);
   font-weight: 500;

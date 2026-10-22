@@ -28,7 +28,7 @@ export default function VisionPage() {
       <Sovereign />
       <Principles />
       <div className="border-t border-line-read">
-        <Possibility label={possibility.label} title={possibility.title} text={possibility.text} stories={possibilityStories} card={VisionStory} />
+        <Possibility label={possibility.label} title={possibility.title} text={possibility.text} stories={possibilityStories} card={VisionStory} className="pb-30" />
       </div>
       <div aria-hidden="true" className="horizon-rule" />
       <Manifesto />

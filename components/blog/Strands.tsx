@@ -8,7 +8,7 @@ const series = (key: Strand["key"]) => SERIES.find((s) => s.key === key)!;
 
 function Entries({ posts, note }: { posts: PostSummary[]; note?: boolean }) {
   return (
-    <ul className="divide-y divide-paper-line-default">
+    <ul className="flex flex-col gap-2 divide-y divide-paper-line-default">
       {posts.map((post, i) => (
         <li key={post.path} className="group relative flex items-baseline gap-3 py-[11px]">
           <Link

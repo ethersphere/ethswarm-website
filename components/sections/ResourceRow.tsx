@@ -1,0 +1,45 @@
+import Link from "@/components/Link";
+import { DestinationMark, type LinkKind } from "@/components/sections/TextLink";
+import { cn } from "@/utils/cn";
+
+/** `noMark`: no destination yet and no mark either (a mark would invite a click that does nothing). */
+export type Resource = { name: string; text: string; destination: string; href?: string; kind?: LinkKind; noMark?: boolean };
+
+/*
+ * "Resource row" (Figma 7669:6414, Layout=Spread): name, one-line description, and the
+ * destination tag in a 300 column flush right, so the marks line up (a longer address widens
+ * it rather than running into the description). The whole row
+ * is the link. The tag is white, not orange (#23, #24): text/primary at 75% at rest, full
+ * and heavier on hover, when the rules above and below the row light up (.row-lit).
+ * Figma sets the hover tag in JetBrains Mono Bold; only 400–500 are self-hosted, so it is
+ * Medium here. A row that stays on the site ends in the chevron (Developer Hub's Paper Library rows, #19).
+ */
+/* `meta`: the description as a short uppercase label line (Access) instead of body text.
+   `large`: the name as H3 (Developer Hub's Resources), not body. */
+export function ResourceRow({ resource, meta = false, large = false, className }: { resource: Resource; meta?: boolean; large?: boolean; className?: string }) {
+  const { name, text, destination, href, kind, noMark } = resource;
+  const body = (
+    <>
+      <p className={cn("text-text-primary lg:w-[220px] lg:shrink-0", large ? "type-h3" : "type-body")}>{name}</p>
+      <p className={cn("min-w-0 flex-1 text-text-secondary", meta ? "type-label uppercase" : "type-body-small")}>{text}</p>
+      <p className="type-link flex items-center gap-1.5 text-text-primary opacity-75 transition-opacity group-hover:font-medium group-hover:opacity-100 lg:min-w-[300px] lg:shrink-0 lg:justify-end lg:whitespace-nowrap">
+        {destination}
+        {noMark ? <span aria-hidden="true" className="size-4 shrink-0" /> : <DestinationMark kind={kind} />}
+      </p>
+    </>
+  );
+  const classes = cn("group flex flex-col gap-2 py-4 lg:flex-row lg:items-center lg:gap-8 lg:pr-[39px]", className);
+  if (!href) return <div className={classes}>{body}</div>;
+  const lit = cn(classes, "row-lit outline-none [--row-gap:0px] focus-visible:outline-1 focus-visible:outline-text-primary");
+  if (!/^https?:\/\//.test(href))
+    return (
+      <Link href={href} className={lit}>
+        {body}
+      </Link>
+    );
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={lit}>
+      {body}
+    </a>
+  );
+}

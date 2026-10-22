@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link, { sitePath } from "@/components/Link";
-import { ChevronRightIcon } from "@/components/icons";
-import { StoryHead } from "@/components/sections/Possibility";
+import { PdfLink, RowChevron, StoryHead } from "@/components/sections/Possibility";
 import { registerHref, type PossibilityStory } from "@/data/possibility";
 import { cn } from "@/utils/cn";
 
@@ -22,15 +21,107 @@ function ExpandIcon() {
   );
 }
 
+/* The two diagram sets: Inside Swarm's (576x482 well) and Developer Hub's ("Diagram viewer /
+   NN development": a 466 well, the diagram fitted into 402 by 390 at its centre). */
+const diagrams = {
+  Architecture: { folder: "inside-swarm", alt: "Architecture diagram", well: "h-[482px]", height: 482, fit: { x: 24, y: 24, w: 528, h: 434 } },
+  Development: { folder: "developer-hub", alt: "Development diagram", well: "h-[466px]", height: 466, fit: { x: 87, y: 38, w: 402, h: 390 } },
+};
+
+/* The prototype's Smart Animate between Collapsed and Expanded: 0.6s, ease in and out. */
+const MORPH = "600ms cubic-bezier(0.42, 0, 0.58, 1)";
+const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+type Box = { x: number; y: number; w: number; h: number };
+
 /*
- * "Diagram viewer" (Components 7647:6072…): the diagram fitted to its 576x482 well; the
- * expand control opens it full height in a dialog (State=Open). Trim marks at the top
- * right and bottom left, and the figure label under it.
+ * "Diagram viewer" (Components 7647:6072…): the diagram fitted to its well (State=Fit). When
+ * the reading is opened ("Continue reading") the carousel shows State=Open: the diagram at
+ * the well's width less 16 a side. Andrea's frames size each story by hand and crop what
+ * overflows; here one rule holds for every story, and a diagram taller than the well scrolls
+ * inside it, starting at its middle as the frames show it (Gasper, 21 Oct). The two states
+ * morph into each other as the prototype's Smart Animate does (0.6s). The expand control
+ * opens it full height in a dialog. The bottom-left trim marks (.diagram-marks; the frame's
+ * top-right pair lies outside the clipped row and never shows), and the figure label.
  */
-function DiagramViewer({ index, title, label }: { index: number; title: string; label: string }) {
+function DiagramViewer({ index, title, label, kind, open }: { index: number; title: string; label: string; kind: keyof typeof diagrams; open: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const src = sitePath(`/images/inside-swarm/diagram-${String(index + 1).padStart(2, "0")}.webp`);
-  const alt = `Architecture diagram: ${title}`;
+  const pane = useRef<HTMLDivElement>(null);
+  const set = diagrams[kind];
+  // The picture's own size, once loaded; until then it sits contained in its fit box.
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  const picture = useRef<HTMLImageElement>(null);
+  const measure = () => {
+    const i = picture.current;
+    if (i?.complete && i.naturalWidth) setSize({ w: i.naturalWidth, h: i.naturalHeight });
+  };
+  // A cached picture can finish loading before React listens for it: read it on mount too.
+  useEffect(measure, []);
+  // Scroll mode: an opened diagram taller than the well, after it has finished growing.
+  const [scroll, setScroll] = useState(false);
+  const [animate, setAnimate] = useState(true);
+  // Closing from scroll mode: where the scrolled picture stood, held for one frame.
+  const [hold, setHold] = useState<number | null>(null);
+
+  const fit: Box | null = size && (() => {
+    const k = Math.min(set.fit.w / size.w, set.fit.h / size.h);
+    const w = size.w * k, h = size.h * k;
+    return { x: set.fit.x + (set.fit.w - w) / 2, y: set.fit.y + (set.fit.h - h) / 2, w, h };
+  })();
+  const wide: Box | null = size && (() => {
+    const w = 576 - 32, h = (w * size.h) / size.w;
+    return { x: 16, y: (set.height - h) / 2, w, h };
+  })();
+  const tall = !!wide && wide.h > set.height;
+
+  // Opening: grow, then (if taller than the well) hand over to scrolling at the same picture.
+  // Closing: put the scrolled picture back at the same place without animation, then shrink.
+  useEffect(() => {
+    if (!(open && tall && !scroll)) return;
+    const t = setTimeout(() => {
+      setAnimate(false);
+      setScroll(true);
+    }, reducedMotion() ? 0 : 600);
+    return () => clearTimeout(t);
+  }, [open, tall, scroll]);
+  useLayoutEffect(() => {
+    const p = pane.current;
+    if (open || !scroll || !p) return;
+    setHold(-p.scrollTop);
+    p.scrollTop = 0;
+    setAnimate(false);
+    setScroll(false);
+  }, [open, scroll]);
+  // Only when scroll mode starts: from then on the reader scrolls.
+  const overflow = wide ? wide.h - set.height : 0;
+  useLayoutEffect(() => {
+    const p = pane.current;
+    if (scroll && p) p.scrollTop = overflow / 2;
+  }, [scroll, overflow]);
+  useLayoutEffect(() => {
+    if (!animate)
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          setAnimate(true);
+          setHold(null);
+        }),
+      );
+  }, [animate]);
+
+  const box = hold !== null && wide ? { ...wide, y: hold } : open ? wide : fit;
+  const style: React.CSSProperties | undefined = box
+    ? {
+        position: "absolute",
+        left: box.x,
+        top: scroll ? 0 : box.y,
+        width: box.w,
+        height: box.h,
+        maxWidth: "none",
+        transition: animate && !reducedMotion() ? `left ${MORPH}, top ${MORPH}, width ${MORPH}, height ${MORPH}` : "none",
+      }
+    : undefined;
+  const src = sitePath(`/images/${set.folder}/diagram-${String(index + 1).padStart(2, "0")}.webp`);
+  const alt = `${set.alt}: ${title}`;
   useEffect(() => {
     const d = dialog.current;
     const close = (event: MouseEvent) => event.target === d && d?.close();
@@ -38,10 +129,18 @@ function DiagramViewer({ index, title, label }: { index: number; title: string; 
     return () => d?.removeEventListener("click", close);
   }, []);
   return (
-    <figure className="flex flex-col gap-2 lg:w-[576px] lg:shrink-0">
-      <div className="trim-marks group relative h-[482px] bg-bg-surface [--mark:var(--color-light-edge)] transition-colors hover:bg-bg-surface-hover">
-        <div className="absolute inset-6 flex justify-center">
-          <img src={src} alt={alt} loading="lazy" className="h-full w-auto object-contain" />
+    <figure className="flex flex-col gap-2 pb-2 lg:w-[576px] lg:shrink-0">
+      <div className={cn("diagram-marks group relative bg-bg-surface transition-colors hover:bg-bg-surface-hover", set.well)}>
+        <div ref={pane} className={cn("absolute inset-0", scroll ? "overflow-y-auto [scrollbar-width:thin]" : "overflow-hidden")}>
+          <img
+            src={src}
+            alt={alt}
+            loading="lazy"
+            ref={picture}
+            onLoad={measure}
+            // Before it has loaded: contained in the fit box, so it never follows the column's height.
+            style={style ?? { position: "absolute", left: set.fit.x, top: set.fit.y, width: set.fit.w, height: set.fit.h, objectFit: "contain" }}
+          />
         </div>
         <button
           type="button"
@@ -76,7 +175,7 @@ function DiagramViewer({ index, title, label }: { index: number; title: string; 
 /* Vision's figure ("Graphic — vision", 576x328): the export carries its trim marks, 27px and 18px outside. */
 function VisionGraphic({ index, title, label }: { index: number; title: string; label: string }) {
   return (
-    <figure className="flex flex-col gap-2 lg:w-[576px] lg:shrink-0">
+    <figure className="flex flex-col gap-2 pb-2 lg:w-[576px] lg:shrink-0">
       <div className="relative aspect-[576/328]">
         <img
           src={sitePath(`/images/vision/story-${String(index + 1).padStart(2, "0")}.webp`)}
@@ -85,37 +184,82 @@ function VisionGraphic({ index, title, label }: { index: number; title: string; 
           className="absolute -top-[5.49%] -left-[4.69%] h-[110.98%] w-[109.38%] max-w-none"
         />
       </div>
-      <figcaption className="pl-2.5 font-mono text-[0.5rem] leading-3 text-text-muted">{label}</figcaption>
+      <figcaption className="pl-2.5 font-mono text-[0.5rem] leading-3 whitespace-pre text-text-muted">{label}</figcaption>
     </figure>
   );
 }
 
 /*
  * A story card that leads with one reading (Components "Possibility carousel", Page=Inside
- * Swarm and Page=Vision, Collapsed and Expanded): the other readings as closed rows, the
- * lead reading open beside its figure. The text is clamped until "Continue reading". On
- * Inside Swarm the building blocks follow as chips ("Pill / Kind=Chip": 0.5 border, #19)
- * and the figure is the diagram viewer; on Vision it is the story's graphic.
+ * Swarm, Vision and Developer Hub, Collapsed and Expanded): the other readings as closed
+ * rows, the lead reading open beside its figure. The text is clamped until "Continue
+ * reading". On Inside Swarm and Developer Hub the building blocks or tools follow as chips
+ * ("Pill / Kind=Chip": 0.5 border, #19) and the figure is the diagram viewer; on Vision it
+ * is the story's graphic.
  */
-function LeadStory({ story, index, lead }: { story: PossibilityStory; index: number; lead: "Architecture" | "Vision" }) {
+function LeadStory({ story, index, lead }: { story: PossibilityStory; index: number; lead: "Architecture" | "Vision" | "Development" }) {
   const [open, setOpen] = useState(false);
+  // The reading slides open and shut (0.6s, as the prototype): `clamped` keeps the 12-line
+  // clamp on until the text has finished closing, and is lifted before it starts opening.
+  const [clamped, setClamped] = useState(true);
+  const textRef = useRef<HTMLDivElement>(null);
+  const closedHeight = useRef(0);
+  const opening = useRef(false);
+  const slide = (from: number, to: number, done?: () => void) => {
+    const el = textRef.current;
+    if (!el || reducedMotion()) return done?.();
+    el.style.height = `${from}px`;
+    el.getBoundingClientRect();
+    el.style.transition = `height ${MORPH}`;
+    el.style.height = `${to}px`;
+    const end = (event: TransitionEvent) => {
+      if (event.propertyName !== "height") return;
+      el.removeEventListener("transitionend", end);
+      el.style.transition = "";
+      el.style.height = "";
+      done?.();
+    };
+    el.addEventListener("transitionend", end);
+  };
+  const toggle = () => {
+    const el = textRef.current;
+    if (!open) {
+      closedHeight.current = el?.offsetHeight ?? 0;
+      opening.current = true;
+      setOpen(true);
+      setClamped(false);
+    } else {
+      setOpen(false);
+      slide(el?.offsetHeight ?? 0, closedHeight.current, () => setClamped(true));
+    }
+  };
+  useLayoutEffect(() => {
+    if (!opening.current || !textRef.current) return;
+    opening.current = false;
+    slide(closedHeight.current, textRef.current.scrollHeight);
+  }, [clamped]);
   const closed = story.registers.filter((r) => r.label !== lead);
-  const reading = lead === "Architecture" ? story.architecture : story.vision;
+  const reading = lead === "Architecture" ? story.architecture : lead === "Development" ? story.development : story.vision;
+  const chips = lead === "Vision" ? null : lead === "Architecture" ? { label: "Building blocks", items: story.architecture.chips } : { label: "Tools", items: story.development.chips };
   return (
     <>
-      <StoryHead story={story} />
+      <StoryHead story={story} twoLines />
       <ul className="mt-1 border-t border-line-default">
         {closed.map((row) => (
           <li key={row.label} className="border-b border-line-default">
             <Link
               href={registerHref(story, row.label)}
-              className="group flex flex-col gap-2 pt-4 pb-6 outline-none focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row"
+              className="group row-lit flex min-h-24 flex-col gap-2 pt-4 pr-4 pb-6 outline-none [--row-gap:0px] before:inset-x-0 after:inset-x-0 after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:items-center md:gap-10"
             >
-              <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary">
-                Read it as {row.label.toLowerCase()}
-              </p>
-              <p className="type-body-small max-w-[40.625rem] text-text-secondary">{row.text}</p>
-              <ChevronRightIcon className="hidden size-4 shrink-0 self-center text-text-label md:ml-auto md:block" />
+              {/* "Register row" (7639:5029, #26): the title lights to text/primary with the rules.
+                  Title and summary share a top line; the pair is centred in the row. */}
+              <div className="flex flex-1 flex-col gap-2 md:mr-6 md:flex-row md:gap-10">
+                <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary">
+                  Read it as {row.label.toLowerCase()}
+                </p>
+                <p className="type-body-small flex-1 text-text-secondary">{row.text}</p>
+              </div>
+              <RowChevron center className="md:ml-auto" />
             </Link>
           </li>
         ))}
@@ -125,41 +269,44 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
         <div className="mt-5 flex flex-col gap-11 lg:flex-row">
           <div className="min-w-0 flex-1">
             <div className="relative">
-              <p
-                className={cn(
-                  "type-body-small whitespace-pre-line text-text-secondary",
-                  !open && (lead === "Vision" ? "line-clamp-[12]" : "line-clamp-[13]"),
-                )}
-              >
-                {reading.text}
-              </p>
+              {/* "Clamp (12 lines)": 12 lines, paragraphs 16 apart; "Continue reading" sits in a
+                  360-wide band at the bottom right that fades in over its first 28px. */}
+              <div ref={textRef} className={cn("type-body-small overflow-hidden text-text-secondary", clamped && "line-clamp-[12]")}>
+                {reading.text.split("\n").map((paragraph, i) => (
+                  <p key={i} className={i ? "mt-4" : undefined}>
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
               <button
                 type="button"
-                onClick={() => setOpen(!open)}
+                onClick={toggle}
                 aria-expanded={open}
                 className={cn(
-                  "type-body-small cursor-pointer text-text-primary underline-offset-2 hover:underline",
-                  open ? "mt-3" : "absolute right-0 bottom-0 bg-linear-to-r from-transparent via-bg-page via-8% to-bg-page pl-7",
+                  "type-body-small cursor-pointer text-left text-text-primary underline", // underlined in all three frames; no hover state, on purpose (#26)
+                  open ? "mt-3" : "absolute right-0 bottom-0 w-[360px] max-w-full bg-linear-to-r from-transparent via-bg-page via-8% to-bg-page pl-7",
                 )}
               >
                 {open ? "Show less" : "Continue reading"}
               </button>
             </div>
-            {lead === "Architecture" && (
+            {chips && (
               <>
-                <hr className="mt-4 w-[518px] max-w-full border-0 border-t-[0.5px] border-line-strong" />
-                <ul className="mt-4 flex flex-wrap gap-2" aria-label="Building blocks">
-                  {story.architecture.chips.map((chip) => (
-                    <li key={chip} className="type-caption border-[0.5px] border-line-strong px-3 py-1.5 text-text-muted">
+                <hr className="hairline-t mt-4 h-px w-[518px] max-w-full border-0" />
+                {/* Inside Swarm's chips sit at the top of their 106 row; Developer Hub's "Tool row" centres them. */}
+                <ul className={cn("mt-4 flex flex-wrap gap-2 lg:min-h-[106px]", lead === "Development" ? "content-center" : "content-start")} aria-label={chips.label}>
+                  {chips.items.map((chip) => (
+                    <li key={chip} className="type-caption hairline px-3 py-1.5 text-text-muted">
                       {chip}
                     </li>
                   ))}
                 </ul>
               </>
             )}
+            <PdfLink href={story.pdf} className="mt-4" />
           </div>
-          {lead === "Architecture" ? (
-            <DiagramViewer index={index} title={story.title} label={reading.figure} />
+          {lead !== "Vision" ? (
+            <DiagramViewer index={index} title={story.title} label={reading.figure} kind={lead} open={open} />
           ) : (
             <VisionGraphic index={index} title={story.title} label={reading.figure} />
           )}
@@ -175,4 +322,8 @@ export function ArchitectureStory(props: { story: PossibilityStory; index: numbe
 
 export function VisionStory(props: { story: PossibilityStory; index: number }) {
   return <LeadStory {...props} lead="Vision" />;
+}
+
+export function DevelopmentStory(props: { story: PossibilityStory; index: number }) {
+  return <LeadStory {...props} lead="Development" />;
 }

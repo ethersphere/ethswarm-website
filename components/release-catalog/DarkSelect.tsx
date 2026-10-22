@@ -1,5 +1,4 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronDownIcon } from "@/components/icons";
 import { cn } from "@/utils/cn";
 
 type Option = { value: string; label: string };
@@ -127,9 +126,16 @@ export function DarkSelect({
         className="type-label-value flex h-9 w-full min-w-35 items-center border border-line-default pr-8 pl-3 text-left whitespace-nowrap text-text-primary transition-colors outline-none hover:border-line-strong focus-visible:border-light-edge"
       >
         {options[selected]?.label}
-        <ChevronDownIcon
-          className={cn("pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-text-secondary", open && "rotate-180")}
-        />
+        {/* "Caret" in the frame: a hairline 16 by 7.5, 13 from the right edge. */}
+        <svg
+          viewBox="0 0 17 8.5"
+          fill="none"
+          stroke="currentColor"
+          aria-hidden="true"
+          className={cn("pointer-events-none absolute top-1/2 right-[13px] h-[7.5px] w-4 -translate-y-1/2 text-text-secondary", open && "rotate-180")}
+        >
+          <path d="M.5.5 8.5 8 16.5.5" />
+        </svg>
       </button>
       <ul
         ref={listRef}

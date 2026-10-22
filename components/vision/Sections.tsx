@@ -40,9 +40,10 @@ export function Inherited() {
               key={i}
               className={cn("flex flex-col gap-10 xl:flex-row xl:items-stretch xl:justify-between", i === 1 && "xl:flex-row-reverse")}
             >
-              <div className="flex flex-col gap-3 xl:w-[540px] xl:shrink-0">
-                {row.text.map((p) => (
-                  <p key={p} className="type-body text-text-secondary">
+              <div className="flex flex-col gap-3 xl:w-[540px] xl:shrink-0 xl:self-center">
+                {/* The frame's first row puts 16 between its first two paragraphs, 12 elsewhere. */}
+                {row.text.map((p, j) => (
+                  <p key={p} className={cn("type-body text-text-secondary", i === 0 && j === 1 && "xl:mt-1")}>
                     {p}
                   </p>
                 ))}
@@ -73,7 +74,7 @@ export function Commons() {
         <div className="mt-16 flex flex-col gap-12 xl:flex-row xl:justify-between">
           <div className="flex flex-col gap-3 xl:w-[540px]">
             {commons.text.map((p, i) => (
-              <p key={i} className={cn("type-body text-text-secondary", (i === 2 || i === 3) && "lg:mt-9")}>
+              <p key={i} className={cn("type-body text-text-secondary", (i === 2 || i === 3) && "lg:mt-9", i === 4 && "lg:mt-1")}>
                 {p}
               </p>
             ))}
@@ -111,7 +112,7 @@ export function Sovereign() {
 
 function Chevron() {
   return (
-    <svg viewBox="0 0 6 11" fill="none" stroke="currentColor" aria-hidden="true" className="h-2.5 w-[5px] shrink-0 text-accent-default">
+    <svg viewBox="0 0 6 11" fill="none" stroke="currentColor" aria-hidden="true" className="h-2.5 w-[5px] shrink-0 text-accent-default group-hover:text-accent-hover group-hover:[stroke-width:1.5]">
       <path d="M.5.5 5 5.5.5 10.5" />
     </svg>
   );
@@ -139,13 +140,13 @@ export function Principles() {
               {card.action.href ? (
                 <Link
                   href={card.action.href}
-                  className="type-link mt-4 flex items-center gap-3 pt-4 text-text-secondary outline-none hover:text-text-primary focus-visible:outline-1 focus-visible:outline-text-primary"
+                  className="group type-link mt-4 flex items-center gap-1.5 pt-4 text-text-secondary outline-none hover:font-medium hover:text-text-primary focus-visible:outline-1 focus-visible:outline-text-primary"
                 >
                   {card.action.label}
                   <Chevron />
                 </Link>
               ) : (
-                <p className="type-link mt-4 flex items-center gap-3 pt-4 text-text-secondary">{card.action.label}</p>
+                <p className="type-link mt-4 flex items-center gap-1.5 pt-4 text-text-secondary">{card.action.label}</p>
               )}
             </li>
           ))}

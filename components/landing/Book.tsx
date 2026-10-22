@@ -11,7 +11,7 @@ import { book } from "@/data/landing";
  */
 export function Book() {
   return (
-    <section className="relative overflow-hidden" aria-labelledby="book-of-swarm">
+    <section className="relative overflow-hidden pt-2.5" aria-labelledby="book-of-swarm">
       <div aria-hidden="true" className="art-landing-book pointer-events-none absolute inset-0 bg-cover bg-top bg-no-repeat" />
       <Container className="relative py-20">
         <div className="flex max-w-[60.5rem] flex-col gap-16 md:flex-row md:items-center">

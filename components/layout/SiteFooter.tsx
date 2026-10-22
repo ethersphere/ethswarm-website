@@ -48,7 +48,7 @@ export function SiteFooter() {
             <div className="sm:w-[13.4375rem]">
               <h2 className="type-caption text-text-muted">NEWSLETTER</h2>
               <form method="post" action={newsletter.action} className="mt-4">
-                <label className="flex h-10 items-center gap-2 border-b border-line-strong pr-2">
+                <label className="flex h-9 items-center gap-2 border-b border-line-strong pr-2">
                   <span className="sr-only">Email address</span>
                   <input
                     type="email"

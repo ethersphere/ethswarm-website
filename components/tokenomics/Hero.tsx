@@ -1,0 +1,58 @@
+import { useId } from "react";
+import { Cta } from "@/components/Cta";
+import { Container } from "@/components/layout/Container";
+import { FadeStops, OvalStops, SPOT } from "@/components/sections/shade";
+import { hero } from "@/data/tokenomics";
+
+/*
+ * The hero artwork (Figma 7871:13403) with the dark shapes over it: a fade under the menu,
+ * a fade into the page at the foot, and the oval behind the text (7871:13405–13407).
+ * Image and shapes fill the hero the same way (cover / slice), so they stay together.
+ */
+function HeroArt() {
+  const id = useId();
+  const url = (name: string) => `url(#${id}${name})`;
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-bg-page">
+      <div className="art-tokenomics-hero absolute inset-0 bg-cover bg-center bg-no-repeat" />
+      <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
+        <defs>
+          <linearGradient id={`${id}top`} x1="0" y1="0" x2="0" y2="1">
+            <FadeStops to="start" />
+          </linearGradient>
+          <linearGradient id={`${id}bottom`} x1="0" y1="0" x2="0" y2="1">
+            <FadeStops to="end" />
+          </linearGradient>
+          <radialGradient id={`${id}spot`}>
+            <OvalStops stops={SPOT} />
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="180" fill={url("top")} fillOpacity="0.5" />
+        <rect y="570" width="1440" height="240" fill={url("bottom")} />
+        <ellipse cx="376" cy="425.5" rx="416" ry="344.5" fill={url("spot")} />
+      </svg>
+    </div>
+  );
+}
+
+/* The Tokenomics hero (Figma 7871:13402). */
+export function Hero() {
+  return (
+    <section data-hero className="relative min-h-[810px]">
+      <HeroArt />
+      <Container className="relative pt-24 pb-20 sm:pt-60">
+        <div className="max-w-[35.375rem]">
+          <p className="type-label text-text-label">{hero.label}</p>
+          <h1 className="type-h1 mt-2 text-text-primary">{hero.title}</h1>
+          <p className="type-body mt-8 text-text-secondary">{hero.text}</p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Cta href={hero.primary.href}>{hero.primary.label}</Cta>
+            <Cta href={hero.secondary.href} variant="secondary">
+              {hero.secondary.label}
+            </Cta>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

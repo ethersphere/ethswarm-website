@@ -61,14 +61,14 @@ export const whyStories: { title: string; problem: string; answer: string }[] = 
       "Postage stamps prepay for storage once. After that, serving costs the publisher nothing — regardless of how many times the content is retrieved. As demand grows, so does distribution. The network handles it. The publisher doesn't pay again.",
   },
   {
-    title: "The image is where the token says",
+    title: "A hash means one image, forever",
     problem:
       "Moxie Marlinspike minted an NFT in 2022. When OpenSea delisted it, it vanished from his wallet too — because wallets use OpenSea's API. The token was on-chain. The image was not. Ownership was decentralized. Visibility was not.",
     answer:
       "On Swarm, the content hash is the address. The image and the token point to the same thing — data identified by what it is. No hosting provider can change what the hash resolves to. No platform can make it disappear by removing a listing.",
   },
   {
-    title: "Stronger the more it's needed",
+    title: "Popular content spreads itself",
     problem:
       "In centralized systems, demand is a vulnerability. High traffic crashes servers. DDoS attacks flood them until they stop. The moment everyone needs the service is the moment it fails.",
     answer:

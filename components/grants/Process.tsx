@@ -3,9 +3,9 @@ import { SectionHeading } from "@/components/sections/SectionHeading";
 import { steps } from "@/data/grants";
 import { cn } from "@/utils/cn";
 
-/** Steps 1 to 4: the path, its ticks and the numbers brighten toward "Submit". */
+/** Steps 1 to 4: the path, its ticks and the numbers brighten toward "Submit" (ramp fixed in Figma, 19 Oct). */
 const tickTone = ["bg-light-edge/50", "bg-light-edge/65", "bg-light-edge/80", "bg-light-edge"];
-const numberTone = ["opacity-35", "opacity-50", "opacity-65", ""];
+const numberTone = ["opacity-35", "opacity-50", "opacity-75", ""];
 
 /* "The process" (Figma 7558:2246): four steps under a path lit toward the last one. */
 export function Process() {

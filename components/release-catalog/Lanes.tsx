@@ -120,7 +120,7 @@ export function Lanes({ releases, years, visible, term, focusRepo }: LanesProps)
       </div>
 
       <div className={cn(columns, "h-160")}>
-        <nav aria-label="Jump to year" className="relative overflow-hidden pt-1">
+        <nav aria-label="Jump to year" className="relative overflow-hidden pt-2">
           <span aria-hidden="true" className="absolute top-2 bottom-0 left-[7px] w-px bg-line-default" />
           <ul>
             {years.map((year) => (
@@ -130,7 +130,7 @@ export function Lanes({ releases, years, visible, term, focusRepo }: LanesProps)
                   title={`Jump to ${year}`}
                   onClick={() => jumpTo(year)}
                   className={cn(
-                    "type-label-value relative py-[5px] pl-5 transition-colors hover:text-text-primary",
+                    "type-label-value relative block py-[5px] pl-[17px] transition-colors hover:text-text-primary",
                     "before:absolute before:top-1/2 before:left-1 before:-mt-[3.5px] before:size-[7px] before:rounded-full before:transition-transform",
                     currentYear === year
                       ? "text-text-primary before:scale-130 before:bg-text-primary"
