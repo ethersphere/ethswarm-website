@@ -1,0 +1,594 @@
+{
+  "_source": "scc.swarm.bzz.link and workshops.swarm.bzz.link, 22 Oct 2026. Newest first. An event is upcoming until its date has passed.",
+  "events": [
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2026-10-29",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call — October",
+      "intro": "This month’s agenda:",
+      "items": [
+        "<strong>Core Development Updates</strong> — Bee 2.8.3 release and what’s ahead with Elad Nachmias",
+        "<strong>In Focus:</strong> Swarm Foundation at Devcon 8",
+        "<strong>Community Talk:</strong> Freedom Browser goes streaming mode with Meinhard Benn",
+        "<strong>Community AMA & Open Space</strong> — bring your questions to the comments box and/or Discord stage-chat and continue the discussion there after the call"
+      ],
+      "image": "/images/events/scc1026.webp",
+      "links": [
+        {
+          "label": "Watch on Swarm",
+          "href": "https://streamoverswarm.eth.limo/"
+        },
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1qKDzWQYOdvJV"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://youtube.com/live/rG_Su9yBDvI"
+        }
+      ],
+      "calendar": {
+        "google": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Swarm+Community+Call+%E2%80%94+October+2026&dates=20261029T160000Z%2F20261029T170000Z&details=Monthly+community+call+for+development+updates%2C+ecosystem+news%2C+and+live+Q%26A.%0A%0AStreaming+live+on+Swarm%2C+X+and+YouTube%3A%0A%E2%96%B8+Swarm%3A+https%3A%2F%2Fstreamoverswarm.eth.limo%2F%0A%E2%96%B8+X%3A+https%3A%2F%2Fx.com%2Fi%2Fbroadcasts%2F1qKDzWQYOdvJV%0A%E2%96%B8+YouTube%3A+https%3A%2F%2Fyoutube.com%2Flive%2FrG_Su9yBDvI%0A%0AAsk+a+question%3A+https%3A%2F%2Fairtable.com%2FappNS3aNAw7rihPeg%2FshrBRyrMkXFsJvLS3&location=https%3A%2F%2Fstreamoverswarm.eth.limo%2F",
+        "ics": "https://scc.swarm.bzz.link/calendar/swarm-community-call-october-2026.ics"
+      }
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2026-09-24",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 24 September",
+      "items": [
+        "Core Development Updates — Bee development with Elad",
+        "In Focus: SwarmID + ETHRome with Kelly",
+        "Community Talk: AI roadmap and development with Andras and Andrei",
+        "Community AMA & Open Space — Bring your questions to the comments box and/or Discord stage-chat and continue the discussion there after the call"
+      ],
+      "image": "/images/events/scc0926.webp",
+      "links": [
+        {
+          "label": "Watch on Swarm",
+          "href": "https://streamoverswarm.eth.limo/"
+        },
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1jxXgBmlAWPJZ"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://youtube.com/live/3OpzvIzgBno"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2026-08-27",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 27 August",
+      "items": [
+        "Core Development Updates — Bee 2.8.2 with Elad",
+        "In Focus: Etherchunk with Áron",
+        "Community Talk: Streaming over Swarm with Levilk",
+        "Community AMA & Open Space — Bring your questions to Discord stage-chat and continue the discussion there after the call"
+      ],
+      "image": "/images/events/scc0826.webp",
+      "links": [
+        {
+          "label": "Watch on Swarm",
+          "href": "https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/b882a334-7146-4daa-a3ec-99b3f8be02e8"
+        },
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1AxRnZPgmbyxl"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/live/EFMlpEDxidc"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2026-07-30",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 30 July",
+      "items": [
+        "Core Development Updates — Bee 2.8.1, core client and research updates with Elad and Callum",
+        "Community Talk: Vertex — a Rust implementation of a Swarm node, with mfw78",
+        "Community AMA & Open Space — Bring questions to Discord stage-chat"
+      ],
+      "image": "/images/events/scc072026.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1nJOLLAawNExR"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/live/5oWG03EtQN4"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2026-06-25",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 25 June",
+      "items": [
+        "Core Development Updates — Bee 2.8.1 and research updates with Elad & Callum",
+        "In Focus & Community Talk: Berlin Blockchain Week report with Mina, Migle, Koss & special guest Alaska",
+        "Community AMA & Open Space — Bring questions to Discord stage-chat"
+      ],
+      "image": "/images/events/scc0626.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1vJpPPDPMmbJE"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/live/hOWuTt89W78"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2026-05-28",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 28 May",
+      "items": [
+        "Core Development Updates — Bee 2.8.0 Release (Elad)",
+        "In Focus: Hackweek Report — Swarm Collab App (Balint and Nugaon) + In-Browser Node progress (Abel)",
+        "Community Talk: EthPrague + Hackathon Recap (Áron and Levi)",
+        "Community AMA & Open Space — bring questions to Discord stage-chat and continue the discussion there after the call"
+      ],
+      "image": "/images/events/scc0526.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1PKqrEZkLkeGb"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://youtube.com/live/8wpS8tuiE6o"
+        }
+      ]
+    },
+    {
+      "kind": "Workshop",
+      "host": "Swarm-hosted",
+      "date": "2026-05-12",
+      "time": "14:00 CET",
+      "place": "Online",
+      "title": "Decentralized Streaming",
+      "subtitle": "Video, audio & live content across P2P networks",
+      "level": "Intermediate",
+      "items": [
+        "<strong>On-demand content</strong> — host and serve media on a decentralized infrastructure",
+        "<strong>Censorship resistant</strong> — no single entity can take your content down"
+      ],
+      "image": "/images/events/workshop3.webp",
+      "links": [
+        {
+          "label": "Watch Recording",
+          "href": "https://youtube.com/live/1vJnUOSp1ug"
+        },
+        {
+          "label": "Discord Support",
+          "href": "https://discord.gg/dUS68y87U4"
+        }
+      ]
+    },
+    {
+      "kind": "Workshop",
+      "host": "Swarm-hosted",
+      "date": "2026-05-05",
+      "time": "14:00 CET",
+      "place": "Online",
+      "title": "How to Decentralize Any Frontend?",
+      "subtitle": "Host dApps and websites entirely on decentralized infrastructure",
+      "level": "Beginner – Intermediate",
+      "items": [
+        "<strong>Beeport</strong> — web2 rails for Swarm, upload without running a node",
+        "<strong>Desktop App</strong> — your own node for full decentralization",
+        "<strong>Bee light node + Swarm-cli</strong> — full terminal control, scriptable and CI/CD ready"
+      ],
+      "image": "/images/events/workshop1.webp",
+      "links": [
+        {
+          "label": "Watch Recording",
+          "href": "https://youtube.com/live/ofsKcDHRgv0"
+        },
+        {
+          "label": "Workshop Guide",
+          "href": "https://justdeploy.bzz.link/"
+        },
+        {
+          "label": "Discord Support",
+          "href": "https://discord.gg/dUS68y87U4"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2026-04-30",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 30 April",
+      "items": [
+        "Swarm Accelerator Hackweek Report",
+        "Announcements",
+        "Community AMA & Open Space for Debate — Ask a question via this form"
+      ],
+      "image": "/images/events/scc-april26.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1jGXgezqEqoKZ"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://youtube.com/live/3vMBhtm6FjE"
+        }
+      ]
+    },
+    {
+      "kind": "Workshop",
+      "host": "Swarm-hosted",
+      "date": "2026-04-08",
+      "time": "14:00 CET",
+      "place": "Online",
+      "title": "Make Your AI Agent Decentralized with Swarm",
+      "subtitle": "Fully off-chain, autonomous & censorship resistant",
+      "level": "Requires Node.js",
+      "items": [
+        "<strong>Equip Your Agent</strong> — connect an AI tool to Swarm's unstoppable storage for decentralized \"memory\"",
+        "<strong>Swarm MCP</strong> — a native decentralized data layer for your agent",
+        "<strong>Autonomous</strong> — no single point of failure, fully off-chain"
+      ],
+      "image": "/images/events/workshop2.webp",
+      "links": [
+        {
+          "label": "Watch Recording",
+          "href": "https://youtube.com/live/AP6Wr8f2m2Q"
+        },
+        {
+          "label": "Workshop Guide",
+          "href": "https://swarm-ai-workshop-m4weg3pp4q-ew.a.run.app/guide"
+        },
+        {
+          "label": "GitHub Repository",
+          "href": "https://github.com/ethersphere/swarm-mcp"
+        },
+        {
+          "label": "Presentation",
+          "href": "https://workshops.swarm.bzz.link/assets/Swarm%20MCP%20-%20AI%20Workshop.pdf"
+        },
+        {
+          "label": "Discord Support",
+          "href": "https://discord.gg/dUS68y87U4"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2026-03-26",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 26 March",
+      "items": [
+        "Core Development Updates — with Ljubiša Gačević",
+        "In Focus: Protocol Reshaping — with Andrew Macpherson",
+        "Community Talk: The Mobile Node — with Nandor Komlodi",
+        "Community AMA & Open Space"
+      ],
+      "image": "/images/events/scc-march-2026.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1dxYljlkMwyJX"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://youtube.com/live/bRkYQfXbawA"
+        }
+      ]
+    },
+    {
+      "kind": "Workshop",
+      "host": "Swarm-hosted",
+      "date": "2026-03-25",
+      "time": "14:00 CET",
+      "place": "Online",
+      "title": "How Swarm Works Under the Hood",
+      "subtitle": "From chunks to neighborhoods — P2P architecture, storage and economics",
+      "level": "Beginner – Intermediate",
+      "items": [
+        "<strong>Architecture</strong> — P2P network, chunks and the distributed hash table",
+        "<strong>Storage model</strong> — file chunking, neighborhoods and redundancy",
+        "<strong>Economics</strong> — postage batches and incentive mechanisms"
+      ],
+      "image": "/images/events/intro-to-swarm.webp",
+      "links": [
+        {
+          "label": "Watch Recording",
+          "href": "https://youtube.com/live/lkrNZJFCmOc"
+        },
+        {
+          "label": "Discord Support",
+          "href": "https://discord.gg/dUS68y87U4"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2026-02-26",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 26 February",
+      "items": [
+        "Core Development Updates — Bee 2.7 release & what’s coming next",
+        "In Focus: New Developer Guides — Clear paths for builders on Swarm infrastructure",
+        "Community Talk: File Manager — Familiar file workflows in the Desktop App",
+        "Community Talk: Identity Management — Portable identities across devices and gateways"
+      ],
+      "image": "/images/events/scc022026.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1mrGmByzOLkJy"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2026-01-30",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 30 January",
+      "items": [
+        "Bee 2.7 — AutoTLS, browser connectivity foundations, and opt-in multi-underlay support",
+        "Hedera × Swarm — desktop integration demo: stamps, uploads, and Feeds via a Hashgraph agent",
+        "x402 payments — pay USDC → upload to Swarm → get a shareable link, hackathon demo"
+      ],
+      "image": "/images/events/scc012026-recap.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1vOxwdqaeAPKB"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2025-12-21",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 21 December",
+      "items": [
+        "Network & UX — node spin-up from 40 min to under 5; Beeport multichain, Desktop file manager",
+        "Ecosystem — MSRS decentralised streaming, Swarm MCP for AI agents, identity model PoC",
+        "Tokenomics — candid update; staking withdrawals and 2026 iteration roadmap announced"
+      ],
+      "image": "/images/events/scc122025-recap.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1ZkJzZdLAAdJv"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2025-11-27",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 27 November",
+      "items": [
+        "Bee 2.7 RC — live on public testnet with multi-underlay and AutoTLS support",
+        "Devconnect BA — streaming with CryptoMondays, MCP for ElizaOS, DeSci health data MVP",
+        "Swarmonomics — Shtuka Research: scale staking, freeze price oracle, publish tokenomics roadmap"
+      ],
+      "image": "/images/events/scc-recap1125.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1dRKZaRPabNxB"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2025-10-30",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 30 October",
+      "items": [
+        "Bee 2.7 — final testing: multiple underlay addresses, Auto-TLS, SOC replica feature complete",
+        "Beeport launched — upload from any wallet, ENS linking; live demo including full website deploy",
+        "AI dev tools — Context-7 MCP server indexes Swarm docs for AI coding assistants"
+      ],
+      "image": "/images/events/scc-recap-1025.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1ynKOMeyPkXJR"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2025-09-25",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 25 September",
+      "items": [
+        "Bee 2.7 — erasure coding, SOC replica, AutoTLS finalised; bandwidth incentive benchmarking",
+        "File Manager — Solar Punk's drive-based UX with versioning, drag-and-drop, and Spotlight search",
+        "IPSH — MetaProvide's IPFS-compatible endpoints backed by Swarm storage; tiered service model"
+      ],
+      "image": "/images/events/scc-recap-092025.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1MYGNlbpVoXxw"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2025-08-28",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 28 August",
+      "items": [
+        "Bee 2.6 — 80% faster node sync; 2.7 targets WebAssembly browser nodes with AutoTLS",
+        "Ecosystem — Swarmy updates, Beeport in testing, Solar Punk MCP proof of concept",
+        "Web3 & AI — conversation with CryptoMondays' Lou Kerner on policy, privacy, and decentralised AI"
+      ],
+      "image": "/images/events/scc-recap0825.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1djGXVNypnLxZ"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2025-07-31",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 31 July",
+      "items": [
+        "Bee 2.6.0 — faster startup and sync; node operators must migrate stakes after upgrade",
+        "Bee 2.7 plans — AutoTLS for browser nodes, pull-sync metrics, feed update responsiveness",
+        "Swarm MCP — universal adapter for AI agents: file uploads, feeds, ACT-based private data sharing"
+      ],
+      "image": "/images/events/scc-recap0725.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1zqKVjEPByAKB"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2025-06-26",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 26 June",
+      "items": [
+        "Bee 2.6 — delayed for security review; faster spin-up, improved test environment with isolated clusters",
+        "Swarmonomics — Shtuka Research year-long study of BZZ market dynamics and incentive design",
+        "Etherna Bee.net — 3× faster large-file hashing; Beehive meta-node with bulk upload and enhanced pinning"
+      ],
+      "image": "/images/events/scc-recap0625.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1vAxRDNzWQZGl"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2025-05-19",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 19 May",
+      "items": [
+        "Fast node startup — pre-synced snapshots eliminate batch syncing; multichain app enters beta",
+        "WebAssembly Bee — in-browser client by Pavel/ENS: peer connections and API calls already working",
+        "Rust client — mfw78's lightweight, portable Bee implementation; multiple protocol-level SWIPs submitted"
+      ],
+      "image": "/images/events/scc-recap-0525.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1ynJOldpDgwxR"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2025-04-24",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 24 April",
+      "items": [
+        "Bee 2.6 — faster onboarding, improved postage sync, new Swarm Scan metrics for node behaviour",
+        "Multichain beta — buy Swarm storage with any EVM wallet; no node, no stamps complexity needed",
+        "Hivello — Swarm joins DePIN aggregator with 40k+ nodes and 1M hours daily uptime"
+      ],
+      "image": "/images/events/scc-0425.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1vOxwXQrXzgKB"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2025-03-27",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 27 March",
+      "items": [
+        "Bee 2.5.0 — better GC, faster retrieval; ~70% of nodes upgraded with stable early results",
+        "Multichain MVP — cross-chain stamp purchase via gateway; open for community beta testing",
+        "Bee-JS v9 — token classes, client-side stamping, full Manifest API, client-side chunking"
+      ],
+      "image": "/images/events/sccrecap0325.webp",
+      "links": [
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/1OwxWXggYgMKQ"
+        }
+      ]
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
+      "date": "2025-02-27",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call, 27 February",
+      "items": [
+        "Bee 2.5.0 — shipping March 11; improved GC, faster uploads/downloads, voluntary network metrics tool",
+        "Multichain app — all EVM chains + Solana; select size and duration, pay in any token",
+        "Postage UX — community discussion: abstract depth/amount into plain size + duration across all tools"
+      ],
+      "image": "/images/events/sccrecap0225.webp",
+      "links": []
+    }
+  ]
+}

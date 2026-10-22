@@ -1,0 +1,217 @@
+import type { GetStaticProps } from "next";
+import Head from "next/head";
+import { Fragment } from "react";
+import { Masthead } from "@/components/blog/Masthead";
+import { SectionHead } from "@/components/blog/PostRows";
+import { Container } from "@/components/layout/Container";
+import { sitePath } from "@/components/Link";
+import { splitEvents, type SwarmEvent } from "@/lib/events";
+import { cn } from "@/utils/cn";
+
+type Props = { upcoming: SwarmEvent[]; past: SwarmEvent[] };
+
+export const getStaticProps: GetStaticProps<Props> = async () => ({ props: splitEvents() });
+
+/** Past events shown before "Show all". */
+const FIRST = 9;
+
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+const month = (d: string) => MONTHS[Number(d.slice(5, 7)) - 1];
+const day = (d: string) => d.slice(8, 10);
+const longDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+/** An agenda or topic line: "<strong>…</strong>" lead words in the primary colour. */
+function Item({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(<strong>.*?<\/strong>)/).map((part, i) => {
+        const lead = part.match(/^<strong>(.*?)<\/strong>$/);
+        return lead ? (
+          <strong key={i} className="font-medium text-paper-text-primary">
+            {lead[1]}
+          </strong>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        );
+      })}
+    </>
+  );
+}
+
+/* The date block from the frame: month over day, in a box. */
+function DateBadge({ date }: { date: string }) {
+  return (
+    <time dateTime={date} className="flex w-14 shrink-0 flex-col items-center border border-paper-line-strong py-1.5" aria-label={longDate(date)}>
+      <span className="type-label text-paper-text-muted">{month(date)}</span>
+      <span className="type-h3 text-paper-text-primary tabular-nums">{day(date)}</span>
+    </time>
+  );
+}
+
+function Links({ links, calendar }: Pick<SwarmEvent, "links" | "calendar">) {
+  const cls = "type-link text-paper-text-secondary underline-offset-2 hover:text-paper-text-primary hover:underline";
+  return (
+    <div className="flex flex-wrap gap-x-5 gap-y-2">
+      {links.map((l) => (
+        <a key={l.href + l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={cls}>
+          {l.label} <span aria-hidden="true" className="text-accent-default">→</span>
+        </a>
+      ))}
+      {calendar && (
+        <>
+          <a href={calendar.google} target="_blank" rel="noopener noreferrer" className={cls}>
+            Add to Google Calendar <span aria-hidden="true" className="text-accent-default">→</span>
+          </a>
+          <a href={calendar.ics} className={cls}>
+            Add to calendar (.ics) <span aria-hidden="true" className="text-accent-default">→</span>
+          </a>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* The head of a card: date badge, host label, title, place and time. */
+function Heading({ e, big }: { e: SwarmEvent; big?: boolean }) {
+  return (
+    <div className="flex gap-4">
+      <DateBadge date={e.date} />
+      <div className="min-w-0">
+        <p className="type-label text-paper-text-muted">
+          {e.host} · {e.kind}
+          {e.level ? ` · ${e.level}` : ""}
+        </p>
+        <h3 className={cn("mt-1 text-paper-text-primary", big ? "type-h2" : "type-h3")}>{e.title}</h3>
+        {e.subtitle && <p className="type-body-small mt-1 text-paper-text-secondary">{e.subtitle}</p>}
+        <p className="type-label-value mt-2 text-paper-text-muted">
+          {e.place.toUpperCase()} · {e.time}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* "Community call" featured card (the frame's wide card): poster left, details right. */
+function Featured({ e }: { e: SwarmEvent }) {
+  return (
+    <article className="grid overflow-hidden border border-paper-line-strong bg-paper-surface lg:grid-cols-[1.4fr_1fr]">
+      <img src={sitePath(e.image)} alt="" className="aspect-video w-full self-center object-cover" />
+      <div className="flex flex-col gap-5 p-6 sm:p-8">
+        <Heading e={e} big />
+        {e.intro && <p className="type-body-small text-paper-text-secondary">{e.intro}</p>}
+        <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-paper-text-muted">
+          {e.items.map((it) => (
+            <li key={it} className="type-body-small text-paper-text-secondary">
+              <Item text={it} />
+            </li>
+          ))}
+        </ul>
+        <div className="mt-auto pt-2">
+          <Links links={e.links} calendar={e.calendar} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/* A past event in the grid: poster, then the head, the first lines of the agenda, the recordings. */
+function Card({ e }: { e: SwarmEvent }) {
+  return (
+    <article className="flex flex-col overflow-hidden border border-paper-line-strong bg-paper-surface">
+      <img src={sitePath(e.image)} alt="" loading="lazy" className="aspect-video w-full object-cover" />
+      <div className="flex flex-1 flex-col gap-4 p-5">
+        <Heading e={e} />
+        <ul className="flex flex-col gap-1.5">
+          {e.items.slice(0, 3).map((it) => (
+            <li key={it} className="type-body-small line-clamp-2 text-paper-text-secondary">
+              <Item text={it} />
+            </li>
+          ))}
+        </ul>
+        {e.links.length > 0 && (
+          <div className="mt-auto pt-1">
+            <Links links={e.links} />
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+/*
+ * Events, from the lo-fi frame "events_wireframe" (4351:8419): the hero, then Upcoming and Past
+ * events. No hi-fi frame, so it is drawn as the other reference pages: the dot-field masthead
+ * over the paper surface. The frame's conference cards (CryptoMondays, ETHPrague, …) are
+ * placeholders with lorem ipsum and have no source: only Swarm's own calls and workshops are
+ * listed (docs/missing-content.md).
+ */
+export default function EventsPage({ upcoming, past }: Props) {
+  return (
+    <>
+      <Head>
+        <title>Events · Swarm</title>
+        <meta name="description" content="Monthly community calls, annual summit, conference appearances, workshops, and hackathons. Online and in person — all in one place." />
+      </Head>
+      <Masthead art="post">
+        <div className="max-w-[29.5rem]">
+          <p className="type-label text-green-name">Events</p>
+          <h1 className="type-h1 mt-2 text-text-primary">Where the network meets</h1>
+          <p className="type-body mt-8 text-text-secondary">
+            Monthly community calls, annual summit, conference appearances, workshops, and hackathons. Online and in person — all in one place.
+          </p>
+        </div>
+      </Masthead>
+
+      <div className="overflow-x-clip bg-paper-bg">
+        <Container className="flex flex-col gap-20 pt-14 pb-24">
+          <nav aria-label="Events" className="type-h2 flex gap-3">
+            <a href={sitePath("/events/#upcoming")} className="text-paper-text-primary hover:underline">
+              Upcoming
+            </a>
+            <span aria-hidden="true" className="text-paper-text-muted">
+              /
+            </span>
+            <a href={sitePath("/events/#past")} className="text-paper-text-muted hover:text-paper-text-primary hover:underline">
+              Past events
+            </a>
+          </nav>
+
+          <section id="upcoming" aria-labelledby="upcoming-title" className="-mt-8 scroll-mt-16">
+            <SectionHead id="upcoming-title">Upcoming</SectionHead>
+            <div className="mt-8 flex flex-col gap-6">
+              {upcoming.length > 0 ? (
+                upcoming.map((e) => <Featured key={e.date + e.title} e={e} />)
+              ) : (
+                <p className="type-body text-paper-text-secondary">
+                  The next community call is on the last Thursday of the month. Recordings of past calls and workshops are below.
+                </p>
+              )}
+            </div>
+          </section>
+
+          <section id="past" aria-labelledby="past-title" className="scroll-mt-16">
+            <SectionHead id="past-title">Past events</SectionHead>
+            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {past.slice(0, FIRST).map((e) => (
+                <Card key={e.date + e.title} e={e} />
+              ))}
+            </div>
+            {past.length > FIRST && (
+              <details className="group mt-5">
+                <summary className="type-action inline-flex cursor-pointer list-none items-center gap-2 border border-paper-line-strong px-5 py-2 text-paper-text-primary hover:bg-paper-surface-hover [&::-webkit-details-marker]:hidden">
+                  <span className="group-open:hidden">Show all past events ({past.length})</span>
+                  <span className="hidden group-open:inline">Show fewer</span>
+                </summary>
+                <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                  {past.slice(FIRST).map((e) => (
+                    <Card key={e.date + e.title} e={e} />
+                  ))}
+                </div>
+              </details>
+            )}
+          </section>
+        </Container>
+      </div>
+    </>
+  );
+}
