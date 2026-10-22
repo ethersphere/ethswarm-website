@@ -1,7 +1,9 @@
 import type { GetStaticProps } from "next";
 import Head from "next/head";
 import { Fragment } from "react";
+import { SectionHead } from "@/components/blog/PostRows";
 import { CalendarPicker } from "@/components/events/CalendarPicker";
+import { Countdown } from "@/components/events/Countdown";
 import { Hero } from "@/components/events/Hero";
 import { Container } from "@/components/layout/Container";
 import { sitePath } from "@/components/Link";
@@ -85,6 +87,7 @@ function Featured({ e }: { e: SwarmEvent }) {
       <img src={sitePath(e.image)} alt="" className="aspect-video w-full self-center object-cover" />
       <div className="flex flex-col gap-5 p-6 sm:p-8">
         <Heading e={e} big />
+        {e.calendar && <Countdown start={e.calendar.start} end={e.calendar.end} />}
         {e.intro && <p className="type-body-small text-paper-text-secondary">{e.intro}</p>}
         <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-paper-text-muted">
           {e.items.map((it) => (
@@ -128,8 +131,8 @@ function Card({ e }: { e: SwarmEvent }) {
 }
 
 /*
- * Events, from the lo-fi frame "events_wireframe" (4351:8419): the hero, then Upcoming and Past
- * events. No hi-fi frame: the hero as the story pages' (an artwork of its own), the listing on
+ * Events, from the lo-fi frame "events_wireframe" (4351:8419): the hero, then the next event,
+ * the upcoming ones and the past ones on one page, in the order streamoverswarm uses. No hi-fi frame: the hero as the story pages' (an artwork of its own), the listing on
  * the paper surface like the Reading Room pages. The frame's conference cards (CryptoMondays, ETHPrague, …) are
  * placeholders with lorem ipsum and have no source: only Swarm's own calls and workshops are
  * listed (docs/missing-content.md).
@@ -144,48 +147,34 @@ export default function EventsPage({ upcoming, past }: Props) {
       <Hero />
 
       <div className="overflow-x-clip bg-paper-bg">
-        {/* Upcoming / Past Events as the frame draws them: two tabs, Upcoming open. A plain link
-            to each panel; the open one is the panel in the address (#past), so the switch works
-            without JavaScript, can be linked to, and the back button undoes it. */}
-        <Container className="group/tabs pt-14 pb-24">
-          <nav aria-label="Events" className="type-h2 flex gap-3">
-            <a
-              href={sitePath("/events/#upcoming")}
-              className="text-paper-text-primary group-has-[#past:target]/tabs:text-paper-text-muted hover:text-paper-text-primary"
-            >
-              Upcoming
-            </a>
-            <span aria-hidden="true" className="text-paper-text-muted">
-              /
-            </span>
-            <a
-              href={sitePath("/events/#past")}
-              className="text-paper-text-muted group-has-[#past:target]/tabs:text-paper-text-primary hover:text-paper-text-primary"
-            >
-              Past Events
-            </a>
-          </nav>
-
-          <section id="upcoming" aria-label="Upcoming events" className="mt-10 scroll-mt-40 group-has-[#past:target]/tabs:hidden">
-            {/* The next event as the frame's wide banner, the ones after it as cards below. */}
-            {upcoming.length > 0 ? (
-              <>
+        {/* One page, as streamoverswarm.eth.limo (Gasper): the next event featured, then the
+            ones after it, then the past ones. */}
+        <Container className="flex flex-col gap-20 pt-14 pb-24">
+          <section aria-labelledby="next-title">
+            <SectionHead id="next-title">Next</SectionHead>
+            <div className="mt-8">
+              {upcoming.length > 0 ? (
                 <Featured e={upcoming[0]} />
-                {upcoming.length > 1 && (
-                  <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                    {upcoming.slice(1).map((e) => (
-                      <Card key={e.date + e.title} e={e} />
-                    ))}
-                  </div>
-                )}
-              </>
-            ) : (
-              <p className="type-body text-paper-text-secondary">The next community call is on the last Thursday of the month.</p>
-            )}
+              ) : (
+                <p className="type-body text-paper-text-secondary">The next community call is on the last Thursday of the month.</p>
+              )}
+            </div>
           </section>
 
-          <section id="past" aria-label="Past events" className="mt-10 hidden scroll-mt-40 group-has-[#past:target]/tabs:block">
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {upcoming.length > 1 && (
+            <section id="upcoming" aria-labelledby="upcoming-title" className="scroll-mt-16">
+              <SectionHead id="upcoming-title">Upcoming</SectionHead>
+              <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {upcoming.slice(1).map((e) => (
+                  <Card key={e.date + e.title} e={e} />
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section id="past" aria-labelledby="past-title" className="scroll-mt-16">
+            <SectionHead id="past-title">Past events</SectionHead>
+            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {past.map((e) => (
                 <Card key={e.date + e.title} e={e} />
               ))}
