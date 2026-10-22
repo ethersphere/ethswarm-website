@@ -1,8 +1,8 @@
 import type { GetStaticProps } from "next";
 import Head from "next/head";
 import { Fragment } from "react";
-import { Masthead } from "@/components/blog/Masthead";
 import { CalendarPicker } from "@/components/events/CalendarPicker";
+import { Hero } from "@/components/events/Hero";
 import { SectionHead } from "@/components/blog/PostRows";
 import { Container } from "@/components/layout/Container";
 import { sitePath } from "@/components/Link";
@@ -132,8 +132,8 @@ function Card({ e }: { e: SwarmEvent }) {
 
 /*
  * Events, from the lo-fi frame "events_wireframe" (4351:8419): the hero, then Upcoming and Past
- * events. No hi-fi frame, so it is drawn as the other reference pages: the dot-field masthead
- * over the paper surface. The frame's conference cards (CryptoMondays, ETHPrague, …) are
+ * events. No hi-fi frame: the hero as the story pages' (an artwork of its own), the listing on
+ * the paper surface like the Reading Room pages. The frame's conference cards (CryptoMondays, ETHPrague, …) are
  * placeholders with lorem ipsum and have no source: only Swarm's own calls and workshops are
  * listed (docs/missing-content.md).
  */
@@ -144,15 +144,7 @@ export default function EventsPage({ upcoming, past }: Props) {
         <title>Events · Swarm</title>
         <meta name="description" content="Monthly community calls, annual summit, conference appearances, workshops, and hackathons. Online and in person — all in one place." />
       </Head>
-      <Masthead art="post">
-        <div className="max-w-[29.5rem]">
-          <p className="type-label text-green-name">Events</p>
-          <h1 className="type-h1 mt-2 text-text-primary">Where the network meets</h1>
-          <p className="type-body mt-8 text-text-secondary">
-            Monthly community calls, annual summit, conference appearances, workshops, and hackathons. Online and in person — all in one place.
-          </p>
-        </div>
-      </Masthead>
+      <Hero />
 
       <div className="overflow-x-clip bg-paper-bg">
         <Container className="flex flex-col gap-20 pt-14 pb-24">

@@ -178,7 +178,7 @@ all in `content/events.json`.
 
 | Missing | Now | Fill in |
 |---|---|---|
-| Hi-fi design | drawn like the other reference pages: the dot-field masthead over the paper surface | `pages/events.tsx` |
+| Hi-fi design | the hero with an artwork of its own (Andrea's render, unused elsewhere; Gasper 22 Oct), the listing on the paper surface | `components/events/Hero.tsx`, `pages/events.tsx` |
 | *Content:* the frame's other events (conferences, meetups, summit, hackathons: CryptoMondays, ETHPrague, Berlin Blockchain Festival, …) have lorem ipsum and no source | only Swarm's community calls and workshops are listed | `content/events.json` |
 | "Upcoming" is decided when the site is built; after a call has happened it stays under Upcoming until the next build | rebuild with each monthly update | `lib/events.ts` |
 | Upcoming / Past events as a switch (the frame) | two sections, the heading links jump to each | `pages/events.tsx` |
