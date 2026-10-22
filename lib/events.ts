@@ -5,11 +5,12 @@
  * (lib/event-times.ts): at build time for the page as served, then again in the browser.
  */
 import raw from "@/content/events.json";
+import streamsRaw from "@/content/streams.json";
 import type { CalendarEvent } from "@/lib/calendar";
 
 export type EventLink = { label: string; href: string };
 export type SwarmEvent = {
-  kind: "Community call" | "Workshop";
+  kind: "Community call" | "Workshop" | "Stream";
   host: string;
   date: string; // YYYY-MM-DD
   time: string;
@@ -48,7 +49,52 @@ function check(entries: unknown[]): SwarmEvent[] {
   });
 }
 
-const events = check((raw as { events: unknown[] }).events).sort((a, b) => b.date.localeCompare(a.date));
+/*
+ * Streams from streamoverswarm (content/streams.json, copied from its Swarm feed by
+ * scripts/fetch-streams.mjs). A community call that is also in the feed gets that stream's own
+ * "Watch on Swarm" link; every other stream is listed as an event of its own.
+ */
+type Stream = { title: string; description: string; state: string; start: string; watch: string; image: string };
+
+/** "2026-10-04T11:00:00.000Z" → its date and "13:00 CEST" in Central European time. */
+function berlin(iso: string) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZoneName: "short" })
+      .formatToParts(new Date(iso))
+      .map((p) => [p.type, p.value]),
+  );
+  return { date: `${parts.year}-${parts.month}-${parts.day}`, time: `${parts.hour}:${parts.minute} ${parts.timeZoneName}` };
+}
+
+function withStreams(listed: SwarmEvent[], streams: Stream[]): SwarmEvent[] {
+  const out = listed.map((e) => ({ ...e, links: [...e.links] }));
+  for (const s of streams) {
+    const { date, time } = berlin(s.start);
+    const call = /community call/i.test(s.title) && out.find((e) => e.kind === "Community call" && e.date === date);
+    if (call) {
+      const own = call.links.find((l) => l.label === "Watch on Swarm");
+      if (own) own.href = s.watch;
+      else call.links.unshift({ label: "Watch on Swarm", href: s.watch });
+      continue;
+    }
+    const paragraphs = s.description.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    out.push({
+      kind: "Stream",
+      host: "Streamed on Swarm",
+      date,
+      time,
+      place: "Online",
+      title: s.title,
+      intro: paragraphs[0],
+      items: [],
+      image: s.image,
+      links: [{ label: "Watch on Swarm", href: s.watch }],
+    });
+  }
+  return out;
+}
+
+const events = withStreams(check((raw as { events: unknown[] }).events), (streamsRaw as { streams: Stream[] }).streams).sort((a, b) => b.date.localeCompare(a.date));
 
 /** Every event, newest first. Which are upcoming or past is worked out in lib/event-times.ts. */
 export const allEvents = () => events;

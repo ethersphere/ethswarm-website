@@ -1,0 +1,229 @@
+{
+  "source": "https://api.gateway.ethswarm.org/feeds/352eabdea9cb05e984a8828d2a6df3d3b5023260/cfbbc155d709547b198638d0fb11d733359561538d8bd606a9ab257354d13bcc",
+  "fetchedAt": "2026-10-22T17:55:27.626Z",
+  "streams": [
+    {
+      "title": "Swarm Community Call — October 2026",
+      "description": "Monthly community call for development updates, ecosystem news, and live Q&A.  \n\nThis month’s agenda:\n\n- Core Development Updates\n- In Focus: TBD\n- Community Talk: TBD\n- Community AMA & Open Space",
+      "state": "scheduled",
+      "start": "2026-10-29T16:00:00.000Z",
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/fd4ba42d-e9fa-4a57-ac84-51a74b6d2532",
+      "image": "/images/events/streams/fd4ba42d.webp"
+    },
+    {
+      "title": "Swarm Community Call — November 2026",
+      "description": "Monthly community call for development updates, ecosystem news, and live Q&A.  \n\nThis month’s agenda:\n\n- Core Development Updates\n- In Focus: TBD\n- Community Talk: TBD\n- Community AMA & Open Space",
+      "state": "scheduled",
+      "start": "2026-11-26T16:00:00.000Z",
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/3906d761-dbea-4206-aa4c-e85555e8485b",
+      "image": "/images/events/streams/3906d761.webp"
+    },
+    {
+      "title": "Experimental, “Subcult” Pirate Radio, Live from Tokyo",
+      "description": "Broadcast from the underground. 📻\n\nTune in to an experimental “Subcult” Pirate Radio broadcast transmission, streaming live on Swarm from the neon-lit depths of Tokyo.\n\nIn collaboration with Alaska and Badger a.k.a Fractal Drip from https://subcult.music/",
+      "state": "vod",
+      "start": "2026-10-04T11:00:00.000Z",
+      "durationSeconds": 5467,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/a89f98c9-befc-486a-a534-66adee59ac36",
+      "image": "/images/events/streams/a89f98c9.webp"
+    },
+    {
+      "title": "Opening Party of the Musubiya Community Center",
+      "description": "We are live from the grand opening party of the Musubiya Community Center, a vibrant creative community hub in a beautifully renovated kominka house right here in Nakagomi, Nagano!\n\n📍 36°13'43.9\"N 138°28'35.6\"E",
+      "state": "vod",
+      "start": "2026-10-02T11:00:00.000Z",
+      "durationSeconds": 5127,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/5a02aeff-bb81-4d69-bc9c-dc3f9be024b0",
+      "image": "/images/events/streams/5a02aeff.webp"
+    },
+    {
+      "title": "Touch the Grass - ZuCity Edition EP03",
+      "description": "In our ZuCity Edition EP03, we meet Alaska, the founder of Subcult and MDRN, producer and curator of Devcon Mumbai's music stage, and an alchemist of both music and code.\n\n🌿 Touch the Grass is a Swarm field interview series about what happens when decentralized ideas meet real life. We speak with people building and testing new systems and ask what worked, what failed, and what they learned along the way.",
+      "state": "vod",
+      "start": "2026-10-02T08:00:00.000Z",
+      "durationSeconds": 588,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/94766ffb-41b8-4fbe-aaf4-23ffb32e9802",
+      "image": "/images/events/streams/94766ffb.webp"
+    },
+    {
+      "title": "Touch the Grass - ZuCity Edition EP02",
+      "description": "In our ZuCity Edition EP02, we join Kelly Joo, Swarm Foundation's DevRel Lead, who will hold our hand as we deep-dive into the complex mechanics that make decentralized streaming a reality.\n\n\n🌿 Touch the Grass is a Swarm field interview series about what happens when decentralized ideas meet real life. We speak with people building and testing new systems and ask what worked, what failed, and what they learned along the way.",
+      "state": "vod",
+      "start": "2026-10-01T05:00:00.000Z",
+      "durationSeconds": 1209,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/a22e9111-252e-421f-aaa0-aa4d87cffbf4",
+      "image": "/images/events/streams/a22e9111.webp"
+    },
+    {
+      "title": "Touch the Grass - ZuCity Edition EP01",
+      "description": "In this first edition, we meet Irohas, one of the forces of nature behind Ethereum Japan and ETHTokyo, and a local from Komoro, Nagano, where ZuCity takes place.\n\n🌿 Touch the Grass is a Swarm field interview series about what happens when decentralized ideas meet real life. We speak with people building and testing new systems and ask what worked, what failed, and what they learned along the way.",
+      "state": "vod",
+      "start": "2026-09-30T08:00:00.000Z",
+      "durationSeconds": 1535,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/ed6927fe-89cd-4adc-b9c6-7310322068a6",
+      "image": "/images/events/streams/ed6927fe.webp"
+    },
+    {
+      "title": "Web3Privacy Now Tokyo Meetup",
+      "description": "Shaping and Defending the Techno-Political Evolution: Open Source, Public Goods, and Grassroots Movements\n\n​Speakers & Hosts:\n- Alan Scott x Railgun\n- ​Parsley x FAT Solutions\n- Yudai Suzuki x Fracton Ventures\n- Koss & Kelly Joo x Swarm Foundation\n- ​Toshi Matsumoto x INTMAX/zERC20",
+      "state": "vod",
+      "start": "2026-09-24T06:30:00.000Z",
+      "durationSeconds": 6189,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/bc99c45d-550a-43d3-a949-f9632883688a",
+      "image": "/images/events/streams/bc99c45d.webp"
+    },
+    {
+      "title": "Agentic Summit (ETHTokyo)",
+      "description": "A day dedicated to exploring the foundations of trust —authentication, authorization, safety, and auditability— required to safely design and verify the emerging economy where AI agents autonomously conduct transactions, settlements, and negotiations. A core event of ETHTokyo Week 2026 and an official side event of ETHGlobal Tokyo.",
+      "state": "vod",
+      "start": "2026-09-23T02:00:00.000Z",
+      "durationSeconds": 4386,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/4ae882ff-85dc-40ad-ac75-3d95301c25f5",
+      "image": "/images/events/streams/4ae882ff.webp"
+    },
+    {
+      "title": "Swarm Community Call — September 2026",
+      "description": "Monthly community call for development updates, ecosystem news, and live Q&A.  \n\nThis month’s agenda:\n\n- Core Development Updates: Bee development with Elad\n- In Focus: SwarmID + ETHRome with Kelly\n- Community Talk: AI roadmap and development with Andras and Andrei",
+      "state": "vod",
+      "start": "2026-09-24T15:00:00.000Z",
+      "durationSeconds": 3499,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/9bfaad4f-5bf4-4c2b-a402-23acd36e8fbc",
+      "image": "/images/events/streams/9bfaad4f.webp"
+    },
+    {
+      "title": "Privacy Served (ETHTokyo)",
+      "description": "Join us in Tokyo for an afternoon around privacy, decentralized infrastructure, specialty coffee and matcha.\n\nWe’re bringing the zERC20 and Swarm communities together as we get ready for the upcoming launch of zERC20 V2, meet people building around privacy, and make space for the kinds of conversations that are usually harder to have during a packed conference week.",
+      "state": "vod",
+      "start": "2026-09-23T07:15:00.000Z",
+      "durationSeconds": 1705,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/c3c7c547-7934-4fdd-9d13-ccac67fdd8b3",
+      "image": "/images/events/streams/c3c7c547.webp"
+    },
+    {
+      "title": "Ethereum Institutional Summit (ETHTokyo)",
+      "description": "A one-day, invitation-only summit in Tokyo for institutional decision-makers and the Ethereum builders shaping the institutional layer of the network.",
+      "state": "vod",
+      "start": "2026-09-25T02:00:00.000Z",
+      "durationSeconds": 4285,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/b5d93686-777e-4d7c-a040-0b2d5d6196a1",
+      "image": "/images/events/streams/b5d93686.webp"
+    },
+    {
+      "title": "Charlie Fischer on Knowing at the Boundaries: land ownership mapping as a design approach",
+      "description": "How mapping land ownership can help communities shape their future. Charlie explores the histories, relationships, and power behind property boundaries, drawing on collaborative housing and community land trusts.",
+      "state": "vod",
+      "start": "2026-09-11T09:00:00.000Z",
+      "durationSeconds": 5647,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/2b1ff754-d126-4d8d-b02d-93f9e7ebcd8c",
+      "image": "/images/events/streams/2b1ff754.webp"
+    },
+    {
+      "title": "Luna Mangan on Building Traditional Dream Factory & Maksym Zalevskyi on Implementing Web3 in Ukraine",
+      "description": "Luna shares both achievements and challenges across land, architecture, financing, technology, and everyday community life. A practical account of building a regenerative village, bringing together ecological restoration, community living, and collective governance.\n\nMaksym shares how Ukraine’s ecovillage network operates under wartime conditions, how communities maintain connections despite displacement, and use Web3 tools to support shared needs, collective projects, and resilience.",
+      "state": "vod",
+      "start": "2026-09-09T09:00:00.000Z",
+      "durationSeconds": 10955,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/3bcfb00a-4a3a-4029-8938-5e17ab6720e9",
+      "image": "/images/events/streams/3bcfb00a.webp"
+    },
+    {
+      "title": "Rashmi Abbigeri on the State of dGovernance & Funding Models",
+      "description": "We’ve seen Governance models continuously evolve in Web3. Let’s walk through a brief history of the space, different models, and approaches. What worked and what didn’t work? Are there any examples outside Web3 we could learn from?",
+      "state": "vod",
+      "start": "2026-09-18T06:00:00.000Z",
+      "durationSeconds": 7921,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/2fab0a78-0fb6-476d-aa25-3133f5f0caa1",
+      "image": "/images/events/streams/2fab0a78.webp"
+    },
+    {
+      "title": "Sterlin Lujan on the Parallel Mind",
+      "description": "Could interconnected communities form a collective intelligence capable of responding to planetary crises? Drawing on complexity theory, biological metaphors, and spiritual philosophy, Sterlin explores how ecovillages and parallel societies might become a decentralized network for shared learning and problem-solving. A speculative vision of community-building as both practical cooperation and a search for collective meaning.",
+      "state": "vod",
+      "start": "2026-09-18T11:00:00.000Z",
+      "durationSeconds": 3899,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/65006c98-1739-4b2a-9795-f3710226e24a",
+      "image": "/images/events/streams/65006c98.webp"
+    },
+    {
+      "title": "Commenting on the Capitaloscene",
+      "description": "A discussion following Adam’s Industrious Modernity keynote, bringing Adam Arvidsson and Michel Bauwens together to reflect on capitalism and its relationship with the commons.",
+      "state": "vod",
+      "start": "2026-08-26T12:45:00.000Z",
+      "durationSeconds": 6182,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/0df18d95-6f50-4f3c-9e67-fa82f5cd9817",
+      "image": "/images/events/streams/0df18d95.webp"
+    },
+    {
+      "title": "Reflecting on the Commons with Adam Arvidsson and Michel Bauwens",
+      "description": "A roundtable discussion led by Adam Arvidsson, with Michel Bauwens and participants, reflecting on the state of the commons and the questions facing commons-based ways of organizing society.",
+      "state": "vod",
+      "start": "2026-08-25T12:50:00.000Z",
+      "durationSeconds": 6111,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/c4875dc9-41ef-4400-9df1-e5798f7cd936",
+      "image": "/images/events/streams/c4875dc9.webp"
+    },
+    {
+      "title": "Sterlin Lujan on Logos Circles: Activism for Parallel Societies",
+      "description": "An introduction to Logos Circles and grassroots organizing for parallel societies: local groups working together to meet community needs and strengthen civil society.",
+      "state": "vod",
+      "start": "2026-09-15T09:00:00.000Z",
+      "durationSeconds": 6095,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/ce426da2-bd83-4acd-b4b0-fdf826e0afb9",
+      "image": "/images/events/streams/ce426da2.webp"
+    },
+    {
+      "title": "Clara Gromaches on Housing as a Commons",
+      "description": "Rethinking housing through shared stewardship and collective ownership. Clara examines property as a relationship between people and explores how cooperative structures and digital tools could support community housing.",
+      "state": "vod",
+      "start": "2026-09-10T09:00:00.000Z",
+      "durationSeconds": 4203,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/5f8be831-d1f0-4f8b-b409-7e1e9cbf49bf",
+      "image": "/images/events/streams/5f8be831.webp"
+    },
+    {
+      "title": "Adam Arvidsson on Industrious Modernity",
+      "description": "A historical exploration of capitalism and commons-based production, asking how economic activity could support shared prosperity while accounting for the social and ecological costs of production.",
+      "state": "vod",
+      "start": "2026-08-26T09:15:00.000Z",
+      "durationSeconds": 6894,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/e79a02c8-edd0-4963-a8ff-da485aaffadf",
+      "image": "/images/events/streams/e79a02c8.webp"
+    },
+    {
+      "title": "Michel Bauwens on Cosmolocal Production & Stefan Schütz on Interventions in Production and Money",
+      "description": "Michel Bauwens of Cosmo-Local Initiative and P2P Foundation presents a masterclass on cosmo-local production.\n\nStefan Schütz is a collaborative economy practitioner and former chairman of Chiemgauer Regiogeld, Germany's oldest regional currency project. After 20 years in the project, he is now building a fab lab to explore local production in practice. This is his story.",
+      "state": "vod",
+      "start": "2026-09-03T12:30:00.000Z",
+      "durationSeconds": 7774,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/f3ee0319-469e-4c2c-bb83-edcb06deda33",
+      "image": "/images/events/streams/f3ee0319.webp"
+    },
+    {
+      "title": "Swarm Community Call — August 2026",
+      "description": "Monthly community call for development updates, ecosystem news, and live Q&A.  \n\n\nWhat to expect\n- Core Development Updates: Bee 2.8.2 with Elad\n- In Focus: Etherchunk with Áron\n- Community Talk: Streaming over Swarm with Levilk\n- Community AMA & Open Space",
+      "state": "vod",
+      "start": "2026-08-27T15:00:00.000Z",
+      "durationSeconds": 2289,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/b882a334-7146-4daa-a3ec-99b3f8be02e8",
+      "image": "/images/events/streams/b882a334.webp"
+    },
+    {
+      "title": "Mobile live streaming demo",
+      "description": "BREW live streaming workshop demo",
+      "state": "vod",
+      "start": "2026-06-20T08:34:00.000Z",
+      "durationSeconds": 138,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/ba5c0dc4-2e20-4c08-a10a-c283d32b1af0",
+      "image": "/images/events/streams/ba5c0dc4.webp"
+    },
+    {
+      "title": "Berlin June 15 2026",
+      "description": "Test my mobile device",
+      "state": "vod",
+      "start": "2026-06-15T14:21:00.000Z",
+      "durationSeconds": 30,
+      "watch": "https://streamoverswarm.eth.limo/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/491b2e72-cf01-49fc-adc9-aa1902ce9b13",
+      "image": "/images/events/streams/491b2e72.webp"
+    }
+  ]
+}

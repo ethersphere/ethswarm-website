@@ -124,6 +124,7 @@ function Card({ e }: { e: SwarmEvent }) {
       <img src={sitePath(e.image)} alt="" loading="lazy" className="aspect-video w-full object-cover" />
       <div className="flex flex-1 flex-col gap-4 p-5">
         <Heading e={e} />
+        {e.items.length === 0 && e.intro && <p className="type-body-small line-clamp-3 text-paper-text-secondary">{e.intro}</p>}
         <ul className="flex list-disc flex-col gap-1.5 pl-5 marker:text-paper-text-muted">
           {e.items.slice(0, 3).map((it) => (
             <li key={it} className="type-body-small text-paper-text-secondary">
