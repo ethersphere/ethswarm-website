@@ -24,7 +24,7 @@ Callum also highlighted the multichain application, which is designed to simplif
 
 ## Swarmonomics Research Initiative
 
-Andrew and Aata from Shtuka Research introduced [Swarmonomics](https://blog.ethswarm.org/foundation/2025/shtuka-partnership/)—a year-long research programme aimed at improving the economics of the BZZ token. The initiative will study market dynamics, price responsiveness, liquidity, and the mechanisms of supply and demand within the Swarm network. Monthly updates and research results will be [shared on Discord](https://discord.com/channels/799027393297514537/1068161013934985287) and complemented by public dashboards and reports.
+Andrew and Aata from Shtuka Research introduced [Swarmonomics](/blog/2025/shtuka-partnership/)—a year-long research programme aimed at improving the economics of the BZZ token. The initiative will study market dynamics, price responsiveness, liquidity, and the mechanisms of supply and demand within the Swarm network. Monthly updates and research results will be [shared on Discord](https://discord.com/channels/799027393297514537/1068161013934985287) and complemented by public dashboards and reports.
 
 
 ## Performance and UX Innovations from Etherna

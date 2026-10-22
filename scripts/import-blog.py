@@ -6,9 +6,11 @@ Re-runnable until the switch: posts keep being written in the Hugo repo until th
 
     python3 scripts/import-blog.py [path-to-ethswarm-blog-hugo]
 
-- Copies content/foundation/posts/*.md to content/blog/, text unchanged except:
+- Copies content/foundation/posts/*.md, then content/hive/posts/*.md (the old "Swarm Hive"
+  section; Gasper, 22 Oct), to content/blog/, text unchanged except:
   leading blank lines removed, Hugo-only `url` / `aliases` lines dropped, and a
-  `slug` added where the live URL does not end in the file name (URL endings longer than
+  `slug` added where the live URL does not end in the file name, and links to another
+  post's old blog address pointed at its new one (URL endings longer than
   70 characters are shortened, for Swarm's path limit). New URL rule:
   /blog/<year>/<slug or file name>/.
 - Copies content/_index.md (featured posts) unchanged to content/blog/_index.md.
@@ -24,6 +26,9 @@ Re-runnable until the switch: posts keep being written in the Hugo repo until th
 - Writes docs/blog-redirects.vercel.json: the same list as a `redirects` block for the
   old blog's Vercel project (blog.ethswarm.org), pointing at www.ethswarm.org, then a
   catch-all to /blog/. Never edit it by hand: re-run this script.
+- A Hive post that is also a Foundation post (same file name) is not copied twice: its
+  /hive/ address points at the Foundation post. The Chinese section (/zh/) is not carried
+  over (Gasper, 22 Oct): its addresses fall through to the blog home.
 """
 import csv
 import json
@@ -41,6 +46,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / "ethswarm-blog-hugo")
 POSTS = SRC / "content/foundation/posts"
+HIVE = SRC / "content/hive/posts"
 UPLOADS = SRC / "static/uploads"
 OUT_POSTS = ROOT / "content/blog"
 OUT_UPLOADS = ROOT / "public/uploads"
@@ -64,6 +70,7 @@ MAX_SLUG = 70
 
 FRONT = re.compile(r"\A\+\+\+\n(.*?)\n\+\+\+\n", re.S)
 UPLOAD_REF = re.compile(r"/uploads/[^\s\"')\]]+")
+OLD_LINK = re.compile(r"(\]\()((?:https://blog\.ethswarm\.org)?/(?:foundation|hive)/\d{4}/[^)\s#]+)")
 
 
 def convert(rel: str) -> tuple[str, str]:
@@ -128,7 +135,10 @@ def main() -> None:
     def url_first(src: Path) -> tuple[bool, str]:
         return (src.stem.endswith(tuple(f"-{n}" for n in range(1, 10))), src.name)
 
-    for src in sorted(POSTS.glob("*.md"), key=url_first):
+    new_paths: dict[str, str] = {}  # file name -> new URL, for Hive posts already imported
+    sources = [(src, "foundation") for src in sorted(POSTS.glob("*.md"), key=url_first)]
+    sources += [(src, "hive") for src in sorted(HIVE.glob("*.md"), key=url_first)]
+    for src, section in sources:
         text = src.read_text(encoding="utf-8").lstrip("\n")
         m = FRONT.match(text)
         if not m:
@@ -143,8 +153,12 @@ def main() -> None:
             old_path = "/" + meta["url"].strip("/") + "/"
         else:
             segment = meta.get("slug") or hugo_path(meta["title"])
-            old_path = f"/foundation/{year}/{segment}/"
+            old_path = f"/{section}/{year}/{segment}/"
         old_path = old_path.lower() if "slug" in meta else old_path
+
+        if section == "hive" and src.name in new_paths:  # the same post, already imported
+            old_urls.setdefault(old_path, (OLD_BASE + quote(old_path, safe="/"), new_paths[src.name], name))
+            continue
 
         # New slug: the old last segment, cleaned of characters that break URLs.
         slug = old_path.rstrip("/").split("/")[-1].replace("#", "")
@@ -174,6 +188,7 @@ def main() -> None:
 
         if not meta.get("draft") or name in LIVE_DRAFTS:
             new_path = f"/blog/{year}/{slug}/"
+            new_paths[src.name] = new_path
             categories.update(meta.get("categories", []))
             # Hugo aliases are older URLs that still work on the live blog.
             for path in [old_path] + ["/" + a.strip("/") + "/" for a in meta.get("aliases", [])]:
@@ -182,6 +197,14 @@ def main() -> None:
                 if path in old_urls and LIVE_OWNER.get(path) != name:
                     continue
                 old_urls[path] = (OLD_BASE + quote(path, safe="/"), new_path, name)
+
+    # Links inside posts to an old blog address (/hive/…, /foundation/…) go to the new one.
+    moved = {path: new for path, (_, new, _) in old_urls.items()}
+    for post in OUT_POSTS.glob("*.md"):
+        text = post.read_text(encoding="utf-8")
+        new = OLD_LINK.sub(lambda m: m.group(1) + moved.get(m.group(2).removeprefix(OLD_BASE).rstrip("/") + "/", m.group(2)), text)
+        if new != text:
+            post.write_text(new, encoding="utf-8")
 
     # Images: start from an empty folder so renamed files do not linger.
     shutil.rmtree(OUT_UPLOADS, ignore_errors=True)
@@ -195,7 +218,7 @@ def main() -> None:
             post.write_text(new, encoding="utf-8")
 
     # The blog home and category listings (/c/<category>/, also under /foundation/).
-    listings = [("/", "/blog/"), ("/foundation/", "/blog/")]
+    listings = [("/", "/blog/"), ("/foundation/", "/blog/"), ("/hive/", "/blog/")]
     for category in sorted(categories):
         segment = hugo_path(category)
         listings += [(f"/c/{segment}/", f"/blog/{segment}/"), (f"/foundation/c/{segment}/", f"/blog/{segment}/")]
@@ -215,8 +238,8 @@ def main() -> None:
         }
         for old, new, _ in rows
     ]
-    # Last, any other old address (the /zh/, /hive/ and /foundation/posts/ forms already 404
-    # there today) goes to the blog home rather than a 404.
+    # Last, any other old address (the Chinese /zh/ posts, not carried over, and forms that
+    # already 404 there today) goes to the blog home rather than a 404.
     redirects.append({"source": "/:path*", "destination": NEW_BASE + "/blog/", "permanent": True})
     VERCEL_REDIRECTS.write_text(json.dumps({"redirects": redirects}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

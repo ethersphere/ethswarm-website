@@ -88,8 +88,8 @@ The August [Swarm Community Call](https://x.com/i/broadcasts/1djGXVNypnLxZ) high
 
 
 #### Content 
-* [Monthly Development Update – July 2025](https://blog.ethswarm.org/foundation/2025/monthly-development-update-july-2025/)
-* [Swarm Community Call, 31 July – Recap](https://blog.ethswarm.org/foundation/2025/swarm-community-call-31-july-recap/)
+* [Monthly Development Update – July 2025](/blog/2025/monthly-development-update-july-2025/)
+* [Swarm Community Call, 31 July – Recap](/blog/2025/swarm-community-call-31-july-recap/)
 
 
 ### Events 

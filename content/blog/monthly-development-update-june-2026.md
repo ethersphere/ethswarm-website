@@ -9,12 +9,12 @@ title = "Monthly Development Update – June 2026"
 _template = "post"
 +++
 
-June was a month of steady, practical progress across the Swarm stack. With the v2.8.0 security release out the door, the [Bee team](https://github.com/ethersphere/bee) got back on its regular track and closed the month with the next patch, **[v2.8.1](https://blog.ethswarm.org/foundation/2026/bee-2-8-1-release/)**, locked in and publicly announced for July 7. On the tooling side, **[Bee-JS](https://github.com/ethersphere/bee-js/releases/tag/v12.2.2)** shipped a round of fixes while preparing a larger security-minded cleanup for its next release, **[Swarm-CLI](https://github.com/ethersphere/swarm-cli/releases/tag/v3.3.0)** redesigned its ACT access control around a single access command, and **[Swarm Gateway](https://github.com/ethersphere/gateway-ui)** and **[Bee Factory](https://github.com/ethersphere/bee-factory)** continued to stabilize as developer infrastructure. Across the wider ecosystem, Solar Punk delivered reliability and UX fixes for Swarm Desktop and Bee Dashboard while pushing ahead on AI marketplaces and video streaming. And beyond the code, Swarm spent a full week out in the world at Berlin Blockchain Week — talks, panels, workshops, and a collective livecoding experiment — with the June Community Call bringing the field report home.
+June was a month of steady, practical progress across the Swarm stack. With the v2.8.0 security release out the door, the [Bee team](https://github.com/ethersphere/bee) got back on its regular track and closed the month with the next patch, **[v2.8.1](/blog/2026/bee-2-8-1-release/)**, locked in and publicly announced for July 7. On the tooling side, **[Bee-JS](https://github.com/ethersphere/bee-js/releases/tag/v12.2.2)** shipped a round of fixes while preparing a larger security-minded cleanup for its next release, **[Swarm-CLI](https://github.com/ethersphere/swarm-cli/releases/tag/v3.3.0)** redesigned its ACT access control around a single access command, and **[Swarm Gateway](https://github.com/ethersphere/gateway-ui)** and **[Bee Factory](https://github.com/ethersphere/bee-factory)** continued to stabilize as developer infrastructure. Across the wider ecosystem, Solar Punk delivered reliability and UX fixes for Swarm Desktop and Bee Dashboard while pushing ahead on AI marketplaces and video streaming. And beyond the code, Swarm spent a full week out in the world at Berlin Blockchain Week — talks, panels, workshops, and a collective livecoding experiment — with the June Community Call bringing the field report home.
 
 
 ### [Bee Track](https://github.com/ethersphere/bee)
 
-* June was a stabilization-and-planning month for the Bee team. With v2.8.0 out the door, the team got back on its normal track and started picking up the work that had been shelved during the security release. The month closed with the next patch (2.8.1) locked in but deliberately pushed a week to July 7 after testing surfaced late bugs — a date that had already been announced publicly on June 30. On the network side, bootnodes and around 10% of mainnet nodes now support WSS, and there were also improvements to Beekeeper. For the important parts of what's in the release, [see the release announcement](https://blog.ethswarm.org/foundation/2026/bee-2-8-1-release/).
+* June was a stabilization-and-planning month for the Bee team. With v2.8.0 out the door, the team got back on its normal track and started picking up the work that had been shelved during the security release. The month closed with the next patch (2.8.1) locked in but deliberately pushed a week to July 7 after testing surfaced late bugs — a date that had already been announced publicly on June 30. On the network side, bootnodes and around 10% of mainnet nodes now support WSS, and there were also improvements to Beekeeper. For the important parts of what's in the release, [see the release announcement](/blog/2026/bee-2-8-1-release/).
 
 
 ### JS Track
@@ -72,10 +72,10 @@ This month we spent time stabilizing the current state of Bee Factory and contin
 
 #### Content
 
-* [Bee v2.8.1 Release Announcement](https://blog.ethswarm.org/foundation/2026/bee-2-8-1-release/)
-* [Monthly Development Update – May 2026](https://blog.ethswarm.org/foundation/2026/monthly-development-update-may-2026/)
-* [State of the Network: May 2026](https://blog.ethswarm.org/foundation/2026/swarm-state-of-the-network-may-2026/)
-* [Swarm Community Call, 28 May – Recap](https://blog.ethswarm.org/foundation/2026/swarm-community-call-28-may-recap/)
+* [Bee v2.8.1 Release Announcement](/blog/2026/bee-2-8-1-release/)
+* [Monthly Development Update – May 2026](/blog/2026/monthly-development-update-may-2026/)
+* [State of the Network: May 2026](/blog/2026/swarm-state-of-the-network-may-2026/)
+* [Swarm Community Call, 28 May – Recap](/blog/2026/swarm-community-call-28-may-recap/)
 
 
 ### Events

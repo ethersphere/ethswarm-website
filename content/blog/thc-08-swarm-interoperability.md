@@ -12,15 +12,15 @@ _template = "post"
 
 This article is part of [The Hivemaker's Code](https://toolkit.ethswarm.org/) series:
 
-- Article 1: [Introduction](https://blog.ethswarm.org/foundation/2023/the-hivemakers-code-introduction/)
-- Article 2: [How do Ecosystems Grow?](https://blog.ethswarm.org/foundation/2023/the-hivemakers-code-how-do-ecosystems-grow/)
-- Article 3: [Cooperating on Blockchain](https://blog.ethswarm.org/foundation/2023/cooperating-on-blockchain/)
-- Article 4: [The Satoshi’s Dream](https://blog.ethswarm.org/foundation/2023/the-satoshis-dream/)
-- Article 5: [Anonymity in the Cryptosphere](https://blog.ethswarm.org/foundation/2023/anonymity-in-the-cryptosphere/)
-- Article 6: [Democracy and Decentralization](https://blog.ethswarm.org/foundation/2023/democracy-and-decentralization/)
-- Article 7: [Is Net Neutrality Important for Blockchains?](https://blog.ethswarm.org/foundation/2023/is-net-neutrality-important-for-blockchains/)
+- Article 1: [Introduction](/blog/2023/the-hivemakers-code-introduction/)
+- Article 2: [How do Ecosystems Grow?](/blog/2023/the-hivemakers-code-how-do-ecosystems-grow/)
+- Article 3: [Cooperating on Blockchain](/blog/2023/cooperating-on-blockchain/)
+- Article 4: [The Satoshi’s Dream](/blog/2023/the-satoshis-dream/)
+- Article 5: [Anonymity in the Cryptosphere](/blog/2023/anonymity-in-the-cryptosphere/)
+- Article 6: [Democracy and Decentralization](/blog/2023/democracy-and-decentralization/)
+- Article 7: [Is Net Neutrality Important for Blockchains?](/blog/2023/is-net-neutrality-important-for-blockchains/)
 - Article 8: Why Interoperability is the Bedrock of Digital Freedom
-- [Article 9: The Way Forward](https://blog.ethswarm.org/foundation/2023/the-way-forward/)
+- [Article 9: The Way Forward](/blog/2023/the-way-forward/)
 
 **Authors: Oliver Lukitsch, Michal Matlon, Gregor Žavcer, Thomas Fundneider, Markus Peschl, Lena Müller-Naendrup**
 
@@ -157,7 +157,7 @@ Another argument for this type of interoperability without meaning-conservation 
 
 By exchanging data between different platforms and ecosystems, you can foster a process of “interbreeding.” External information intrudes a relatively closed system, thereby leading to a reciprocal change of the system and the newly introduced information.
 
-For living beings and biological ecosystems, such externally-induced “shake-ups,” often called “perturbations”, are essential for reproductive fitness. New genetic information introduces new [potentials](https://blog.ethswarm.org/foundation/2023/the-hivemakers-code-how-do-ecosystems-grow/), which allow the ecosystem to change course and nest in new niches by realizing such potentials.
+For living beings and biological ecosystems, such externally-induced “shake-ups,” often called “perturbations”, are essential for reproductive fitness. New genetic information introduces new [potentials](/blog/2023/the-hivemakers-code-how-do-ecosystems-grow/), which allow the ecosystem to change course and nest in new niches by realizing such potentials.
 
 The ability to get “perturbed” by an external impulse attests to an ecosystem’s vitality and “alive-ness.” After all, it is a fundamental property of life that it can radically transform and bring forth new forms of being and niches. You could thus say that the “interoperability”of biological ecosystems, their ability to exchange genetic material, is critical for their ability to change, grow, and survive.
 

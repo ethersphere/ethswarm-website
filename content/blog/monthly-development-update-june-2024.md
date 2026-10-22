@@ -11,7 +11,7 @@ _template = "post"
 
 
 
-The Swarm team had a great time gathering with the community and Swarm supporters at the [Swarm Summit](https://blog.ethswarm.org/foundation/2024/swarm-summit-2024-upload-the-future-recap/) held on June 20-21 in Ljubljana. 
+The Swarm team had a great time gathering with the community and Swarm supporters at the [Swarm Summit](/blog/2024/swarm-summit-2024-upload-the-future-recap/) held on June 20-21 in Ljubljana. 
 In case you missed it, all the talks and presentations from the Swarm Summit are fully accessible on [StreamETH](https://streameth.org/swarm), so make sure to check it out.
 
 
@@ -91,7 +91,7 @@ And don’t forget, on 25 July the [Swarm Community Call](https://www.addevent.c
 ### Ecosystem
 
 #### Partnerships
-* [IoteX partnership announcement](https://blog.ethswarm.org/foundation/2024/iotex-partnership-announcement/)
+* [IoteX partnership announcement](/blog/2024/iotex-partnership-announcement/)
 * [The Swarm Ecosystem: 6 months in review](https://streameth.org/swarm/watch?session=6679232e0d49d6570f32000b)
 
 
@@ -115,9 +115,9 @@ And don’t forget, on 25 July the [Swarm Community Call](https://www.addevent.c
 
 
 #### Content
-* [Swarm Community Call, 30 May – Recap](https://blog.ethswarm.org/foundation/2024/swarm-community-call-30-may-recap/)
-* [Monthly Development Update – May 2024](https://blog.ethswarm.org/foundation/2024/monthly-development-update-may-2024/)
-* [State of the Network: May](https://blog.ethswarm.org/foundation/2024/state-of-the-network-may-2024/)
+* [Swarm Community Call, 30 May – Recap](/blog/2024/swarm-community-call-30-may-recap/)
+* [Monthly Development Update – May 2024](/blog/2024/monthly-development-update-may-2024/)
+* [State of the Network: May](/blog/2024/state-of-the-network-may-2024/)
 
 
 ### Events: 
@@ -125,7 +125,7 @@ And don’t forget, on 25 July the [Swarm Community Call](https://www.addevent.c
 
 After five long years of waiting, Swarm Summit was back live in Ljubljana, Slovenia. It focused on real-life applications of Swarm and how it fits into the AI-driven future. Hours of great video content are available, in case you missed the summit, and you can find it all on the StreamETH link below or read the recap blog for the shorter version.
 
-Recap: [https://blog.ethswarm.org/foundation/2024/swarm-summit-2024-upload-the-future-recap/](https://blog.ethswarm.org/foundation/2024/swarm-summit-2024-upload-the-future-recap/)
+Recap: [https://blog.ethswarm.org/foundation/2024/swarm-summit-2024-upload-the-future-recap/](/blog/2024/swarm-summit-2024-upload-the-future-recap/)
 
 Videos: [https://streameth.org/swarm](https://streameth.org/swarm)
 

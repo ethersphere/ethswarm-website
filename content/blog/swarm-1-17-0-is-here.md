@@ -22,9 +22,9 @@ more details after 1.17 goes live.\*
 Bee 1.17 is here! This update represents a significant step forward in
 terms of increased ease of code maintainability and reduced time for new
 feature development. With the [<u>storage
-incentives</u>](https://blog.ethswarm.org/foundation/2022/the-mechanics-of-swarm-networks-storage-incentives/)
+incentives</u>](/blog/2022/the-mechanics-of-swarm-networks-storage-incentives/)
 rollout [<u>nearing
-completion</u>](https://blog.ethswarm.org/foundation/2023/postage-stamp-price-increases-as-swarm-network-reaches-milestone-of-self-sustainability/),
+completion</u>](/blog/2023/postage-stamp-price-increases-as-swarm-network-reaches-milestone-of/),
 the team has in recent months focused on the completion of the 1.17
 update. The update will go live by the end of this week, and since it is
 a breaking update at the protocol level, all node operators should make

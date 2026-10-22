@@ -15,7 +15,7 @@ _template = "post"
 
 ## **Core Development Updates – Bee 2.8.1 Release**
 
-Elad opened with an update on the upcoming **Bee 2.8.1** release, which had been - at the time of the Call - in final testing stages. Unlike Bee 2.8.0, this is a **non-breaking release**, so there is no emergency upgrade pressure — but it includes enough improvements that node operators are still encouraged to upgrade once it lands. The **release date** is set on **7 July**, with a [detailed release blog out now](https://blog.ethswarm.org/foundation/2026/bee-2-8-1-release/).
+Elad opened with an update on the upcoming **Bee 2.8.1** release, which had been - at the time of the Call - in final testing stages. Unlike Bee 2.8.0, this is a **non-breaking release**, so there is no emergency upgrade pressure — but it includes enough improvements that node operators are still encouraged to upgrade once it lands. The **release date** is set on **7 July**, with a [detailed release blog out now](/blog/2026/bee-2-8-1-release/).
 
 The release contains more than 40 PRs and focuses on several practical areas:
 

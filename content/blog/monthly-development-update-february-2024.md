@@ -97,9 +97,9 @@ To wrap it all up, discussions and the subsequent vote on **the fate of Swarm’
 
 
 #### Content
-* [State of the Network: January](https://blog.ethswarm.org/foundation/2024/state-of-the-network-january/)
-* [Monthly Development Update – January 2024](https://blog.ethswarm.org/foundation/2024/monthly-development-update-january-2024/)
-* [Swarm Community Call, 25 January – Recap](https://blog.ethswarm.org/foundation/2024/swarm-community-call-25-january-recap/)
+* [State of the Network: January](/blog/2024/state-of-the-network-january/)
+* [Monthly Development Update – January 2024](/blog/2024/monthly-development-update-january-2024/)
+* [Swarm Community Call, 25 January – Recap](/blog/2024/swarm-community-call-25-january-recap/)
 
 
 ### People & Culture team:
@@ -110,7 +110,7 @@ To wrap it all up, discussions and the subsequent vote on **the fate of Swarm’
 
 ### Events:
 ##### Swarm Community Call – 29 February: the monthly “stay up to date” event
-* February’s Community Call brought forth three SWIPs that were proposed in the last month – one addressing [Data Availability](https://github.com/ethersphere/SWIPs/pull/42) in Swarm, second one [responsible neighbourhood split](https://github.com/ethersphere/SWIPs/pull/43) and the third one [increasing reserve size](https://github.com/ethersphere/SWIPs/pull/44) of nodes. It has been announced that the bonding curve’s future is to be put to a vote. Discussions and the subsequent vote on **the fate of Swarm’s bonding curve** will begin in two week’s time. More will be shared at the next Call, meanwhile you are welcome to read a recap blog post about February's event [here](https://blog.ethswarm.org/foundation/2024/swarm-community-call-25-january-recap/).
+* February’s Community Call brought forth three SWIPs that were proposed in the last month – one addressing [Data Availability](https://github.com/ethersphere/SWIPs/pull/42) in Swarm, second one [responsible neighbourhood split](https://github.com/ethersphere/SWIPs/pull/43) and the third one [increasing reserve size](https://github.com/ethersphere/SWIPs/pull/44) of nodes. It has been announced that the bonding curve’s future is to be put to a vote. Discussions and the subsequent vote on **the fate of Swarm’s bonding curve** will begin in two week’s time. More will be shared at the next Call, meanwhile you are welcome to read a recap blog post about February's event [here](/blog/2024/swarm-community-call-25-january-recap/).
 
 
 ### Upcoming events

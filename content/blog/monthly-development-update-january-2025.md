@@ -64,8 +64,8 @@ Solar Punk has released multimedia middleware libraries to facilitate the develo
 
 #### Content 
 
-* [State of the Network: December](https://blog.ethswarm.org/foundation/2025/state-of-the-network-december-2024/)
-* [Monthly Development Update – December 2024](https://blog.ethswarm.org/foundation/2025/monthly-development-update-december-2024/)
+* [State of the Network: December](/blog/2025/state-of-the-network-december-2024/)
+* [Monthly Development Update – December 2024](/blog/2025/monthly-development-update-december-2024/)
 
 
 #### Events 
@@ -75,7 +75,7 @@ The first Community Call of the year took place on 30 January. A week earlier, B
 
 The call highlighted immediate development priorities, such as improving upload/download speeds and advancing multichain support. It also showcased the revamped BeeJS library and introduced new multimedia libraries.
 
- You are welcome to read the [full recap here](https://blog.ethswarm.org/foundation/2025/swarm-community-call-30-january-recap/). 
+ You are welcome to read the [full recap here](/blog/2025/swarm-community-call-30-january-recap/). 
 
 
 ### Upcoming events

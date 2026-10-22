@@ -24,7 +24,7 @@ The Bee and Research teams are now planning to see through the rest of the roadm
 
 ## The fate of the bonding curve put to vote
 
-In a significant moment for the Swarm network and its community, Costanza Gallo announced the **[opening of a community vote concerning the future of the bonding curve](https://blog.ethswarm.org/foundation/2024/how-to-participate-in-the-bonding-curve-vote/)**. The voting opened on **28 March at 11:59 UTC** on [Snapshot](https://snapshot.org/#/swarmfoundation.eth) and will close on **25 April at 11:59 UTC**. Wallets associated with the Swarm Foundation, Swarm Association and centralised exchanges will be excluded from the voting process to ensure fair participation.
+In a significant moment for the Swarm network and its community, Costanza Gallo announced the **[opening of a community vote concerning the future of the bonding curve](/blog/2024/how-to-participate-in-the-bonding-curve-vote/)**. The voting opened on **28 March at 11:59 UTC** on [Snapshot](https://snapshot.org/#/swarmfoundation.eth) and will close on **25 April at 11:59 UTC**. Wallets associated with the Swarm Foundation, Swarm Association and centralised exchanges will be excluded from the voting process to ensure fair participation.
 
 Two options are being put to the vote. One is that **the bonding curve stays as it is** and nothing changes. The other is **shutting down the bonding curve.** If this should happen, the bonding curve smart contract will be deactivated, leading to the loss of any DAI remaining in the smart contract. There will be no new token issuance and the amount of BZZ currently in circulation will remain as it is. 
 

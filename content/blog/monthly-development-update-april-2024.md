@@ -13,13 +13,13 @@ _template = "post"
 
 April was packed with activity on all fronts in the Swarm ecosystem. The **Bee Track** released the latest version of libp2p that included the **localstore changes package** and the **merge of the /bee and /debug APIs**. 
 
-The **Research Track** is about to release the **Freezing Quota** feature to **drastically reduce freezing** for node operators, letting them play in more games and earn rewards. Additionally, the team is picking apart the implications of the recent vote to shut down the bonding curve. You can read all about the vote in the **[latest blog](https://blog.ethswarm.org/foundation/2024/announcing-the-outcome-of-swarms-bonding-curve-vote/)**.
+The **Research Track** is about to release the **Freezing Quota** feature to **drastically reduce freezing** for node operators, letting them play in more games and earn rewards. Additionally, the team is picking apart the implications of the recent vote to shut down the bonding curve. You can read all about the vote in the **[latest blog](/blog/2024/announcing-the-outcome-of-swarms-bonding-curve-vote/)**.
 
 The vote also prompted **JS Track** to publish the **[source code](https://github.com/ethersphere/vote.ethswarm.org)** **for the bonding curve vote API**, along with improvements and bug fixes for Bee-JS, Swarm CLI (it's now possible to encode data for different levels of error tolerance) and Gateway Proxy.
 
 Due to Colony's transition to the Arbitrum chain, the Fair Data protocol team will have to recreate the **[Fairdrive DAO](https://github.com/fairDataSociety/Fairdrive-DAO)** on the said chain. And if you'd like to expand your knowledge of  the Fair Data Protocol, there's a [new tutorial](https://github.com/fairDataSociety/tutorials-fairdrive) available.
 
-To wrap it all up, [Swarm Summit is almost around the corner](https://blog.ethswarm.org/foundation/2024/swarm-summit-2024-upload-the-future/), with a little more than a month to go. If you have a Swarm-related paper that you would like to present to the community, you can submit it **[here](https://summit.ethswarm.org/swarm-summit-2024/cfp)**.
+To wrap it all up, [Swarm Summit is almost around the corner](/blog/2024/swarm-summit-2024-upload-the-future/), with a little more than a month to go. If you have a Swarm-related paper that you would like to present to the community, you can submit it **[here](https://summit.ethswarm.org/swarm-summit-2024/cfp)**.
 
 
 ## Tracks
@@ -74,7 +74,7 @@ To wrap it all up, [Swarm Summit is almost around the corner](https://blog.ethsw
 ### Ecosystem
 
 #### Bonding curve vote 
-* [Announcing the Outcome of Swarm’s Bonding Curve Vote](https://blog.ethswarm.org/foundation/2024/announcing-the-outcome-of-swarms-bonding-curve-vote/)
+* [Announcing the Outcome of Swarm’s Bonding Curve Vote](/blog/2024/announcing-the-outcome-of-swarms-bonding-curve-vote/)
 
 
 
@@ -98,13 +98,13 @@ To wrap it all up, [Swarm Summit is almost around the corner](https://blog.ethsw
 * A [guide to the new withdrawal feature](https://docs.ethswarm.org/docs/bee/working-with-bee/cashing-out#withdrawing-xbzz-rewards-and-native-xdai) for xDAI and xBZZ has been added.
 
 #### Educational Content
-* [DevOps for Beginners: Part One](https://blog.ethswarm.org/foundation/2024/devops-for-beginners-pt-one/)
+* [DevOps for Beginners: Part One](/blog/2024/devops-for-beginners-pt-one/)
 
 
 #### Content
-* [Swarm Summit 2024: Upload the future](https://blog.ethswarm.org/foundation/2024/swarm-summit-2024-upload-the-future/)
-* [Monthly Development Update – March 2024](https://blog.ethswarm.org/foundation/2024/monthly-development-update-march-2024/)
-* [Swarm Community Call 28 March – Recap](https://blog.ethswarm.org/foundation/2024/swarm-community-call-28-march-recap/)
+* [Swarm Summit 2024: Upload the future](/blog/2024/swarm-summit-2024-upload-the-future/)
+* [Monthly Development Update – March 2024](/blog/2024/monthly-development-update-march-2024/)
+* [Swarm Community Call 28 March – Recap](/blog/2024/swarm-community-call-28-march-recap/)
 
 
 

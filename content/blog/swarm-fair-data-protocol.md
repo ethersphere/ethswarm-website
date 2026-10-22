@@ -12,7 +12,7 @@ _template = "post"
 
 ## TL;DR
 
-Imagine a decentralised Dropbox, where all your files, documents and application data are stored securely and privately—only accessible to you or those you choose to share them with. **Swarm** and **Fair Data Protocol (FDP)** provide a decentralised, interoperable solution that builds on Swarm’s broader vision of the[ Web3 PC](https://blog.ethswarm.org/foundation/2022/swarm-networks-storage-rewards-go-live-as-it-moves-towards-a-web3-pc/#swarm-odyssey-the-first-web3-pc) and the Fair data society’s vision of a [fair data economy](https://fairdatasociety.org/blog/fair-data-economy/). This solution overcomes the limitations of traditional data silos, allowing users to retain full ownership of their data while ensuring seamless interoperability across dApps. For developers, FDP serves as a decentralised backend-as-a-service, allowing them to focus on building the dApp itself without the complexities of managing data storage.
+Imagine a decentralised Dropbox, where all your files, documents and application data are stored securely and privately—only accessible to you or those you choose to share them with. **Swarm** and **Fair Data Protocol (FDP)** provide a decentralised, interoperable solution that builds on Swarm’s broader vision of the[ Web3 PC](/blog/2022/swarm-networks-storage-rewards-go-live-as-it-moves-towards-a-web3-pc/#swarm-odyssey-the-first-web3-pc) and the Fair data society’s vision of a [fair data economy](https://fairdatasociety.org/blog/fair-data-economy/). This solution overcomes the limitations of traditional data silos, allowing users to retain full ownership of their data while ensuring seamless interoperability across dApps. For developers, FDP serves as a decentralised backend-as-a-service, allowing them to focus on building the dApp itself without the complexities of managing data storage.
 
 **Explore the demo:**
 
@@ -26,7 +26,7 @@ In today’s digital world, centralised platforms often hold control over our da
 
 ## Empowering digital freedom
 
-To reclaim control over our data, we need a storage solution that is both secure and decentralised—offering all the conveniences of Web 2.0 while removing the risks associated with centralised servers. This is where **[ Fair Data Protocol](https://fdp.fairdatasociety.org/)** comes in. It builds on Swarm’s broader vision of the[ Web3PC](https://blog.ethswarm.org/foundation/2022/swarm-networks-storage-rewards-go-live-as-it-moves-towards-a-web3-pc/#swarm-odyssey-the-first-web3-pc)—a decentralised personal computer that integrates Web3 directly into the operating system and gives users complete control over their data, empowering a [fair data economy](https://fairdatasociety.org/blog/fair-data-economy/).
+To reclaim control over our data, we need a storage solution that is both secure and decentralised—offering all the conveniences of Web 2.0 while removing the risks associated with centralised servers. This is where **[ Fair Data Protocol](https://fdp.fairdatasociety.org/)** comes in. It builds on Swarm’s broader vision of the[ Web3PC](/blog/2022/swarm-networks-storage-rewards-go-live-as-it-moves-towards-a-web3-pc/#swarm-odyssey-the-first-web3-pc)—a decentralised personal computer that integrates Web3 directly into the operating system and gives users complete control over their data, empowering a [fair data economy](https://fairdatasociety.org/blog/fair-data-economy/).
 
 
 ### Fair Data Protocol: Unified control across multiple dApps

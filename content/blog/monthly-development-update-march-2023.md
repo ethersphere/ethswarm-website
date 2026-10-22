@@ -29,7 +29,7 @@ The **Fair Data Protocol** released a **new version of** **the Fairdrive Desktop
 
 The **Ecosystem** is also buzzing with activity. We invite you to check out the open bounties and if your project is focused on doing social good, the Swarm Odyssey Data Upload sponsorship initiative is now sponsoring good data uploads to Swarm. You can also show your support for privacy and digital freedom by getting yourself some awesome swag in the [Freedom shop](https://freedomshop.org/collections/swarm).
 
-If you’re interested in future-proofing your website, the [new blog ](https://blog.ethswarm.org/foundation/2023/how-to-publish-a-website-on-swarm-using-the-swarm-desktop-app-a-step-by-step-guide/)by the **DevRel** team shows you how to publish it on the Swarm network and give it that Web3 boost.
+If you’re interested in future-proofing your website, the [new blog ](/blog/2023/how-to-publish-a-website-on-swarm-using-the-swarm-desktop-app-a-step/)by the **DevRel** team shows you how to publish it on the Swarm network and give it that Web3 boost.
 
 From 14–16 April, the Ethereum community will gather at a meetup in Zurich. Swarm's **Daniel A. Nagy** will be there to talk about the upcoming price oracle, and you can swing by our booth at any time for a friendly face-to-face chat with the team.
 
@@ -109,11 +109,11 @@ From 14–16 April, the Ethereum community will gather at a meetup in Zurich. Sw
 
 ##### Educational content
 
-- [How to Publish a Website on Swarm Using the Swarm Desktop App: A Step-by-Step Guide](https://blog.ethswarm.org/foundation/2023/how-to-publish-a-website-on-swarm-using-the-swarm-desktop-app-a-step-by-step-guide/)
+- [How to Publish a Website on Swarm Using the Swarm Desktop App: A Step-by-Step Guide](/blog/2023/how-to-publish-a-website-on-swarm-using-the-swarm-desktop-app-a-step/)
 
 ##### The Swarm Community Call
 
-- The Swarm Community Call, our main monthly online event, was held on 30 March. You can read a recap blog post about it [here](https://blog.ethswarm.org/foundation/2023/swarm-community-call-30-march-recap/).
+- The Swarm Community Call, our main monthly online event, was held on 30 March. You can read a recap blog post about it [here](/blog/2023/swarm-community-call-30-march-recap/).
 
 ### **Upcoming events**
 

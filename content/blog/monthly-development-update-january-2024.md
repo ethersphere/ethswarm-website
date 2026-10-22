@@ -13,7 +13,7 @@ _template = "post"
 
 In January, the Bee Track team focused on resolving network issues that appear to have a common denominator – the local store. Meanwhile, the Research Track is preparing for the **imminent release of Swarm 2.0**, featuring erasure codes that will deliver groundbreaking data availability. Both teams are also in the final stages of preparing the **2024 roadmap,** which is eagerly anticipated in the coming weeks.
 
-The Swarm Foundation struck two **new partnerships ([FuturED](https://blog.ethswarm.org/foundation/2024/swarm-foundation-partners-with-futured-in-the-national-accelerator-network/) and [ColdStack](https://blog.ethswarm.org/foundation/2024/swarm-unveils-partnership-with-coldstack/))**, while **[Context Protocol](https://blog.ethswarm.org/foundation/2024/context-protocol-integrates-the-swarm-network/)** decided to make Swarm part of their solution. The Fair Data Protocol team has just launched the **[Fairdrive DAO](https://github.com/fairDataSociety/Fairdrive-DAO)**, creating a decentralised governance framework with a focus on a reputation-based model.
+The Swarm Foundation struck two **new partnerships ([FuturED](/blog/2024/swarm-foundation-partners-with-futured-in-the-national-accelerator/) and [ColdStack](/blog/2024/swarm-unveils-partnership-with-coldstack/))**, while **[Context Protocol](/blog/2024/context-protocol-integrates-the-swarm-network/)** decided to make Swarm part of their solution. The Fair Data Protocol team has just launched the **[Fairdrive DAO](https://github.com/fairDataSociety/Fairdrive-DAO)**, creating a decentralised governance framework with a focus on a reputation-based model.
 
 A new detailed paper on **[erasure codes](https://papers.ethswarm.org/p/erasure/)** is out that delves into Swarm’s data availability. In addition, [Swarm's official blog](https://blog.ethswarm.org/) is richer by three fresh blogs and there's a cool new [bounty](https://app.dework.xyz/swarm-41421/main-space-85561) for creating a small dApp or utility concentrating on encrypted screenshots. Furthermore, sharing logs, code and other content on the Swarm network has been made effortless with PasteBee, which is available in the demo apps store.
 
@@ -51,10 +51,10 @@ And finally, the Swarm Community Call is set for 29 February. You can already as
 ### Ecosystem
 
 #### Partnerships
-* The Swarm Foundation Announces Groundbreaking Decentralised [EO Manifesto](https://blog.ethswarm.org/foundation/2024/the-swarm-foundation-announces-groundbreaking-decentralised-eo-manifesto/)
-* Swarm Foundation Partners with [FuturED](https://blog.ethswarm.org/foundation/2024/swarm-foundation-partners-with-futured-in-the-national-accelerator-network/) in the National Accelerator Network
-* Partnership with [ColdStack](https://blog.ethswarm.org/foundation/2024/swarm-unveils-partnership-with-coldstack/)
-* [Context Protocol](https://blog.ethswarm.org/foundation/2024/context-protocol-integrates-the-swarm-network/) Integrates the Swarm Network
+* The Swarm Foundation Announces Groundbreaking Decentralised [EO Manifesto](/blog/2024/the-swarm-foundation-announces-groundbreaking-decentralised-eo/)
+* Swarm Foundation Partners with [FuturED](/blog/2024/swarm-foundation-partners-with-futured-in-the-national-accelerator/) in the National Accelerator Network
+* Partnership with [ColdStack](/blog/2024/swarm-unveils-partnership-with-coldstack/)
+* [Context Protocol](/blog/2024/context-protocol-integrates-the-swarm-network/) Integrates the Swarm Network
 
 
 
@@ -83,9 +83,9 @@ And finally, the Swarm Community Call is set for 29 February. You can already as
 * PasteBee, a tool for quickly and easily sharing logs, code and other content on the Swarm network was added to the demo apps store.
 
 #### Content
-* [State of the Network: December](https://blog.ethswarm.org/foundation/2024/state-of-the-network-december/)
-* [Monthly Development Update – December 2023](https://blog.ethswarm.org/foundation/2024/monthly-development-update-december-2023/)
-* [Swarm Community Call, 25 January – Recap](https://blog.ethswarm.org/foundation/2024/swarm-community-call-25-january-recap/)
+* [State of the Network: December](/blog/2024/state-of-the-network-december/)
+* [Monthly Development Update – December 2023](/blog/2024/monthly-development-update-december-2023/)
+* [Swarm Community Call, 25 January – Recap](/blog/2024/swarm-community-call-25-january-recap/)
 
 
 ### People & Culture team:
@@ -96,7 +96,7 @@ And finally, the Swarm Community Call is set for 29 February. You can already as
 
 ### Events:
 ##### **Swarm Community Call – 25 January:** the monthly “stay up to date” event
-* The first Community Call of the year was held on 25 January, providing the latest core dev updates, a demonstration of Swarm’s ‘super feature’ – erasure coding, presenting Swarm CLI manifests, PasteBee, a new Python module for Bee API manifest and announcing fresh partnerships. You can read a recap blog post about the event [here](https://blog.ethswarm.org/foundation/2024/swarm-community-call-25-january-recap/).
+* The first Community Call of the year was held on 25 January, providing the latest core dev updates, a demonstration of Swarm’s ‘super feature’ – erasure coding, presenting Swarm CLI manifests, PasteBee, a new Python module for Bee API manifest and announcing fresh partnerships. You can read a recap blog post about the event [here](/blog/2024/swarm-community-call-25-january-recap/).
 
 
 ### Upcoming events

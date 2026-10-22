@@ -10,7 +10,7 @@ _template = "post"
 +++
 
 
-In February, the Bee Track invested significant effort into improving the performance and efficiency of Bee, with teams working on [version 2.5](https://blog.ethswarm.org/foundation/2025/bee-2-5-0-pre-release/), which brings enhancements to garbage collection, postage stamp handling, and optimizations for faster data retrieval and uploads.
+In February, the Bee Track invested significant effort into improving the performance and efficiency of Bee, with teams working on [version 2.5](/blog/2025/bee-2-5-0-pre-release/), which brings enhancements to garbage collection, postage stamp handling, and optimizations for faster data retrieval and uploads.
 
 At the same time, the Research Track has nearly completed multichain support, which is now nearing completion for final testing. Performance improvements and protocol efficiency boosts have been completed, with all metrics showing improvement.
 
@@ -22,7 +22,7 @@ All of these new features were covered in more detail in the latest Swarm Commun
 
 
 ### Bee Track 
-* The team has been working on [Bee v2.5](https://blog.ethswarm.org/foundation/2025/bee-2-5-0-pre-release/),  a major update focused on improving performance, stability, and overall efficiency. This version brings enhancements to garbage collection, better postage stamp handling, and optimizations for faster and more reliable data retrieval and uploads.
+* The team has been working on [Bee v2.5](/blog/2025/bee-2-5-0-pre-release/),  a major update focused on improving performance, stability, and overall efficiency. This version brings enhancements to garbage collection, better postage stamp handling, and optimizations for faster and more reliable data retrieval and uploads.
 * We are developing a new tool to gather insights into node behavior and network performance. This will help us understand upload/download speeds, storage availability, and response times across different regions. The participation will be fully voluntary and completely transparent regarding information sharing and data processing.
 
 
@@ -46,15 +46,15 @@ All of these new features were covered in more detail in the latest Swarm Commun
 
 
 #### Content 
-* [Bee Version 2.5.0 - Pre-release Notice](https://blog.ethswarm.org/foundation/2025/bee-2-5-0-pre-release/)
-* [Swarm Community Call, 30 January – Recap](https://blog.ethswarm.org/foundation/2025/swarm-community-call-30-january-recap/)
+* [Bee Version 2.5.0 - Pre-release Notice](/blog/2025/bee-2-5-0-pre-release/)
+* [Swarm Community Call, 30 January – Recap](/blog/2025/swarm-community-call-30-january-recap/)
 
 
 ### Events 
 ##### **Swarm Community Call – 27 February**
-February’s Call highlighted key updates and community initiatives. The first section covered the upcoming Bee [2.5.0 release](https://blog.ethswarm.org/foundation/2025/bee-2-5-0-pre-release/), which focuses on improving network performance. Community Talks explored the growing importance of data provenance solutions in the AI era and how Swarm can contribute to this evolving landscape. Additionally, a discussion was held on improving the developer experience, particularly around stamp management, to make storage handling on Swarm more intuitive.
+February’s Call highlighted key updates and community initiatives. The first section covered the upcoming Bee [2.5.0 release](/blog/2025/bee-2-5-0-pre-release/), which focuses on improving network performance. Community Talks explored the growing importance of data provenance solutions in the AI era and how Swarm can contribute to this evolving landscape. Additionally, a discussion was held on improving the developer experience, particularly around stamp management, to make storage handling on Swarm more intuitive.
 
-You are welcome to read the full recap [here](https://blog.ethswarm.org/foundation/2025/swarm-community-call-27-february-recap/). 
+You are welcome to read the full recap [here](/blog/2025/swarm-community-call-27-february-recap/). 
 
 
 ### Upcoming events

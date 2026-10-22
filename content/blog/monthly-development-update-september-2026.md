@@ -63,9 +63,9 @@ In September the Bee team focused on preparing the next release, with work acros
 
 #### Content
 
-* [Swarm Community Call, 24 September – Recap](https://blog.ethswarm.org/foundation/2026/swarm-community-call-24-september-recap/)
-* [State of the Network: August 2026](https://blog.ethswarm.org/foundation/2026/swarm-state-of-the-network-august-2026/)
-* [Monthly Development Update – August 2026](https://blog.ethswarm.org/foundation/2026/monthly-development-update-august-2026/)
+* [Swarm Community Call, 24 September – Recap](/blog/2026/swarm-community-call-24-september-recap/)
+* [State of the Network: August 2026](/blog/2026/swarm-state-of-the-network-august-2026/)
+* [Monthly Development Update – August 2026](/blog/2026/monthly-development-update-august-2026/)
 
 
 ### Events

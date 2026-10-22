@@ -98,17 +98,17 @@ We’re pleased to share the July Progress Report from Shtuka Research:[ ](https
 ### DevRel 
 
 #### Content
-* [Swarm Community Call, 26 June – Recap](https://blog.ethswarm.org/foundation/2025/swarm-community-call-26-june-recap/)
-* [Monthly Development Update – June 2025](https://blog.ethswarm.org/foundation/2025/monthly-development-update-june-2025/)
-* [State of the Network: June 2025](https://blog.ethswarm.org/foundation/2025/state-of-the-network-june-2025/)
-* [Bee 2.6.0 Release Notice Blog Post](https://blog.ethswarm.org/foundation/2025/bee-2-6-0-release/)
+* [Swarm Community Call, 26 June – Recap](/blog/2025/swarm-community-call-26-june-recap/)
+* [Monthly Development Update – June 2025](/blog/2025/monthly-development-update-june-2025/)
+* [State of the Network: June 2025](/blog/2025/state-of-the-network-june-2025/)
+* [Bee 2.6.0 Release Notice Blog Post](/blog/2025/bee-2-6-0-release/)
 
 
 ### Events 
 
 ##### **Swarm Community Call – 31 July**
 
-The July [Swarm Community Call](https://x.com/i/broadcasts/1zqKVjEPByAKB) provided an overview of the **[Bee v2.6.0](https://blog.ethswarm.org/foundation/2025/bee-2-6-0-release/)** release, which brought major improvements in performance, efficiency, and usability. 
+The July [Swarm Community Call](https://x.com/i/broadcasts/1zqKVjEPByAKB) provided an overview of the **[Bee v2.6.0](/blog/2025/bee-2-6-0-release/)** release, which brought major improvements in performance, efficiency, and usability. 
 
 The new Swarm Model Context Protocol (MCP) was also introduced—an initiative laying the foundation for decentralised AI. Currently in its Proof of Concept stage, MCP enables AI agents to leverage Swarm for storage and communication, with exciting developments on the horizon.
 

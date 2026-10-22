@@ -15,7 +15,7 @@ February was a strong month of steady execution across the stack: **Bee 2.7.0** 
 
 
 ### [Bee Track](https://github.com/ethersphere/bee) 
-* **Successful 2.7.0 Rollout:** [Bee 2.7.0](https://github.com/ethersphere/bee/releases/tag/v2.7.0) was officially released on February 10th as a safe, drop-in upgrade. The rollout has been highly successful, with nearly 90% of nodes already upgraded. You can find more detailed information about this release in our [blog post](https://blog.ethswarm.org/foundation/2026/bee-2-7-0-release/) and the full [release notes](https://github.com/ethersphere/bee/releases/tag/v2.7.0).
+* **Successful 2.7.0 Rollout:** [Bee 2.7.0](https://github.com/ethersphere/bee/releases/tag/v2.7.0) was officially released on February 10th as a safe, drop-in upgrade. The rollout has been highly successful, with nearly 90% of nodes already upgraded. You can find more detailed information about this release in our [blog post](/blog/2026/bee-2-7-0-release/) and the full [release notes](https://github.com/ethersphere/bee/releases/tag/v2.7.0).
 * **Active Testing for 2.7.1:** Following the release, the team identified further optimizations around libp2p and Kademlia. A Release Candidate for these improvements is already live on the public testnet.
 * **March Deliverables and Next Steps:** The 2.7.1 patch release is expected to land in March. This will be followed by additional patch releases to consistently improve node reliability and efficiency.
 
@@ -64,10 +64,10 @@ February was a strong month of steady execution across the stack: **Bee 2.7.0** 
 
 
 #### Content 
-* [Bee Version 2.7.0 Release Announcement](https://blog.ethswarm.org/foundation/2026/bee-2-7-0-release/)
-* [State of the Network: January 2026](https://blog.ethswarm.org/foundation/2026/state-of-the-network-january-2026/)
-* [Monthly Development Update – January 2026](https://blog.ethswarm.org/foundation/2026/monthly-development-update-january-2026/)
-* [Swarm Community Call January - Recap](https://blog.ethswarm.org/foundation/2026/swarm-community-call-january-recap/)
+* [Bee Version 2.7.0 Release Announcement](/blog/2026/bee-2-7-0-release/)
+* [State of the Network: January 2026](/blog/2026/state-of-the-network-january-2026/)
+* [Monthly Development Update – January 2026](/blog/2026/monthly-development-update-january-2026/)
+* [Swarm Community Call January - Recap](/blog/2026/swarm-community-call-january-recap/)
 
 
 ### Events 

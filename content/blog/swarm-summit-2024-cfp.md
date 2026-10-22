@@ -21,7 +21,7 @@ This time, we're setting up in Central Europe’s hidden gem, Ljubljana, Sloveni
 
 ## Better than ever
 
-This won’t be just another event. The 2024 Swarm Summit coincides with the biggest leap in Swarm’s tech—the launch of **[Swarm 2.0](https://blog.ethswarm.org/foundation/2024/announcing-bee-2.0-pioneering-next-gen-decentralised-storage/).** This **game-changing update** is opening doors to a future where the ability to share and store data empowers individuals and communities alike.
+This won’t be just another event. The 2024 Swarm Summit coincides with the biggest leap in Swarm’s tech—the launch of **[Swarm 2.0](/blog/2024/announcing-bee-2.0-pioneering-next-gen-decentralised-storage/).** This **game-changing update** is opening doors to a future where the ability to share and store data empowers individuals and communities alike.
 
 
 ## Your drive for the future: Call for Papers is now open

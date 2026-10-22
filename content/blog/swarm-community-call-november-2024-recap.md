@@ -16,7 +16,7 @@ In November, the Swarm Community Call brought exciting updates from across the p
 
 ## Bee release 2.3.0: Doubling the reserve size and GSOC updates
 
-Bee Product Owner Niki Papadatou opened the November session by discussing the upcoming release of [Bee 2.3.0](https://blog.ethswarm.org/foundation/2024/bee-2-3-pre-release/), set for 4 December. This release’s major feature is the introduction of [SWIP-21](https://github.com/ethersphere/SWIPs/pull/56/files): Reserve size doubling. By doubling their reserve, node operators will increase their chances of winning in the ‘Schelling game’, enhancing both their participation and rewards.
+Bee Product Owner Niki Papadatou opened the November session by discussing the upcoming release of [Bee 2.3.0](/blog/2024/bee-2-3-pre-release/), set for 4 December. This release’s major feature is the introduction of [SWIP-21](https://github.com/ethersphere/SWIPs/pull/56/files): Reserve size doubling. By doubling their reserve, node operators will increase their chances of winning in the ‘Schelling game’, enhancing both their participation and rewards.
 
 The release also includes updates to GSOC (Graffiti Single Owner Chunks), supporting multiple users contributing to single-owner chunks, which could foster a fresh wave of collaborative applications on Swarm. GSOC implementation opens up the road for dynamic content on Swarm, allowing collaboration between several users! GSOC will enable the construction of applications such as multi-user forums, social media sites, chat applications, and much more. 
 

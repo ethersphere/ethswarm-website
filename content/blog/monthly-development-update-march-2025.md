@@ -14,7 +14,7 @@ In March 2025, the Bee Track focused on improving upload and download efficiency
 
 The Research Track has brought the multichain support product to the MVP stage, and it’s now ready for community use and feedback. The JS Track released [Bee-JS](https://github.com/ethersphere/swarm-cli), now at version 9. This marks a significant overhaul of the library, adding token, elliptic, and Swarm classes, client-side chunking and stamping, and improved Postage Batch handling. The new release also includes the latest versions of [Create Swarm App](https://github.com/ethersphere/create-swarm-app), [Swarm-CLI](https://github.com/ethersphere/swarm-cli), and [Swarm Desktop](https://github.com/ethersphere/swarm-desktop). 
 
-The DevRel Documentation team published a [new GSOC page](https://docs.ethswarm.org/docs/develop/tools-and-features/gsoc) and reorganised the [Installation section](https://docs.ethswarm.org/docs/bee/installation/quick-start/). In case you missed it, the March Swarm Community Call covered these updates–you can read [the recap](https://blog.ethswarm.org/foundation/2025/swarm-community-call-27-march-recap/) or watch the event [here](https://x.com/i/broadcasts/1OwxWXggYgMKQ).
+The DevRel Documentation team published a [new GSOC page](https://docs.ethswarm.org/docs/develop/tools-and-features/gsoc) and reorganised the [Installation section](https://docs.ethswarm.org/docs/bee/installation/quick-start/). In case you missed it, the March Swarm Community Call covered these updates–you can read [the recap](/blog/2025/swarm-community-call-27-march-recap/) or watch the event [here](https://x.com/i/broadcasts/1OwxWXggYgMKQ).
 
 
 ### Bee Track 
@@ -80,9 +80,9 @@ Version 9 of Bee-JS has been released! It includes a major overhaul of the libra
 
 #### Content 
 
-* [Swarm Community Call, 27 February – Recap](https://blog.ethswarm.org/foundation/2025/swarm-community-call-27-february-recap/)
-* [Monthly Development Update – February 2025](https://blog.ethswarm.org/foundation/2025/monthly-development-update-february-2025/)
-* [State of the Network: February 2025](https://blog.ethswarm.org/foundation/2025/state-of-the-network-february-2025/)
+* [Swarm Community Call, 27 February – Recap](/blog/2025/swarm-community-call-27-february-recap/)
+* [Monthly Development Update – February 2025](/blog/2025/monthly-development-update-february-2025/)
+* [State of the Network: February 2025](/blog/2025/state-of-the-network-february-2025/)
 
 
 ### Events 
@@ -91,7 +91,7 @@ Version 9 of Bee-JS has been released! It includes a major overhaul of the libra
 
 [The March Swarm Community Call](https://x.com/i/broadcasts/1OwxWXggYgMKQ) covered significant progress on network stability following the Bee 2.5.0 release, multichain support, enhancements to node usability, ease of node spin-up. It also featured the new Bee-JS release and an OCI registry implementation on Swarm–all aimed at making Swarm more efficient and accessible.
 
- You are welcome to read the recap [here](https://blog.ethswarm.org/foundation/2025/swarm-community-call-27-march-recap/) or watch the [recording here](https://x.com/i/broadcasts/1OwxWXggYgMKQ). 
+ You are welcome to read the recap [here](/blog/2025/swarm-community-call-27-march-recap/) or watch the [recording here](https://x.com/i/broadcasts/1OwxWXggYgMKQ). 
 
 
 ### Upcoming events

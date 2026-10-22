@@ -9,7 +9,7 @@ title = "Monthly Development Update – November 2023"
 _template = "post"
 +++
 
-November was the month that set the final stage for the upcoming [Price Oracle](https://blog.ethswarm.org/foundation/2023/oracle-overview/), bringing with it massive security and pricing benefits. In the coming weeks, [erasure coding](https://blog.ethswarm.org/foundation/2023/erasure-coding-supercharges-swarm/) is coming to testnet, significantly increasing network reliability. The Research Track is also in the process of finishing writing the specifications for the Bee client.
+November was the month that set the final stage for the upcoming [Price Oracle](/blog/2023/oracle-overview/), bringing with it massive security and pricing benefits. In the coming weeks, [erasure coding](/blog/2023/erasure-coding-supercharges-swarm/) is coming to testnet, significantly increasing network reliability. The Research Track is also in the process of finishing writing the specifications for the Bee client.
 
 The November release of Bee ([v.1.17.6](https://github.com/ethersphere/bee/releases/tag/v1.17.6)) tackled many hardening issues, such as connectivity issues, additional chunk validation and retrieval multiplexing.
 
@@ -19,7 +19,7 @@ The Fair Data Protocol team has been hard at work to complete the merging of the
 
 Swarm’s docs are richer with a [new page](https://docs.ethswarm.org/docs/bee/working-with-bee/swarm-cli/) on ‘swarm-cli’ and troubleshooting.
 
-And to wrap it all up, we have a host of exciting events in the pipeline: from [Swarm 2.0](https://blog.ethswarm.org/foundation/2023/swarm-2.0/) to [Swarm Workshops on permissionless publishing](https://blog.ethswarm.org/foundation/2023/swarm-workshops-permissionless-publishing/) and setting up a [private Swarm Gateway](https://blog.ethswarm.org/foundation/2023/swarm-workshops-permissionless-publishing/).
+And to wrap it all up, we have a host of exciting events in the pipeline: from [Swarm 2.0](/blog/2023/swarm-2.0/) to [Swarm Workshops on permissionless publishing](/blog/2023/swarm-workshops-permissionless-publishing/) and setting up a [private Swarm Gateway](/blog/2023/swarm-workshops-permissionless-publishing/).
 
 ## Tracks
 
@@ -37,7 +37,7 @@ And to wrap it all up, we have a host of exciting events in the pipeline: from [
 
 - SPECS template of sections to be updated is underway for the end of the year to give full clarity of the system
 - Ph4 and the Oracle are being released 48 hours later than initially communicated due to a testing environment change. This release will bring massive security and pricing benefits to the network
-- [Erasure codes](https://blog.ethswarm.org/foundation/2023/erasure-coding-supercharges-swarm/) is nearing its debut onto the testnet
+- [Erasure codes](/blog/2023/erasure-coding-supercharges-swarm/) is nearing its debut onto the testnet
 
 ### JS Track
 
@@ -136,10 +136,10 @@ And to wrap it all up, we have a host of exciting events in the pipeline: from [
 
 #### Content
 
-- [Erasure Coding Supercharges Swarm](https://blog.ethswarm.org/foundation/2023/erasure-coding-supercharges-swarm/)
-- [Swarm Workshops: Permissionless Publishing](https://blog.ethswarm.org/foundation/2023/swarm-workshops-permissionless-publishing/)
-- [State of the Network: October](https://blog.ethswarm.org/foundation/2023/state-of-the-network-october/)
-- [Swarm 2.0 - #generate freedom](https://blog.ethswarm.org/foundation/2023/swarm-2.0/)
+- [Erasure Coding Supercharges Swarm](/blog/2023/erasure-coding-supercharges-swarm/)
+- [Swarm Workshops: Permissionless Publishing](/blog/2023/swarm-workshops-permissionless-publishing/)
+- [State of the Network: October](/blog/2023/state-of-the-network-october/)
+- [Swarm 2.0 - #generate freedom](/blog/2023/swarm-2.0/)
 
 ### People & Culture team:
 
@@ -150,22 +150,22 @@ And to wrap it all up, we have a host of exciting events in the pipeline: from [
 
 ##### Swarm Community Call – November 2023
 
-- The Swarm Community Call, our main monthly online event, was held on 30 November. You can read a recap blog post about it [here](https://blog.ethswarm.org/foundation/2023/swarm-community-call-30-november-recap/).
+- The Swarm Community Call, our main monthly online event, was held on 30 November. You can read a recap blog post about it [here](/blog/2023/swarm-community-call-30-november-recap/).
 
 #### Upcoming events
 
-##### **Workshop: [Decentralise Earth Observation! ](https://blog.ethswarm.org/foundation/2023/decentralize-earth-observation/)**
+##### **Workshop: [Decentralise Earth Observation! ](/blog/2023/decentralize-earth-observation/)**
 
-- [Decentralise Earth Observation! ](https://blog.ethswarm.org/foundation/2023/decentralize-earth-observation/)European Space Agency Phi-lab and Web3 technologies workshop
+- [Decentralise Earth Observation! ](/blog/2023/decentralize-earth-observation/)European Space Agency Phi-lab and Web3 technologies workshop
 
-##### **Workshop: [“Decentralise Your Blog](https://blog.ethswarm.org/foundation/2023/swarm-workshops-permissionless-publishing/): A Guide to Censorship-Resistant Blogging**
+##### **Workshop: [“Decentralise Your Blog](/blog/2023/swarm-workshops-permissionless-publishing/): A Guide to Censorship-Resistant Blogging**
 
-- **6 December** on [Discord](https://discord.com/channels/799027393297514537/966664597186699304): a workshop [“Decentralise Your Blog](https://blog.ethswarm.org/foundation/2023/swarm-workshops-permissionless-publishing/): A Guide to Censorship-Resistant Blogging”. Learn to publish blogs on Swarm that are resistant to censorship and control. No command line knowledge needed. [Add to Calendar](https://www.addevent.com/event/sU19334495)
+- **6 December** on [Discord](https://discord.com/channels/799027393297514537/966664597186699304): a workshop [“Decentralise Your Blog](/blog/2023/swarm-workshops-permissionless-publishing/): A Guide to Censorship-Resistant Blogging”. Learn to publish blogs on Swarm that are resistant to censorship and control. No command line knowledge needed. [Add to Calendar](https://www.addevent.com/event/sU19334495)
 
-##### **Workshop: Hosting on Swarm:** [Setting Up a Private Swarm Gateway](https://blog.ethswarm.org/foundation/2023/swarm-workshops-permissionless-publishing/)\*\*
+##### **Workshop: Hosting on Swarm:** [Setting Up a Private Swarm Gateway](/blog/2023/swarm-workshops-permissionless-publishing/)\*\*
 
-- **13 December** on [Discord](https://discord.com/channels/799027393297514537/966664597186699304): a workshop “Hosting on Swarm: **[Setting Up a Private Swarm Gateway”](https://blog.ethswarm.org/foundation/2023/swarm-workshops-permissionless-publishing/)**. Learn to set up a private Swarm gateway to enhance the security and performance of your decentralised applications (dApps), platforms or web pages. [Add to Calendar](https://www.addevent.com/event/Gr19334590)
+- **13 December** on [Discord](https://discord.com/channels/799027393297514537/966664597186699304): a workshop “Hosting on Swarm: **[Setting Up a Private Swarm Gateway”](/blog/2023/swarm-workshops-permissionless-publishing/)**. Learn to set up a private Swarm gateway to enhance the security and performance of your decentralised applications (dApps), platforms or web pages. [Add to Calendar](https://www.addevent.com/event/Gr19334590)
 
 ##### **Swarm 2.0 - annual winter solstice**
 
-- **21 December**: December’s Community Call will not be happening on Discord, as the Swarm Foundation is instead throwing its annual winter solstice event – **[join us for the launch of the Swarm 2.0 era!](https://blog.ethswarm.org/foundation/2023/swarm-2.0/)** #GenerateFreedom [Mark your calendar](https://www.addevent.com/event/lf19253018)!
+- **21 December**: December’s Community Call will not be happening on Discord, as the Swarm Foundation is instead throwing its annual winter solstice event – **[join us for the launch of the Swarm 2.0 era!](/blog/2023/swarm-2.0/)** #GenerateFreedom [Mark your calendar](https://www.addevent.com/event/lf19253018)!

@@ -12,13 +12,13 @@ _template = "post"
 
 ## Swarm 2.0 – a new level of reliability and decentralisation
 
-For Swarm, the winter solstice is always the time for big announcements. And [this year’s unveiling of Swarm 2.0 in an online event](https://app.streameth.org/swarm/swarm_winter_solstice/session/swarm_winter_solstice_full), simply titled “Swarm 2.0”, exceeded expectations. Swarm 2.0 introduces the decentralised **[Price Oracle](https://blog.ethswarm.org/foundation/2023/oracle-overview/)** and **[erasure codes](https://blog.ethswarm.org/foundation/2023/erasure-coding-supercharges-swarm/)** to the Swarm network, creating something utterly unique in the decentralised storage space.
+For Swarm, the winter solstice is always the time for big announcements. And [this year’s unveiling of Swarm 2.0 in an online event](https://app.streameth.org/swarm/swarm_winter_solstice/session/swarm_winter_solstice_full), simply titled “Swarm 2.0”, exceeded expectations. Swarm 2.0 introduces the decentralised **[Price Oracle](/blog/2023/oracle-overview/)** and **[erasure codes](/blog/2023/erasure-coding-supercharges-swarm/)** to the Swarm network, creating something utterly unique in the decentralised storage space.
 
 Viktor Trón, one of Swarm’s co-founders, set the stage with his introductory address: “It is a peer-to-peer decentralised storage provision system with decentralised price control that is resilient to different forms of attack and which brings proper market conditions to storage provision.” The result is a profound leap in secure decentralised data storage, creating a **completely self-sufficient and decentralised system**.
 
 Additionally, **Callum Toner** from the Swarm Foundation’s (SF) Research Track emphasised that Swarm 2.0 represents a perfect storage system with incentives that aligns supply and demand. “This is also what really sets Web 2.0 and Web3 apart, the underpinned incentives,” Callum added.
 
-Moreover, the implementation of **erasure codes** adds a whole new level of data availability to the network. With a **99.999999%** **availability assurance** Swarm guarantees [data availability](https://blog.ethswarm.org/foundation/2023/erasure-coding-supercharges-swarm/) that easily rivals even the biggest incumbents. Erasure codes can make up for all the swings in the state of the network, always ensuring perfect uploads and downloads.
+Moreover, the implementation of **erasure codes** adds a whole new level of data availability to the network. With a **99.999999%** **availability assurance** Swarm guarantees [data availability](/blog/2023/erasure-coding-supercharges-swarm/) that easily rivals even the biggest incumbents. Erasure codes can make up for all the swings in the state of the network, always ensuring perfect uploads and downloads.
 
 Add hardened privacy and security mechanisms, and you get a Swarm network that is ready for enterprise-level adoption.
 
@@ -38,7 +38,7 @@ One of the driving forces behind this expansion is the **Great Data Upload (GDU)
 
 To sustain this growth momentum, Črt announced a heightened focus on nurturing and advancing the node operator community. Recognising their crucial role in providing data storage, Swarm will introduce a "Node Operator of the Year" award in Q2/Q3 2024 to acknowledge their contributions.
 
-For those interested in becoming node operators, Swarm’s welcoming and very helpful **[Discord community](https://discord.com/channels/799027393297514537/966664551628161064)** (node-operators channel) is THE place to start. To make things even easier, Swarm has forged a partnership with **[Dappnode](https://blog.ethswarm.org/foundation/2023/swarm-and-dappnode-joining-forces-to-empower-decentralised-storage/)** to provide a plug-and-play solution.
+For those interested in becoming node operators, Swarm’s welcoming and very helpful **[Discord community](https://discord.com/channels/799027393297514537/966664551628161064)** (node-operators channel) is THE place to start. To make things even easier, Swarm has forged a partnership with **[Dappnode](/blog/2023/swarm-and-dappnode-joining-forces-to-empower-decentralised-storage/)** to provide a plug-and-play solution.
 
 ## Forging new collaborations with ESA and Polygon
 

@@ -78,9 +78,9 @@ Three notable releases have been created for Swarm-CLI the past month, which all
 
 #### Content
 
-* [Monthly Development Update – April 2026](https://blog.ethswarm.org/foundation/2026/monthly-development-update-april-2026/)
-* [State of the Network: April 2026](https://blog.ethswarm.org/foundation/2026/swarm-state-of-the-network-april-2026/)
-* [Swarm Community Call, 30 April – Recap](https://blog.ethswarm.org/foundation/2026/swarm-community-call-30-april-recap/)
+* [Monthly Development Update – April 2026](/blog/2026/monthly-development-update-april-2026/)
+* [State of the Network: April 2026](/blog/2026/swarm-state-of-the-network-april-2026/)
+* [Swarm Community Call, 30 April – Recap](/blog/2026/swarm-community-call-30-april-recap/)
 
 
 ### Events
