@@ -63,7 +63,7 @@ npm run check      # typecheck + lint + token check — run before every commit
   `<FaqSection page="/…" />` shows the ones for that page. Answers are paragraphs of plain
   text with `[label](https://…)` links. Seeded from spindle `knowledge/faq.md`.
 - `content/where-to-go-next.json` — per page: title, optional description, background
-  `tone`, and exactly 4 cards (`label`, `href`, `text`, `link`), transcribed from that
+  `tone`, and 4 cards (`label`, `href`, `text`, `link`; 2 where the others aren't built), transcribed from that
   page's wireframe. Only pages whose wireframe has the section get an entry.
 - Both are checked at build time: unknown pages or missing fields fail the build.
 

@@ -169,4 +169,4 @@ there is no hi-fi frame. Papers, PDFs and descriptions from papers.ethswarm.org
 | *Content:* "In Bee since …" for Batch Utilisation and Non-local Redundancy (XXX in the frame) | left out | `data/papers.ts` |
 | *Content:* the editor's note on how current a paper is: written for the whitepaper only | whitepaper only | `data/papers.ts` (`note`) |
 | *Content:* abstracts: the whitepaper, Non-local Redundancy and DREAM have their own; the others show papers.ethswarm.org's description as "About this paper" | as described | `data/papers.ts` (`abstract`) |
-| Where to go next: Research Hub and Media Archive aren't built | cards without a link | `content/where-to-go-next.json` |
+| Where to go next: the frame's Research Hub and Media Archive cards (pages not built) | left out: Developer Hub and Grants only | `content/where-to-go-next.json` |
