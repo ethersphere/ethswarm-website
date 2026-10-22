@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { calendarLinks, type CalendarEvent } from "@/lib/calendar";
+import { cn } from "@/utils/cn";
 
 declare global {
   interface Window {
@@ -13,7 +14,8 @@ declare global {
  * with it, a click outside closes it and each choice is counted in Matomo (live site only),
  * under the same event names the community-calls site uses.
  */
-export function CalendarPicker({ event }: { event: CalendarEvent }) {
+/** `wide`: the full width of its column, as the buttons in a narrow card. */
+export function CalendarPicker({ event, wide }: { event: CalendarEvent; wide?: boolean }) {
   const ref = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const close = (e: MouseEvent) => {
@@ -23,8 +25,8 @@ export function CalendarPicker({ event }: { event: CalendarEvent }) {
     return () => document.removeEventListener("click", close);
   }, []);
   return (
-    <details ref={ref} className="group relative inline-block">
-      <summary className="type-action inline-flex h-9 cursor-pointer list-none items-center gap-2 border border-paper-line-strong px-4 text-paper-text-primary transition-colors hover:bg-paper-surface-hover focus-visible:outline-2 focus-visible:outline-paper-text-primary [&::-webkit-details-marker]:hidden">
+    <details ref={ref} className={cn("group relative", wide ? "block w-full" : "inline-block")}>
+      <summary className={cn("type-action inline-flex h-9 cursor-pointer list-none items-center gap-2 border border-paper-line-strong px-4 text-paper-text-primary transition-colors hover:bg-paper-surface-hover focus-visible:outline-2 focus-visible:outline-paper-text-primary [&::-webkit-details-marker]:hidden", wide && "w-full justify-center")}>
         <svg viewBox="0 0 24 24" aria-hidden="true" className="size-3.5 shrink-0">
           <path fill="currentColor" d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z" />
         </svg>

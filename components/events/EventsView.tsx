@@ -103,16 +103,19 @@ function Heading({ e, big }: { e: SwarmEvent; big?: boolean }) {
  * The links of an event still to come: Watch on Swarm as the main button beside Add to
  * Calendar, X and YouTube under it as "Also on" (Gasper). Without a Swarm stream, plain links.
  */
-function Actions({ e, className }: { e: SwarmEvent; className?: string }) {
+/* `stacked`: in a narrow card the two buttons go full width, one above the other. */
+function Actions({ e, className, stacked }: { e: SwarmEvent; className?: string; stacked?: boolean }) {
   const swarm = e.links.find((l) => l.label === SWARM);
   const others = e.links.filter((l) => l !== swarm);
   return (
     <div className={cn("flex flex-col items-start gap-4", className)}>
       {swarm ? (
         <>
-          <div className="flex flex-wrap items-center gap-3">
-            <Cta href={swarm.href}>{SWARM}</Cta>
-            {e.calendar && <CalendarPicker event={e.calendar} />}
+          <div className={stacked ? "flex w-full flex-col gap-2" : "flex flex-wrap items-center gap-3"}>
+            <Cta href={swarm.href} className={stacked ? "w-full" : undefined}>
+              {SWARM}
+            </Cta>
+            {e.calendar && <CalendarPicker event={e.calendar} wide={stacked} />}
           </div>
           {others.length > 0 && (
             <p className="type-label-value flex flex-wrap items-center gap-x-3 gap-y-1 text-paper-text-muted">
@@ -180,7 +183,7 @@ function Card({ e, upcoming }: { e: SwarmEvent; upcoming?: boolean }) {
           ))}
         </ul>
         {upcoming ? (
-          <Actions e={e} className="mt-auto pt-1" />
+          <Actions e={e} className="mt-auto pt-1" stacked />
         ) : (
           (e.links.length > 0 || e.calendar) && (
             <div className="mt-auto flex flex-col items-start gap-4 pt-1">
