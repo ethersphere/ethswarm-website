@@ -23,6 +23,12 @@ const PAGES = [
   "blog/events/",
   "blog/page/2/",
   "blog/2026/bee-2-8-3-release/",
+  "events/",
+  "events/streams/",
+  "papers/",
+  "foundation/",
+  "jobs/",
+  "privacy/",
 ];
 const WIDTHS = [1440, 768, 390];
 const BG_PAGE = readFileSync("styles/tokens.css", "utf8").match(/--color-bg-page:\s*([^;]+);/)![1].trim();

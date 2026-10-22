@@ -4,4 +4,4 @@
  * of failing on them. When a page is built, delete its line here: from then on a broken
  * link to it fails the check.
  */
-export const NOT_BUILT_YET = ["foundation/", "jobs/", "privacy/", "research-hub/", "events/", "papers/"];
+export const NOT_BUILT_YET = ["research-hub/"];

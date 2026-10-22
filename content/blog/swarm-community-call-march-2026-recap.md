@@ -17,7 +17,7 @@ _template = "post"
 
 The call opened with an introduction to Koss, who will focus on community engagement and moderation – primarily on Discord, with increased presence on X as well. The goal is straightforward: The focus is on keeping feedback flowing from the community into the team, improving channel coordination, and supporting ecosystem monitoring and growth.
 
-Koss also shared updates on the newly launched **[workshop series](workshops.swarm.bzz.link)**. The first session, **“Intro to Swarm,”** aired the day before the call and is [available to rewatch](https://youtube.com/live/lkrNZJFCmOc). Three more workshops are scheduled:
+Koss also shared updates on the newly launched **[workshop series](https://workshops.swarm.bzz.link)**. The first session, **“Intro to Swarm,”** aired the day before the call and is [available to rewatch](https://youtube.com/live/lkrNZJFCmOc). Three more workshops are scheduled:
 * **8 April: Decentralizing your agent with Swarm MCP**
 * **5 May: How to decentralize any frontend** 
 * **12 May: Decentralized streaming** 

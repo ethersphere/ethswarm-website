@@ -189,7 +189,7 @@ export function Possibility({
                 title={s.title}
                 onClick={() => setIndex(i)}
                 className={cn(
-                  "type-label relative cursor-pointer pt-[5px] pb-1 tabular-nums transition-colors outline-none hover:text-text-primary focus-visible:outline-1 focus-visible:outline-text-primary",
+                  "type-label relative cursor-pointer scroll-mt-28 pt-[5px] pb-1 tabular-nums transition-colors outline-none hover:text-text-primary focus-visible:outline-1 focus-visible:outline-text-primary",
                   i === index ? "text-text-primary" : "text-text-muted",
                 )}
               >

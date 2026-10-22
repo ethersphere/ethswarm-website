@@ -41,7 +41,7 @@ To wrap it all up, the latest [Swarm Community Call recap is out](/blog/2024/swa
     * Fixed an issue in browsers where the tar header was not properly filled when uploading multiple files
 
 
-#### [Dashboard](https://github.com/ethersphere/bee-dashboard) & [Desktop App](desktop.ethswarm.org)
+#### [Dashboard](https://github.com/ethersphere/bee-dashboard) & [Desktop App](https://desktop.ethswarm.org)
 * New dApps were added
     * Decentralised Wiki
     * Decentralised OpenStreetMap

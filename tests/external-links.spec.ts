@@ -6,15 +6,21 @@ import { crawl, pool } from "./crawl";
  * Links to other sites, each address checked once. Run on its own (npm run test:external):
  * other sites go down, rate-limit and block robots, so this one is read, not trusted.
  * Fails on an address on the site's own pages that is gone (404, 410) or doesn't answer
- * at all. A site that refuses robots (401, 403, 429, LinkedIn's 999, X) or has a server
+ * at all (an X post or broadcast too: asked as a browser, x.com's 404 means gone). A site
+ * that refuses robots (401, 403, 429, LinkedIn's 999, X otherwise) or has a server
  * error is only listed, and so are dead links inside old blog posts: they were written
  * years ago and were already dead on blog.ethswarm.org (see external-links.json).
  */
 const REFUSES_ROBOTS = new Set([401, 403, 405, 429, 999]);
-const ROBOT_WALLS = /^https?:\/\/(www\.)?(x\.com|twitter\.com|linkedin\.com)\//;
+const ROBOT_WALLS = /^https?:\/\/(www\.)?(twitter\.com|linkedin\.com)\//;
+// x.com answers a browser: 200 for a broadcast or profile that exists, 404 for one that is
+// gone (22 Oct: 12 community-call broadcasts). Asked as a browser, its 404 is trusted.
+const X = /^https?:\/\/(www\.)?x\.com\//;
+const BROWSER = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 const POST = /^\/blog\/\d{4}\//;
 
 test("links to other sites still lead somewhere @external", async ({ request, baseURL }, testInfo) => {
+  test.skip(testInfo.project.name === "bzz", "other sites are the same from every path: checked once, at the root");
   test.setTimeout(30 * 60_000);
   const root = baseURL!;
   const origin = new URL(root).origin;
@@ -32,7 +38,7 @@ test("links to other sites still lead somewhere @external", async ({ request, ba
   const unsure: string[] = [];
   await pool([...onPages.keys()], 8, async (url) => {
     const ask = (method: "HEAD" | "GET") =>
-      request.fetch(url, { method, failOnStatusCode: false, timeout: 20_000, headers: { "user-agent": "Mozilla/5.0 (ethswarm.org link check)" } });
+      request.fetch(url, { method, failOnStatusCode: false, timeout: 20_000, headers: { "user-agent": X.test(url) ? BROWSER : "Mozilla/5.0 (ethswarm.org link check)" } });
     let code: number | string;
     try {
       code = (await ask("HEAD")).status();
@@ -47,7 +53,7 @@ test("links to other sites still lead somewhere @external", async ({ request, ba
     if (typeof code === "number" && code < 400) return;
     const pages = [...onPages.get(url)!].sort((a, b) => Number(POST.test(a)) - Number(POST.test(b)));
     const line = `${url}  :  ${code}  (on ${pages.length} page${pages.length > 1 ? "s" : ""}, e.g. ${pages[0]})`;
-    if (ROBOT_WALLS.test(url) || (typeof code === "number" && (REFUSES_ROBOTS.has(code) || code >= 500))) unsure.push(line);
+    if (ROBOT_WALLS.test(url) || (X.test(url) && code !== 404) || (typeof code === "number" && (REFUSES_ROBOTS.has(code) || code >= 500))) unsure.push(line);
     else if (pages.every((page) => POST.test(page))) goneInPosts.push(line);
     else gone.push(line);
   });

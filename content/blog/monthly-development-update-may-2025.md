@@ -14,7 +14,7 @@ May’s Swarm Community Call covered all of this and more. You can [watch the re
 
 Node onboarding became even faster—nodes now spin up in under 5 minutes thanks to improved warm-up logic and postage snapshot support. The in-browser node project kicked off, spearheaded by Pavel with the Bee team’s protocol-level support, initially focused on WebSocket integration and more.
 
-The Research Track took the [Multichain App](app.ethswarm.org) across the finish line, finalising it for production release along with fresh documentation. Meanwhile, SWIPs got reshuffled, bringing key pullsync enhancements and DA/insurance proposals front and centre.
+The Research Track took the [Multichain App](https://app.ethswarm.org) across the finish line, finalising it for production release along with fresh documentation. Meanwhile, SWIPs got reshuffled, bringing key pullsync enhancements and DA/insurance proposals front and centre.
 
 JS Track had a busy month, pushing five new [Bee-JS](https://github.com/ethersphere/swarm-cli) updates (9.1.2 to 9.4.0). These included smarter batch handling, streamlined methods, human-friendly formatting, and new utility functions. [Swarm-CLI](https://github.com/ethersphere/swarm-cli) kept pace, syncing to Bee-JS improvements with version 2.28.0.
 

@@ -17,7 +17,7 @@
     "check:images": "node scripts/check-images.mjs",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "test:e2e": "playwright test --grep-invert @external",
-    "test:external": "playwright test --grep @external --project root --project remote"
+    "test:external": "playwright test --grep @external"
   },
   "dependencies": {
     "clsx": "2.1.1",

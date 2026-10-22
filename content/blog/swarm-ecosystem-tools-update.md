@@ -13,7 +13,7 @@ The Bee client is a powerful piece of software which has been developed to reali
 
 ## Bee JS
 
-[Bee JS](https://github.com/ethersphere/bee-js) is a Javascript library which makes it easy for developers to connect their applications to Swarm’s decentralised storage network. Rather than interacting directly with Bee’s HTTP API, devs simply need to add Bee JS to their app to get instant access to a range of commonly used methods (downloadFile, uploadFile, etc.). See the [Bee JS docs](bee-js.ethswarm.org/) for details.
+[Bee JS](https://github.com/ethersphere/bee-js) is a Javascript library which makes it easy for developers to connect their applications to Swarm’s decentralised storage network. Rather than interacting directly with Bee’s HTTP API, devs simply need to add Bee JS to their app to get instant access to a range of commonly used methods (downloadFile, uploadFile, etc.). See the [Bee JS docs](https://bee-js.ethswarm.org/) for details.
 
 ![](/uploads/swarm-tools-01.webp)
 

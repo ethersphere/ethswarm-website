@@ -93,3 +93,46 @@ test("404 page leads back home", async ({ page, baseURL }) => {
   await page.getByRole("link", { name: "Back to the home page" }).click();
   await expect(page).toHaveURL(baseURL!);
 });
+
+test("events: a filter switches in place, the address follows, Back returns", async ({ page, baseURL }) => {
+  await page.goto("events/");
+  const filters = page.getByRole("navigation", { name: "Kinds of events" });
+  const all = await page.locator("article").count();
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await filters.getByRole("link", { name: "Community calls" }).click();
+  await expect(page).toHaveURL(`${baseURL}events/community-calls/`);
+  await expect(filters.getByRole("link", { name: "Community calls" })).toHaveAttribute("aria-current", "page");
+  expect(await page.evaluate(() => Math.round(scrollY))).toBe(600); // no jump to the top
+  const calls = page.locator("article");
+  expect(await calls.count()).toBeLessThan(all);
+  const kinds = (await calls.locator("p.type-label").allTextContents()).filter((t) => t.includes(" · ")); // "Swarm-hosted · Community call"
+  expect(kinds.length).toBe(await calls.count());
+  for (const kind of kinds) expect(kind).toMatch(/· Community call$/);
+  await page.goBack();
+  await expect(page).toHaveURL(`${baseURL}events/`);
+  await expect(page.locator("article")).toHaveCount(all);
+});
+
+test("events: a filter's own page works when opened directly", async ({ page }) => {
+  await page.goto("events/workshops/");
+  await expect(page.getByRole("navigation", { name: "Kinds of events" }).getByRole("link", { name: "Workshops" })).toHaveAttribute("aria-current", "page");
+  const kinds = (await page.locator("article p.type-label").allTextContents()).filter((t) => t.includes(" · "));
+  expect(kinds.length).toBeGreaterThan(0);
+  for (const kind of kinds) expect(kind).toMatch(/· Workshop$/);
+});
+
+test("events: Show all past events, and Add to Calendar where there is one", async ({ page }) => {
+  await page.goto("events/");
+  const past = page.locator("#past");
+  const before = await past.locator("article").filter({ visible: true }).count();
+  await past.getByText(/Show all past events/).click();
+  expect(await past.locator("article").filter({ visible: true }).count()).toBeGreaterThan(before);
+
+  const calendar = page.locator("details", { hasText: "Add to Calendar" }).first();
+  if (await calendar.count()) {
+    await calendar.locator("summary").click();
+    const options = calendar.locator("a");
+    await expect(options).toHaveCount(5);
+    expect(await options.first().getAttribute("href")).toMatch(/^https:\/\/calendar\.google\.com\//);
+  }
+});

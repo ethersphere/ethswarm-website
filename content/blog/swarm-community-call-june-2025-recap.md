@@ -19,7 +19,7 @@ Here are the key takeaways from the session:
 
 Callum Toner and Ljubiša Gačević discussed the postponed Bee 2.6.0 release, emphasising security and thorough testing to ensure network integrity. Key improvements in the upcoming version include significantly faster node spin-up times, refined transaction cost estimates, and a revamped testing environment with dedicated smart contracts and isolated mainnet clusters to simulate future migrations. Upcoming priorities include improvements to the testing framework, updates to the handshake protocol, and exploration of shared TCP listeners for WebSockets.
 
-Callum also highlighted the multichain application, which is designed to simplify interaction with Swarm across different blockchain ecosystems. The app is now available for public testing at [app.ethswarm.org](app.ethswarm.org). Further features are planned following the launch, including ENS integrations and additional multichain support.
+Callum also highlighted the multichain application, which is designed to simplify interaction with Swarm across different blockchain ecosystems. The app is now available for public testing at [app.ethswarm.org](https://app.ethswarm.org). Further features are planned following the launch, including ENS integrations and additional multichain support.
 
 
 ## Swarmonomics Research Initiative

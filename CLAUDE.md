@@ -22,6 +22,13 @@ npm run test:e2e   # browser tests on out/ (build first), at a root and under /b
 npm run test:external  # links to other sites (slow, they flake; read the report)
 ```
 
+CI runs `test:e2e` on every pull request into `staging` and `main` (`.github/workflows/check.yaml`,
+job `e2e`): every page and link, links to a spot on a page landing in view (not under the
+sticky header), the clicks that matter. A failure blocks the merge; the report is the
+`playwright-report` artifact. `test:external` runs Mondays and on demand
+(`external-links.yaml`); it fails only on a dead link on the site's own pages, and lists dead
+links in old blog posts and sites that refuse robots in its `external-links` artifact.
+
 Point the browser tests at a deployed copy with `BASE_URL`, e.g.
 `BASE_URL=https://ethswarm-website-staging.vercel.app/ npm run test:e2e`. The first run on
 a machine needs the browser: `npx playwright install chromium`.
