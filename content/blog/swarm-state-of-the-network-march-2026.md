@@ -1,7 +1,7 @@
 +++
 draft = false
-banner = "/uploads/sotn-mar-26.webp"
-images = [ "/uploads/sotn-mar-26.webp" ]
+banner = "/uploads/sotn-march-2026.webp"
+images = [ "/uploads/sotn-march-2026.webp" ]
 categories = [ "Development updates" ]
 date = 2026-04-20T00:00:00.000Z
 description = "This report provides an overview of the Swarm network's key metrics for March 2026, including rewards, participation levels, and node distribution, and places them in context with recent monthly trends."
