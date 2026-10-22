@@ -3,8 +3,8 @@
  * the components it uses ("Section / Why Swarm exists" 7639:1268, "Possibility carousel"
  * Page=Landing 7639:2440–2840).
  *
- * Destinations from Andrea's link inventory (#20). The Book of Swarm PDF is not here yet, so
- * "Read the book" shows without a link; see docs/missing-content.md. "Swarm news" is not built: its headlines, authors, dates and
+ * Destinations from Andrea's link inventory (#20); "Read the book" opens the Book of Swarm
+ * PDF (/papers/book-of-swarm.pdf, also on the Paper Library). "Swarm news" is not built: its headlines, authors, dates and
  * images are placeholders in the frame.
  */
 
@@ -124,7 +124,7 @@ export const book = {
   title: "The Book of Swarm",
   subtitle: "The foundation and philosophy behind the Swarm network.",
   text: "Tracing the evolution of the web from its early days to the decentralized future, the Book of Swarm explores the ideas, architecture, and economic principles that power a self-sovereign digital society. It bridges vision and engineering - from peer-to-peer incentives to privacy by design - showing how Swarm makes digital freedom technically and economically sustainable.",
-  action: { label: "Read the book" } as Action,
+  action: { label: "Read the book", href: "/papers/book-of-swarm.pdf" } as Action,
 };
 
 /** "Ecosystem highlights": six cards on bg/surface-quiet. Logos in public/images/landing/. */

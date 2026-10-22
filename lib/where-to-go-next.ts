@@ -5,7 +5,7 @@
 import raw from "@/content/where-to-go-next.json";
 import { knownPages } from "@/lib/routes";
 
-/** No href: a placeholder card from the sticker sheet, shown without a link. */
+/** No href: a placeholder card from the sticker sheet, or a destination not built yet; shown without a link. */
 export type NextCard = { label: string; href?: string; text: string; link: string; external: boolean };
 /** "page": bg-page section with bg-surface cards. "surface": bg-surface section with bg-page cards. */
 export type NextSteps = { title: string; description?: string; tone: "page" | "surface"; cards: NextCard[] };
@@ -37,6 +37,8 @@ function check(entries: Record<string, RawEntry>): Record<string, NextSteps> {
         if (entry.placeholder === true && card.href === undefined) {
           return { label: card.label, text: card.text, link: card.link, external: false };
         }
+        // href null: the destination page isn't built yet; the card shows without a link.
+        if (card.href === null) return { label: card.label, text: card.text, link: card.link, external: false };
         if (!isText(card.href)) throw new Error(`${at}: missing href`);
         const external = /^https:\/\//.test(card.href);
         // A card may point at a section of a page ("/run-a-node/#reference-setup"): check the page.

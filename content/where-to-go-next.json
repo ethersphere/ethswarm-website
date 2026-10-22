@@ -271,5 +271,35 @@
         "link": "Read the network updates"
       }
     ]
+  },
+  "/papers": {
+    "title": "From reading to building",
+    "tone": "surface",
+    "cards": [
+      {
+        "label": "Research Hub",
+        "href": null,
+        "text": "Active investigations, open problems, and the proposals behind protocol changes. Where the work happens before it becomes a paper.",
+        "link": "Go to Research Hub"
+      },
+      {
+        "label": "Developer Hub",
+        "href": "/developer-hub",
+        "text": "The specifications on this page, implemented: Bee, the APIs, and the libraries built on them. Where protocol becomes working code.",
+        "link": "Go to Developer Hub"
+      },
+      {
+        "label": "Grants and Funding",
+        "href": "/grants",
+        "text": "Several of these papers describe open problems. The grants programme funds work on them, year-round, with no minimum team size.",
+        "link": "See the Grants"
+      },
+      {
+        "label": "Media Archive",
+        "href": null,
+        "text": "Talks, seminars and interviews where the authors explain this work in their own words, for anyone who would rather listen than read.",
+        "link": "Browse the archive"
+      }
+    ]
   }
 }
