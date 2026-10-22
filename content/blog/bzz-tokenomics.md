@@ -8,6 +8,8 @@ references_and_footnotes = [ ]
 title = "BZZ Tokenomics"
 _template = "post"
 +++
+> *Written in October 2021. For how BZZ works today, see [Tokenomics](/tokenomics/).*
+
 
 In recent weeks, there has been continuous interest from the Swarm community in learning more about the project’s tokenomics. This blog is for all you BZZ holders, node operators, Swarm riders and anyone else who is interested in decentralised data ownership. The goal is to provide all the essential info on the topic of Swarm’s tokenomics.
 
