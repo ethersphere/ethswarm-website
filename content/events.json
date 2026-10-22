@@ -148,10 +148,6 @@
       "image": "/images/events/scc072026.webp",
       "links": [
         {
-          "label": "Watch on X",
-          "href": "https://x.com/i/broadcasts/1nJOLLAawNExR"
-        },
-        {
           "label": "Watch on YouTube",
           "href": "https://www.youtube.com/live/5oWG03EtQN4"
         }
@@ -171,10 +167,6 @@
       ],
       "image": "/images/events/scc0626.webp",
       "links": [
-        {
-          "label": "Watch on X",
-          "href": "https://x.com/i/broadcasts/1vJpPPDPMmbJE"
-        },
         {
           "label": "Watch on YouTube",
           "href": "https://www.youtube.com/live/hOWuTt89W78"
@@ -196,10 +188,6 @@
       ],
       "image": "/images/events/scc0526.webp",
       "links": [
-        {
-          "label": "Watch on X",
-          "href": "https://x.com/i/broadcasts/1PKqrEZkLkeGb"
-        },
         {
           "label": "Watch on YouTube",
           "href": "https://youtube.com/live/8wpS8tuiE6o"
@@ -276,10 +264,6 @@
       "image": "/images/events/scc-april26.webp",
       "links": [
         {
-          "label": "Watch on X",
-          "href": "https://x.com/i/broadcasts/1jGXgezqEqoKZ"
-        },
-        {
           "label": "Watch on YouTube",
           "href": "https://youtube.com/live/3vMBhtm6FjE"
         }
@@ -339,10 +323,6 @@
       "image": "/images/events/scc-march-2026.webp",
       "links": [
         {
-          "label": "Watch on X",
-          "href": "https://x.com/i/broadcasts/1dxYljlkMwyJX"
-        },
-        {
           "label": "Watch on YouTube",
           "href": "https://youtube.com/live/bRkYQfXbawA"
         }
@@ -390,8 +370,8 @@
       "image": "/images/events/scc022026.webp",
       "links": [
         {
-          "label": "Watch on X",
-          "href": "https://x.com/i/broadcasts/1mrGmByzOLkJy"
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/watch?v=pbUokx7LAxE"
         }
       ]
     },
@@ -412,6 +392,10 @@
         {
           "label": "Watch on X",
           "href": "https://x.com/i/broadcasts/1vOxwdqaeAPKB"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/watch?v=MvkefwQrqWQ"
         }
       ]
     },
@@ -432,6 +416,10 @@
         {
           "label": "Watch on X",
           "href": "https://x.com/i/broadcasts/1ZkJzZdLAAdJv"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/watch?v=nEw96H4hPbQ"
         }
       ]
     },
@@ -452,6 +440,10 @@
         {
           "label": "Watch on X",
           "href": "https://x.com/i/broadcasts/1dRKZaRPabNxB"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/watch?v=Ac3rSwaOvaE"
         }
       ]
     },
@@ -470,8 +462,8 @@
       "image": "/images/events/scc-recap-1025.webp",
       "links": [
         {
-          "label": "Watch on X",
-          "href": "https://x.com/i/broadcasts/1ynKOMeyPkXJR"
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/watch?v=G_EfTDvLPko"
         }
       ]
     },
@@ -490,8 +482,8 @@
       "image": "/images/events/scc-recap-092025.webp",
       "links": [
         {
-          "label": "Watch on X",
-          "href": "https://x.com/i/broadcasts/1MYGNlbpVoXxw"
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/watch?v=43w9lD0_hkU"
         }
       ]
     },
@@ -510,8 +502,8 @@
       "image": "/images/events/scc-recap0825.webp",
       "links": [
         {
-          "label": "Watch on X",
-          "href": "https://x.com/i/broadcasts/1djGXVNypnLxZ"
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/watch?v=yGAW7FFxna8"
         }
       ]
     },
@@ -530,8 +522,8 @@
       "image": "/images/events/scc-recap0725.webp",
       "links": [
         {
-          "label": "Watch on X",
-          "href": "https://x.com/i/broadcasts/1zqKVjEPByAKB"
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/watch?v=Z5HXEi3fgYI"
         }
       ]
     },
@@ -550,8 +542,8 @@
       "image": "/images/events/scc-recap0625.webp",
       "links": [
         {
-          "label": "Watch on X",
-          "href": "https://x.com/i/broadcasts/1vAxRDNzWQZGl"
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/watch?v=rxFqUFvLQ_Y"
         }
       ]
     },
@@ -570,8 +562,8 @@
       "image": "/images/events/scc-recap-0525.webp",
       "links": [
         {
-          "label": "Watch on X",
-          "href": "https://x.com/i/broadcasts/1ynJOldpDgwxR"
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/watch?v=8CHJ7w6YFh0"
         }
       ]
     },
@@ -592,6 +584,10 @@
         {
           "label": "Watch on X",
           "href": "https://x.com/i/broadcasts/1vOxwXQrXzgKB"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/watch?v=gGZUc3t8kaU"
         }
       ]
     },
@@ -612,6 +608,10 @@
         {
           "label": "Watch on X",
           "href": "https://x.com/i/broadcasts/1OwxWXggYgMKQ"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/watch?v=kVpZs99sfhg"
         }
       ]
     },
