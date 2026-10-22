@@ -169,3 +169,17 @@ there is no hi-fi frame. Papers, PDFs and descriptions from papers.ethswarm.org
 | *Content:* the editor's note on how current a paper is: written for the whitepaper only | whitepaper only | `data/papers.ts` (`note`) |
 | *Content:* abstracts: the whitepaper, Non-local Redundancy and DREAM have their own; the others show papers.ethswarm.org's description as "About this paper" | as described | `data/papers.ts` (`abstract`) |
 | Where to go next: the frame's Research Hub and Media Archive cards (pages not built) | left out: Developer Hub and Grants only | `content/where-to-go-next.json` |
+
+## Foundation (`/foundation/`), Jobs (`/jobs/`), Privacy policy (`/privacy/`)
+
+Built 22 Oct from the lo-fi frame "about foundation + jobs" (6709:8261); no hi-fi frame, and
+none at all for the privacy policy. Copy word for word from www.ethswarm.org/foundation, /jobs
+and /privacy.
+
+| Missing | Now | Fill in |
+|---|---|---|
+| Hi-fi design for the three pages | drawn like the Reading Room (masthead over the paper surface); the policy as a blog post | `pages/foundation.tsx`, `pages/jobs.tsx`, `pages/privacy.tsx` |
+| *Content:* Council of the Foundation portraits (5) | a placeholder with the member's initials | `pages/foundation.tsx`, `data/foundation.ts` (`council`) |
+| *Content:* a line per council member (the frame and the current site give name and role only) | name and role | `data/foundation.ts` (`council`) |
+| *Legal:* the policy's "Google Web Fonts" section: this site self-hosts its fonts and loads nothing from Google; the effective date is still 10 May 2021 | word for word | `content/privacy.md` |
+| *Legal:* the policy names Matomo on "www.ethswarm.org"; previews and staging send no analytics (see CLAUDE.md) | word for word | `content/privacy.md` |
