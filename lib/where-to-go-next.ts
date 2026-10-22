@@ -3,7 +3,7 @@
  * content/where-to-go-next.json. Checked at build time.
  */
 import raw from "@/content/where-to-go-next.json";
-import { knownPages } from "@/lib/routes";
+import { isPlanned, knownPages } from "@/lib/routes";
 
 /** No href: a placeholder card from the sticker sheet, shown without a link. */
 export type NextCard = { label: string; href?: string; text: string; link: string; external: boolean };
@@ -44,6 +44,8 @@ function check(entries: Record<string, RawEntry>): Record<string, NextSteps> {
         const target = card.href.split("#")[0].replace(/(.)\/$/, "$1");
         if (!external && !knownPages.has(target)) throw new Error(`${at}: unknown page "${card.href}"`);
         if (target === page) throw new Error(`${at}: a page cannot point to itself`);
+        // Not built yet (Research Hub): the card as drawn, as plain text, until the page exists.
+        if (!external && isPlanned(card.href)) return { label: card.label, text: card.text, link: card.link, external: false };
         return { label: card.label, href: card.href, text: card.text, link: card.link, external };
       }),
     };

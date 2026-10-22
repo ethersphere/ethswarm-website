@@ -41,7 +41,7 @@ According to Dr. Wood, Swarm was thought to be a place for publication where cre
 
 Unlike BitTorrent, Swarm would provide encryption, so that the nodes that host information were protected from censorship, would be more flexible, and provide incentives. In its semi-permanent storage, users could store their data for as long as they wish to. Next up, Ethereum and Swarm started to take shape.
 
-![ÐΞVcon-0. Source: archive.devcon.org](/uploads/og6.jpeg)
+![ÐΞVcon-0. Source: archive.devcon.org](/uploads/og6.webp)
 *ÐΞVcon-0. Source: archive.devcon.org*
 
 [Devcon 0](https://archive.devcon.org) (ÐΞVcon-0) that happened in Berlin in late November 2014 was the first developer conference for Ethereum and Swarm. Long prior to the launch of Ethereum, the earliest builders and co-founders gathered in the Kreuzberg neighborhood to outline their work and designs for the future of Ethereum. It is a great resource to learn about the historical context and the early ethos of the project.

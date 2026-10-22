@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-december-solstice-edition-recap"
-banner = "/uploads/SCC122025-RECAP.webp"
-images = [ "/uploads/SCC122025-RECAP.webp" ]
+banner = "/uploads/scc-recap-december-2025.webp"
+images = [ "/uploads/scc-recap-december-2025.webp" ]
 categories = [ "Events" ]
 date = 2026-01-07T04:00:00.000Z
 description = "The Solstice edition of the Swarm Community Call offered a thorough overview of the past half year, and if there was a single meta-theme, it was this: Swarm is trying to make decentralization feel less like a ceremony and more like a default."

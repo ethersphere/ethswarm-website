@@ -68,6 +68,16 @@ LIVE_OWNER = {"/foundation/2021/#1-meanwhile-in-swarm/": "swarm-state-of-the-net
 EDITOR_NOTES = {
     "bzz-tokenomics": "> *Written in October 2021. For how BZZ works today, see [Tokenomics](/tokenomics/).*",
 }
+# Links inside a post that were already broken on blog.ethswarm.org, found by the browser
+# tests (22 Oct): post → {as written: what it should be}. A heading with another id; an
+# image asked for as .jpeg that the Hugo repo has as .png.
+LINK_FIXES = {
+    "bee-v2.3.0-pre-release-notice": {"#Step-Four-Re-stake-xBZZ": "#step-14-re-stake-xbzz"},
+    "the-origins-of-swarm": {"/uploads/og6.jpeg": "/uploads/og6.png"},
+}
+# A link to another site written without "https://" ("](app.ethswarm.org)"): a browser
+# reads it as a page of this site. Only domain endings, so "](image.png)" is left alone.
+BARE_DOMAIN = re.compile(r"\]\(((?:[a-z0-9-]+\.)+(?:org|link|com|io|net|limo|eth|dev)(?:/[^)\s]*)?)\)")
 # Longest URL ending that keeps every built file path within Swarm's 100-character limit
 # (_next/data/b/blog/<year>/<slug>.json), with a 2-character margin. Longer ones are
 # cut at a word boundary.
@@ -187,6 +197,9 @@ def main() -> None:
             lines.insert(0, f'slug = "{slug}"')
         if name in EDITOR_NOTES:
             body = EDITOR_NOTES[name] + "\n\n" + body
+        for written, right in LINK_FIXES.get(name, {}).items():
+            body = body.replace(f"]({written})", f"]({right})")
+        body = BARE_DOMAIN.sub(r"](https://\1)", body)
         (OUT_POSTS / src.name).write_text("+++\n" + "\n".join(lines) + "\n+++\n" + body, encoding="utf-8")
 
         for ref in UPLOAD_REF.findall(front + body):

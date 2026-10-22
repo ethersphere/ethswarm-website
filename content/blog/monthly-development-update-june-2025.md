@@ -99,7 +99,7 @@ Documentation now includes clear, dedicated [instructions for stake migration](h
 
 
 ##### **Swarm Community Call – 26 June**
-The June's [Swarm Community Call](https://x.com/i/broadcasts/1vOxwXQrXzgKB) provided important updates from core development, including details on why the Bee 2.6.0 release was postponed, and launch plans for the Multichain app, which is ready for public testing at [app.ethswarm.org](app.ethswarm.org). 
+The June's [Swarm Community Call](https://x.com/i/broadcasts/1vOxwXQrXzgKB) provided important updates from core development, including details on why the Bee 2.6.0 release was postponed, and launch plans for the Multichain app, which is ready for public testing at [app.ethswarm.org](https://app.ethswarm.org). 
 
 Andrew and Aata from Shtuka Research introduced a new research programme aimed at advancing the Swarm economy through rigorous econometric and mechanism design studies. Finally, Mirko da Corte from Etherna presented performance and UX innovations developed through Bee.net and Beehive, sharing findings from their 8-month research into enhancing Swarm's user experience.
 

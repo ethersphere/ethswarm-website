@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-january-recap"
-banner = "/uploads/SCC012026-RECAP.webp"
-images = [ "/uploads/SCC012026-RECAP.webp" ]
+banner = "/uploads/scc-recap-january-2026.webp"
+images = [ "/uploads/scc-recap-january-2026.webp" ]
 categories = [ "Events" ]
 date = 2026-02-03T04:00:00.000Z
 description = "The first Swarm Community Call of 2026 focused on what’s shipping next in Bee 2.7, what the Research track is stabilizing at the protocol level, and two concrete ecosystem integrations..."

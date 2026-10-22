@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-30-july-recap"
-banner = "/uploads/SCC0726-recap.webp"
-images = [ "/uploads/SCC0726-recap.webp" ]
+banner = "/uploads/scc-recap-july-2026.webp"
+images = [ "/uploads/scc-recap-july-2026.webp" ]
 categories = [ "Events" ]
 date = 2026-08-05T00:00:00.000Z
 description = "July’s Swarm Community Call covered the protocol work following Bee 2.8.1 — Hive peer discovery, PullSync hardening, simulation tooling and backward compatibility between versions — a research reprioritization toward network usability, and a community talk introducing Vertex, an independent Rust implementation of a Swarm node."

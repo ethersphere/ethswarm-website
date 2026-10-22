@@ -10,10 +10,29 @@ const noSubscription = () => () => {};
  * ink line, then "Share". The full URL is only known in the browser; the server renders
  * the path, so both share actions still work as plain links without JavaScript.
  */
-export function Rail({ path, sections }: { path: string; sections: TocEntry[] }) {
+/** `part`: the id of the part of the post this rail stands beside, when the post has several (see below). */
+export function Rail({ path, sections, part }: { path: string; sections: TocEntry[]; part?: string }) {
   const url = useSyncExternalStore(noSubscription, () => window.location.href.split("#")[0], () => sitePath(path));
   const [current, setCurrent] = useState(sections[0]?.id);
   const [copied, setCopied] = useState(false);
+  // A post cut by a dot band has a rail beside each part; only the one whose part holds the
+  // middle of the window shows, so two never appear at once. Without JavaScript both stay.
+  const [shown, setShown] = useState(true);
+  useEffect(() => {
+    const el = part ? document.getElementById(part) : null;
+    if (!el) return;
+    const check = () => {
+      const r = el.getBoundingClientRect(), mid = window.innerHeight / 2;
+      setShown(r.top <= mid && r.bottom >= mid);
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [part]);
 
   useEffect(() => {
     const headings = sections.map((s) => document.getElementById(s.id)).filter((el): el is HTMLElement => el !== null);
@@ -39,7 +58,7 @@ export function Rail({ path, sections }: { path: string; sections: TocEntry[] })
 
   const action = "type-action text-paper-text-primary hover:text-paper-accent";
   return (
-    <div className="flex flex-col gap-5">
+    <div className={cn("flex flex-col gap-5 transition-opacity duration-300", !shown && "pointer-events-none opacity-0")} aria-hidden={!shown || undefined}>
       {sections.length > 0 && (
         <nav aria-label="On this page" className="hidden lg:block">
           <p className="type-label text-paper-text-muted">On this page</p>
@@ -67,7 +86,7 @@ export function Rail({ path, sections }: { path: string; sections: TocEntry[] })
           {copied ? "Link copied" : "Copy link"}
         </a>
         <a href={`https://x.com/intent/tweet?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer" className={action}>
-          X / Twitter
+          X
         </a>
       </div>
     </div>

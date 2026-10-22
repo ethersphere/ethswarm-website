@@ -174,7 +174,7 @@ export const categories: Category[] = [
         tag: "IPFS MIGRATION",
         text: "Building IPSH — an IPFS-compatible protocol that exposes familiar endpoints while persisting data on Swarm. Positioned as a practical alternative to centralized pinning services: meet IPFS developers where they are, offer real persistence guarantees. Also HejBit: Swarm storage for Nextcloud and WordPress without wallets. Both open source.",
         context: "IPSH converts IPFS users to Swarm without asking them to change their stack or learn a new API.",
-        href: "https://github.com/MetaProvide/nextcloud-swarm",
+        href: "https://github.com/MetaProvide/nextcloud-swarm-plugin",
       },
       {
         name: "SwarmID",

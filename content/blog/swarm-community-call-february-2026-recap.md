@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-26-february-recap"
-banner = "/uploads/scc0226-recap.webp"
-images = [ "/uploads/scc0226-recap.webp" ]
+banner = "/uploads/scc-recap-february-2026.webp"
+images = [ "/uploads/scc-recap-february-2026.webp" ]
 categories = [ "Events" ]
 date = 2026-03-04T00:00:00.000Z
 description = "February’s Swarm Community Call focused on three areas: a look back at the Bee 2.7 release and what comes next, a walkthrough of the new “Building on Swarm” developer guides, and a forward-looking community talk on identity management."

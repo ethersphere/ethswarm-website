@@ -69,10 +69,17 @@ export const navigation: NavGroup[] = [
     label: "Reading Room",
     description: "News, docs, papers, and media",
     // "Reading Room open" variant: Docs and Media Archive dropped (Docs stays in the strip).
+    // Research Hub left out until its page exists (Gasper, 22 Oct; see plannedPages).
     items: [
       { name: "Papers", description: "Swarm's formalized research output", href: "/papers" },
-      { name: "Research Hub", description: "Explore the ideas powering change", href: "/research-hub", planned: true },
       { name: "Blog", description: "News and updates from the ecosystem", href: "/blog" },
     ],
   },
 ];
+
+/**
+ * Pages drawn in the frames but not built, and not in the menu yet (Gasper, 22 Oct). Content
+ * files may still name them (a "Where to go next" card, the page's own entry); a card that
+ * points at one is shown as plain text, not a link, until the page exists.
+ */
+export const plannedPages = ["/research-hub"];

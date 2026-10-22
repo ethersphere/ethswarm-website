@@ -152,7 +152,7 @@ After updating your node to v2.3.0 and manually migrating your stake, you can en
 #### **Step 2.1**: Stake at least 20 xBZZ 
 
 {{< admonition info >}}
-This step can also be done while manually restaking during [step 1.4](#Step-Four-Re-stake-xBZZ) of the v2.3.0 update process. See section above for details.
+This step can also be done while manually restaking during [step 1.4](#step-14-re-stake-xbzz) of the v2.3.0 update process. See section above for details.
 {{< /admonition >}}
 
 The reserve doubling feature comes with an increase in the required minimum xBZZ stake from 10 xBZZ to 20 xBZZ. 

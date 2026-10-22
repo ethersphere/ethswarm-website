@@ -1,7 +1,7 @@
 +++
 slug = "swarm-community-call-30-april-recap"
-banner = "/uploads/SCCRecap0426.webp"
-images = [ "/uploads/SCCRecap0426.webp" ]
+banner = "/uploads/scc-recap-april-2026.webp"
+images = [ "/uploads/scc-recap-april-2026.webp" ]
 categories = [ "Events" ]
 date = 2026-05-05T00:00:00.000Z
 description = "April’s Swarm Community Call was intentionally different: rather than the usual monthly segment rotation, the call served as a high-level report-out from the Swarm Accelerator Hackweek in Budapest..."

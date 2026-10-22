@@ -6,8 +6,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build && node scripts/relativize-build.mjs && node scripts/check-out-paths.mjs && node scripts/check-paths-anywhere.mjs",
+    "dev": "node scripts/og-images.mjs && next dev",
+    "build": "node scripts/og-images.mjs && next build && node scripts/relativize-build.mjs && node scripts/check-out-paths.mjs && node scripts/check-paths-anywhere.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run lint && npm run check:tokens && npm run check:images",
@@ -15,7 +15,9 @@
     "images": "node scripts/images.mjs",
     "streams": "node scripts/fetch-streams.mjs",
     "check:images": "node scripts/check-images.mjs",
-    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
+    "test:e2e": "playwright test --grep-invert @external",
+    "test:external": "playwright test --grep @external"
   },
   "dependencies": {
     "clsx": "2.1.1",
@@ -27,6 +29,7 @@
     "tailwind-merge": "3.4.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@tailwindcss/postcss": "4.1.18",
     "@types/node": "25.0.3",
     "@types/react": "19.2.7",

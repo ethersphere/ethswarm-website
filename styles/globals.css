@@ -526,7 +526,7 @@
     color: var(--color-paper-text-secondary);
   }
   .post-body > * + * { margin-top: 1.5rem; }
-  .post-body :is(h2, h3) { scroll-margin-top: 5rem; }
+  .post-body :is(h2, h3, h4, h5, h6) { scroll-margin-top: 5rem; }
   .post-body h2 { @apply type-h2; color: var(--color-paper-text-primary); }
   .post-body h3 { @apply type-h3; color: var(--color-paper-text-primary); }
   .post-body h4 { @apply type-action; color: var(--color-paper-text-primary); }

@@ -1,7 +1,7 @@
 +++
 slug = "monthly-development-update-february-2026"
-banner = "/uploads/devupdate0226.webp"
-images = [ "/uploads/devupdate0226.webp" ]
+banner = "/uploads/devupdate-february-2026.webp"
+images = [ "/uploads/devupdate-february-2026.webp" ]
 categories = [ "Development updates" ]
 date = 2026-02-05T00:00:00.000Z
 description = "February was a strong month of steady execution across the stack: Bee 2.7.0 rolled out smoothly and is already followed by active testing for the next patch release..."

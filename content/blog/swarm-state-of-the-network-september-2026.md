@@ -1,7 +1,7 @@
 +++
 draft = false
-banner = "/uploads/sotn-sep-26.webp"
-images = [ "/uploads/sotn-sep-26.webp" ]
+banner = "/uploads/sotn-september-2026.webp"
+images = [ "/uploads/sotn-september-2026.webp" ]
 categories = [ "Development updates" ]
 date = 2026-10-12T00:00:00.000Z
 description = "This report provides an overview of the Swarm network's key metrics for September 2026, including rewards, participation levels, and node distribution, and places them in context with recent monthly trends."
