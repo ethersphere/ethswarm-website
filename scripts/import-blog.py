@@ -10,7 +10,8 @@ Re-runnable until the switch: posts keep being written in the Hugo repo until th
   section; Gasper, 22 Oct), to content/blog/, text unchanged except:
   leading blank lines removed, Hugo-only `url` / `aliases` lines dropped, and a
   `slug` added where the live URL does not end in the file name, and links to another
-  post's old blog address pointed at its new one (URL endings longer than
+  post's old blog address pointed at its new one, and an editor's note above a few old posts
+  (EDITOR_NOTES) (URL endings longer than
   70 characters are shortened, for Swarm's path limit). New URL rule:
   /blog/<year>/<slug or file name>/.
 - Copies content/_index.md (featured posts) unchanged to content/blog/_index.md.
@@ -63,6 +64,10 @@ LIVE_DRAFTS = {"bee-v0.6.0-release-update-public-demo", "swarm-community-call-23
 # Two posts share an old URL and the old blog shows the one named here (its text checked
 # against the live page, 22 Oct); otherwise the first file in url_first order keeps it.
 LIVE_OWNER = {"/foundation/2021/#1-meanwhile-in-swarm/": "swarm-state-of-the-network"}
+# A note put above a post's text, for old posts readers could take as current (Gasper, 22 Oct).
+EDITOR_NOTES = {
+    "bzz-tokenomics": "> *Written in October 2021. For how BZZ works today, see [Tokenomics](/tokenomics/).*",
+}
 # Longest URL ending that keeps every built file path within Swarm's 100-character limit
 # (_next/data/b/blog/<year>/<slug>.json), with a 2-character margin. Longer ones are
 # cut at a word boundary.
@@ -180,6 +185,8 @@ def main() -> None:
             lines.append(line)
         if slug != name:
             lines.insert(0, f'slug = "{slug}"')
+        if name in EDITOR_NOTES:
+            body = EDITOR_NOTES[name] + "\n\n" + body
         (OUT_POSTS / src.name).write_text("+++\n" + "\n".join(lines) + "\n+++\n" + body, encoding="utf-8")
 
         for ref in UPLOAD_REF.findall(front + body):
