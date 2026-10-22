@@ -2,6 +2,7 @@ import type { GetStaticProps } from "next";
 import Head from "next/head";
 import { Fragment } from "react";
 import { Masthead } from "@/components/blog/Masthead";
+import { CalendarPicker } from "@/components/events/CalendarPicker";
 import { SectionHead } from "@/components/blog/PostRows";
 import { Container } from "@/components/layout/Container";
 import { sitePath } from "@/components/Link";
@@ -48,7 +49,7 @@ function DateBadge({ date }: { date: string }) {
   );
 }
 
-function Links({ links, calendar }: Pick<SwarmEvent, "links" | "calendar">) {
+function Links({ links }: Pick<SwarmEvent, "links">) {
   const cls = "type-link text-paper-text-secondary underline-offset-2 hover:text-paper-text-primary hover:underline";
   return (
     <div className="flex flex-wrap gap-x-5 gap-y-2">
@@ -57,16 +58,6 @@ function Links({ links, calendar }: Pick<SwarmEvent, "links" | "calendar">) {
           {l.label} <span aria-hidden="true" className="text-accent-default">→</span>
         </a>
       ))}
-      {calendar && (
-        <>
-          <a href={calendar.google} target="_blank" rel="noopener noreferrer" className={cls}>
-            Add to Google Calendar <span aria-hidden="true" className="text-accent-default">→</span>
-          </a>
-          <a href={calendar.ics} className={cls}>
-            Add to calendar (.ics) <span aria-hidden="true" className="text-accent-default">→</span>
-          </a>
-        </>
-      )}
     </div>
   );
 }
@@ -94,7 +85,7 @@ function Heading({ e, big }: { e: SwarmEvent; big?: boolean }) {
 /* "Community call" featured card (the frame's wide card): poster left, details right. */
 function Featured({ e }: { e: SwarmEvent }) {
   return (
-    <article className="grid overflow-hidden border border-paper-line-strong bg-paper-surface lg:grid-cols-[1.4fr_1fr]">
+    <article className="grid border border-paper-line-strong bg-paper-surface lg:grid-cols-[1.4fr_1fr]">
       <img src={sitePath(e.image)} alt="" className="aspect-video w-full self-center object-cover" />
       <div className="flex flex-col gap-5 p-6 sm:p-8">
         <Heading e={e} big />
@@ -106,8 +97,9 @@ function Featured({ e }: { e: SwarmEvent }) {
             </li>
           ))}
         </ul>
-        <div className="mt-auto pt-2">
-          <Links links={e.links} calendar={e.calendar} />
+        <div className="mt-auto flex flex-col items-start gap-4 pt-2">
+          <Links links={e.links} />
+          {e.calendar && <CalendarPicker event={e.calendar} />}
         </div>
       </div>
     </article>

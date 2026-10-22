@@ -5,6 +5,7 @@
  * decided when the site is built (each new call is a content update and a rebuild anyway).
  */
 import raw from "@/content/events.json";
+import type { CalendarEvent } from "@/lib/calendar";
 
 export type EventLink = { label: string; href: string };
 export type SwarmEvent = {
@@ -21,7 +22,8 @@ export type SwarmEvent = {
   items: string[];
   image: string;
   links: EventLink[];
-  calendar?: { google: string; ics: string };
+  /** For "Add to Calendar" (upcoming events): start and end in UTC, as "20261029T160000Z". */
+  calendar?: CalendarEvent;
 };
 
 const KINDS = new Set(["Community call", "Workshop"]);
@@ -37,6 +39,11 @@ function check(entries: unknown[]): SwarmEvent[] {
     if (!ev.image!.startsWith("/images/events/")) throw new Error(`${at}: image must be in /images/events/`);
     if (!Array.isArray(ev.items)) throw new Error(`${at}: items must be a list`);
     if (!Array.isArray(ev.links) || ev.links.some((l) => !isText(l?.label) || !/^https:\/\//.test(l?.href ?? ""))) throw new Error(`${at}: links need a label and an https address`);
+    if (ev.calendar) {
+      const c = ev.calendar;
+      if (![c.start, c.end].every((t) => /^\d{8}T\d{6}Z$/.test(t ?? ""))) throw new Error(`${at}: calendar start/end must be like 20261029T160000Z`);
+      for (const key of ["title", "description", "location"] as const) if (!isText(c[key])) throw new Error(`${at}: calendar needs ${key}`);
+    }
     return ev as SwarmEvent;
   });
 }

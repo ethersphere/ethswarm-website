@@ -31,8 +31,11 @@
         }
       ],
       "calendar": {
-        "google": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Swarm+Community+Call+%E2%80%94+October+2026&dates=20261029T160000Z%2F20261029T170000Z&details=Monthly+community+call+for+development+updates%2C+ecosystem+news%2C+and+live+Q%26A.%0A%0AStreaming+live+on+Swarm%2C+X+and+YouTube%3A%0A%E2%96%B8+Swarm%3A+https%3A%2F%2Fstreamoverswarm.eth.limo%2F%0A%E2%96%B8+X%3A+https%3A%2F%2Fx.com%2Fi%2Fbroadcasts%2F1qKDzWQYOdvJV%0A%E2%96%B8+YouTube%3A+https%3A%2F%2Fyoutube.com%2Flive%2FrG_Su9yBDvI%0A%0AAsk+a+question%3A+https%3A%2F%2Fairtable.com%2FappNS3aNAw7rihPeg%2FshrBRyrMkXFsJvLS3&location=https%3A%2F%2Fstreamoverswarm.eth.limo%2F",
-        "ics": "https://scc.swarm.bzz.link/calendar/swarm-community-call-october-2026.ics"
+        "start": "20261029T160000Z",
+        "end": "20261029T170000Z",
+        "title": "Swarm Community Call — October 2026",
+        "description": "Monthly community call for development updates, ecosystem news, and live Q&A.\n\nStreaming live on Swarm, X and YouTube:\n▸ Swarm: https://streamoverswarm.eth.limo/\n▸ X: https://x.com/i/broadcasts/1qKDzWQYOdvJV\n▸ YouTube: https://youtube.com/live/rG_Su9yBDvI\n\nAsk a question: https://airtable.com/appNS3aNAw7rihPeg/shrBRyrMkXFsJvLS3",
+        "location": "https://streamoverswarm.eth.limo/"
       }
     },
     {
