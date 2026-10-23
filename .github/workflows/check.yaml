@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# A new push to a PR cancels the run still going for the previous one.
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -22,10 +27,33 @@ jobs:
       - run: npm run check
       - run: npm run build
 
+  # Whether the PR touches anything that ends up in the built site. Notes, docs and repo
+  # metadata don't, so e2e is skipped for them. The workflow itself still runs on every PR:
+  # `check` is required on main, and a skipped workflow would leave it pending.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      site: ${{ steps.diff.outputs.site }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --name-only "$BASE" HEAD | grep -qvE '^(README\.md|CLAUDE\.md|\.claude/|docs/|design/|\.github/ISSUE_TEMPLATE/|\.github/CODEOWNERS)'; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "site=false" >> "$GITHUB_OUTPUT"
+          fi
+
   # Browser tests (tests/): every page and link, anchors in view, the clicks that matter,
   # at a root and under /bzz/<hash>/. Links to other sites are checked weekly instead
   # (external-links.yaml): they flake and shouldn't block a merge.
   e2e:
+    needs: changes
+    if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
