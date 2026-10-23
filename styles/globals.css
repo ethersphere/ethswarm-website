@@ -588,6 +588,12 @@
     order: 2;
     height: min(78vw, 560px);
   }
+  /* the copy: the desktop padding left room for the artwork beside and under it; stacked, it only needs air */
+  [data-hero]:has(> div > [class*="art-"][class*="-hero"]) > .max-w-content,
+  [data-hero]:has(> [class*="art-"][class*="-hero"]) > .max-w-content {
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
+  }
   /* Landing's "Last 24 hours" band, pinned to the hero's foot at desktop width: here it follows the artwork. */
   [data-hero] > :has(> .telemetry-band) {
     position: relative;
