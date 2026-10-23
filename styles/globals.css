@@ -624,12 +624,12 @@
   /* the dot-field heroes: the dots stay behind the copy, the hero only as tall as its copy */
   [data-hero]:has(> div > :is(.art-devhub-hero, .art-run-hero)) { min-height: 0; }
   /* Here the dots' bright side lands behind the copy and their foot ends on a hard line: dimmed to
-     about 40% on the left (where the text runs) rising to 75% on the right, and faded out over the
-     lowest third (Gasper, 23 Oct). */
+     about 25% on the left (where the text runs) rising to 55% on the right, and faded out over the
+     lower 60% (Gasper, 23 Oct). */
   [data-hero] > div:has(> :is(.art-devhub-hero, .art-run-hero)) {
     mask-image:
-      linear-gradient(to right, color-mix(in srgb, black 40%, transparent), color-mix(in srgb, black 75%, transparent)),
-      linear-gradient(to bottom, black 60%, transparent);
+      linear-gradient(to right, color-mix(in srgb, black 25%, transparent), color-mix(in srgb, black 55%, transparent)),
+      linear-gradient(to bottom, black 40%, transparent);
     mask-composite: intersect;
   }
   /* Landing's "Last 24 hours" band, pinned to the hero's foot at desktop width: here it follows the artwork. */
