@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { crawl } from "./crawl";
+import { crawl, pool } from "./crawl";
 
 /*
  * Every link to a spot on a page ("/vision/#manifesto") lands with that spot on screen:
@@ -8,7 +8,7 @@ import { crawl } from "./crawl";
  * home page's Manifesto link landed with the heading under the header).
  * A spot not shown at this width (the Release Catalog's phone-only year list) is skipped.
  */
-test("links to a spot on a page land with it in view", async ({ request, page, baseURL }) => {
+test("links to a spot on a page land with it in view", async ({ request, context, baseURL }) => {
   test.setTimeout(10 * 60_000);
   const root = baseURL!;
   const { refs } = await crawl(request, root);
@@ -22,9 +22,13 @@ test("links to a spot on a page land with it in view", async ({ request, page, b
     byPage.set(path, [...(byPage.get(path) ?? []), hash]);
   }
 
+  // Several pages are checked at once, each in its own tab: most of the time is the wait after
+  // each jump, and one tab at a time made this the slowest test (about 3.5 min per project).
+  const TABS = 6;
   const problems: string[] = [];
   let checked = 0;
-  for (const [path, hashes] of [...byPage].sort()) {
+  await pool([...byPage].sort(), TABS, async ([path, hashes]) => {
+    const page = await context.newPage();
     await page.goto(path, { waitUntil: "load" });
     for (const hash of hashes.sort()) {
       const where = await page.evaluate(async (hash) => {
@@ -47,7 +51,9 @@ test("links to a spot on a page land with it in view", async ({ request, page, b
       else if (where.top < where.header - 1) problems.push(`${at}  :  lands under the header (top ${Math.round(where.top)}px, header ends ${Math.round(where.header)}px)`);
       else if (where.top > where.height - 40) problems.push(`${at}  :  lands below the window (top ${Math.round(where.top)}px)`);
     }
-  }
+    await page.close();
+  });
+  problems.sort();
   console.log(`${checked} links to a spot on a page checked (${targets.length - checked} not shown at this width), ${problems.length} problems`);
   expect(problems).toEqual([]);
 });
