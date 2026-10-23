@@ -52,13 +52,18 @@
     }
   }
 
-  /* The menu below 1024 (#44): 68% black down to 84% of the screen, then fading out. */
+  /* The menu below 1024 (#44): the frame dims the artwork at its top to 68% and has page black
+     under the rest. On a real page the copy sits there, so the band closes to solid black below
+     the artwork's height (Gasper, 23 Oct: the hero text showed through the menu). */
   .menu-dim {
     background: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--color-bg-page) 68%, transparent) 84%,
-      transparent
+      color-mix(in srgb, var(--color-bg-page) 68%, transparent) 32%,
+      var(--color-bg-page) 60%
     );
+  }
+  [data-menu-solid] .menu-dim {
+    background: var(--color-bg-page);
   }
   /* The open group's title carries the soft line, 8 below the text and 8 past each end. */
   details[open] > summary > .menu-title::after {

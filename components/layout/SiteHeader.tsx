@@ -156,10 +156,13 @@ export function SiteHeader() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeAll();
     };
-    // The mobile menu covers the page: stop the page scrolling behind it.
+    // The mobile menu covers the page: stop the page scrolling behind it. It dims the hero
+    // artwork behind it (#44); anywhere else the page's text would show through, so it is solid.
     const onToggle = () => {
       const mobileOpen = header.querySelector<HTMLDetailsElement>("details[data-mobile-menu]")?.open;
       document.body.style.overflow = mobileOpen ? "hidden" : "";
+      const hero = document.querySelector("[data-hero]")?.getBoundingClientRect();
+      header.toggleAttribute("data-menu-solid", !hero || hero.top < -120);
     };
 
     document.addEventListener("mousedown", onClick);
