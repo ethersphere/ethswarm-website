@@ -56,7 +56,7 @@ export function MobileList({ releases, years, visible, term }: MobileListProps) 
     <div className="mt-6 sm:hidden">
       <div
         ref={pillsRef}
-        className="sticky top-14 z-10 -mx-4 overflow-x-auto bg-bg-page px-4 py-2.5 whitespace-nowrap [scrollbar-width:none]"
+        className="sticky top-11 z-10 -mx-gutter overflow-x-auto bg-bg-page px-gutter py-2.5 whitespace-nowrap [scrollbar-width:none]"
       >
         {years.map((year) => (
           <a

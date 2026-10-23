@@ -24,6 +24,7 @@ const usdFormat = new Intl.NumberFormat("en-US", {
  * so it never sits on the hero artwork: hidden on first paint, fade only, no movement.
  * The hero is the section marked `data-hero`; a page without one (the Release Catalog)
  * shows the strip after one viewport of scroll.
+ * Below 768 ("proof of life · 390", #44): 52 tall, 11px, "7000 nodes"; from 768, 32 tall.
  */
 function useHeroGone() {
   const { asPath } = useRouter();
@@ -57,18 +58,18 @@ export function ProofOfLifeStrip() {
       )}
     >
       <Container>
-        <div className="type-caption flex h-8 items-center gap-4 overflow-x-auto whitespace-nowrap text-text-muted sm:gap-8">
-          <span className="flex items-center gap-2 px-2">
+        <div className="type-caption flex h-13 items-center justify-between gap-3 overflow-x-auto whitespace-nowrap text-text-muted max-md:text-[0.6875rem] md:h-8 md:justify-start md:gap-8">
+          <span className="flex items-center gap-[5px] md:gap-2 md:px-2">
             <span
               aria-hidden="true"
               className={cn("size-1.5 rounded-full", nodes.status === "ok" ? "bg-green-name" : "bg-line-strong")}
             />
             <span>
               <LiveFigure state={nodes} format={(n) => nodeFormat.format(n)} className="min-w-[4ch] text-right" /> nodes
-              online
+              <span className="max-md:hidden"> online</span>
             </span>
           </span>
-          <span className="px-2">
+          <span className="md:px-2">
             BZZ: <LiveFigure state={price} format={(p) => usdFormat.format(p)} className="min-w-[5ch]" />
           </span>
           <a
@@ -80,7 +81,7 @@ export function ProofOfLifeStrip() {
             Network Stats
             <ExternalLinkIcon className="size-3" strokeWidth={0.75 * (16 / 12)} />
           </a>
-          <a href="https://docs.ethswarm.org/" target="_blank" rel="noopener noreferrer" className="px-3.5 hover:font-medium hover:text-text-primary">
+          <a href="https://docs.ethswarm.org/" target="_blank" rel="noopener noreferrer" className="px-2 hover:font-medium md:px-3.5 hover:text-text-primary">
             Docs
           </a>
         </div>

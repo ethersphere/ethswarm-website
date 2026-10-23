@@ -15,17 +15,19 @@ function Dot() {
  * used on the Release Catalog hi-fi frame 7348:4496): the mission and Foundation links,
  * the newsletter, and the community links, on the page black. The tapering rule sits
  * directly above it on every hi-fi frame (7514:149, 7523:3000).
+ * Below 768 ("footer · 390", #44): one column, community links two to a row, the year and
+ * Privacy Policy at the foot. From 768 ("footer · 768"): identity, newsletter, community.
  */
 export function SiteFooter() {
   return (
     <footer className="bg-bg-page">
       <div aria-hidden="true" className="horizon-rule" />
-      <Container className="pt-16 pb-12 lg:pt-24 lg:pb-16">
-        <div className="flex flex-col gap-10 lg:flex-row lg:gap-0">
-          <div className="lg:w-[36.875rem] lg:shrink-0">
+      <Container className="pt-14 pb-4 md:py-16 lg:pt-24">
+        <div className="flex flex-col gap-8 md:flex-row lg:gap-0">
+          <div className="md:min-w-0 md:flex-1 lg:w-[36.875rem] lg:flex-none lg:shrink-0">
             <Logo className="h-7 w-27 text-logo-rest" />
-            <p className="type-body-small mt-2 max-w-90 text-text-secondary">{mission}</p>
-            <p className="type-body-small mt-[1.125rem] flex items-center gap-[9px] text-text-secondary">
+            <p className="type-body-small mt-2 max-w-90 text-text-secondary max-md:leading-5">{mission}</p>
+            <p className="type-body-small mt-4 flex items-center gap-[9px] text-text-secondary max-md:leading-5 md:mt-[1.125rem]">
               {foundationLinks.map((link, i) => (
                 <Fragment key={link.href}>
                   {i > 0 && <Dot />}
@@ -35,7 +37,7 @@ export function SiteFooter() {
                 </Fragment>
               ))}
             </p>
-            <p className="type-caption mt-2 flex items-center gap-3 text-text-muted">
+            <p className="type-caption mt-2 hidden md:flex items-center gap-3 text-text-muted">
               <span>{buildYear}</span>
               <Dot />
               <Link href={privacyHref} className="hover:text-text-primary">
@@ -44,8 +46,8 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-10 sm:flex-row sm:gap-20">
-            <div className="sm:w-[13.4375rem]">
+          <div className="flex flex-col gap-8 md:flex-row md:gap-12 lg:gap-20">
+            <div className="md:w-[13.4375rem]">
               <h2 className="type-caption text-text-muted">NEWSLETTER</h2>
               <form method="post" action={newsletter.action} className="mt-4">
                 <label className="flex h-9 items-center gap-2 border-b border-line-strong pr-2">
@@ -79,15 +81,15 @@ export function SiteFooter() {
 
             <div>
               <h2 className="type-caption text-text-muted">COMMUNITY</h2>
-              {/* Stacked below desktop width, the list runs in two columns, down then across (Gasper, 23 Oct). */}
-              <ul className="mt-4 grid grid-flow-col grid-rows-3 justify-start gap-x-16 lg:block">
+              {/* Below 768, two to a row (Discord, Twitter/X / LinkedIn, Reddit / YouTube). */}
+              <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 md:block">
                 {community.map(({ name, href }) => (
                   <li key={name}>
                     <a
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="type-body-small block py-1 pr-1.5 text-text-secondary hover:text-text-primary"
+                      className="type-body-small block py-1 pr-1.5 text-text-secondary hover:text-text-primary max-md:leading-5"
                     >
                       {name}
                     </a>
@@ -97,6 +99,13 @@ export function SiteFooter() {
             </div>
           </div>
         </div>
+        <p className="type-caption mt-8 flex md:hidden items-center gap-3 text-text-muted">
+              <span>{buildYear}</span>
+              <Dot />
+              <Link href={privacyHref} className="hover:text-text-primary">
+                Privacy Policy
+              </Link>
+            </p>
       </Container>
     </footer>
   );

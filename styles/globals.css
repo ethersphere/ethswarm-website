@@ -38,6 +38,29 @@
       transparent
     );
   }
+
+  /* The menu below 1024 (#44): 68% black down to 84% of the screen, then fading out. */
+  .menu-dim {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg-page) 68%, transparent) 84%,
+      transparent
+    );
+  }
+  /* The open group's title carries the soft line, 8 below the text and 8 past each end. */
+  details[open] > summary > .menu-title::after {
+    content: "";
+    position: absolute;
+    inset: auto -0.5rem -0.5rem;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-text-primary) 80%, transparent) 15%,
+      color-mix(in srgb, var(--color-text-primary) 80%, transparent) 85%,
+      transparent
+    );
+  }
 }
 
 /*
@@ -574,20 +597,14 @@
 }
 
 /*
- * Section spacing below desktop width (Gasper, 23 Oct: on phones the desktop padding left 160 to
- * 300px of black between sections). The frames define 1440 only; below 1024 the large vertical
- * paddings shrink to about 60%, and the page tops that start their copy at the 240 line (sm:pt-60)
- * start it at 96. Unlayered so it outranks the utilities; at desktop width nothing changes.
+ * Section spacing below desktop width (#43): 56 at 390, 64 at 768, top equal to bottom,
+ * whatever the section has at 1440. Page tops that start their copy at the 240 line (sm:pt-60)
+ * start it at 96 until the hero geometry lands. Unlayered so it outranks the utilities; at
+ * desktop width nothing changes.
  */
 @media (width < 64rem) {
-  main .pt-16 { padding-top: 2.5rem; }
-  main :is(.py-20, .pt-20) { padding-top: 3rem; }
-  main :is(.py-20, .pb-20) { padding-bottom: 3rem; }
-  main :is(.py-24, .pt-24) { padding-top: 3.5rem; }
-  main :is(.py-24, .pb-24) { padding-bottom: 3.5rem; }
-  main :is(.py-30, .pt-30) { padding-top: 4rem; }
-  main :is(.py-30, .pb-30, .pb-\[120px\]) { padding-bottom: 4rem; }
-  main .pb-40 { padding-bottom: 5rem; }
+  main :is(.pt-16, .py-20, .pt-20, .py-24, .pt-24, .py-30, .pt-30) { padding-top: var(--spacing-section); }
+  main :is(.py-20, .pb-20, .py-24, .pb-24, .py-30, .pb-30, .pb-\[120px\], .pb-40) { padding-bottom: var(--spacing-section); }
   main :is(.sm\:pt-60, .sm\:pt-\[280px\]) { padding-top: 6rem; }
 }
 
