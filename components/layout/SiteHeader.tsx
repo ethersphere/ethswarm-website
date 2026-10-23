@@ -176,7 +176,7 @@ export function SiteHeader() {
   }, [router.events]);
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 border-b border-line-default bg-bg-page has-[[data-mobile-menu][open]]:border-transparent has-[[data-mobile-menu][open]]:bg-transparent">
+    <header ref={headerRef} className="nav-shade fixed inset-x-0 top-0 z-40 lg:sticky lg:border-b lg:border-line-default lg:bg-bg-page">
       <Container>
         <div className="flex h-11 items-center lg:h-[35px]">
           <Link href="/" aria-label="Swarm home" className="shrink-0 text-logo-rest hover:text-logo-hover">
