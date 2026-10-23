@@ -626,7 +626,7 @@
   /* Developer Hub's field, stretched to the hero's width, ran its dense middle behind the copy: drawn
      at its 1440 size instead and pulled right, so the sparse edge of the field sits behind the text
      and the dense part at the screen's right edge, as Run a Node's falls (Gasper, 23 Oct). */
-  .art-devhub-hero { background-size: 1440px auto; background-position: right -490px top; }
+  .art-devhub-hero { background-size: 1440px auto; background-position: right -620px top; }
   /* Landing's "Last 24 hours" band, pinned to the hero's foot at desktop width: here it follows the artwork. */
   [data-hero] > :has(> .telemetry-band) {
     position: relative;
