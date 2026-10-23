@@ -79,14 +79,14 @@ export function WhyCarousel() {
               <div
                 key={s.title}
                 aria-hidden={i !== index}
-                className={cn("grid [grid-area:1/1] md:grid-cols-[1fr_1px_1fr] md:gap-6", i !== index && "invisible")}
+                className={cn("grid content-start [grid-area:1/1] md:grid-cols-[1fr_1px_1fr] md:gap-6", i !== index && "invisible")}
               >
                 <div className="pt-14 pb-8">
                   <p className="type-label text-text-muted">The problem</p>
                   <p className="mt-6 font-display text-base leading-7 font-medium text-text-secondary">{s.problem}</p>
                 </div>
                 <span aria-hidden="true" className="story-divider hidden md:block" />
-                <div className="pt-14 pb-8 md:px-6">
+                <div className="pt-6 pb-8 md:px-6 md:pt-14">
                   <p className="type-label text-text-primary">Swarm’s answer</p>
                   {/* The first sentence leads in text/primary at Medium; the rest is text/secondary. */}
                   <p className="type-body mt-6 max-w-[27.5rem] text-text-secondary">

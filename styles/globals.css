@@ -586,7 +586,7 @@
   main :is(.py-24, .pt-24) { padding-top: 3.5rem; }
   main :is(.py-24, .pb-24) { padding-bottom: 3.5rem; }
   main :is(.py-30, .pt-30) { padding-top: 4rem; }
-  main :is(.py-30, .pb-30) { padding-bottom: 4rem; }
+  main :is(.py-30, .pb-30, .pb-\[120px\]) { padding-bottom: 4rem; }
   main .pb-40 { padding-bottom: 5rem; }
   main :is(.sm\:pt-60, .sm\:pt-\[280px\]) { padding-top: 6rem; }
 }
