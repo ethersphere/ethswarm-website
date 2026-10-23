@@ -574,6 +574,24 @@
 }
 
 /*
+ * Section spacing below desktop width (Gasper, 23 Oct: on phones the desktop padding left 160 to
+ * 300px of black between sections). The frames define 1440 only; below 1024 the large vertical
+ * paddings shrink to about 60%, and the page tops that start their copy at the 240 line (sm:pt-60)
+ * start it at 96. Unlayered so it outranks the utilities; at desktop width nothing changes.
+ */
+@media (width < 64rem) {
+  main .pt-16 { padding-top: 2.5rem; }
+  main :is(.py-20, .pt-20) { padding-top: 3rem; }
+  main :is(.py-20, .pb-20) { padding-bottom: 3rem; }
+  main :is(.py-24, .pt-24) { padding-top: 3.5rem; }
+  main :is(.py-24, .pb-24) { padding-bottom: 3.5rem; }
+  main :is(.py-30, .pt-30) { padding-top: 4rem; }
+  main :is(.py-30, .pb-30) { padding-bottom: 4rem; }
+  main .pb-40 { padding-bottom: 5rem; }
+  main :is(.sm\:pt-60, .sm\:pt-\[280px\]) { padding-top: 6rem; }
+}
+
+/*
  * Heroes below desktop width (Gasper, 22 Oct: on phones and tablets the artwork ran behind the
  * heading and intro). The frames define 1440 only; below 1024 the page heroes stack like Access
  * reads anyway: heading and intro first, the artwork under them at a fixed height. Unlayered so it
