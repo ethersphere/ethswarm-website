@@ -623,15 +623,10 @@
   }
   /* the dot-field heroes: the dots stay behind the copy, the hero only as tall as its copy */
   [data-hero]:has(> div > :is(.art-devhub-hero, .art-run-hero)) { min-height: 0; }
-  /* Here the dots' bright side lands behind the copy and their foot ends on a hard line: dimmed to
-     about 25% on the left (where the text runs) rising to 55% on the right, and faded out over the
-     lower 60% (Gasper, 23 Oct). */
-  [data-hero] > div:has(> :is(.art-devhub-hero, .art-run-hero)) {
-    mask-image:
-      linear-gradient(to right, color-mix(in srgb, black 25%, transparent), color-mix(in srgb, black 55%, transparent)),
-      linear-gradient(to bottom, black 40%, transparent);
-    mask-composite: intersect;
-  }
+  /* Developer Hub's field, stretched to the hero's width, ran its dense middle behind the copy: drawn
+     at its 1440 size instead and pulled right, so the sparse edge of the field sits behind the text
+     and the dense part at the screen's right edge, as Run a Node's falls (Gasper, 23 Oct). */
+  .art-devhub-hero { background-size: 1440px auto; background-position: right -490px top; }
   /* Landing's "Last 24 hours" band, pinned to the hero's foot at desktop width: here it follows the artwork. */
   [data-hero] > :has(> .telemetry-band) {
     position: relative;
