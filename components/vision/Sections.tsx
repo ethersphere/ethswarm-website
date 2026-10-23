@@ -123,18 +123,22 @@ function Chevron() {
  * render, masked to the cards and shaded, exported with the section's shades).
  * The reading lines have no recorded destination yet: plain text.
  */
+const PANELS = ["art-vision-principle-1", "art-vision-principle-2", "art-vision-principle-3", "art-vision-principle-4"];
+
 export function Principles() {
   return (
     <section className="relative overflow-hidden py-20" aria-labelledby="design-principles">
-      <div aria-hidden="true" className="art-vision-principles pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat" />
+      <div aria-hidden="true" className="art-vision-principles pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat max-xl:hidden" />
       <Container className="relative">
         <div className="max-w-[45.6rem]">
           <SectionHeading id="design-principles" label={principles.label} title={principles.title} />
           <p className="type-body mt-8 text-text-secondary">{principles.text}</p>
         </div>
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {principles.cards.map((card) => (
-            <li key={card.title} className="flex min-h-[460px] flex-col justify-end border border-line-default p-6">
+          {principles.cards.map((card, i) => (
+            <li key={card.title} className="relative isolate flex min-h-[460px] flex-col justify-end border border-line-default p-6">
+              {/* Below 1280 the cards move off the panels of the section's picture: each carries its own. */}
+              <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 -z-10 bg-cover bg-top bg-no-repeat xl:hidden", PANELS[i])} />
               <h3 className="type-h3 text-text-primary">{card.title}</h3>
               <p className="type-body-small mt-4 text-text-secondary">{card.text}</p>
               {card.action.href ? (

@@ -96,6 +96,12 @@
   .art-inside-hero { background-image: url("./images/inside-hero.webp"); }
   .art-vision-hero { background-image: url("./images/vision-hero.webp"); }
   .art-vision-principles { background-image: url("./images/vision-principles.webp"); }
+  /* the four panels of vision-principles, one per card, for widths where the cards leave the
+     places the picture puts them (below 1280); cut from the 2x file at the 1440 card boxes */
+  .art-vision-principle-1 { background-image: url("./images/vision-principle-1.webp"); }
+  .art-vision-principle-2 { background-image: url("./images/vision-principle-2.webp"); }
+  .art-vision-principle-3 { background-image: url("./images/vision-principle-3.webp"); }
+  .art-vision-principle-4 { background-image: url("./images/vision-principle-4.webp"); }
   .art-vision-manifesto { background-image: url("./images/vision-manifesto.webp"); }
   .art-inside-glance { background-image: url("./images/inside-glance.webp"); }
   .art-inside-incentives { background-image: url("./images/inside-incentives.webp"); }
