@@ -79,7 +79,8 @@ export function SiteFooter() {
 
             <div>
               <h2 className="type-caption text-text-muted">COMMUNITY</h2>
-              <ul className="mt-4">
+              {/* Stacked below desktop width, the list runs in two columns, down then across (Gasper, 23 Oct). */}
+              <ul className="mt-4 grid grid-flow-col grid-rows-3 justify-start gap-x-16 lg:block">
                 {community.map(({ name, href }) => (
                   <li key={name}>
                     <a

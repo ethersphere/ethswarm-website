@@ -195,3 +195,14 @@ and /privacy.
 | *Content:* Council of the Foundation: names and roles (no portraits, Gasper 22 Oct) | five "Name Surname / Role" placeholders | `data/foundation.ts` (`council`) |
 | *Legal:* the effective date still reads 10 May 2021, though the Google Web Fonts section was removed (Gasper, 22 Oct: the site self-hosts its fonts) | as on the current site | `content/privacy.md` |
 | *Legal:* the policy names Matomo on "www.ethswarm.org"; previews and staging send no analytics (see CLAUDE.md) | word for word | `content/privacy.md` |
+
+## Phone and tablet (all pages)
+
+Checked 22 Oct at 390, 768 and 1024 px. The frames define 1440 only; below 1024 the layout is ours, not drawn.
+
+| Missing | Now | Fill in |
+|---|---|---|
+| Phone and tablet layouts for the heroes | below 1024 the hero stacks: heading and intro, then the artwork (78% of the width, at most 560 tall), then Landing's Last 24 hours | `styles/globals.css` (Heroes below desktop width) |
+| Proof-of-life strip on a phone | its four items don't fit in 390, so the strip scrolls sideways on its own (the page does not) | `components/layout/ProofOfLifeStrip.tsx` |
+| Tap targets on a phone | story numbers 01–11 (17 × 25), the Release Catalog's GitHub marks (16 × 16) and the Events "Watch on X / YouTube" links (16 tall) are smaller than the 24 px a finger needs | `components/sections/Possibility.tsx`, `components/release-catalog/*`, `components/events/EventsView.tsx` |
+| Smallest text | the Landing figure labels (11 px) and the dot-field captions "FIG. 01 ref …" (8 px, decorative) | `styles/tokens.css` (`type-figure-label`) |

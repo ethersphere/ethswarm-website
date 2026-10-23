@@ -96,6 +96,12 @@
   .art-inside-hero { background-image: url("./images/inside-hero.webp"); }
   .art-vision-hero { background-image: url("./images/vision-hero.webp"); }
   .art-vision-principles { background-image: url("./images/vision-principles.webp"); }
+  /* the four panels of vision-principles, one per card, for widths where the cards leave the
+     places the picture puts them (below 1280); cut from the 2x file at the 1440 card boxes */
+  .art-vision-principle-1 { background-image: url("./images/vision-principle-1.webp"); }
+  .art-vision-principle-2 { background-image: url("./images/vision-principle-2.webp"); }
+  .art-vision-principle-3 { background-image: url("./images/vision-principle-3.webp"); }
+  .art-vision-principle-4 { background-image: url("./images/vision-principle-4.webp"); }
   .art-vision-manifesto { background-image: url("./images/vision-manifesto.webp"); }
   .art-inside-glance { background-image: url("./images/inside-glance.webp"); }
   .art-inside-incentives { background-image: url("./images/inside-incentives.webp"); }
@@ -565,4 +571,66 @@
 }
 @utility hairline-t {
   box-shadow: inset 0 0.5px 0 var(--color-line-strong);
+}
+
+/*
+ * Section spacing below desktop width (Gasper, 23 Oct: on phones the desktop padding left 160 to
+ * 300px of black between sections). The frames define 1440 only; below 1024 the large vertical
+ * paddings shrink to about 60%, and the page tops that start their copy at the 240 line (sm:pt-60)
+ * start it at 96. Unlayered so it outranks the utilities; at desktop width nothing changes.
+ */
+@media (width < 64rem) {
+  main .pt-16 { padding-top: 2.5rem; }
+  main :is(.py-20, .pt-20) { padding-top: 3rem; }
+  main :is(.py-20, .pb-20) { padding-bottom: 3rem; }
+  main :is(.py-24, .pt-24) { padding-top: 3.5rem; }
+  main :is(.py-24, .pb-24) { padding-bottom: 3.5rem; }
+  main :is(.py-30, .pt-30) { padding-top: 4rem; }
+  main :is(.py-30, .pb-30, .pb-\[120px\]) { padding-bottom: 4rem; }
+  main .pb-40 { padding-bottom: 5rem; }
+  main :is(.sm\:pt-60, .sm\:pt-\[280px\]) { padding-top: 6rem; }
+}
+
+/*
+ * Heroes below desktop width (Gasper, 22 Oct: on phones and tablets the artwork ran behind the
+ * heading and intro). The frames define 1440 only; below 1024 the page heroes stack like Access
+ * reads anyway: heading and intro first, the artwork under them at a fixed height. The dot-field
+ * heroes (Developer Hub, Run a Node) keep their dots behind the copy, as at desktop (Gasper, 23 Oct). Unlayered so it
+ * outranks the hero's own utilities; at desktop width nothing changes.
+ */
+@media (width < 64rem) {
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category)),
+  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero)) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  /* the artwork's layer (Access, Events, the blog index and categories, …), or the artwork itself
+     where it has none (Landing, Inside Swarm, Vision) */
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category)),
+  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero) {
+    position: relative;
+    inset: auto;
+    order: 2;
+    height: min(78vw, 560px);
+    min-height: 0;
+  }
+  /* the copy: the desktop padding left room for the artwork beside and under it; stacked, it only needs air */
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category)) > .max-w-content,
+  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero)) > .max-w-content {
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
+  }
+  /* the dot-field heroes: the dots stay behind the copy, the hero only as tall as its copy */
+  [data-hero]:has(> div > :is(.art-devhub-hero, .art-run-hero)) { min-height: 0; }
+  /* Developer Hub's field, stretched to the hero's width, ran its dense middle behind the copy: drawn
+     at its 1440 size instead and pulled right, so the sparse edge of the field sits behind the text
+     and the dense part at the screen's right edge, as Run a Node's falls (Gasper, 23 Oct). */
+  .art-devhub-hero { background-size: 1440px auto; background-position: right -620px top; }
+  /* Landing's "Last 24 hours" band, pinned to the hero's foot at desktop width: here it follows the artwork. */
+  [data-hero] > :has(> .telemetry-band) {
+    position: relative;
+    inset: auto;
+    order: 3;
+  }
 }

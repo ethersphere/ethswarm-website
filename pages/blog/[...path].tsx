@@ -228,16 +228,16 @@ function PostPage({ post }: { post: Post }) {
         <title>{`${post.title} · Swarm`}</title>
         {post.description && <meta name="description" content={post.description} />}
         {/* Link previews: the post's own banner as a full address on the live site (lib/og.ts). */}
-        <meta property="og:type" content="article" />
-        <meta property="og:site_name" content="Swarm" />
+        <meta key="og:type" property="og:type" content="article" />
+        <meta key="og:site_name" property="og:site_name" content="Swarm" />
         <meta property="og:title" content={post.title} />
         {post.description && <meta property="og:description" content={post.description} />}
         <meta property="og:url" content={`${SITE_URL}${post.path}`} />
-        {post.banner && <meta property="og:image" content={`${SITE_URL}${ogImagePath(post.banner)}`} />}
-        {post.banner && <meta property="og:image:width" content={String(OG_WIDTH)} />}
-        {post.banner && <meta property="og:image:height" content={String(OG_HEIGHT)} />}
-        <meta name="twitter:card" content={post.banner ? "summary_large_image" : "summary"} />
-        <meta name="twitter:site" content="@ethswarm" />
+        {post.banner && <meta key="og:image" property="og:image" content={`${SITE_URL}${ogImagePath(post.banner)}`} />}
+        {post.banner && <meta key="og:image:width" property="og:image:width" content={String(OG_WIDTH)} />}
+        {post.banner && <meta key="og:image:height" property="og:image:height" content={String(OG_HEIGHT)} />}
+        <meta key="twitter:card" name="twitter:card" content={post.banner ? "summary_large_image" : "summary"} />
+        <meta key="twitter:site" name="twitter:site" content="@ethswarm" />
       </Head>
       <article>
         <Masthead art="post">

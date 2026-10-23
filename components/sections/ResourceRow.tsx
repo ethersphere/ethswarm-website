@@ -23,7 +23,8 @@ export function ResourceRow({ resource, meta = false, large = false, className }
       <p className={cn("text-text-primary lg:w-[220px] lg:shrink-0", large ? "type-h3" : "type-body")}>{name}</p>
       <p className={cn("min-w-0 flex-1 text-text-secondary", meta ? "type-label uppercase" : "type-body-small")}>{text}</p>
       <p className="type-link flex items-center gap-1.5 text-text-primary opacity-75 transition-opacity group-hover:font-medium group-hover:opacity-100 lg:min-w-[300px] lg:shrink-0 lg:justify-end lg:whitespace-nowrap">
-        {destination}
+        {/* Below desktop width a long address may break (Access: docs.ethswarm.org/docs/desktop/introduction), so its mark stays on screen. */}
+        <span className="min-w-0 [overflow-wrap:anywhere] lg:[overflow-wrap:normal]">{destination}</span>
         {noMark ? <span aria-hidden="true" className="size-4 shrink-0" /> : <DestinationMark kind={kind} />}
       </p>
     </>
