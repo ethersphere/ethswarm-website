@@ -211,7 +211,7 @@ export function BuildWith() {
             <style>{".catalog [role=tabpanel]{display:block!important}.catalog .catalog-band{display:none}"}</style>
           </noscript>
           {/* Sticky from lg: on a phone the band wraps to three lines and would cover the catalog. */}
-          <div className="catalog-band z-20 -mx-4 bg-bg-page px-4 lg:sticky lg:top-9 xl:mx-0 xl:px-0">
+          <div className="catalog-band z-20 -mx-gutter bg-bg-page px-gutter lg:sticky lg:top-9 xl:mx-0 xl:px-0">
             <div aria-hidden="true" className="tapering-rule" />
             <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5 xl:flex-nowrap">
               <div role="tablist" aria-label="Catalog categories" onKeyDown={onKeyDown} className="flex flex-wrap gap-x-6 gap-y-3">

@@ -38,6 +38,47 @@
       transparent
     );
   }
+
+  /* Below 1024 the nav has no bar (#43): one shade, 120 tall, black at the top edge fading to nothing. */
+  @media (width < 64rem) {
+    .nav-shade::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: -1;
+      height: 7.5rem;
+      pointer-events: none;
+      background: linear-gradient(180deg, var(--color-bg-page), transparent);
+    }
+  }
+
+  /* The menu below 1024 (#44): the frame dims the artwork at its top to 68% and has page black
+     under the rest. On a real page the copy sits there, so the band closes to solid black below
+     the artwork's height (Gasper, 23 Oct: the hero text showed through the menu). */
+  .menu-dim {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg-page) 68%, transparent) 32%,
+      var(--color-bg-page) 60%
+    );
+  }
+  [data-menu-solid] .menu-dim {
+    background: var(--color-bg-page);
+  }
+  /* The open group's title carries the soft line, 8 below the text and 8 past each end. */
+  details[open] > summary > .menu-title::after {
+    content: "";
+    position: absolute;
+    inset: auto -0.5rem -0.5rem;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-text-primary) 80%, transparent) 15%,
+      color-mix(in srgb, var(--color-text-primary) 80%, transparent) 85%,
+      transparent
+    );
+  }
 }
 
 /*
@@ -574,63 +615,106 @@
 }
 
 /*
- * Section spacing below desktop width (Gasper, 23 Oct: on phones the desktop padding left 160 to
- * 300px of black between sections). The frames define 1440 only; below 1024 the large vertical
- * paddings shrink to about 60%, and the page tops that start their copy at the 240 line (sm:pt-60)
- * start it at 96. Unlayered so it outranks the utilities; at desktop width nothing changes.
+ * Section spacing below desktop width (#43): 56 at 390, 64 at 768, top equal to bottom,
+ * whatever the section has at 1440. Page tops that start their copy at the 240 line (sm:pt-60)
+ * start it at 96 until the hero geometry lands. Unlayered so it outranks the utilities; at
+ * desktop width nothing changes.
  */
 @media (width < 64rem) {
-  main .pt-16 { padding-top: 2.5rem; }
-  main :is(.py-20, .pt-20) { padding-top: 3rem; }
-  main :is(.py-20, .pb-20) { padding-bottom: 3rem; }
-  main :is(.py-24, .pt-24) { padding-top: 3.5rem; }
-  main :is(.py-24, .pb-24) { padding-bottom: 3.5rem; }
-  main :is(.py-30, .pt-30) { padding-top: 4rem; }
-  main :is(.py-30, .pb-30, .pb-\[120px\]) { padding-bottom: 4rem; }
-  main .pb-40 { padding-bottom: 5rem; }
+  main :is(.pt-16, .py-20, .pt-20, .py-24, .pt-24, .py-30, .pt-30) { padding-top: var(--spacing-section); }
+  main :is(.py-20, .pb-20, .py-24, .pb-24, .py-30, .pb-30, .pb-\[120px\], .pb-40) { padding-bottom: var(--spacing-section); }
   main :is(.sm\:pt-60, .sm\:pt-\[280px\]) { padding-top: 6rem; }
 }
 
 /*
- * Heroes below desktop width (Gasper, 22 Oct: on phones and tablets the artwork ran behind the
- * heading and intro). The frames define 1440 only; below 1024 the page heroes stack like Access
- * reads anyway: heading and intro first, the artwork under them at a fixed height. The dot-field
- * heroes (Developer Hub, Run a Node) keep their dots behind the copy, as at desktop (Gasper, 23 Oct). Unlayered so it
- * outranks the hero's own utilities; at desktop width nothing changes.
+ * Heroes below desktop width (#43, "Hero geometry"). Not the dot-field heroes (Developer Hub,
+ * Run a Node): their dots stay behind the copy, the hero as tall as its copy (Gasper, 23 Oct).
+ *
+ * Below 768 the hero is banded: the artwork band from the top of the page, under the
+ * transparent nav, covering it with no letterboxing; a fade over its lower part and the
+ * closing line at its foot; the copy below it on page black, 40 under the line and ending 24
+ * clear of the fold. The hero is one small viewport tall (100svh, the screen with the address
+ * bar showing) and the band takes whatever the copy leaves, so heroes share a baseline, not a
+ * top line. The page's shading layers are left out: the copy sits on black and needs none.
+ *
+ * From 768 to 1024 the hero stays overlaid: the artwork covers one large viewport (100lvh, the
+ * screen with the bar retracted) and the copy sits on it from 480, over the page's own shade.
+ * Unlayered so it outranks the hero's own utilities; at desktop width nothing changes.
  */
-@media (width < 64rem) {
+@media (width < 48rem) {
   [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category)),
   [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero)) {
     display: flex;
     flex-direction: column;
-    min-height: 0;
+    min-height: 100svh;
   }
-  /* the artwork's layer (Access, Events, the blog index and categories, …), or the artwork itself
-     where it has none (Landing, Inside Swarm, Vision) */
+  /* the band: the artwork's layer (Access, Events, the blog index and categories, …), or the
+     artwork itself where it has none (Landing, Inside Swarm, Vision) */
   [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category)),
   [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero) {
     position: relative;
     inset: auto;
-    order: 2;
-    height: min(78vw, 560px);
-    min-height: 0;
+    flex: 1 0 15rem;
+    min-height: 15rem;
+    border-bottom: 1px solid var(--color-line-read);
   }
-  /* the copy: the desktop padding left room for the artwork beside and under it; stacked, it only needs air */
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category)) > :not([class*="art-"]) {
+    display: none;
+  }
+  /* the fade: 0.55 of the band, at most 240, light for most of its run and closing in the last third */
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category))::after,
+  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: min(55%, 15rem);
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-bg-page) 12%, transparent) 40%,
+      color-mix(in srgb, var(--color-bg-page) 40%, transparent) 66%,
+      color-mix(in srgb, var(--color-bg-page) 85%, transparent) 88%,
+      var(--color-bg-page)
+    );
+  }
+  /* the copy */
   [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category)) > .max-w-content,
   [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero)) > .max-w-content {
-    padding-top: 3rem;
-    padding-bottom: 2.5rem;
+    order: 2;
+    padding-top: 2.5rem;
+    padding-bottom: 1.5rem;
   }
-  /* the dot-field heroes: the dots stay behind the copy, the hero only as tall as its copy */
-  [data-hero]:has(> div > :is(.art-devhub-hero, .art-run-hero)) { min-height: 0; }
-  /* Developer Hub's field, stretched to the hero's width, ran its dense middle behind the copy: drawn
-     at its 1440 size instead and pulled right, so the sparse edge of the field sits behind the text
-     and the dense part at the screen's right edge, as Run a Node's falls (Gasper, 23 Oct). */
-  .art-devhub-hero { background-size: 1440px auto; background-position: right -620px top; }
-  /* Landing's "Last 24 hours" band, pinned to the hero's foot at desktop width: here it follows the artwork. */
+  /* Landing's "Last 24 hours" band, pinned to the hero's foot at desktop width: here it follows the copy. */
   [data-hero] > :has(> .telemetry-band) {
     position: relative;
     inset: auto;
     order: 3;
   }
+}
+
+@media (48rem <= width < 64rem) {
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category)),
+  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero)) {
+    min-height: 100lvh;
+  }
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category)) > .max-w-content,
+  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero)) > .max-w-content {
+    padding-top: 30rem;
+    padding-bottom: 1.5rem;
+  }
+  [data-hero] > [class*="art-"][class*="-hero"] { top: 0; }
+}
+
+@media (width < 64rem) {
+  [data-hero]:has(> div > :is(.art-devhub-hero, .art-run-hero)) { min-height: 0; }
+  /* Developer Hub's field, stretched to the hero's width, ran its dense middle behind the copy: drawn
+     at its 1440 size instead and pulled right, so the sparse edge of the field sits behind the text
+     and the dense part at the screen's right edge, as Run a Node's falls (Gasper, 23 Oct). */
+  .art-devhub-hero { background-size: 1440px auto; background-position: right -620px top; }
+
+  /* The nav is transparent over the page (#43): the artwork runs to the very top, and one shade,
+     120 tall, black to nothing, protects the logo and the menu icon. Pages that open on a hero
+     start under the nav; the rest start below it. */
+  main { padding-top: 2.75rem; }
+  main:has(> [data-hero]:first-child) { padding-top: 0; }
 }

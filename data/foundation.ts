@@ -1,8 +1,7 @@
 /*
  * Foundation (/foundation/) and Jobs (/jobs/), from the lo-fi frame "about foundation + jobs"
  * (6709:8261); no hi-fi frame yet. The copy is today's www.ethswarm.org/foundation and /jobs,
- * word for word (22 Oct 2026). Gaps (the council's names and roles) are in
- * docs/missing-content.md.
+ * word for word (22 Oct 2026).
  */
 
 export type Paragraph = string; // "**bold**" and "[label](https://…)" are rendered
@@ -36,7 +35,14 @@ export const foundation = {
   council: {
     id: "council",
     title: "Council of Foundation",
-    members: Array.from({ length: 5 }, () => ({ name: "Name Surname", role: "Role" })),
+    // From the commercial register (Gasper, 23 Oct): given name and surname as registered.
+    members: [
+      { name: "Viktor Tron", role: "President" },
+      { name: "Alexis Roussel", role: "Vice-President" },
+      { name: "Verónica Estrada Galinanes", role: "Council Member" },
+      { name: "Péter Földiak", role: "Council Member" },
+      { name: "Gregor Zavcer", role: "Council Member" },
+    ],
   },
   connect: {
     id: "connect",

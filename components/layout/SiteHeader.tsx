@@ -2,10 +2,8 @@ import Link from "@/components/Link";
 import { useRouter } from "next/router";
 import { useEffect, useRef } from "react";
 import { navigation, type NavGroup, type NavItem } from "@/data/navigation";
-import { ChevronDownIcon, ChevronRightIcon, CloseIcon, Logo, MenuIcon, SearchIcon } from "@/components/icons";
+import { CloseIcon, Logo, MenuIcon, SearchIcon } from "@/components/icons";
 import { Container } from "@/components/layout/Container";
-import { NavLink } from "@/components/layout/NavLink";
-import { SearchField } from "@/components/layout/SearchField";
 import { cn } from "@/utils/cn";
 
 /*
@@ -19,8 +17,9 @@ import { cn } from "@/utils/cn";
  *
  * Desktop (lg+): 36px bar. The current section is the white label; the underline follows
  * the pointer (useNavIndicator). A dropdown has no panel of its own: its links sit under
- * the label, over a black band that dims the page. Below lg (no dark design yet): a menu
- * button opens a full-screen panel with collapsible groups.
+ * the label, over a black band that dims the page. Below lg: the compact nav, 44 tall, logo
+ * left and menu icon right (#44); the menu opens over the page behind the same kind of dim
+ * band, with the groups as large titles and the open one's pages indented beneath it.
  */
 /** The page belongs to this item (its path, or a page under it). */
 function isCurrentItem(item: NavItem, path: string) {
@@ -37,6 +36,39 @@ function isCurrentGroup(group: NavGroup, path: string) {
 /* A dropdown entry ("Menu item", 7458:883): the name only; brighter on hover, and in the action weight when current. */
 function DropdownLink({ item, current }: { item: NavItem; current: boolean }) {
   const classes = cn("block py-2 outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary", current ? "type-action text-text-primary" : "type-nav text-text-secondary hover:text-text-primary");
+  if (item.planned) {
+    return (
+      <span className={cn(classes, "opacity-60")} title="Coming soon">
+        {item.name}
+      </span>
+    );
+  }
+  if (item.external) {
+    return (
+      <a href={item.href} className={classes} target="_blank" rel="noopener noreferrer">
+        {item.name}
+      </a>
+    );
+  }
+  return (
+    <Link href={item.href} className={classes} aria-current={current ? "page" : undefined}>
+      {item.name}
+    </Link>
+  );
+}
+
+/* The menu's caret ("caret", 12×6, 1.5 stroke). */
+function Caret({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 12 6" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className={cn("h-1.5 w-3 shrink-0 overflow-visible transition-transform", className)}>
+      <path d="M0.5 0.5 6 5.5 11.5 0.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/* A child of an open group in the menu: Geist 16/28, 44 tall, no chevron and no rule. */
+function MenuLink({ item, current }: { item: NavItem; current: boolean }) {
+  const classes = cn("type-body flex h-11 items-center outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary", current ? "text-text-primary" : "text-text-secondary hover:text-text-primary");
   if (item.planned) {
     return (
       <span className={cn(classes, "opacity-60")} title="Coming soon">
@@ -124,10 +156,13 @@ export function SiteHeader() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeAll();
     };
-    // The mobile menu covers the page: stop the page scrolling behind it.
+    // The mobile menu covers the page: stop the page scrolling behind it. It dims the hero
+    // artwork behind it (#44); anywhere else the page's text would show through, so it is solid.
     const onToggle = () => {
       const mobileOpen = header.querySelector<HTMLDetailsElement>("details[data-mobile-menu]")?.open;
       document.body.style.overflow = mobileOpen ? "hidden" : "";
+      const hero = document.querySelector("[data-hero]")?.getBoundingClientRect();
+      header.toggleAttribute("data-menu-solid", !hero || hero.top < -120);
     };
 
     document.addEventListener("mousedown", onClick);
@@ -144,9 +179,9 @@ export function SiteHeader() {
   }, [router.events]);
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 border-b border-line-default bg-bg-page">
+    <header ref={headerRef} className="nav-shade fixed inset-x-0 top-0 z-40 lg:sticky lg:border-b lg:border-line-default lg:bg-bg-page">
       <Container>
-        <div className="flex h-14 items-center lg:h-[35px]">
+        <div className="flex h-11 items-center lg:h-[35px]">
           <Link href="/" aria-label="Swarm home" className="shrink-0 text-logo-rest hover:text-logo-hover">
             <Logo className="h-[25px] w-24 lg:h-[19px] lg:w-18" />
           </Link>
@@ -202,48 +237,58 @@ export function SiteHeader() {
             />
           </label>
 
-          {/* Mobile */}
-          <details data-mobile-menu className="group/menu ml-auto lg:hidden">
-            <summary className="cursor-pointer list-none text-text-primary outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary [&::-webkit-details-marker]:hidden">
+          {/* Below 1024: the compact nav and the menu it opens ("menu · closed", "menu · Explore open", #44). */}
+          <details data-mobile-menu className="group/menu ml-auto -mr-3 lg:hidden">
+            <summary className="grid size-11 cursor-pointer list-none place-items-center text-text-secondary outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:-outline-offset-4 focus-visible:outline-text-primary group-open/menu:text-text-primary [&::-webkit-details-marker]:hidden">
               <span className="sr-only">Menu</span>
-              <MenuIcon className="size-6 group-open/menu:hidden" />
-              <CloseIcon className="hidden size-6 group-open/menu:block" />
+              <MenuIcon className="size-5 group-open/menu:hidden" />
+              <CloseIcon className="hidden size-5 group-open/menu:block" />
             </summary>
-            <div className="fixed inset-x-0 top-14 bottom-0 overflow-y-auto bg-bg-page">
-              <div className="px-4 pt-3 pb-24">
-                <SearchField className="h-10" />
-                <ul className="mt-2">
+            {/* The page shows through the same dim band as the desktop dropdown, no panel of its own. */}
+            <div className="menu-dim fixed inset-0 -z-10 overflow-y-auto">
+              <Container className="pt-16 pb-24">
+                <label className="flex h-13 items-center gap-2.5">
+                  <SearchIcon className="size-5 shrink-0 text-text-secondary" />
+                  <span className="sr-only">Search</span>
+                  {/* TODO: search scope is not decided yet (see HANDOVER). The field is visual only. */}
+                  <input
+                    type="search"
+                    placeholder="Search"
+                    className="type-nav w-full bg-transparent text-text-primary outline-none placeholder:text-text-muted"
+                  />
+                </label>
+                <ul>
                   {navigation.map((group) => {
-                    const heading = (
-                      <span className="type-action min-w-0 flex-1 text-text-primary">{group.label}</span>
-                    );
+                    const row = "flex h-15 cursor-pointer list-none items-center justify-between outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary [&::-webkit-details-marker]:hidden";
+                    const title = "menu-title relative font-display text-xl/7 font-medium text-text-primary";
                     return (
-                      <li key={group.label} className="border-b border-line-default last:border-b-0">
+                      <li key={group.label}>
                         {group.items ? (
                           <details name="mobile-nav" className="group/group">
-                            <summary className="flex cursor-pointer list-none items-center gap-4 py-3.5 outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary [&::-webkit-details-marker]:hidden">
-                              {heading}
-                              <ChevronDownIcon className="size-4 text-text-muted group-open/group:rotate-180" />
+                            <summary className={row}>
+                              <span className={title}>{group.label}</span>
+                              <Caret className="text-text-muted group-open/group:rotate-180 group-open/group:text-text-primary" />
                             </summary>
-                            <ul className="mb-3 rounded-lg bg-bg-page px-3">
+                            <ul className="pb-3">
                               {group.items.map((item) => (
-                                <li key={item.name} className="border-b border-line-default last:border-b-0">
-                                  <NavLink item={item} />
+                                <li key={item.name}>
+                                  <MenuLink item={item} current={isCurrentItem(item, path)} />
                                 </li>
                               ))}
                             </ul>
                           </details>
                         ) : (
-                          <Link href={group.href!} className="flex items-center gap-4 py-3.5">
-                            {heading}
-                            <ChevronRightIcon className="size-4 text-text-muted" />
+                          // A direct link (Run a Node) takes a right chevron rather than a down one (#44).
+                          <Link href={group.href!} className={row}>
+                            <span className={title}>{group.label}</span>
+                            <Caret className="-rotate-90 text-text-muted" />
                           </Link>
                         )}
                       </li>
                     );
                   })}
                 </ul>
-              </div>
+              </Container>
             </div>
           </details>
         </div>

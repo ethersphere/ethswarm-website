@@ -98,7 +98,7 @@ export function CategoryBrowser({ categories }: { categories: Category[] }) {
         <style>{".category-browser [role=tabpanel]{display:flex!important}.category-browser .category-strip{display:none}"}</style>
       </noscript>
 
-      <div className="category-strip sticky top-14 z-20 -mx-4 bg-bg-page px-4 py-3.5 lg:top-9 xl:mx-0 xl:px-0">
+      <div className="category-strip sticky top-11 z-20 -mx-gutter bg-bg-page px-gutter py-3.5 lg:top-9 xl:mx-0 xl:px-0">
         <div className="relative h-7">
           <div ref={strip} onScroll={(event) => setScrolled(event.currentTarget.scrollLeft > 0)} className="relative h-7 overflow-x-auto overflow-y-clip [scrollbar-width:none] sm:mr-[68px]">
             <div role="tablist" aria-label="Projects by use case" onKeyDown={onKeyDown} className="relative flex w-max gap-8">
