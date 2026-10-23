@@ -574,22 +574,24 @@
  * outranks the hero's own utilities; at desktop width nothing changes.
  */
 @media (width < 64rem) {
-  [data-hero]:has(> div > [class*="art-"][class*="-hero"]),
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category)),
   [data-hero]:has(> [class*="art-"][class*="-hero"]) {
     display: flex;
     flex-direction: column;
     min-height: 0;
   }
-  /* the artwork's layer (Access, Events, …), or the artwork itself where it has none (Landing, Inside Swarm, Vision) */
-  [data-hero] > div:has(> [class*="art-"][class*="-hero"]),
+  /* the artwork's layer (Access, Events, the blog index and categories, …), or the artwork itself
+     where it has none (Landing, Inside Swarm, Vision) */
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category)),
   [data-hero] > [class*="art-"][class*="-hero"] {
     position: relative;
     inset: auto;
     order: 2;
     height: min(78vw, 560px);
+    min-height: 0;
   }
   /* the copy: the desktop padding left room for the artwork beside and under it; stacked, it only needs air */
-  [data-hero]:has(> div > [class*="art-"][class*="-hero"]) > .max-w-content,
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category)) > .max-w-content,
   [data-hero]:has(> [class*="art-"][class*="-hero"]) > .max-w-content {
     padding-top: 3rem;
     padding-bottom: 2.5rem;
