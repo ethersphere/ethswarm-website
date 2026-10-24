@@ -1,6 +1,6 @@
 import type { GetStaticPaths, GetStaticProps } from "next";
 import Head from "next/head";
-import { BookRail } from "@/components/book/BookRail";
+import { BookContentsInline, BookRail } from "@/components/book/BookRail";
 import { FigureViewer } from "@/components/book/FigureViewer";
 import { Masthead } from "@/components/blog/Masthead";
 import Link from "@/components/Link";
@@ -44,7 +44,6 @@ function Turn({ entry, dir }: { entry: BookEntry; dir: "Previous" | "Next" }) {
  * (docs/missing-content.md).
  */
 export default function BookChapter({ page, prev, next, contents }: Props) {
-  const sections = page.toc.filter((s) => s.level === 2);
   return (
     <>
       <Head>
@@ -70,10 +69,13 @@ export default function BookChapter({ page, prev, next, contents }: Props) {
         </Masthead>
         <div className="overflow-x-clip bg-paper-bg">
           <Container className="flex flex-col gap-12 py-20 lg:flex-row lg:items-start lg:gap-[120px]">
-            <div id="book-text" className="post-body book-body min-w-0 lg:w-[720px] lg:shrink-0" dangerouslySetInnerHTML={{ __html: page.html }} />
+            <div className="min-w-0 lg:w-[720px] lg:shrink-0">
+              <BookContentsInline slug={page.slug} toc={page.toc} />
+              <div id="book-text" className="post-body book-body" dangerouslySetInnerHTML={{ __html: page.html }} />
+            </div>
             <FigureViewer within="#book-text" />
-            <aside data-pagefind-ignore="all" className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:w-[320px] lg:shrink-0 lg:overflow-y-auto">
-              <BookRail slug={page.slug} sections={sections} contents={contents} />
+            <aside data-pagefind-ignore="all" className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:w-[320px] lg:shrink-0 lg:overflow-y-auto lg:[scrollbar-width:thin]">
+              <BookRail slug={page.slug} toc={page.toc} contents={contents} />
             </aside>
           </Container>
         </div>

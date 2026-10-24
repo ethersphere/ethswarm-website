@@ -161,7 +161,8 @@ html-build, "dist 2.zip": the 2024 printed edition) with `scripts/import-book.mj
 | Missing | Now | Fill in |
 |---|---|---|
 | A design for the book's pages | drawn as a blog post: the dot-field masthead, the text on paper 720 wide, a rail with the page's sections and the chapters; previous and next at the foot | `pages/book-of-swarm/`, `components/book/`, `.book-body` in `styles/globals.css` |
-| Contents on phones and tablets | the rail shows from 1024 only; below that, previous and next at the foot of each page | `components/book/BookRail.tsx` |
+| Contents on phones and tablets | below 1024 a closed "On this page" above the text opens to the sections and subsections (Fable's advice, 24 Oct); the rail shows from 1024 | `components/book/BookRail.tsx` (`BookContentsInline`) |
+| The rail's second level and the contents page's sections | trial: the rail opens the subsections of the section being read; the contents page lists each chapter's sections, as the printed Contents and Pro Git do | `components/book/BookRail.tsx`, `pages/book-of-swarm/index.tsx` |
 | Search description supplied by the designer | ours | `pages/book-of-swarm/` |
 | *Content:* whether the book will change (the maintainer of the html-build branch): a new build means re-running the import | asked | `scripts/import-book.mjs` |
 

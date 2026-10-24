@@ -24,6 +24,45 @@ const GROUPS: { group: BookGroup; title: string | null }[] = [
   { group: "back", title: null },
 ];
 
+/** "2.1 Topology and routing" → ["2.1", "Topology and routing"]. */
+const split = (text: string) => text.match(/^(\d+(?:\.\d+)*)\s+(.*)$/)?.slice(1) ?? ["", text];
+
+/*
+ * One page in the contents: its number hanging in a narrow column (so unnumbered pages line up
+ * with the rest), its title, and under a chapter its sections (2.1, 2.2…) in smaller, lighter type,
+ * as the printed Contents and Pro Git list them. Part II's own opening page is its "Introduction".
+ */
+function Entry({ entry }: { entry: BookEntry }) {
+  const number = entry.number.replace(/^Chapter /, "");
+  const intro = entry.slug === "design-and-architecture";
+  const sections = entry.toc.filter((t) => t.level === 2 && /^\d/.test(t.text));
+  return (
+    <div className="grid grid-cols-[2rem_1fr] gap-x-2">
+      <span className="type-body text-paper-text-muted tabular-nums">{intro ? "" : number}</span>
+      <div>
+        <Link href={bookPath(entry.slug)} className="type-body text-paper-text-primary hover:underline">
+          {intro ? "Introduction" : entry.title}
+        </Link>
+        {sections.length > 0 && (
+          <ol className="mt-2 flex flex-col gap-1">
+            {sections.map((section) => {
+              const [n, text] = split(section.text);
+              return (
+                <li key={section.id} className="type-body-small grid grid-cols-[2.5rem_1fr] gap-x-2">
+                  <span className="text-paper-text-muted tabular-nums">{n}</span>
+                  <Link href={`${bookPath(entry.slug)}#${section.id}`} className="text-paper-text-secondary hover:text-paper-text-primary hover:underline">
+                    {text}
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /*
  * The Book of Swarm read online: its title page (the book's own subtitle, author, edition and
  * licence, from the Paper Library entry and the book's title page) and its contents, on paper,
@@ -58,20 +97,17 @@ export default function BookIndex({ contents }: Props) {
           <Container className="py-20">
             <section aria-labelledby="contents" className="max-w-[720px]">
               <SectionHead id="contents">Contents</SectionHead>
-              <div className="mt-6 flex flex-col gap-10">
+              <div className="mt-8 flex flex-col gap-12">
                 {GROUPS.map(({ group, title }) => {
                   const entries = contents.filter((e) => e.group === group);
                   if (entries.length === 0) return null;
                   return (
                     <div key={group}>
-                      {title && <h3 className="type-label mb-3 text-paper-text-muted">{title}</h3>}
+                      {title && <h3 className="type-label mb-4 text-paper-text-muted">{title}</h3>}
                       <ol className="divide-y divide-paper-line-default border-y border-paper-line-default">
                         {entries.map((entry) => (
-                          <li key={entry.slug}>
-                            <Link href={bookPath(entry.slug)} className="type-body flex gap-6 py-3.5 text-paper-text-primary hover:underline">
-                              <span className="w-16 shrink-0 text-paper-text-muted tabular-nums">{entry.number.replace(/^Chapter /, "")}</span>
-                              {entry.title}
-                            </Link>
+                          <li key={entry.slug} className="py-4">
+                            <Entry entry={entry} />
                           </li>
                         ))}
                       </ol>
