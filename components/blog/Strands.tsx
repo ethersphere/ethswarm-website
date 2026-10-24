@@ -29,7 +29,7 @@ function Entries({ posts, note }: { posts: PostSummary[]; note?: boolean }) {
 
 function More({ href, children }: { href: string; children: string }) {
   return (
-    <Link href={href} className="type-action text-paper-accent hover:underline">
+    <Link href={href} className="type-action inline-block text-paper-accent hover:underline">
       {children} →
     </Link>
   );

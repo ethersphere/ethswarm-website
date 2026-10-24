@@ -121,7 +121,7 @@ function Actions({ e, className, stacked }: { e: SwarmEvent; className?: string;
             <p className="type-label-value flex flex-wrap items-center gap-x-3 gap-y-1 text-paper-text-muted">
               <span>Watch on</span>
               {others.map((l) => (
-                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-paper-text-secondary underline-offset-2 hover:text-paper-text-primary hover:underline">
+                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-block text-paper-text-secondary underline-offset-2 hover:text-paper-text-primary hover:underline">
                   {l.label.replace(/^Watch on /, "")} <span aria-hidden="true" className="text-accent-default">→</span>
                 </a>
               ))}

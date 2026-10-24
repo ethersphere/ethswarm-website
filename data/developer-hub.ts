@@ -14,8 +14,8 @@ export const hero = {
   text: "Swarm gives you encrypted access control with no server in the loop, mutable state at a fixed address, real-time messaging built into the network itself, and a way to put your app in front of users who never have to touch a token. None of this is aspirational — it's shipped, documented, and running today.",
   // The inventory gives the docs start page; the note says it leaves the site.
   docs: { label: "Start with the docs", href: "https://docs.ethswarm.org/docs/develop/introduction" },
-  // The note: "See what is live scrolls to Build with" (the inventory still says /collaborations/).
-  live: { label: "See what's live", href: "/developer-hub/#build-with" },
+  // Live projects, as the inventory says (Andrea, #31: the note pointing at Build with was stale).
+  live: { label: "See what's live", href: "/collaborations/" },
 };
 
 export const why = {
@@ -126,7 +126,8 @@ export const buildWith = {
           name: "Devcon.buzz",
           status: "Shipped",
           text: "A conference companion app built on Swarm — chat, comments and shared spaces, with attendee content stored on the network instead of a platform database. Deployed at Devcon SEA and Budapest Blockchain Week 2025. Built by Solar Punk.",
-          open: "https://devcon.buzz/",
+          // devcon.buzz only redirects to the app now; straight to it (Andrea, #31).
+          open: "https://dapp.bbw2025.buzz/",
           code: gh("Solar-Punk-Ltd/DevconAgora"),
         },
         {
@@ -321,7 +322,8 @@ export const buildWith = {
         {
           name: "Bee",
           span: 4,
-          text: "A Swarm node wrapped in a desktop app. It runs Bee locally and exposes the same API your code would talk to, so you can develop against a real node without touching the command line. Built by the Swarm Foundation.",
+          // From the Bee docs' introduction (docs.ethswarm.org, Concepts): Bee is the node itself (Andrea, #31).
+          text: "A Swarm client implemented in Go and the foundation of the Swarm network. Bee nodes form a private, decentralized, and self-sustaining network for permissionless publishing and data storage. Built by the Swarm Foundation.",
           open: "https://docs.ethswarm.org/docs/bee/installation/getting-started",
           code: gh("ethersphere/bee"),
         },

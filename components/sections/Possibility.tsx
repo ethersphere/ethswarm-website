@@ -173,7 +173,7 @@ export function Possibility({
 
         <div className="mt-6">
           <div aria-hidden="true" className="tapering-rule" />
-          <div role="tablist" aria-label="Stories" onKeyDown={onKeyDown} className="relative mt-5 flex gap-10 overflow-x-auto pb-[3px]">
+          <div role="tablist" aria-label="Stories" onKeyDown={onKeyDown} className="relative mt-5 flex gap-10 overflow-x-auto pb-[3px] max-lg:-mx-gutter max-lg:mt-2.5 max-lg:-mb-2.5 max-lg:px-gutter max-lg:pt-2.5 max-lg:pb-[13px]">
             {stories.map((s, i) => (
               <button
                 key={s.title}

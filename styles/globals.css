@@ -718,3 +718,36 @@
   main { padding-top: 2.75rem; }
   main:has(> [data-hero]:first-child) { padding-top: 0; }
 }
+
+/*
+ * Touch targets below 1024 (Andrea, #43): nothing interactive under 44. The target is the hit
+ * area, not the ink: an invisible 44 × 44 (or the element's own size, if larger) centred on the
+ * mark, which may reach into a neighbour's padding. Layout doesn't move. The area sits behind the
+ * element's own content (its own stacking context, z-index −1), so a control inside another one
+ * (the GitHub mark on a release card, the arrow in the newsletter field) stays on top. In the
+ * base layer, so an element's own position utility (absolute, sticky, …) still wins. Links in
+ * running text are left alone, and so are the parts that draw with ::after already.
+ */
+@layer base {
+  @media (width < 64rem) {
+    :is(
+      a[href]:is([class*="flex"], [class*="block"], [class*="grid"], [class*="absolute"]),
+      a[href]:not(:is(p, li, dd, td, blockquote, figcaption, .post-body) a),
+      button, summary, [role="tab"], label:has(> input)
+    ):not(.row-lit, .quiet-edges, .diagram-marks, .trim-marks, .upgrade-panel, [class*="after:"]) {
+      position: relative;
+      isolation: isolate;
+
+      &::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 2.75rem);
+        height: max(100%, 2.75rem);
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+}

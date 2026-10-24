@@ -60,7 +60,7 @@ export default function FoundationPage() {
             <dl className="mt-8 grid max-w-[720px] gap-6 sm:grid-cols-[160px_1fr]">
               <dt className="type-label text-paper-text-muted">Email</dt>
               <dd className="type-body text-paper-text-secondary">
-                <a href={`mailto:${connect.email}`} className="text-paper-text-primary underline underline-offset-2 hover:no-underline">
+                <a href={`mailto:${connect.email}`} className="inline-block text-paper-text-primary underline underline-offset-2 hover:no-underline">
                   {connect.email}
                 </a>
               </dd>

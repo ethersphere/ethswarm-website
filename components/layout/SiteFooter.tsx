@@ -31,7 +31,7 @@ export function SiteFooter() {
               {foundationLinks.map((link, i) => (
                 <Fragment key={link.href}>
                   {i > 0 && <Dot />}
-                  <Link href={link.href} className="hover:text-text-primary">
+                  <Link href={link.href} className="inline-block hover:text-text-primary">
                     {link.name}
                   </Link>
                 </Fragment>
@@ -40,7 +40,7 @@ export function SiteFooter() {
             <p className="type-caption mt-2 hidden md:flex items-center gap-3 text-text-muted">
               <span>{buildYear}</span>
               <Dot />
-              <Link href={privacyHref} className="hover:text-text-primary">
+              <Link href={privacyHref} className="inline-block hover:text-text-primary">
                 Privacy Policy
               </Link>
             </p>
@@ -102,7 +102,7 @@ export function SiteFooter() {
         <p className="type-caption mt-8 flex md:hidden items-center gap-3 text-text-muted">
               <span>{buildYear}</span>
               <Dot />
-              <Link href={privacyHref} className="hover:text-text-primary">
+              <Link href={privacyHref} className="inline-block hover:text-text-primary">
                 Privacy Policy
               </Link>
             </p>
