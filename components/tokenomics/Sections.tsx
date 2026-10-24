@@ -183,7 +183,8 @@ export function Supply() {
               <p key={p}>{p}</p>
             ))}
           </div>
-          <aside className="border border-line-default bg-bg-surface p-6 max-md:order-1 max-md:mt-10">
+          {/* At 390 the text box is 294, as drawn (Figma's stroke takes no room; the CSS border does). */}
+          <aside className="border border-line-default bg-bg-surface p-6 max-md:order-1 max-md:mt-10 max-md:p-[23px]">
             <p className="type-label text-text-muted">{r.label}</p>
             <h3 className="type-h2 mt-3 text-text-primary">{r.title}</h3>
             <div className="type-body mt-8 space-y-3 text-text-secondary">
