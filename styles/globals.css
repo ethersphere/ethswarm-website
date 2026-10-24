@@ -364,6 +364,19 @@
       var(--color-bg-page) calc(100% - var(--spacing-gutter))
     );
   }
+  /* Inside Swarm's comparison ledger at 390: the pinned column's edge, line/default fading out over
+     its lower length (8034:6817). */
+  .pinned-rule {
+    background: linear-gradient(
+      180deg,
+      var(--color-line-default),
+      color-mix(in srgb, var(--color-line-default) 77%, transparent) 23%,
+      color-mix(in srgb, var(--color-line-default) 50%, transparent) 36%,
+      color-mix(in srgb, var(--color-line-default) 23%, transparent) 50%,
+      color-mix(in srgb, var(--color-line-default) 4%, transparent) 63%,
+      transparent 72%
+    );
+  }
   .column-edge {
     width: 1px;
     background: linear-gradient(

@@ -212,6 +212,8 @@ export const comparison = {
     },
     {
       feature: "Node incentive to store",
+      /* the pinned column's shorter label at 390 (8034:6817) */
+      short: "Incentive to store",
       values: ["Yes — redistribution rewards", "No", "Yes — deal payments", "Yes — endowment interest"],
     },
     {

@@ -62,7 +62,7 @@ export function WhereToGoNext({ page }: { page: string }) {
               </>
             );
             const classes =
-              "lit-border lit-border-hover relative block h-full min-h-[145px] border bg-bg-surface pt-8 pb-[31px] pr-[72px] pl-8 transition-colors outline-none hover:bg-bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-text-primary max-md:min-h-0 max-md:border-0 max-md:bg-transparent max-md:[border-image:none] max-md:py-5 max-md:pr-[26px] max-md:pl-0 max-md:hover:bg-transparent";
+              "lit-border lit-border-hover relative block h-full min-h-[145px] border bg-bg-surface pt-8 pb-[31px] pr-[72px] pl-8 transition-colors outline-none hover:bg-bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-text-primary max-md:min-h-0 max-md:border-0 max-md:bg-transparent max-md:[border-image:none] max-md:py-5 max-md:pr-6 max-md:pl-0 max-md:hover:bg-transparent";
             return (
               <li key={card.href ?? i} className="max-md:border-t max-md:border-line-read">
                 {!card.href ? (
