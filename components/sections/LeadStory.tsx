@@ -213,8 +213,8 @@ function VisionGraphic({ index, title, label }: { index: number; title: string; 
  * is the story's graphic.
  *
  * At 390 (Vision 8034:5811, Inside Swarm 8034:6720; Andrea, #48) the lead reading comes first,
- * its figure above its name and text, and the other readings follow it as muted rows with
- * their chevrons.
+ * its figure above its name and text, and the other readings follow it as muted rows (65%) with
+ * their chevrons, a rule above each. A diagram's text is clamped to 11 lines there, 12 elsewhere.
  */
 function LeadStory({ story, index, lead }: { story: PossibilityStory; index: number; lead: "Architecture" | "Vision" | "Development" }) {
   const [open, setOpen] = useState(false);
@@ -263,35 +263,35 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
   return (
     <div className="max-md:flex max-md:flex-col">
       <StoryHead story={story} twoLines />
-      <ul className="mt-1 border-t border-line-default max-md:order-3 max-md:mt-0">
+      <ul className="mt-1 border-t border-line-default max-md:order-3 max-md:mt-0 max-md:border-t-0">
         {closed.map((row) => (
-          <li key={row.label} className="border-b border-line-default">
+          <li key={row.label} className="border-b border-line-default max-md:border-t max-md:border-b-0">
             <Link
               href={registerHref(story, row.label)}
               className="group row-lit flex min-h-24 flex-col gap-2 pt-4 pr-4 pb-6 outline-none [--row-gap:0px] before:inset-x-0 after:inset-x-0 after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary max-md:grid max-md:min-h-0 max-md:grid-cols-[1fr_1.5rem] max-md:gap-0 max-md:py-4 max-md:pr-0 md:flex-row md:items-center md:gap-10"
             >
               {/* "Register row" (7639:5029, #26): the title lights to text/primary with the rules.
                   Title and summary share a top line; the pair is centred in the row. */}
-              <div className="flex flex-1 flex-col gap-2 max-md:gap-2.5 md:mr-6 md:flex-row md:gap-10">
+              <div className="flex flex-1 flex-col gap-2 max-md:gap-2.5 max-md:opacity-65 md:mr-6 md:flex-row md:gap-10">
                 <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary max-md:w-auto">
                   Read it as {row.label.toLowerCase()}
                 </p>
                 <p className="type-body-small flex-1 text-text-secondary">{row.text}</p>
               </div>
-              <RowChevron center className="md:ml-auto" />
+              <RowChevron center className="max-md:opacity-65 md:ml-auto" />
             </Link>
           </li>
         ))}
       </ul>
       <div className="pt-6 pb-6 max-md:order-2 max-md:mt-1 max-md:flex max-md:flex-col">
-        <p className="type-label text-text-primary max-md:order-1">{lead}</p>
+        <p className={cn("type-label text-text-primary", lead !== "Vision" && "max-md:order-1")}>{lead}</p>
         <div className="mt-5 flex flex-col gap-11 max-md:contents lg:flex-row">
           {/* At 390 a diagram follows the text (Inside Swarm 8034:6720), the graphic leads it (Vision). */}
           <div className={cn("min-w-0 flex-1", lead === "Vision" ? "max-md:mt-6" : "max-md:contents")}>
             <div className={cn("relative", lead !== "Vision" && "max-md:order-2 max-md:mt-5")}>
               {/* "Clamp (12 lines)": 12 lines, paragraphs 16 apart; "Continue reading" sits in a
                   360-wide band at the bottom right that fades in over its first 28px. */}
-              <div ref={textRef} className={cn("type-body-small overflow-hidden text-text-secondary", clamped && "line-clamp-[12]")}>
+              <div ref={textRef} className={cn("type-body-small overflow-hidden text-text-secondary", clamped && "line-clamp-[12]", clamped && lead !== "Vision" && "max-md:line-clamp-[11]")}>
                 {reading.text.split("\n").map((paragraph, i) => (
                   <p key={i} className={i ? "mt-4" : undefined}>
                     {paragraph}

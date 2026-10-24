@@ -196,7 +196,7 @@ export function Principles() {
  */
 export function Manifesto() {
   return (
-    <section className="relative overflow-hidden" aria-labelledby="manifesto">
+    <section className="relative overflow-x-clip" aria-labelledby="manifesto">
       <div aria-hidden="true" className="art-vision-manifesto pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat max-md:hidden" />
       <div aria-hidden="true" className="art-vision-manifesto-390 pointer-events-none absolute inset-x-0 top-0 aspect-[390/252] bg-cover bg-top bg-no-repeat md:hidden" />
       <div aria-hidden="true" className="vertical-rule absolute top-[-30px] left-[calc(50%+580px)] hidden h-[944px] xl:block" />

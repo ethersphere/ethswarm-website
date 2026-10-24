@@ -35,8 +35,14 @@ export function CategoryTabs({
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const steps = narrow === "steps";
 
-  // Keep the current tab in view inside a scrolling row (not the page).
+  // Keep the current tab in view inside a scrolling row (not the page), once the reader has
+  // chosen one: on arrival the row starts at its first tab, as drawn.
+  const chosen = useRef(false);
   useEffect(() => {
+    if (!chosen.current) {
+      chosen.current = true;
+      return;
+    }
     const view = strip.current;
     const tab = buttons.current[current];
     if (!narrow || !view || !tab || view.scrollWidth <= view.clientWidth) return;
