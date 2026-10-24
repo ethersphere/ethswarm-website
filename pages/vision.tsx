@@ -26,6 +26,8 @@ export default function VisionPage() {
       <Hero />
       <div aria-hidden="true" className="horizon-rule" />
       <Inherited />
+      {/* At 390 a plain closing line between the two (8034:5919); none at desktop. */}
+      <div aria-hidden="true" className="h-px bg-line-read md:hidden" />
       <Commons />
       <div aria-hidden="true" className="horizon-rule" />
       <Principles />
