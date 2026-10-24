@@ -63,7 +63,7 @@ function Figure({ label, children, note }: { label: string; children: React.Reac
   return (
     // Below desktop width a figure keeps its number's width, so the second one moves under the first rather than off the screen.
     <div className="flex flex-1 flex-col gap-2 max-md:min-w-0 lg:min-w-0">
-      <p className="type-label text-text-secondary md:whitespace-nowrap">{label}</p>
+      <p className="type-label text-text-secondary max-md:text-text-muted md:whitespace-nowrap">{label}</p>
       <div>
         <p className="type-h2 whitespace-nowrap text-text-primary">{children}</p>
         <p className="type-caption text-text-secondary">{note}</p>

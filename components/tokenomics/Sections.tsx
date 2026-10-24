@@ -66,7 +66,8 @@ export function HowItWorks() {
             ))}
           </div>
         </div>
-        <figure className="pt-16">
+        {/* 64 above at 390, as drawn (8079:9512); the narrow section rule would make it 56. */}
+        <figure className="pt-16 max-md:pt-16!">
           <h3 className="type-h3 text-text-primary">{howItWorks.loop.title}</h3>
           {/* A generated image, its labels part of the picture (implementation note). */}
           <img
@@ -79,7 +80,7 @@ export function HowItWorks() {
             className="mt-6 h-auto w-full max-md:hidden"
           />
           <NarrowLoop />
-          <figcaption className="mt-6 max-w-[634px] border-l-2 border-green-name px-4">
+          <figcaption className="mt-6 max-w-[634px] border-l-2 border-green-name px-4 max-md:border-l">
             <Led {...howItWorks.loop.close} className="type-body-small text-text-secondary" />
           </figcaption>
         </figure>
@@ -118,7 +119,7 @@ export function Incentives() {
             {incentives.systems.map((system, i) => (
               <Fragment key={system.label}>
                 {i > 0 && (
-                  <span aria-hidden="true" className="type-label text-text-secondary">
+                  <span aria-hidden="true" className="type-label font-normal text-text-secondary">
                     ·
                   </span>
                 )}

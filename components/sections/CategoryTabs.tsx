@@ -13,6 +13,8 @@ import { cn } from "@/utils/cn";
  * - `narrow="steps"` (How data moves, Inside Swarm 8034:6543; the Collaborations chooser's
  *   pattern): no rules, the steps separated by a middle dot, a 70 fade and a chevron at the
  *   row's end that moves to the next step, and 70 of room after the last step.
+ * `quiet`: Developer Hub's row at 390 (8079:8777): the tabs not chosen in regular weight and a
+ * 39 fade before the chevron; Inside Swarm's steps keep medium and the 70 fade, as drawn.
  */
 export function CategoryTabs({
   tabs,
@@ -21,6 +23,7 @@ export function CategoryTabs({
   label,
   panel,
   narrow,
+  quiet = false,
   className,
 }: {
   tabs: string[];
@@ -29,6 +32,7 @@ export function CategoryTabs({
   label: string;
   panel: string;
   narrow?: "slider" | "steps";
+  quiet?: boolean;
   className?: string;
 }) {
   const strip = useRef<HTMLDivElement>(null);
@@ -56,7 +60,7 @@ export function CategoryTabs({
       {narrow === "slider" && <div aria-hidden="true" className="index-fade pointer-events-none absolute top-px -right-gutter bottom-px z-10 w-[calc(7.5rem+var(--spacing-gutter))] md:hidden" />}
       {steps && (
         <>
-          <div aria-hidden="true" className="index-fade pointer-events-none absolute top-px right-0 bottom-px z-10 w-[70px] [--spacing-gutter:0px] md:hidden" />
+          <div aria-hidden="true" className={cn("pointer-events-none absolute top-px right-0 bottom-px z-10 md:hidden", quiet ? "index-fade-early w-[39px]" : "index-fade w-[70px] [--spacing-gutter:0px]")} />
           <button
             type="button"
             aria-label="Next step"
@@ -87,7 +91,7 @@ export function CategoryTabs({
           return (
             <Fragment key={tab}>
               {steps && i > 0 && (
-                <span aria-hidden="true" className="type-label text-text-secondary md:hidden">
+                <span aria-hidden="true" className="type-label font-normal text-text-secondary md:hidden">
                   ·
                 </span>
               )}
@@ -102,7 +106,7 @@ export function CategoryTabs({
                 onClick={() => onSelect(i)}
                 className="group -my-3 flex shrink-0 cursor-pointer items-center gap-2 py-3 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary"
               >
-                <span className={cn("type-label whitespace-nowrap transition-colors", active ? "text-text-primary" : "text-text-secondary group-hover:text-text-primary")}>{tab}</span>
+                <span className={cn("type-label whitespace-nowrap transition-colors", active ? "text-text-primary" : cn("text-text-secondary group-hover:text-text-primary", quiet && "max-md:font-normal"))}>{tab}</span>
                 <span aria-hidden="true" className={cn("relative flex w-18 items-center", narrow === "slider" && "max-md:w-[22px]", steps && "max-md:hidden")}>
                   <span className={cn("h-px flex-1", active ? "tab-rule-lit" : "bg-line-default group-hover:tab-rule-lit")} />
                   {active && <span className="size-[7px] shrink-0 rounded-full bg-light-glint" />}

@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/Container";
 import { FadeStops, OvalStops, SPOT } from "@/components/sections/shade";
 import { figures } from "@/data/collaborations";
 import { DISCORD_INVITE } from "@/data/grants";
+import { cn } from "@/utils/cn";
 
 /*
  * The hero artwork (Figma 7523:2790, 740px of the 810 hero) with the soft dark shapes
@@ -45,6 +46,9 @@ function HeroArt() {
   );
 }
 
+/* At 390 each figure keeps its column's width in the frame (8079:8090), so the rules fall where drawn. */
+const NARROW_WIDTH = ["max-md:w-[66px]", "max-md:w-[81px]", "max-md:w-[120px]"];
+
 /*
  * Hero (Figma 7523:2798).
  *
@@ -77,11 +81,11 @@ export function Hero() {
         </div>
         {/* The figures sit 649px below the menu whatever the length of the copy (Andrea's
             note on the frame): placed from the hero's top edge on desktop, not from the text. */}
-        <dl className="mt-12 flex flex-wrap items-center gap-x-1 gap-y-4 max-md:mt-3 max-md:flex-nowrap max-md:items-stretch max-md:gap-x-[18px] lg:absolute lg:top-[645px] lg:mt-0">
+        <dl className="mt-12 flex flex-wrap items-center gap-x-1 gap-y-4 max-md:mt-3 max-md:flex-nowrap max-md:items-stretch max-md:gap-x-[17.5px] lg:absolute lg:top-[645px] lg:mt-0">
           {figures.map((figure, i) => (
             <Fragment key={figure.label}>
               {i > 0 && <span aria-hidden="true" className="h-9 w-px bg-line-strong max-md:h-auto" />}
-              <div className="flex flex-row-reverse items-center gap-2 px-4 max-md:flex-col-reverse max-md:items-start max-md:px-0">
+              <div className={cn("flex flex-row-reverse items-center gap-2 px-4 max-md:flex-col-reverse max-md:items-start max-md:px-0", NARROW_WIDTH[i])}>
                 <dt className="type-caption w-min text-text-secondary">{figure.label}</dt>
                 <dd className="type-h2 text-text-primary">{figure.value}</dd>
               </div>

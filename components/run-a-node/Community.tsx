@@ -27,7 +27,7 @@ export function Community() {
             </div>
           </div>
           {/* At 390 the rule sits 16 from the copy and ends where it ends (#52). */}
-          <figure className="border-l-2 border-line-strong py-4 pr-8 pl-[30px] max-md:py-0 max-md:pr-0 max-md:pl-3.5">
+          <figure className="border-l-2 border-line-strong py-4 pr-8 pl-[30px] max-md:py-0 max-md:pr-0 max-md:pl-4">
             <figcaption className="type-label flex items-center gap-3 text-text-muted">
               <DiscordIcon className="size-8 shrink-0 text-text-primary" />
               {community.quote.label}

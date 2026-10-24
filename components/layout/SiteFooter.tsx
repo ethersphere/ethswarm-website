@@ -25,7 +25,8 @@ export function SiteFooter() {
       <Container className="pt-14 pb-4 md:py-16 lg:pt-24">
         <div className="flex flex-col gap-8 md:flex-row lg:gap-0">
           <div className="md:min-w-0 md:flex-1 lg:w-[36.875rem] lg:flex-none lg:shrink-0">
-            <Logo className="h-7 w-27 text-logo-rest" />
+            {/* At 390 the mark sits 2 down in its 30 box (footer · 390, 8020:11896). */}
+            <Logo className="h-7 w-27 text-logo-rest max-md:mt-0.5" />
             <p className="type-body-small mt-2 max-w-90 text-text-secondary max-md:leading-5">{mission}</p>
             <p className="type-body-small mt-4 flex items-center gap-[9px] text-text-secondary max-md:leading-5 md:mt-[1.125rem]">
               {foundationLinks.map((link, i) => (

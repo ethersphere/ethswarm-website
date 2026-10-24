@@ -4,9 +4,9 @@ import { InfoCard } from "@/components/sections/InfoCard";
 import { Pill } from "@/components/sections/Pill";
 import { glance } from "@/data/run-a-node";
 
-function Item({ title, text }: { title: string; text: string }) {
+function Item({ title, text, className }: { title: string; text: string; className?: string }) {
   return (
-    <li>
+    <li className={className}>
       <h4 className="type-h3 text-text-primary">{title}</h4>
       <p className="type-body-small mt-2 text-text-secondary">{text}</p>
     </li>
@@ -53,9 +53,11 @@ export function Glance() {
           </ul>
 
           <h3 className="type-label mt-8 text-green-name">{glance.why.label}</h3>
-          <ul className="mt-2 grid gap-x-8 gap-y-4 max-md:[&>li:nth-child(3)]:mt-2 md:grid-cols-2">
-            {glance.why.items.map((item) => (
-              <Item key={item.title} {...item} />
+          {/* At 390 the two columns stack column by column, as the frame reads them (8090:10425): the
+              left column's pair first, then the right's. */}
+          <ul className="mt-2 grid gap-x-8 gap-y-4 max-md:[&>li:nth-child(2)]:mt-2 md:grid-cols-2">
+            {glance.why.items.map((item, i) => (
+              <Item key={item.title} {...item} className={i === 1 ? "max-md:order-1" : i === 3 ? "max-md:order-2" : undefined} />
             ))}
           </ul>
 

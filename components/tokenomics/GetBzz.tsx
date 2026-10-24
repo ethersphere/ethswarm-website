@@ -116,7 +116,7 @@ export function GetBzz() {
           <div className="min-w-0 flex-1">
             <SectionHeading id="get-bzz-title" label={getBzz.label} title={getBzz.title} />
             <p className="type-body mt-8 max-w-[31.75rem] text-text-secondary">{getBzz.text}</p>
-            <p className="type-body-small mt-8 border-l-2 border-green-name px-4 text-text-secondary">{getBzz.caution}</p>
+            <p className="type-body-small mt-8 border-l-2 border-green-name px-4 text-text-secondary max-md:border-l max-md:pl-[15px]">{getBzz.caution}</p>
           </div>
           <SwapWidget />
         </div>

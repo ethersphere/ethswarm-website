@@ -59,7 +59,8 @@ function Card({ item, boxed }: { item: CatalogItem; boxed?: boolean }) {
         boxed && item.span === 4 && "lg:col-span-4",
       )}
     >
-      <div className={cn("flex items-center justify-between", boxed ? "gap-2" : "gap-4")}>
+      {/* At 390 the status sits on the title's top line, as drawn (8079:8777). */}
+      <div className={cn("flex items-center justify-between max-md:items-start", boxed ? "gap-2" : "gap-4")}>
         <h4 className="type-h3 min-w-0 text-text-primary">{item.name}</h4>
         <Status status={item.status} />
       </div>
@@ -159,7 +160,7 @@ function Filters({ category, chosen, onAll, onToggle, className }: { category: C
   if (!category.filter) return null;
   return (
     <div
-      className={cn("flex flex-wrap items-center gap-x-4 gap-y-2 max-md:flex-col max-md:items-start lg:pr-6 xl:flex-nowrap", className)}
+      className={cn("flex flex-wrap items-center gap-x-4 gap-y-2 max-md:flex-col max-md:items-start max-md:gap-y-3 lg:pr-6 xl:flex-nowrap", className)}
       role="group"
       aria-label={category.filter.caption.replace(/:$/, "")}
     >
@@ -283,8 +284,9 @@ export function BuildWith() {
           {categories.map((c, i) => {
             const items = c.items.filter((item) => matches(item, c, picked[c.id] ?? []));
             return (
-              <div key={c.id} role="tabpanel" id={`catalog-${c.id}`} aria-labelledby={`catalog-tab-${c.id}`} className={cn("pt-12 max-md:pt-8", i === current ? "panel-in block" : "hidden")}>
-                {/* A heading over a set of items leads at 24 where the items sit at 16 (#49); 20 at desktop. */}
+              <div key={c.id} role="tabpanel" id={`catalog-${c.id}`} aria-labelledby={`catalog-tab-${c.id}`} className={cn("pt-12", c.filter ? "max-md:pt-7" : "max-md:pt-8", i === current ? "panel-in block" : "hidden")}>
+                {/* A heading over a set of items leads at 24 where the items sit at 16 (#49); 20 at desktop. At 390 it
+                    sits 28 under the maturity chips (the frame's row is 20 tall, its chips 24). */}
                 <h3 className="type-h3 text-text-primary max-md:type-h2">{c.title}</h3>
                 <p className="type-body mt-3 text-text-secondary">{c.text}</p>
                 <div className="mt-12 max-md:mt-8">

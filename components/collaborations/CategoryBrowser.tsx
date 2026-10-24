@@ -111,11 +111,11 @@ export function CategoryBrowser({ categories }: { categories: Category[] }) {
             onScroll={(event) => setScrolled(event.currentTarget.scrollLeft > 0)}
             className="relative h-7 overflow-x-auto overflow-y-clip scrollbar-none max-lg:-top-2 max-lg:h-11 max-lg:py-2 max-md:top-0 max-md:h-[55px] max-md:pt-[19px] max-md:pr-[70px] max-md:pb-5 md:mr-[68px]"
           >
-            <div role="tablist" aria-label="Projects by use case" onKeyDown={onKeyDown} className="relative flex w-max gap-8 max-md:gap-[18px]">
+            <div role="tablist" aria-label="Projects by use case" onKeyDown={onKeyDown} className="relative flex w-max gap-8 max-md:gap-6">
               {categories.map((category, i) => (
                 <Fragment key={category.name}>
                   {i > 0 && (
-                    <span aria-hidden="true" className="type-label text-text-secondary md:hidden">
+                    <span aria-hidden="true" className="type-label font-normal text-text-secondary md:hidden">
                       ·
                     </span>
                   )}
@@ -150,7 +150,7 @@ export function CategoryBrowser({ categories }: { categories: Category[] }) {
           <button type="button" aria-label="Next category" onClick={() => go((current + 1) % categories.length)} className="absolute -top-3.5 right-0 hidden cursor-pointer text-text-secondary hover:text-text-primary md:block">
             <StripChevron />
           </button>
-          <div aria-hidden="true" className="index-fade pointer-events-none absolute inset-y-0 right-0 z-10 w-[70px] [--spacing-gutter:0px] md:hidden" />
+          <div aria-hidden="true" className="index-fade-early pointer-events-none absolute inset-y-0 right-0 z-10 w-[134px] md:hidden" />
           <button
             type="button"
             aria-label="Next category"

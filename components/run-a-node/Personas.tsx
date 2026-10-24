@@ -266,6 +266,8 @@ export function Personas() {
             (its gradient runs at an angle, so the stored stops don't describe it): faint
             beside the dot field, brightest along the rows, gone 48px above the foot. */}
         <div aria-hidden="true" className="persona-edge pointer-events-none absolute top-0 left-full hidden h-[648px] w-px xl:block" />
+        {/* At 390 (8090:10425) the stroke runs down the column's right edge from 30 above the section. */}
+        <div aria-hidden="true" className="persona-edge-390 pointer-events-none absolute -top-[30px] right-[23px] h-[1020px] w-px md:hidden" />
         <div className="max-w-[35.625rem]">
           <h2 id="what-brings-you-here-title" className="type-h1 text-text-primary">
             {whatBringsYou.title}
@@ -273,6 +275,8 @@ export function Personas() {
           <p className="type-body mt-3 text-text-secondary">{whatBringsYou.text}</p>
         </div>
         <div className="relative mt-12">
+          {/* At 390 a strip of the dot field sits on the list's top rule (8090:10672). */}
+          <div aria-hidden="true" className="art-run-personas-390 pointer-events-none absolute inset-x-0 bottom-full -z-10 h-[73px] bg-cover bg-no-repeat md:hidden" />
           {branches.map(({ key, persona, body: Body, gap }) => (
             <details key={key} id={`for-${key}`} className="group border-t border-line-default">
               <summary className="group/row row-lit flex cursor-pointer list-none flex-col gap-4 pt-6 pr-4 pb-[23px] outline-none [--row-gap:0px] focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:items-center md:justify-between [&::-webkit-details-marker]:hidden">
@@ -301,7 +305,8 @@ export function Personas() {
               </div>
             </details>
           ))}
-          <div aria-hidden="true" className="tapering-rule absolute inset-x-0 top-0" />
+          {/* At 390 the top rule is the plain row rule, as drawn. */}
+          <div aria-hidden="true" className="tapering-rule absolute inset-x-0 top-0 max-md:hidden" />
         </div>
       </Container>
     </section>

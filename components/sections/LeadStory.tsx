@@ -28,8 +28,9 @@ const diagrams = {
   Development: { folder: "developer-hub", alt: "Development diagram", well: "h-[466px]", height: 466, fit: { x: 87, y: 38, w: 402, h: 390 } },
 };
 
-/* The diagram well's height at 390 ("Diagram preview", Inside Swarm 8034:6720: 342 x 220). */
-const NARROW_WELL = 220;
+/* The diagram well's height at 390 ("Diagram preview"): 342 x 220 on Inside Swarm (8034:6720), 342 x 200 on Developer Hub (8079:8777). */
+const NARROW_WELLS: Partial<Record<keyof typeof diagrams, number>> = { Development: 200 };
+const NARROW_WELL_DEFAULT = 220;
 const NARROW_DIAGRAM = 408;
 
 /* The prototype's Smart Animate between Collapsed and Expanded: 0.6s, ease in and out. */
@@ -62,6 +63,7 @@ function DiagramViewer({ index, title, label, kind, open }: { index: number; tit
     return () => ro.disconnect();
   }, []);
   const narrow = width < 576;
+  const NARROW_WELL = NARROW_WELLS[kind] ?? NARROW_WELL_DEFAULT;
   const base = diagrams[kind];
   const set = narrow ? { ...base, height: NARROW_WELL, fit: { x: 16, y: 16, w: width - 32, h: NARROW_WELL - 32 } } : base;
   // The picture's own size, once loaded; until then it sits contained in its fit box.
@@ -151,7 +153,7 @@ function DiagramViewer({ index, title, label, kind, open }: { index: number; tit
     return () => d?.removeEventListener("click", close);
   }, []);
   return (
-    <figure className="flex flex-col gap-2 pb-2 max-md:order-3 max-md:mt-6 lg:w-[576px] lg:shrink-0">
+    <figure className={cn("flex flex-col gap-2 pb-2 max-md:order-3 max-md:mt-6 lg:w-[576px] lg:shrink-0", kind === "Development" && "max-md:gap-[11px]")}>
       <div ref={well} style={narrow ? { height: NARROW_WELL } : undefined} className={cn("diagram-marks group relative bg-bg-surface transition-colors hover:bg-bg-surface-hover", set.well)}>
         <div ref={pane} className={cn("absolute inset-0", scroll ? "overflow-y-auto [scrollbar-width:thin]" : "overflow-hidden")}>
           <img
@@ -295,10 +297,12 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
         <div className="mt-5 flex flex-col gap-11 max-md:contents lg:flex-row">
           {/* At 390 a diagram follows the text (Inside Swarm 8034:6720), the graphic leads it (Vision). */}
           <div className={cn("min-w-0 flex-1", lead === "Vision" ? "max-md:mt-6" : "max-md:contents")}>
-            <div className={cn("relative", lead !== "Vision" && "max-md:order-2 max-md:mt-5")}>
+            {/* Developer Hub at 390 ("Clamp (12 lines)", 8079:8777): the text clipped at 259, under its last
+                whole line, and "Continue reading" on the box's foot at 264 of 288. */}
+            <div className={cn("relative", lead !== "Vision" && "max-md:order-2 max-md:mt-5", clamped && lead === "Development" && "max-md:pb-[29px]")}>
               {/* "Clamp (12 lines)": 12 lines, paragraphs 16 apart; "Continue reading" sits in a
                   360-wide band at the bottom right that fades in over its first 28px. */}
-              <div ref={textRef} className={cn("type-body-small overflow-hidden text-text-secondary", clamped && "line-clamp-[12]", clamped && lead !== "Vision" && "max-md:line-clamp-[11]")}>
+              <div ref={textRef} className={cn("type-body-small overflow-hidden text-text-secondary", clamped && "line-clamp-[12]", clamped && lead !== "Vision" && "max-md:line-clamp-[11]", clamped && lead === "Development" && "max-md:line-clamp-none max-md:h-[259px] max-md:overflow-hidden")}>
                 {reading.text.split("\n").map((paragraph, i) => (
                   <p key={i} className={i ? "mt-4" : undefined}>
                     {paragraph}
@@ -321,9 +325,9 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
               <>
                 <hr className="hairline-t mt-4 h-px w-[518px] max-w-full border-0 max-md:hidden" />
                 {/* Inside Swarm's chips sit at the top of their 106 row; Developer Hub's "Tool row" centres them. */}
-                <ul className={cn("mt-4 flex flex-wrap gap-2 max-md:order-4 max-md:min-h-[106px] max-md:content-start max-md:gap-3 lg:min-h-[106px]", lead === "Development" ? "content-center" : "content-start")} aria-label={chips.label}>
+                <ul className={cn("mt-4 flex flex-wrap gap-2 max-md:order-4 max-md:min-h-[106px] max-md:content-start max-md:gap-3 lg:min-h-[106px]", lead === "Development" ? "content-center max-md:mt-6" : "content-start")} aria-label={chips.label}>
                   {chips.items.map((chip) => (
-                    <li key={chip} className="type-caption hairline px-3 py-1.5 text-text-muted max-md:py-[4.5px]">
+                    <li key={chip} className="type-caption hairline px-3 py-1.5 text-text-muted max-md:px-2 max-md:py-[4.5px]">
                       {chip}
                     </li>
                   ))}

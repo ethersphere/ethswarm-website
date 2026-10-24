@@ -24,6 +24,7 @@ export function Why() {
         <p className="type-body mt-12 max-w-[556px] text-text-secondary">{why.text}</p>
         <CategoryTabs
           narrow="steps"
+          quiet
           className="mt-12 md:hidden"
           label="Capabilities"
           tabs={why.features.map((f) => f.label)}

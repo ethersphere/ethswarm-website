@@ -165,6 +165,7 @@
   .art-run-hero { background-image: url("./images/run-hero.webp"); }
   .art-run-glance { background-image: url("./images/run-glance.webp"); }
   .art-run-band { background-image: url("./images/run-band.webp"); }
+  .art-run-personas-390 { background-image: url("./images/run-personas-390.webp"); }
   .art-tokenomics-hero { background-image: url("./images/tokenomics-hero.webp"); }
   .art-tokenomics-glance { background-image: url("./images/tokenomics-glance.webp"); }
   @media (min-resolution: 1.5dppx) {
@@ -208,6 +209,7 @@
     .art-run-hero { background-image: url("./images/run-hero-2x.webp"); }
     .art-run-glance { background-image: url("./images/run-glance-2x.webp"); }
     .art-run-band { background-image: url("./images/run-band-2x.webp"); }
+    .art-run-personas-390 { background-image: url("./images/run-personas-390-2x.webp"); }
     .art-tokenomics-hero { background-image: url("./images/tokenomics-hero-2x.webp"); }
     .art-tokenomics-glance { background-image: url("./images/tokenomics-glance-2x.webp"); }
   }
@@ -363,6 +365,25 @@
       color-mix(in srgb, var(--color-bg-page) 0%, transparent) 100%
     );
   }
+  /* The same stroke at 390 (8090:10740), read off the frame: in from nothing over its first 52,
+     brightest there, then thinning down the rows and gone by 960 of its 1020. */
+  .persona-edge-390 {
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-horizon) 95%, transparent) 5%,
+      color-mix(in srgb, var(--color-light-horizon) 94%, transparent) 6%,
+      color-mix(in srgb, var(--color-light-horizon) 80%, transparent) 6.5%,
+      color-mix(in srgb, var(--color-light-horizon) 72%, transparent) 15%,
+      color-mix(in srgb, var(--color-light-horizon) 52%, transparent) 25%,
+      color-mix(in srgb, var(--color-light-horizon) 35%, transparent) 35%,
+      color-mix(in srgb, var(--color-light-horizon) 18%, transparent) 50%,
+      color-mix(in srgb, var(--color-light-horizon) 9%, transparent) 65%,
+      color-mix(in srgb, var(--color-light-horizon) 3.5%, transparent) 80%,
+      color-mix(in srgb, var(--color-light-horizon) 1%, transparent) 92%,
+      transparent 94%
+    );
+  }
   .persona-edge {
     background: linear-gradient(
       180deg,
@@ -384,6 +405,19 @@
       color-mix(in srgb, var(--color-bg-page) 28%, transparent) calc((100% - var(--spacing-gutter)) * 0.4),
       color-mix(in srgb, var(--color-bg-page) 61%, transparent) calc((100% - var(--spacing-gutter)) * 0.7),
       var(--color-bg-page) calc(100% - var(--spacing-gutter))
+    );
+  }
+  /* The fade Collaborations' and Developer Hub's tab rows draw at 390 (8079:8090, 8079:8777): solid from
+     two thirds of its width, easing in before that. */
+  .index-fade-early {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-bg-page) 11%, transparent) 13%,
+      color-mix(in srgb, var(--color-bg-page) 28%, transparent) 27%,
+      color-mix(in srgb, var(--color-bg-page) 49%, transparent) 40%,
+      color-mix(in srgb, var(--color-bg-page) 73%, transparent) 54%,
+      var(--color-bg-page) 67%
     );
   }
   /* Inside Swarm's comparison ledger at 390: the pinned column's edge, line/default fading out over

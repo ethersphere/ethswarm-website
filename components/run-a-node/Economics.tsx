@@ -51,7 +51,7 @@ export function Economics() {
                   aria-selected={i === current}
                   aria-controls={`economics-${i}`}
                   onClick={() => setCurrent(i)}
-                  className={cn("type-label -my-3.5 h-11 cursor-pointer whitespace-nowrap", i === current ? "text-text-primary" : "font-normal text-text-secondary hover:text-text-primary")}
+                  className={cn("type-label -my-3.5 h-11 cursor-pointer whitespace-nowrap", i === current ? "text-text-primary" : "text-text-secondary hover:text-text-primary")}
                 >
                   {"tab" in card ? card.tab : card.label}
                 </button>
@@ -95,9 +95,16 @@ export function Economics() {
             <h3 className="type-h3 text-text-primary">{economics.commit.title}</h3>
             <p className="type-body mt-4 text-text-secondary">{economics.commit.question}</p>
             <div className="type-body-small mt-4 space-y-4 text-text-secondary">
-              {economics.commit.items.map((item) => (
-                <p key={item}>{item}</p>
-              ))}
+              {/* At 390 each cost leads on its name, in medium (8090:10425). */}
+              {economics.commit.items.map((item) => {
+                const at = item.indexOf(":") + 1;
+                return (
+                  <p key={item}>
+                    <span className="max-md:font-medium">{item.slice(0, at)}</span>
+                    {item.slice(at)}
+                  </p>
+                );
+              })}
             </div>
           </div>
         </div>
