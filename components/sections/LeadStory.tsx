@@ -151,7 +151,7 @@ function DiagramViewer({ index, title, label, kind, open }: { index: number; tit
     return () => d?.removeEventListener("click", close);
   }, []);
   return (
-    <figure className="flex flex-col gap-2 pb-2 max-md:order-3 max-md:mt-4 lg:w-[576px] lg:shrink-0">
+    <figure className="flex flex-col gap-2 pb-2 max-md:order-3 max-md:mt-6 lg:w-[576px] lg:shrink-0">
       <div ref={well} style={narrow ? { height: NARROW_WELL } : undefined} className={cn("diagram-marks group relative bg-bg-surface transition-colors hover:bg-bg-surface-hover", set.well)}>
         <div ref={pane} className={cn("absolute inset-0", scroll ? "overflow-y-auto [scrollbar-width:thin]" : "overflow-hidden")}>
           <img
@@ -321,9 +321,9 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
               <>
                 <hr className="hairline-t mt-4 h-px w-[518px] max-w-full border-0 max-md:hidden" />
                 {/* Inside Swarm's chips sit at the top of their 106 row; Developer Hub's "Tool row" centres them. */}
-                <ul className={cn("mt-4 flex flex-wrap gap-2 max-md:order-4 lg:min-h-[106px]", lead === "Development" ? "content-center" : "content-start")} aria-label={chips.label}>
+                <ul className={cn("mt-4 flex flex-wrap gap-2 max-md:order-4 max-md:min-h-[106px] max-md:content-start max-md:gap-3 lg:min-h-[106px]", lead === "Development" ? "content-center" : "content-start")} aria-label={chips.label}>
                   {chips.items.map((chip) => (
-                    <li key={chip} className="type-caption hairline px-3 py-1.5 text-text-muted">
+                    <li key={chip} className="type-caption hairline px-3 py-1.5 text-text-muted max-md:py-[4.5px]">
                       {chip}
                     </li>
                   ))}
