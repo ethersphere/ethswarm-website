@@ -40,7 +40,7 @@ export function News({ tabs }: { tabs: NewsTab[] }) {
         <h2 id="swarm-news" className="type-h2 py-2.5 text-text-primary">
           Swarm news
         </h2>
-        <CategoryTabs slider className="mt-12 max-md:mt-6" label="News by category" tabs={tabs.map((t) => t.name)} current={current} onSelect={setCurrent} panel="swarm-news-posts" />
+        <CategoryTabs narrow="slider" className="mt-12 max-md:mt-6" label="News by category" tabs={tabs.map((t) => t.name)} current={current} onSelect={setCurrent} panel="swarm-news-posts" />
         <div id="swarm-news-posts" role="tabpanel" aria-live="polite" className="mt-12 max-md:mt-6">
           {lead && (
             <Link href={lead.path} className="flex flex-col gap-6 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary">
