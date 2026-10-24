@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "@/components/Link";
 import { DestinationMark, type LinkKind } from "@/components/sections/TextLink";
 import { cn } from "@/utils/cn";
@@ -27,8 +28,20 @@ export function ResourceRow({ resource, meta = false, large = false, card = fals
       <p className={cn("min-w-0 flex-1 text-text-secondary", meta ? "type-label uppercase" : "type-body-small", card && "max-md:type-body-small max-md:tracking-normal max-md:normal-case")}>{text}</p>
       <p className="type-link flex items-center gap-1.5 text-text-primary opacity-75 transition-opacity group-hover:font-medium group-hover:opacity-100 max-md:block lg:min-w-[300px] lg:shrink-0 lg:justify-end lg:whitespace-nowrap">
         {/* Below desktop width a long address may break (Access: docs.ethswarm.org/docs/desktop/introduction), so its mark stays on screen;
-            at 390 the mark follows the last line, 6 from the text (#49), rather than the column's edge. */}
-        <span className="min-w-0 [overflow-wrap:anywhere] lg:[overflow-wrap:normal]">{destination}</span>
+            at 390 the mark follows the last line, 6 from the text (#49), rather than the column's edge. It breaks after
+            a slash, never inside a word ("introduct / ion", Gasper's pixel check). */}
+        <span className="min-w-0 [overflow-wrap:anywhere] lg:[overflow-wrap:normal]">
+          {destination.split("/").map((part, i, all) => (
+            <Fragment key={i}>
+              {part}
+              {i < all.length - 1 && (
+                <>
+                  /<wbr />
+                </>
+              )}
+            </Fragment>
+          ))}
+        </span>
         {noMark ? <span aria-hidden="true" className="size-4 shrink-0 max-md:inline-block max-md:align-top" /> : <DestinationMark kind={kind} className="max-md:relative max-md:top-px max-md:ml-1.5 max-md:inline max-md:align-top" />}
       </p>
     </>
