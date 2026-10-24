@@ -100,7 +100,7 @@ export function CategoryBrowser({ categories }: { categories: Category[] }) {
 
       <div className="category-strip sticky top-11 z-20 -mx-gutter bg-bg-page px-gutter py-3.5 lg:top-9 xl:mx-0 xl:px-0">
         <div className="relative h-7">
-          <div ref={strip} onScroll={(event) => setScrolled(event.currentTarget.scrollLeft > 0)} className="relative h-7 overflow-x-auto overflow-y-clip [scrollbar-width:none] max-lg:-top-2 max-lg:h-11 max-lg:py-2 sm:mr-[68px]">
+          <div ref={strip} onScroll={(event) => setScrolled(event.currentTarget.scrollLeft > 0)} className="relative h-7 overflow-x-auto overflow-y-clip scrollbar-none max-lg:-top-2 max-lg:h-11 max-lg:py-2 sm:mr-[68px]">
             <div role="tablist" aria-label="Projects by use case" onKeyDown={onKeyDown} className="relative flex w-max gap-8">
               {categories.map((category, i) => (
                 <button

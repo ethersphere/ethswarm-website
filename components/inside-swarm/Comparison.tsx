@@ -13,7 +13,7 @@ export function Comparison() {
           <SectionHeading id="how-swarm-differs" label={comparison.label} title={comparison.title} />
           <p className="type-body mt-8 max-w-[627px] text-text-secondary">{comparison.text}</p>
         </div>
-        <div className="mt-16 overflow-x-auto">
+        <div className="mt-16 overflow-x-auto scrollbar-none">
           <div aria-hidden="true" className="tapering-rule min-w-[1160px]" />
           <table className="w-full min-w-[1160px] table-fixed border-collapse text-left">
             <thead>

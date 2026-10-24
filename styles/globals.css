@@ -751,3 +751,11 @@
     }
   }
 }
+
+/* Sideways rows whose affordance is in the design (edge fade, chevron, a peeking column): no browser scrollbar (Andrea, #48). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
