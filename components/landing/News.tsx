@@ -20,8 +20,8 @@ function Picture({ post, className }: { post: NewsPost; className: string }) {
 
 /*
  * "Swarm news" (Landing frame 7669:10385, the section before the footer): the newest
- * posts from our blog. The frame's tabs (Network, Events, Ecosystem, Media, All) are
- * placeholders for categories; these are the blog's own, All first selected as in the
+ * posts from our blog, and the workshops. The frame's tabs (Network, Events, Ecosystem, Media,
+ * All) are placeholders; ours are chosen in pages/index.tsx (newsTabs), All selected as in the
  * frame. Without JavaScript the All tab shows. The frame's "Author" is left out: posts
  * have no author (docs/missing-content.md). The lead's headline sits under its picture, not
  * on it: blog banners carry their own title (Andrea, #29).
@@ -57,7 +57,7 @@ export function News({ tabs }: { tabs: NewsTab[] }) {
           {rest.length > 0 && (
             <ul className="mt-12 grid gap-5 max-md:mt-6 max-md:grid-cols-2 max-md:gap-3 md:grid-cols-3">
               {rest.map((post, i) => (
-                <li key={post.path} className={i === 2 ? "max-md:hidden" : undefined}>
+                <li key={`${post.path}${post.title}`} className={i === 2 ? "max-md:hidden" : undefined}>
                   <Link href={post.path} className="flex flex-col gap-4 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary">
                     <Picture post={post} className="w-full" />
                     <span className="flex flex-col gap-2">
