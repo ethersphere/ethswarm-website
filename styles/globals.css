@@ -719,7 +719,8 @@
  * screen's foot. Each page has its own narrow artwork, exported with its shading.
  *
  * Vision and Inside Swarm: the artwork band (390 × 428 at 390, its fade baked in) scales with
- * the screen; the copy starts 40 under it (the copy tops align at 468) and the hero closes 56
+ * the screen up to the largest phone's (430), then crops at the sides, so on wider screens below
+ * 768 the copy stays in the first screen; the copy starts 40 under it (the copy tops align at 468) and the hero closes 56
  * after the copy, on the page's horizon rule.
  *
  * Landing: overlaid. The artwork, its shades and the oval behind the copy (390 × 708) cover the
@@ -731,7 +732,7 @@
   [data-hero] > :is(.art-vision-hero, .art-inside-hero) {
     position: relative;
     inset: auto;
-    aspect-ratio: 390 / 428;
+    height: min(calc(100vw * 428 / 390), 29.5rem);
     background-position: top;
   }
   [data-hero]:has(> :is(.art-vision-hero, .art-inside-hero)) > .max-w-content {
@@ -740,11 +741,11 @@
   }
   [data-hero] > .art-landing-hero {
     inset: 0 0 auto;
-    aspect-ratio: 390 / 708;
+    height: min(calc(100vw * 708 / 390), 48.75rem);
     background-position: top;
   }
   [data-hero]:has(> .art-landing-hero) > .max-w-content {
-    padding-top: calc(100vw * 708 / 390 - 20.375rem);
+    padding-top: calc(min(calc(100vw * 708 / 390), 48.75rem) - 20.375rem);
     padding-bottom: 5.625rem;
   }
   .art-landing-hero { background-image: url("./images/landing-hero-390.webp"); }
