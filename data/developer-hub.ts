@@ -12,6 +12,8 @@ export const hero = {
   label: "Developer Hub",
   title: "Welcome, Builder",
   text: "Swarm gives you encrypted access control with no server in the loop, mutable state at a fixed address, real-time messaging built into the network itself, and a way to put your app in front of users who never have to touch a token. None of this is aspirational — it's shipped, documented, and running today.",
+  // The frame's shorter summary at 390 (8079:8788, #49).
+  textNarrow: "Encrypted access control, mutable state and real-time messaging, with no server in the loop. Shipped and running today.",
   // The inventory gives the docs start page; the note says it leaves the site.
   docs: { label: "Start with the docs", href: "https://docs.ethswarm.org/docs/develop/introduction" },
   // Live projects, as the inventory says (Andrea, #31: the note pointing at Build with was stale).

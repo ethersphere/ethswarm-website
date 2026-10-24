@@ -29,7 +29,8 @@ export function ResourceRow({ resource, meta = false, large = false, className }
       </p>
     </>
   );
-  const classes = cn("group flex flex-col gap-2 py-4 lg:flex-row lg:items-center lg:gap-8 lg:pr-[39px]", className);
+  // At 390 a row runs 24 above and below its rule, 12 between its parts, so it reads as a unit (#49).
+  const classes = cn("group flex flex-col gap-2 py-4 max-md:gap-3 max-md:py-6 lg:flex-row lg:items-center lg:gap-8 lg:pr-[39px]", className);
   if (!href) return <div className={classes}>{body}</div>;
   const lit = cn(classes, "row-lit outline-none [--row-gap:0px] focus-visible:outline-1 focus-visible:outline-text-primary");
   if (!/^https?:\/\//.test(href))
