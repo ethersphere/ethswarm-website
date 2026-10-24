@@ -195,6 +195,18 @@ and /privacy.
 | *Legal:* the effective date still reads 10 May 2021, though the Google Web Fonts section was removed (Gasper, 22 Oct: the site self-hosts its fonts) | as on the current site | `content/privacy.md` |
 | *Legal:* the policy names Matomo on "www.ethswarm.org"; previews and staging send no analytics (see CLAUDE.md) | word for word | `content/privacy.md` |
 
+## Site search (`/search/`)
+
+Built 24 Oct (Gasper): the nav's search field had been visual only. Pagefind indexes every
+page, post and paper at build time (`scripts/search-index.mjs`), static files only; the blog's
+listing pages, the events filters and the search page are left out (`Layout.tsx`). Andrea's
+answers so far: search inside papers and finding old posts are "after launch" (#34, #29).
+
+| Missing | Now | Fill in |
+|---|---|---|
+| Hi-fi design for search: the field's behaviour and the results page | the field sends to `/search/`; results drawn after the lo-fi Paper Library results frame (7127:4752): field, count, rows of where / title / passage with the words found | `pages/search.tsx`, `components/layout/SearchField.tsx` |
+| Search inside a paper's PDF, opening at the page (7127:4752) | papers are found by their page's text, not inside the PDF | `scripts/search-index.mjs` |
+
 ## Phone and tablet (all pages)
 
 Checked 22 Oct at 390, 768 and 1024 px. The frames define 1440 only; below 1024 the layout is ours, not drawn.

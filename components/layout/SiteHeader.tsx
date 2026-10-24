@@ -2,7 +2,8 @@ import Link from "@/components/Link";
 import { useRouter } from "next/router";
 import { useEffect, useRef } from "react";
 import { navigation, type NavGroup, type NavItem } from "@/data/navigation";
-import { CloseIcon, Logo, MenuIcon, SearchIcon } from "@/components/icons";
+import { CloseIcon, Logo, MenuIcon } from "@/components/icons";
+import { SearchField } from "@/components/layout/SearchField";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/utils/cn";
 
@@ -223,16 +224,7 @@ export function SiteHeader() {
               className="nav-indicator pointer-events-none absolute -bottom-px h-px opacity-0 transition-[left,width,opacity] duration-200 ease-out motion-reduce:transition-none"
             />
           </nav>
-          <label className="ml-auto hidden w-50 items-center gap-1 py-0.5 pr-3 pl-2 lg:flex">
-            <SearchIcon className="size-5 shrink-0 text-text-secondary" />
-            <span className="sr-only">Search</span>
-            {/* TODO: search scope is not decided yet (see HANDOVER). The field is visual only. */}
-            <input
-              type="search"
-              placeholder="Search"
-              className="type-nav w-full bg-transparent text-text-primary outline-none placeholder:text-text-secondary"
-            />
-          </label>
+          <SearchField className="ml-auto hidden w-50 items-center gap-1 py-0.5 pr-3 pl-2 lg:flex" placeholderClass="placeholder:text-text-secondary" />
 
           {/* Below 1024: the compact nav and the menu it opens ("menu · closed", "menu · Explore open", #44). */}
           <details data-mobile-menu className="group/menu ml-auto -mr-3 lg:hidden">
@@ -244,16 +236,7 @@ export function SiteHeader() {
             {/* The page shows through the same dim band as the desktop dropdown, no panel of its own. */}
             <div className="menu-dim fixed inset-0 -z-10 overflow-y-auto">
               <Container className="pt-16 pb-24">
-                <label className="flex h-13 items-center gap-2.5">
-                  <SearchIcon className="size-5 shrink-0 text-text-secondary" />
-                  <span className="sr-only">Search</span>
-                  {/* TODO: search scope is not decided yet (see HANDOVER). The field is visual only. */}
-                  <input
-                    type="search"
-                    placeholder="Search"
-                    className="type-nav w-full bg-transparent text-text-primary outline-none placeholder:text-text-muted"
-                  />
-                </label>
+                <SearchField className="flex h-13 items-center gap-2.5" placeholderClass="placeholder:text-text-muted" />
                 <ul>
                   {navigation.map((group) => {
                     const row = "flex h-15 cursor-pointer list-none items-center justify-between outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary [&::-webkit-details-marker]:hidden";

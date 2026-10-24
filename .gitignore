@@ -23,3 +23,6 @@ npm-debug.log*
 
 # link-preview images, made from the blog banners by scripts/og-images.mjs
 /public/og/
+
+# the search index, built into out/pagefind by scripts/search-index.mjs; copied here so the dev server serves it
+/public/pagefind/

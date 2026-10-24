@@ -31,6 +31,20 @@ test("mobile menu opens, a group expands, a link goes to its page", async ({ pag
   await expect(page).toHaveURL(href);
 });
 
+test("search: the nav field finds a post and opens it", async ({ page, baseURL }) => {
+  await page.goto("");
+  const field = page.locator('header form[role="search"] input[name="q"]').first();
+  await field.fill("postage stamp");
+  await field.press("Enter");
+  await page.waitForURL((url) => url.href.startsWith(`${baseURL}search/`) && url.searchParams.get("q") === "postage stamp");
+  const first = page.locator("main ol a").first();
+  await expect(first).toBeVisible();
+  const href = await first.evaluate((a: HTMLAnchorElement) => a.href);
+  expect(href.startsWith(baseURL!)).toBe(true);
+  await first.click();
+  await expect(page).toHaveURL(href);
+});
+
 test("logo goes home", async ({ page, baseURL }) => {
   await page.goto("vision/");
   await page.getByRole("link", { name: "Swarm home" }).click();
