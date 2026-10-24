@@ -1,6 +1,7 @@
 import Head from "next/head";
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/Link";
+import { longDate } from "@/components/blog/meta";
 import { SearchIcon } from "@/components/icons";
 import { Container } from "@/components/layout/Container";
 import { navigation } from "@/data/navigation";
@@ -11,15 +12,40 @@ import { navigation } from "@/data/navigation";
  * searches as you go and keeps the address in step (replaceState, no navigation).
  *
  * No hi-fi design yet: drawn after Andrea's lo-fi results frame for the Paper Library
- * (7127:4752): the field, a count, then one row per result, its title, where it is, and the
- * passage with the words found in it (docs/missing-content.md).
+ * (7127:4752): the field, a count, then one row per result: where it is (and a post's date),
+ * its title, the section it opens at, and the passage with the words found in it
+ * (docs/missing-content.md).
  */
 
-type Result = { url: string; title: string; excerpt: string };
+type Result = { url: string; title: string; section: string; date: string; excerpt: string };
+type Data = {
+  url: string;
+  meta: { title?: string; date?: string };
+  excerpt: string;
+  sub_results?: { title: string; url: string; excerpt: string; locations: number[] }[];
+};
 type Pagefind = {
   init: () => Promise<void>;
-  search: (q: string) => Promise<{ results: { data: () => Promise<{ url: string; meta: { title?: string }; excerpt: string }> }[] }>;
+  search: (q: string) => Promise<{ results: { data: () => Promise<Data> }[] }>;
 };
+
+/*
+ * One result: the page, opened at the section where the words were found most (its heading's
+ * anchor), with that section's passage and name; a blog post carries its date.
+ */
+function toResult(d: Data): Result {
+  const title = d.meta.title ?? d.url;
+  const best = (d.sub_results ?? [])
+    .filter((s) => s.url.includes("#") && s.title !== title)
+    .sort((a, b) => b.locations.length - a.locations.length)[0];
+  return {
+    url: best?.url ?? d.url,
+    title,
+    section: best?.title ?? "",
+    date: d.meta.date ? longDate(d.meta.date) : "",
+    excerpt: best?.excerpt ?? d.excerpt,
+  };
+}
 
 const PAGE = 20;
 
@@ -80,7 +106,7 @@ export default function SearchPage() {
         const first = await Promise.all(found.results.slice(0, PAGE).map((r) => r.data()));
         if (id !== run.current) return;
         setAll(found.results);
-        setResults(first.map((d) => ({ url: d.url, title: d.meta.title ?? d.url, excerpt: d.excerpt })));
+        setResults(first.map(toResult));
         setState("done");
       } catch {
         if (id === run.current) setState("failed");
@@ -101,7 +127,7 @@ export default function SearchPage() {
 
   const more = async () => {
     const next = await Promise.all(all.slice(results.length, results.length + PAGE).map((r) => r.data()));
-    setResults((rs) => [...rs, ...next.map((d) => ({ url: d.url, title: d.meta.title ?? d.url, excerpt: d.excerpt }))]);
+    setResults((rs) => [...rs, ...next.map(toResult)]);
   };
 
   return (
@@ -141,8 +167,9 @@ export default function SearchPage() {
               {results.map((r) => (
                 <li key={r.url} className="hairline-t">
                   <Link href={r.url} className="group block py-6 outline-none focus-visible:outline-1 focus-visible:outline-text-primary">
-                    {place(r.url) && <span className="type-label block text-text-muted">{place(r.url)}</span>}
+                    <span className="type-label block text-text-muted">{[place(r.url), r.date].filter(Boolean).join(" · ")}</span>
                     <span className="type-h3 mt-1.5 block text-text-primary group-hover:underline group-hover:underline-offset-4">{r.title}</span>
+                    {r.section && <span className="type-body-small mt-1 block text-text-muted">{r.section}</span>}
                     {/* Pagefind's excerpt: the page's own text, escaped, with the words found in <mark>. */}
                     <span className="search-excerpt type-body-small mt-2 block text-text-secondary" dangerouslySetInnerHTML={{ __html: r.excerpt }} />
                   </Link>

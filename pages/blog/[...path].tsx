@@ -239,7 +239,8 @@ function PostPage({ post }: { post: Post }) {
         <meta key="twitter:card" name="twitter:card" content={post.banner ? "summary_large_image" : "summary"} />
         <meta key="twitter:site" name="twitter:site" content="@ethswarm" />
       </Head>
-      <article>
+      {/* The post's date for site search's results (the date line itself is left out of the index). */}
+      <article data-pagefind-meta={`date:${post.date.slice(0, 10)}`}>
         <Masthead art="post">
           <header className="max-w-[840px]">
             {/* Site search reads the post's text, not this line (scripts/search-index.mjs). */}
