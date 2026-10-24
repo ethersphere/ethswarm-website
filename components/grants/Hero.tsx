@@ -66,10 +66,15 @@ export function Hero() {
         <div className="max-w-[29.5rem]">
           <p className="type-label text-text-label">Swarm Grants</p>
           <h1 className="type-h1 mt-2 text-text-primary">Build something real — we’ll back it</h1>
-          <p className="type-body mt-8 text-text-secondary">
+          <p className="type-body mt-8 text-text-secondary max-lg:hidden">
             The Swarm Foundation funds work that advances what&apos;s possible on the network. Useful products, essential primitives,
             infrastructure other builders depend on. The bar is substance — a clear idea, a defined scope, and evidence you
             understand the ecosystem you&apos;re building in.
+          </p>
+          {/* From the tablet breakpoint down, a shorter summary (#53). */}
+          <p data-pagefind-ignore className="type-body mt-8 text-text-secondary lg:hidden">
+            The Swarm Foundation funds work that advances what&apos;s possible on the network. The bar is substance — a clear idea and a
+            defined scope.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Cta href={DISCORD_INVITE}>Pitch your idea on Discord</Cta>

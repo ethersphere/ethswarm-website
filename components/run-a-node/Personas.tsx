@@ -165,7 +165,7 @@ function Operator() {
         {p.operational.items.map((item, i) => (
           <li key={item.title} className="py-4">
             <div className="border-l border-line-strong px-4">
-              <p className="type-label text-[1.875rem]! leading-9! text-text-muted">{String(i + 1).padStart(2, "0")}</p>
+              <p className="type-label text-[1.875rem]! leading-9! text-text-muted max-md:text-[1.5rem]! max-md:leading-[1.875rem]!">{String(i + 1).padStart(2, "0")}</p>
               <h5 className="type-h3 mt-3 text-text-primary">{item.title}</h5>
               <p className="type-body mt-3 text-text-secondary">{item.text}</p>
             </div>

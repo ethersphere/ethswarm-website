@@ -24,6 +24,8 @@ export const hero = {
   label: "Run a Swarm node",
   title: "Contribute storage.\nKeep the web free.",
   text: "Running a Swarm node means sharing storage and bandwidth with a decentralized network controlled by its users. This page will help you figure out whether it makes sense for you, before you read a single line of documentation.",
+  // From the tablet breakpoint down (#53): the paragraph above runs past the fold at 342.
+  textNarrow: "Sharing storage and bandwidth with a network its users control. This page helps you decide if it's for you.",
   primary: { label: "Find your path", href: "/run-a-node/#what-brings-you-here" },
   secondary: { label: "See the reference setup", href: "/run-a-node/#reference-setup" },
 };
@@ -69,7 +71,14 @@ export const glance = {
   minimum: {
     label: "Minimum to get started",
     // Keep "not returned": the stake is not a deposit and not refundable (#24).
-    chips: ["~30 GB storage", "10 xBZZ stake, not returned", "Always-on machine", "Stable and unmetered internet connection"],
+    // At 390 the last chip is shorter, as the full one is wider than the column (#52); the full
+    // statement stays under Connectivity and uptime.
+    chips: [
+      { label: "~30 GB storage" },
+      { label: "10 xBZZ stake, not returned" },
+      { label: "Always-on machine" },
+      { label: "Stable and unmetered internet connection", short: "Unmetered connection" },
+    ],
   },
 };
 

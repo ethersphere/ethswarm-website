@@ -20,7 +20,8 @@ export function ResourceRow({ resource, meta = false, large = false, className }
   const { name, text, destination, href, kind, noMark } = resource;
   const body = (
     <>
-      <p className={cn("text-text-primary lg:w-[220px] lg:shrink-0", large ? "type-h3" : "type-body")}>{name}</p>
+      {/* At 390 a name leads at 16 (H3) over its 14 description, as on Developer Hub's Resources (#52). */}
+      <p className={cn("text-text-primary lg:w-[220px] lg:shrink-0", large ? "type-h3" : "type-body", !large && !meta && "max-md:type-h3")}>{name}</p>
       <p className={cn("min-w-0 flex-1 text-text-secondary", meta ? "type-label uppercase" : "type-body-small")}>{text}</p>
       <p className="type-link flex items-center gap-1.5 text-text-primary opacity-75 transition-opacity group-hover:font-medium group-hover:opacity-100 lg:min-w-[300px] lg:shrink-0 lg:justify-end lg:whitespace-nowrap">
         {/* Below desktop width a long address may break (Access: docs.ethswarm.org/docs/desktop/introduction), so its mark stays on screen. */}

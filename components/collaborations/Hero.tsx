@@ -15,7 +15,7 @@ function HeroArt() {
   const id = useId();
   const url = (name: string) => `url(#${id}${name})`;
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-bg-page">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-bg-page max-md:hidden">
       <div className="art-collaborations-hero absolute inset-0 bg-cover bg-center bg-no-repeat" />
       <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
         <defs>
@@ -45,31 +45,43 @@ function HeroArt() {
   );
 }
 
-/* Hero (Figma 7523:2798). */
+/*
+ * Hero (Figma 7523:2798).
+ *
+ * At 390 (8079:8090, #49) banded like the other narrow heroes: the artwork across the top
+ * (exported with its fades), the copy from 468. The headline, then the three figures side by
+ * side, each above its label (stacked they pushed out of the hero), then 64 lower the summary
+ * and the action across the column.
+ */
 export function Hero() {
   return (
-    <section data-hero className="relative min-h-[810px]">
+    <section data-hero className="relative min-h-[810px] max-md:min-h-0">
       <HeroArt />
-      <Container className="relative pt-24 pb-20 sm:pt-60">
-        <div className="max-w-[29.5rem]">
+      <div aria-hidden="true" className="art-collab-top-390 h-[min(calc(100vw*428/390),29.5rem)] bg-cover bg-top bg-no-repeat md:hidden" />
+      <Container className="relative pt-24 pb-20 max-md:flex max-md:flex-col max-md:pt-10! max-md:pb-[5.3125rem]! sm:pt-60">
+        <div className="max-w-[29.5rem] max-md:contents">
           <p className="type-label text-text-label">Collaborations</p>
           <h1 className="type-h1 mt-2 text-text-primary lg:whitespace-nowrap">Built with, not just built on</h1>
-          <p className="type-body mt-8 text-text-secondary">
+          <p className="type-body mt-8 text-text-secondary max-lg:hidden">
             Swarm&apos;s ecosystem is shaped by the teams using it — grantees experimenting at the edges, fellows building the middleware
             layer, researchers mapping the economics, independent developers pushing alternative clients. This is what the network
             looks like in practice.
           </p>
-          <div className="mt-8">
+          {/* From the tablet breakpoint down, a shorter summary (#53). */}
+          <p data-pagefind-ignore className="type-body mt-8 text-text-secondary max-md:order-1 max-md:mt-16 lg:hidden">
+            Swarm&apos;s ecosystem is shaped by the teams using it. This is what the network looks like in practice.
+          </p>
+          <div className="mt-8 max-md:order-1 max-md:grid">
             <Cta href={DISCORD_INVITE}>Pitch your idea</Cta>
           </div>
         </div>
         {/* The figures sit 649px below the menu whatever the length of the copy (Andrea's
             note on the frame): placed from the hero's top edge on desktop, not from the text. */}
-        <dl className="mt-12 flex flex-wrap items-center gap-x-1 gap-y-4 lg:absolute lg:top-[645px] lg:mt-0">
+        <dl className="mt-12 flex flex-wrap items-center gap-x-1 gap-y-4 max-md:mt-3 max-md:flex-nowrap max-md:items-stretch max-md:gap-x-[18px] lg:absolute lg:top-[645px] lg:mt-0">
           {figures.map((figure, i) => (
             <Fragment key={figure.label}>
-              {i > 0 && <span aria-hidden="true" className="h-9 w-px bg-line-strong" />}
-              <div className="flex flex-row-reverse items-center gap-2 px-4">
+              {i > 0 && <span aria-hidden="true" className="h-9 w-px bg-line-strong max-md:h-auto" />}
+              <div className="flex flex-row-reverse items-center gap-2 px-4 max-md:flex-col-reverse max-md:items-start max-md:px-0">
                 <dt className="type-caption w-min text-text-secondary">{figure.label}</dt>
                 <dd className="type-h2 text-text-primary">{figure.value}</dd>
               </div>

@@ -48,7 +48,7 @@ export function SiteFooter() {
 
           <div className="flex flex-col gap-8 md:flex-row md:gap-12 lg:gap-20">
             <div className="md:w-[13.4375rem]">
-              <h2 className="type-caption text-text-muted">NEWSLETTER</h2>
+              <h2 className="type-caption text-text-muted max-md:type-label">NEWSLETTER</h2>
               <form method="post" action={newsletter.action} className="mt-4">
                 <label className="flex h-9 items-center gap-2 border-b border-line-strong pr-2">
                   <span className="sr-only">Email address</span>
@@ -80,7 +80,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h2 className="type-caption text-text-muted">COMMUNITY</h2>
+              <h2 className="type-caption text-text-muted max-md:type-label">COMMUNITY</h2>
               {/* Below 768, two to a row (Discord, Twitter/X / LinkedIn, Reddit / YouTube). */}
               <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 md:block">
                 {community.map(({ name, href }) => (

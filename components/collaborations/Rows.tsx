@@ -32,6 +32,10 @@ function Mark({ href }: { href: string }) {
  * "What's about to ship" (7523:2950). The whole row is the link, not a label inside it;
  * a row without a destination yet is plain text. `spacious` is the second list's rhythm.
  * A linked row lights its rules on hover (.row-lit), exactly over the dividers.
+ *
+ * At 390 (8079:8090, #49) both lists share one rhythm: rows 24 above and below their rules
+ * (48 apart), the text 8 under the name, the date and status on the line below it, the link
+ * 12 under them.
  */
 export function Rows({ id, label, title, rows, spacious, className }: { id: string; label: string; title: string; rows: Row[]; spacious?: boolean; className?: string }) {
   return (
@@ -46,7 +50,7 @@ export function Rows({ id, label, title, rows, spacious, className }: { id: stri
                   <h3 className="type-h3 text-text-primary">{row.name}</h3>
                   <p className="type-label text-text-secondary">{row.by}</p>
                 </div>
-                <div className={cn("flex min-w-0 flex-col lg:flex-1 xl:w-[640px] xl:flex-none", spacious ? "gap-3" : "gap-1")}>
+                <div className={cn("flex min-w-0 flex-col max-md:mt-2 max-md:gap-0 lg:flex-1 xl:w-[640px] xl:flex-none", spacious ? "gap-3" : "gap-1")}>
                   <p className="type-body-small text-text-secondary">{row.text}</p>
                   <p className="flex items-center gap-4">
                     {row.date && <span className="type-caption text-text-muted uppercase">{row.date}</span>}
@@ -54,7 +58,7 @@ export function Rows({ id, label, title, rows, spacious, className }: { id: stri
                   </p>
                 </div>
                 {row.destination && (
-                  <p className="type-link flex items-center gap-1.5 text-text-secondary transition-colors group-hover:font-medium group-hover:text-text-primary lg:ml-auto lg:self-center">
+                  <p className="type-link flex items-center gap-1.5 text-text-secondary transition-colors group-hover:font-medium group-hover:text-text-primary max-md:mt-3 lg:ml-auto lg:self-center">
                     {row.destination}
                     {/* No destination yet: plain text, no mark, held where the mark-led labels end. */}
                     {row.href ? <Mark href={row.href} /> : <span aria-hidden="true" className="size-4 shrink-0" />}
@@ -62,7 +66,7 @@ export function Rows({ id, label, title, rows, spacious, className }: { id: stri
                 )}
               </>
             );
-            const classes = cn("flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-8", spacious ? "pt-6 pb-[23px]" : "pt-4 pb-[15px]");
+            const classes = cn("flex flex-col gap-3 max-md:gap-0 max-md:pt-6 max-md:pb-[23px] lg:flex-row lg:items-start lg:gap-8", spacious ? "pt-6 pb-[23px]" : "pt-4 pb-[15px]");
             // The lit rules sit on the rest-state rules, not outside them (Andrea, 19 Oct): the row's
             // padding is inside the link, so they go at its edges.
             const lit = "group row-lit outline-none [--row-gap:0px] after:bottom-[-1px]";

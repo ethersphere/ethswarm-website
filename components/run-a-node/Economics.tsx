@@ -5,7 +5,8 @@ import { ResourceRow } from "@/components/sections/ResourceRow";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { economics } from "@/data/run-a-node";
 
-const inline = "text-text-primary underline underline-offset-2";
+// At 390 the padding gives the inline links a 44 hit area; on an inline box it doesn't move the lines (#52).
+const inline = "text-text-primary underline underline-offset-2 max-md:py-2.5";
 
 /*
  * "Economics" (Figma 7802:6922): the two incentive systems with their animations, the

@@ -154,6 +154,8 @@
   .art-devhub-hero { background-image: url("./images/devhub-hero.webp"); }
   .art-devhub-band { background-image: url("./images/devhub-band.webp"); }
   .art-devhub-top-390 { background-image: url("./images/devhub-hero-390.webp"); }
+  .art-collab-top-390 { background-image: url("./images/collaborations-hero-390.webp"); }
+  .art-tokenomics-top-390 { background-image: url("./images/tokenomics-hero-390.webp"); }
   .art-run-hero { background-image: url("./images/run-hero.webp"); }
   .art-run-glance { background-image: url("./images/run-glance.webp"); }
   .art-run-band { background-image: url("./images/run-band.webp"); }
@@ -189,6 +191,8 @@
     .art-devhub-hero { background-image: url("./images/devhub-hero-2x.webp"); }
     .art-devhub-band { background-image: url("./images/devhub-band-2x.webp"); }
     .art-devhub-top-390 { background-image: url("./images/devhub-hero-390-2x.webp"); }
+    .art-collab-top-390 { background-image: url("./images/collaborations-hero-390-2x.webp"); }
+    .art-tokenomics-top-390 { background-image: url("./images/tokenomics-hero-390-2x.webp"); }
     .art-run-hero { background-image: url("./images/run-hero-2x.webp"); }
     .art-run-glance { background-image: url("./images/run-glance-2x.webp"); }
     .art-run-band { background-image: url("./images/run-band-2x.webp"); }
@@ -246,8 +250,14 @@
   .row-lit::after {
     bottom: calc(-1 * var(--row-gap));
   }
-  .row-lit:hover::before,
-  .row-lit:hover::after,
+  /* Only where there is a pointer to hover with: on a touch screen the hover sticks after a
+     tap, so tapped rows stayed lit beside unlit ones (Andrea, #52). */
+  @media (hover: hover) {
+    .row-lit:hover::before,
+    .row-lit:hover::after {
+      opacity: 1;
+    }
+  }
   .row-lit:focus-visible::before,
   .row-lit:focus-visible::after {
     opacity: 1;
@@ -675,16 +685,16 @@
  * Unlayered so it outranks the hero's own utilities; at desktop width nothing changes.
  */
 @media (width < 48rem) {
-  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero), .art-blog-masthead, .art-blog-masthead-category)),
-  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero)) {
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero), .art-blog-masthead, .art-blog-masthead-category)),
+  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero)) {
     display: flex;
     flex-direction: column;
     min-height: 100svh;
   }
   /* the band: the artwork's layer (Access, Events, the blog index and categories, …), or the
      artwork itself where it has none (Landing, Inside Swarm, Vision) */
-  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero), .art-blog-masthead, .art-blog-masthead-category)),
-  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero) {
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero), .art-blog-masthead, .art-blog-masthead-category)),
+  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero) {
     position: relative;
     inset: auto;
     flex: 1 0 15rem;
@@ -695,8 +705,8 @@
     display: none;
   }
   /* the fade: 0.55 of the band, at most 240, light for most of its run and closing in the last third */
-  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero), .art-blog-masthead, .art-blog-masthead-category))::after,
-  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero)::after {
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero), .art-blog-masthead, .art-blog-masthead-category))::after,
+  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero)::after {
     content: "";
     position: absolute;
     inset: auto 0 0;
@@ -711,8 +721,8 @@
     );
   }
   /* the copy */
-  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero), .art-blog-masthead, .art-blog-masthead-category)) > .max-w-content,
-  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero)) > .max-w-content {
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero), .art-blog-masthead, .art-blog-masthead-category)) > .max-w-content,
+  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero)) > .max-w-content {
     order: 2;
     padding-top: 2.5rem;
     padding-bottom: 1.5rem;

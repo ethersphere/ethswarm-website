@@ -162,7 +162,8 @@ export function Hero() {
         <div className="max-w-[29.5rem]">
           <p className="type-label text-text-label">{hero.label}</p>
           <h1 className="type-h1 mt-2 whitespace-pre-line text-text-primary">{hero.title}</h1>
-          <p className="type-body mt-8 text-text-secondary">{hero.text}</p>
+          <p className="type-body mt-8 text-text-secondary max-lg:hidden">{hero.text}</p>
+          <p data-pagefind-ignore className="type-body mt-8 text-text-secondary lg:hidden">{hero.textNarrow}</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Cta href={hero.primary.href}>{hero.primary.label}</Cta>
             <Cta href={hero.secondary.href} variant="secondary">
