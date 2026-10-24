@@ -222,7 +222,7 @@ export function Possibility({
         </div>
 
         {/* The carousel puts 48 between the rules and the card on Landing, 40 where a reading leads. */}
-        <div id="possibility-story" role="tabpanel" aria-live="polite" className={card === LandingCard ? "mt-12 max-md:mt-6" : "mt-10"}>
+        <div id="possibility-story" role="tabpanel" aria-live="polite" className={card === LandingCard ? "mt-12 max-md:mt-6" : "mt-10 max-md:mt-6"}>
           <Card key={index} story={story} index={index} />
         </div>
       </Container>

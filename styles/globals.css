@@ -144,6 +144,7 @@
   .art-vision-principle-3 { background-image: url("./images/vision-principle-3.webp"); }
   .art-vision-principle-4 { background-image: url("./images/vision-principle-4.webp"); }
   .art-vision-manifesto { background-image: url("./images/vision-manifesto.webp"); }
+  .art-vision-manifesto-390 { background-image: url("./images/vision-manifesto-390.webp"); }
   .art-inside-glance { background-image: url("./images/inside-glance.webp"); }
   .art-inside-incentives { background-image: url("./images/inside-incentives.webp"); }
   .art-landing-book { background-image: url("./images/landing-book.webp"); }
@@ -177,6 +178,7 @@
     .art-vision-hero { background-image: url("./images/vision-hero-2x.webp"); }
     .art-vision-principles { background-image: url("./images/vision-principles-2x.webp"); }
     .art-vision-manifesto { background-image: url("./images/vision-manifesto-2x.webp"); }
+    .art-vision-manifesto-390 { background-image: url("./images/vision-manifesto-390-2x.webp"); }
     .art-inside-glance { background-image: url("./images/inside-glance-2x.webp"); }
     .art-inside-incentives { background-image: url("./images/inside-incentives-2x.webp"); }
     .art-landing-book { background-image: url("./images/landing-book-2x.webp"); }
@@ -748,8 +750,17 @@
   .art-inside-hero { background-image: url("./images/inside-hero-390.webp"); }
   /* the Book of Swarm's dot fields, drawn for the narrow column (8034:5512) */
   .art-landing-book { background-image: url("./images/landing-book-390.webp"); }
+  /* Vision's principle cards: one picture running on across the four (8034:5775) */
+  .art-vision-principle-1 { background-image: url("./images/vision-principle-390-1.webp"); }
+  .art-vision-principle-2 { background-image: url("./images/vision-principle-390-2.webp"); }
+  .art-vision-principle-3 { background-image: url("./images/vision-principle-390-3.webp"); }
+  .art-vision-principle-4 { background-image: url("./images/vision-principle-390-4.webp"); }
   @media (min-resolution: 1.5dppx) {
     .art-landing-book { background-image: url("./images/landing-book-390-2x.webp"); }
+    .art-vision-principle-1 { background-image: url("./images/vision-principle-390-1-2x.webp"); }
+    .art-vision-principle-2 { background-image: url("./images/vision-principle-390-2-2x.webp"); }
+    .art-vision-principle-3 { background-image: url("./images/vision-principle-390-3-2x.webp"); }
+    .art-vision-principle-4 { background-image: url("./images/vision-principle-390-4-2x.webp"); }
     .art-landing-hero { background-image: url("./images/landing-hero-390-2x.webp"); }
     .art-vision-hero { background-image: url("./images/vision-hero-390-2x.webp"); }
     .art-inside-hero { background-image: url("./images/inside-hero-390-2x.webp"); }

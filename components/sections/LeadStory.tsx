@@ -129,7 +129,7 @@ function DiagramViewer({ index, title, label, kind, open }: { index: number; tit
     return () => d?.removeEventListener("click", close);
   }, []);
   return (
-    <figure className="flex flex-col gap-2 pb-2 lg:w-[576px] lg:shrink-0">
+    <figure className="flex flex-col gap-2 pb-2 max-md:order-first max-md:mb-6 lg:w-[576px] lg:shrink-0">
       <div className={cn("diagram-marks group relative bg-bg-surface transition-colors hover:bg-bg-surface-hover", set.well)}>
         <div ref={pane} className={cn("absolute inset-0", scroll ? "overflow-y-auto [scrollbar-width:thin]" : "overflow-hidden")}>
           <img
@@ -175,7 +175,7 @@ function DiagramViewer({ index, title, label, kind, open }: { index: number; tit
 /* Vision's figure ("Graphic — vision", 576x328): the export carries its trim marks, 27px and 18px outside. */
 function VisionGraphic({ index, title, label }: { index: number; title: string; label: string }) {
   return (
-    <figure className="flex flex-col gap-2 pb-2 lg:w-[576px] lg:shrink-0">
+    <figure className="flex flex-col gap-2 pb-2 max-md:order-first max-md:mb-6 lg:w-[576px] lg:shrink-0">
       <div className="relative aspect-[576/328]">
         <img
           src={sitePath(`/images/vision/story-${String(index + 1).padStart(2, "0")}.webp`)}
@@ -196,6 +196,10 @@ function VisionGraphic({ index, title, label }: { index: number; title: string; 
  * reading". On Inside Swarm and Developer Hub the building blocks or tools follow as chips
  * ("Pill / Kind=Chip": 0.5 border, #19) and the figure is the diagram viewer; on Vision it
  * is the story's graphic.
+ *
+ * At 390 (Vision 8034:5811, Inside Swarm 8034:6720; Andrea, #48) the lead reading comes first,
+ * its figure above its name and text, and the other readings follow it as muted rows with
+ * their chevrons.
  */
 function LeadStory({ story, index, lead }: { story: PossibilityStory; index: number; lead: "Architecture" | "Vision" | "Development" }) {
   const [open, setOpen] = useState(false);
@@ -242,19 +246,19 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
   const reading = lead === "Architecture" ? story.architecture : lead === "Development" ? story.development : story.vision;
   const chips = lead === "Vision" ? null : lead === "Architecture" ? { label: "Building blocks", items: story.architecture.chips } : { label: "Tools", items: story.development.chips };
   return (
-    <>
+    <div className="max-md:flex max-md:flex-col">
       <StoryHead story={story} twoLines />
-      <ul className="mt-1 border-t border-line-default">
+      <ul className="mt-1 border-t border-line-default max-md:order-3 max-md:mt-0">
         {closed.map((row) => (
           <li key={row.label} className="border-b border-line-default">
             <Link
               href={registerHref(story, row.label)}
-              className="group row-lit flex min-h-24 flex-col gap-2 pt-4 pr-4 pb-6 outline-none [--row-gap:0px] before:inset-x-0 after:inset-x-0 after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:items-center md:gap-10"
+              className="group row-lit flex min-h-24 flex-col gap-2 pt-4 pr-4 pb-6 outline-none [--row-gap:0px] before:inset-x-0 after:inset-x-0 after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary max-md:grid max-md:min-h-0 max-md:grid-cols-[1fr_1.5rem] max-md:gap-0 max-md:py-4 max-md:pr-0 md:flex-row md:items-center md:gap-10"
             >
               {/* "Register row" (7639:5029, #26): the title lights to text/primary with the rules.
                   Title and summary share a top line; the pair is centred in the row. */}
-              <div className="flex flex-1 flex-col gap-2 md:mr-6 md:flex-row md:gap-10">
-                <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary">
+              <div className="flex flex-1 flex-col gap-2 max-md:gap-2.5 md:mr-6 md:flex-row md:gap-10">
+                <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary max-md:w-auto">
                   Read it as {row.label.toLowerCase()}
                 </p>
                 <p className="type-body-small flex-1 text-text-secondary">{row.text}</p>
@@ -264,10 +268,10 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
           </li>
         ))}
       </ul>
-      <div className="pt-6 pb-6">
+      <div className="pt-6 pb-6 max-md:order-2 max-md:mt-1 max-md:flex max-md:flex-col">
         <p className="type-label text-text-primary">{lead}</p>
-        <div className="mt-5 flex flex-col gap-11 lg:flex-row">
-          <div className="min-w-0 flex-1">
+        <div className="mt-5 flex flex-col gap-11 max-md:contents lg:flex-row">
+          <div className="min-w-0 flex-1 max-md:mt-6">
             <div className="relative">
               {/* "Clamp (12 lines)": 12 lines, paragraphs 16 apart; "Continue reading" sits in a
                   360-wide band at the bottom right that fades in over its first 28px. */}
@@ -284,7 +288,7 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
                 aria-expanded={open}
                 className={cn(
                   "type-body-small cursor-pointer text-left text-text-primary underline", // underlined in all three frames; no hover state, on purpose (#26)
-                  open ? "mt-3" : "absolute right-0 bottom-0 w-[360px] max-w-full bg-linear-to-r from-transparent via-bg-page via-8% to-bg-page pl-7",
+                  open ? "mt-3" : "absolute right-0 bottom-0 w-[360px] max-w-full bg-linear-to-r from-transparent via-bg-page via-8% to-bg-page pl-7 max-md:left-0 max-md:w-full max-md:bg-none max-md:bg-bg-page max-md:pl-0",
                 )}
               >
                 {open ? "Show less" : "Continue reading"}
@@ -312,7 +316,7 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
           )}
         </div>
       </div>
-    </>
+    </div>
   );
 }
 
