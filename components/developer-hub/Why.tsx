@@ -44,7 +44,7 @@ export function Why() {
             </li>
           ))}
         </ul>
-        <aside className="mt-[57px] border-l-2 border-green-name pl-3.5 max-md:pr-4 max-md:pl-4">
+        <aside className="mt-[57px] border-l-2 border-green-name pl-3.5 max-md:border-l max-md:pr-4 max-md:pl-4">
           <p className="type-label text-text-muted">{why.note.label}</p>
           <p className="type-body-small mt-1 text-text-secondary">{why.note.text}</p>
         </aside>
