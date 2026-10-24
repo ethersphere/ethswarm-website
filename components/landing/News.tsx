@@ -25,6 +25,9 @@ function Picture({ post, className }: { post: NewsPost; className: string }) {
  * frame. Without JavaScript the All tab shows. The frame's "Author" is left out: posts
  * have no author (docs/missing-content.md). The lead's headline sits under its picture, not
  * on it: blog banners carry their own title (Andrea, #29).
+ *
+ * At 390 (8034:5601) the filter is a sideways slider and two posts follow the lead, side by
+ * side (Andrea, #48: four cards become three).
  */
 export function News({ tabs }: { tabs: NewsTab[] }) {
   const [current, setCurrent] = useState(tabs.length - 1);
@@ -37,8 +40,8 @@ export function News({ tabs }: { tabs: NewsTab[] }) {
         <h2 id="swarm-news" className="type-h2 py-2.5 text-text-primary">
           Swarm news
         </h2>
-        <CategoryTabs className="mt-12" label="News by category" tabs={tabs.map((t) => t.name)} current={current} onSelect={setCurrent} panel="swarm-news-posts" />
-        <div id="swarm-news-posts" role="tabpanel" aria-live="polite" className="mt-12">
+        <CategoryTabs slider className="mt-12 max-md:mt-6" label="News by category" tabs={tabs.map((t) => t.name)} current={current} onSelect={setCurrent} panel="swarm-news-posts" />
+        <div id="swarm-news-posts" role="tabpanel" aria-live="polite" className="mt-12 max-md:mt-6">
           {lead && (
             <Link href={lead.path} className="flex flex-col gap-6 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary">
               <Picture post={lead} className="w-full" />
@@ -52,9 +55,9 @@ export function News({ tabs }: { tabs: NewsTab[] }) {
             </Link>
           )}
           {rest.length > 0 && (
-            <ul className="mt-12 grid gap-5 md:grid-cols-3">
-              {rest.map((post) => (
-                <li key={post.path}>
+            <ul className="mt-12 grid gap-5 max-md:mt-6 max-md:grid-cols-2 max-md:gap-3 md:grid-cols-3">
+              {rest.map((post, i) => (
+                <li key={post.path} className={i === 2 ? "max-md:hidden" : undefined}>
                   <Link href={post.path} className="flex flex-col gap-4 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary">
                     <Picture post={post} className="w-full" />
                     <span className="flex flex-col gap-2">

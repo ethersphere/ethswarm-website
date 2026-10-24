@@ -19,6 +19,9 @@ function Chevron({ left }: { left?: boolean }) {
  * click on any of its eight segments; "Story link" previous / next carry the neighbours'
  * titles and wrap at both ends; the arrow keys step them too. Without JavaScript the
  * first story shows.
+ *
+ * At 390 (8034:5347) the strip moves under the card, where it closes it, the two halves stack
+ * 24 apart and the "01 / 08" counter goes (Andrea, #48).
  */
 export function WhyCarousel() {
   const [index, setIndex] = useState(0);
@@ -32,14 +35,14 @@ export function WhyCarousel() {
       <Container>
         <div className="max-w-[32.5rem]">
           <p className="type-label text-green-name">{why.label}</p>
-          <h2 id="why-swarm-exists" className="type-h2 mt-3 whitespace-pre-line text-text-primary">
+          <h2 id="why-swarm-exists" className="type-h2 mt-3 whitespace-pre-line text-text-primary max-md:mt-2">
             {why.title}
           </h2>
-          <p className="type-body mt-6 text-text-secondary">{why.text}</p>
+          <p className="type-body mt-6 text-text-secondary max-md:mt-4">{why.text}</p>
         </div>
 
         <div
-          className="mt-12"
+          className="mt-12 flex flex-col max-md:mt-10"
           role="group"
           aria-roledescription="carousel"
           aria-label="Problems and Swarm's answers"
@@ -51,7 +54,7 @@ export function WhyCarousel() {
             go(index + step);
           }}
         >
-          <div className="relative h-0.5">
+          <div className="relative h-0.5 max-md:order-2">
             <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-line-default" />
             <span
               aria-hidden="true"
@@ -74,22 +77,22 @@ export function WhyCarousel() {
 
           {/* Every story sits in the same cell, the others hidden, so the card is as tall as the
               tallest one and the bottom rule never jumps (Andrea, 19 Oct). */}
-          <div aria-live="polite" className="grid border-b border-line-default">
+          <div aria-live="polite" className="grid border-b border-line-default max-md:border-b-0 max-md:py-4">
             {whyStories.map((s, i) => (
               <div
                 key={s.title}
                 aria-hidden={i !== index}
                 className={cn("grid content-start [grid-area:1/1] md:grid-cols-[1fr_1px_1fr] md:gap-6", i !== index && "invisible")}
               >
-                <div className="pt-14 pb-8">
+                <div className="pt-14 pb-8 max-md:p-0">
                   <p className="type-label text-text-muted">The problem</p>
-                  <p className="mt-6 font-display text-base leading-7 font-medium text-text-secondary">{s.problem}</p>
+                  <p className="mt-6 font-display text-base leading-7 font-medium text-text-secondary max-md:type-body max-md:mt-2">{s.problem}</p>
                 </div>
                 <span aria-hidden="true" className="story-divider hidden md:block" />
-                <div className="pt-6 pb-8 md:px-6 md:pt-14">
+                <div className="pt-6 pb-8 md:px-6 md:pt-14 max-md:pb-0">
                   <p className="type-label text-text-primary">Swarm’s answer</p>
                   {/* The first sentence leads in text/primary at Medium; the rest is text/secondary. */}
-                  <p className="type-body mt-6 max-w-[27.5rem] text-text-secondary">
+                  <p className="type-body mt-6 max-w-[27.5rem] text-text-secondary max-md:mt-2">
                     <span className="font-medium text-text-primary">{s.answer.slice(0, s.answer.indexOf(". ") + 1)}</span>
                     {s.answer.slice(s.answer.indexOf(". ") + 1)}
                   </p>
@@ -98,21 +101,21 @@ export function WhyCarousel() {
             ))}
           </div>
 
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 pt-2">
-            <button type="button" onClick={() => go(index - 1)} className="group flex h-11 cursor-pointer items-center gap-3 text-left text-text-secondary hover:text-text-primary">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 pt-2 max-md:order-3 max-md:grid-cols-2 max-md:py-4">
+            <button type="button" onClick={() => go(index - 1)} className="group flex h-11 cursor-pointer items-center gap-3 text-left max-md:h-8 text-text-secondary hover:text-text-primary">
               <Chevron left />
               <span className="type-label">
                 <span className="sr-only">Previous: </span>
                 {prev.title}
               </span>
             </button>
-            <p className="type-label text-text-muted tabular-nums">
+            <p className="type-label text-text-muted tabular-nums max-md:hidden">
               {pad(index + 1)} / {pad(count)}
             </p>
             <button
               type="button"
               onClick={() => go(index + 1)}
-              className="flex h-11 cursor-pointer items-center justify-end gap-3 text-right text-text-secondary hover:text-text-primary"
+              className="flex h-11 cursor-pointer items-center justify-end gap-3 text-right max-md:h-8 text-text-secondary hover:text-text-primary"
             >
               <span className="type-label">
                 <span className="sr-only">Next: </span>

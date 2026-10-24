@@ -7,6 +7,7 @@ import { ecosystem } from "@/data/landing";
  * "Ecosystem highlights" (Figma 7669:10456): six cards on bg/surface-quiet, a step darker
  * than bg/surface, so the card is implied rather than drawn, each with two lit hairlines
  * (.quiet-edges). The logos are the projects' own marks, exported from the frame.
+ * At 390 (8034:5532) the cards stack 16 apart, as tall as their text.
  */
 export function Ecosystem() {
   return (
@@ -15,9 +16,9 @@ export function Ecosystem() {
         <h2 id="ecosystem-highlights" className="type-h2 text-text-primary">
           {ecosystem.title}
         </h2>
-        <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-5 max-md:mt-8 max-md:gap-4 md:grid-cols-2 lg:grid-cols-3">
           {ecosystem.cards.map((card) => (
-            <li key={card.name} className="quiet-edges min-h-[243px] bg-bg-surface-quiet p-6">
+            <li key={card.name} className="quiet-edges min-h-[243px] bg-bg-surface-quiet p-6 max-md:min-h-0">
               <div className="flex items-start justify-between gap-0.5">
                 <div className="min-w-0">
                   <p className="type-label text-text-muted">{card.role}</p>
@@ -29,7 +30,7 @@ export function Ecosystem() {
             </li>
           ))}
         </ul>
-        <Cta href={ecosystem.action.href} variant="secondary" className="mt-12">
+        <Cta href={ecosystem.action.href} variant="secondary" className="mt-12 max-md:mt-10">
           {ecosystem.action.label}
         </Cta>
       </Container>

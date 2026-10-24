@@ -148,6 +148,7 @@
   .art-inside-incentives { background-image: url("./images/inside-incentives.webp"); }
   .art-landing-book { background-image: url("./images/landing-book.webp"); }
   .art-possibility-signature { background-image: url("./images/possibility-signature.webp"); }
+  .art-possibility-signature-390 { background-image: url("./images/possibility-signature-390.webp"); }
   .art-access-hero { background-image: url("./images/access-hero.webp"); }
   .art-events-hero { background-image: url("./images/events-hero.webp"); }
   .art-devhub-hero { background-image: url("./images/devhub-hero.webp"); }
@@ -180,6 +181,7 @@
     .art-inside-incentives { background-image: url("./images/inside-incentives-2x.webp"); }
     .art-landing-book { background-image: url("./images/landing-book-2x.webp"); }
     .art-possibility-signature { background-image: url("./images/possibility-signature-2x.webp"); }
+    .art-possibility-signature-390 { background-image: url("./images/possibility-signature-390-2x.webp"); }
     .art-access-hero { background-image: url("./images/access-hero-2x.webp"); }
     .art-devhub-hero { background-image: url("./images/devhub-hero-2x.webp"); }
     .art-devhub-band { background-image: url("./images/devhub-band-2x.webp"); }
@@ -345,6 +347,17 @@
       color-mix(in srgb, var(--color-light-horizon) 36%, transparent) 80%,
       color-mix(in srgb, var(--color-light-horizon) 18%, transparent) 93%,
       transparent
+    );
+  }
+  /* Possibility spaces' index at 390 (8034:5385, "index fade — right"): page black from nothing
+     over 120, solid past the column's edge. */
+  .index-fade {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-bg-page) 28%, transparent) calc((100% - var(--spacing-gutter)) * 0.4),
+      color-mix(in srgb, var(--color-bg-page) 61%, transparent) calc((100% - var(--spacing-gutter)) * 0.7),
+      var(--color-bg-page) calc(100% - var(--spacing-gutter))
     );
   }
   .column-edge {
@@ -613,6 +626,9 @@
 @utility hairline-t {
   box-shadow: inset 0 0.5px 0 var(--color-line-strong);
 }
+@utility hairline-b {
+  box-shadow: inset 0 -0.5px 0 var(--color-line-strong);
+}
 
 /*
  * Section spacing below desktop width (#43): 56 at 390, 64 at 768, top equal to bottom,
@@ -642,16 +658,16 @@
  * Unlayered so it outranks the hero's own utilities; at desktop width nothing changes.
  */
 @media (width < 48rem) {
-  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category)),
-  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero)) {
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero), .art-blog-masthead, .art-blog-masthead-category)),
+  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero)) {
     display: flex;
     flex-direction: column;
     min-height: 100svh;
   }
   /* the band: the artwork's layer (Access, Events, the blog index and categories, …), or the
      artwork itself where it has none (Landing, Inside Swarm, Vision) */
-  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category)),
-  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero) {
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero), .art-blog-masthead, .art-blog-masthead-category)),
+  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero) {
     position: relative;
     inset: auto;
     flex: 1 0 15rem;
@@ -662,8 +678,8 @@
     display: none;
   }
   /* the fade: 0.55 of the band, at most 240, light for most of its run and closing in the last third */
-  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category))::after,
-  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero)::after {
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero), .art-blog-masthead, .art-blog-masthead-category))::after,
+  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero)::after {
     content: "";
     position: absolute;
     inset: auto 0 0;
@@ -678,8 +694,8 @@
     );
   }
   /* the copy */
-  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category)) > .max-w-content,
-  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero)) > .max-w-content {
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero), .art-blog-masthead, .art-blog-masthead-category)) > .max-w-content,
+  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero)) > .max-w-content {
     order: 2;
     padding-top: 2.5rem;
     padding-bottom: 1.5rem;
@@ -689,6 +705,54 @@
     position: relative;
     inset: auto;
     order: 3;
+  }
+}
+
+/*
+ * Landing, Vision and Inside Swarm at 390 (Andrea, #48: LANDING · 390 8034:5239, VISION · 390
+ * 8034:5690, INSIDE SWARM · 390 8034:6235), the first pages with their own narrow frames; the
+ * others keep the rule above until theirs arrive. The hero ends at its content, not at the
+ * screen's foot. Each page has its own narrow artwork, exported with its shading.
+ *
+ * Vision and Inside Swarm: the artwork band (390 × 428 at 390, its fade baked in) scales with
+ * the screen; the copy starts 40 under it (the copy tops align at 468) and the hero closes 56
+ * after the copy, on the page's horizon rule.
+ *
+ * Landing: overlaid. The artwork, its shades and the oval behind the copy (390 × 708) cover the
+ * hero; the copy sits on it with its foot 90 above the artwork's, and the "Last 24 hours" band
+ * follows on black.
+ */
+@media (width < 48rem) {
+  [data-hero]:has(> :is(.art-landing-hero, .art-vision-hero, .art-inside-hero)) { min-height: 0; }
+  [data-hero] > :is(.art-vision-hero, .art-inside-hero) {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 390 / 428;
+    background-position: top;
+  }
+  [data-hero]:has(> :is(.art-vision-hero, .art-inside-hero)) > .max-w-content {
+    padding-top: 2.5rem;
+    padding-bottom: 3.5rem;
+  }
+  [data-hero] > .art-landing-hero {
+    inset: 0 0 auto;
+    aspect-ratio: 390 / 708;
+    background-position: top;
+  }
+  [data-hero]:has(> .art-landing-hero) > .max-w-content {
+    padding-top: calc(100vw * 708 / 390 - 20.375rem);
+    padding-bottom: 5.625rem;
+  }
+  .art-landing-hero { background-image: url("./images/landing-hero-390.webp"); }
+  .art-vision-hero { background-image: url("./images/vision-hero-390.webp"); }
+  .art-inside-hero { background-image: url("./images/inside-hero-390.webp"); }
+  /* the Book of Swarm's dot fields, drawn for the narrow column (8034:5512) */
+  .art-landing-book { background-image: url("./images/landing-book-390.webp"); }
+  @media (min-resolution: 1.5dppx) {
+    .art-landing-book { background-image: url("./images/landing-book-390-2x.webp"); }
+    .art-landing-hero { background-image: url("./images/landing-hero-390-2x.webp"); }
+    .art-vision-hero { background-image: url("./images/vision-hero-390-2x.webp"); }
+    .art-inside-hero { background-image: url("./images/inside-hero-390-2x.webp"); }
   }
 }
 

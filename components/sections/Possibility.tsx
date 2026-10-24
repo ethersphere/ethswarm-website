@@ -20,10 +20,13 @@ function BuildState({ state }: { state: PossibilityStory["state"] }) {
   );
 }
 
-/** The register rows' chevron ("Chevron", 8 by 16, a 1px accent stroke) in a 16px slot; `center` centres it (Inside Swarm, Vision). */
+/**
+ * The register rows' chevron ("Chevron", 8 by 16, a 1px accent stroke) in a 16px slot; `center` centres it (Inside Swarm, Vision).
+ * At 390 it is back (Andrea, #48), in a 24 box at the row's top right.
+ */
 export function RowChevron({ center = false, className }: { center?: boolean; className?: string }) {
   return (
-    <span aria-hidden="true" className={cn("hidden w-4 shrink-0 self-center md:flex", center && "justify-center", className)}>
+    <span aria-hidden="true" className={cn("flex w-4 shrink-0 self-center max-md:size-6 max-md:items-center max-md:justify-center max-md:self-start", center && "justify-center", className)}>
       <svg viewBox="0 0 9 17" fill="none" stroke="currentColor" className="h-4 w-2 text-accent-default">
         <path d="M.5.5 8.5 8.5.5 16.5" />
       </svg>
@@ -62,14 +65,17 @@ export function PdfLink({ href, className }: { href?: string; className?: string
  * for it whatever its length (Inside Swarm and Vision: a fixed 56 in the frame; Landing: 28).
  */
 export function StoryHead({ story, twoLines = false }: { story: PossibilityStory; twoLines?: boolean }) {
+  // At 390 (8034:5385) the build state follows the line, 30 under it.
   return (
-    <>
-      <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+    <div className="max-md:flex max-md:flex-col">
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-3 max-md:contents">
         <h3 className="type-h2 text-text-primary">{story.title}</h3>
-        <BuildState state={story.state} />
+        <span className="flex max-md:order-3 max-md:mt-[30px]">
+          <BuildState state={story.state} />
+        </span>
       </div>
-      <p className={cn("type-body mt-3 text-text-secondary", twoLines && "min-h-14")}>{story.lead}</p>
-    </>
+      <p className={cn("type-body mt-3 text-text-secondary max-md:order-2", twoLines && "min-h-14")}>{story.lead}</p>
+    </div>
   );
 }
 
@@ -79,27 +85,29 @@ function LandingCard({ story }: { story: PossibilityStory }) {
     <>
       <StoryHead story={story} />
 
-      <ul className="mt-12">
+      {/* At 390 (8034:5385) the rows are 24 under the card's head, the rules under each row, the
+          label on one line over a body-size sentence, the chevron at the top right. */}
+      <ul className="mt-12 max-md:mt-6">
         {story.registers.map((row) => {
           return (
-            <li key={row.label} className="hairline-t">
+            <li key={row.label} className="hairline-t max-md:hairline-b">
               <Link
                 href={registerHref(story, row.label)}
-                className="group row-lit flex min-h-24 flex-col gap-3 py-5 pr-4 outline-none [--row-gap:0px] after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:gap-10"
+                className="group row-lit flex min-h-24 flex-col gap-3 py-5 pr-4 outline-none [--row-gap:0px] after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary max-md:grid max-md:min-h-0 max-md:grid-cols-[1fr_1.5rem] max-md:gap-x-0 max-md:gap-y-2.5 max-md:py-4 max-md:pr-0 md:flex-row md:gap-10"
               >
                 {/* "Register row / Landing" (7865:10878, current file): "Read it as …" in a 140
                     column, muted, lighting to text/primary with the rules on hover (#26). */}
-                <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary">
+                <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary max-md:w-auto">
                   Read it as {row.label.toLowerCase()}
                 </p>
-                <p className="type-body-small flex-1 text-text-secondary md:mr-8">{row.text}</p>
-                <RowChevron className="md:ml-auto" />
+                <p className="type-body-small flex-1 text-text-secondary max-md:type-body max-md:col-start-1 md:mr-8">{row.text}</p>
+                <RowChevron className="max-md:col-start-2 max-md:row-span-2 max-md:row-start-1 md:ml-auto" />
               </Link>
             </li>
           );
         })}
       </ul>
-      <PdfLink href={story.pdf} className="mt-12" />
+      <PdfLink href={story.pdf} className="mt-12 max-md:mt-4" />
     </>
   );
 }
@@ -111,6 +119,9 @@ function LandingCard({ story }: { story: PossibilityStory }) {
  * whole card. Each tab carries its story's anchor (storyId), so a link to
  * /vision/#decentralized-frontend lands on the tabs with that story open. Hover on the
  * register rows is not defined; the label brightens, as on the other row lists.
+ *
+ * At 390 (Landing 8034:5385; Andrea, #48) the column gets its own dot field, the index scrolls
+ * under a fade with no counter, and the register chevrons are back.
  */
 export function Possibility({
   label,
@@ -159,6 +170,8 @@ export function Possibility({
     <section className={cn("relative overflow-x-clip py-20", className)} aria-labelledby="possibility-spaces">
       {/* On the content column's right edge (at 1440: x 1300), also when the window is narrower: below 1280 the column keeps a 16px gutter. */}
       <div aria-hidden="true" className="column-edge absolute top-0 left-[min(calc(50%+564px),calc(100%-16px))] xl:left-[calc(50%+580px)] hidden h-100 lg:block" />
+      {/* At 390 on the column's right edge, from the intro's foot past the index (8034:5385). */}
+      <div aria-hidden="true" className="column-edge absolute top-[241px] right-gutter h-90 md:hidden" />
       <Container>
         <div className="flex flex-col gap-11 lg:flex-row lg:items-start">
           <div className="max-w-[32.5rem] lg:shrink-0">
@@ -166,14 +179,19 @@ export function Possibility({
             <h2 id="possibility-spaces" className="type-h3 mt-3 text-text-primary">
               {title}
             </h2>
-            <p className="type-body mt-6 text-text-secondary">{text}</p>
+            <p className="type-body mt-6 text-text-secondary max-md:mt-5">{text}</p>
           </div>
           <div aria-hidden="true" className="art-possibility-signature hidden h-[136px] flex-1 bg-cover bg-center bg-no-repeat lg:block" />
         </div>
+        {/* At 390 (8034:5395) the dot field comes back, drawn for the column with its own fades,
+            between the closing line and the index's rule. */}
+        <div aria-hidden="true" className="art-possibility-signature-390 mt-5 h-[108px] border-t border-line-read bg-cover bg-center bg-no-repeat md:hidden" />
 
-        <div className="mt-6">
+        <div className="relative mt-6 max-md:mt-0">
           <div aria-hidden="true" className="tapering-rule" />
-          <div role="tablist" aria-label="Stories" onKeyDown={onKeyDown} className="relative mt-5 flex gap-10 overflow-x-auto scrollbar-none pb-[3px] max-lg:-mx-gutter max-lg:mt-2.5 max-lg:-mb-2.5 max-lg:px-gutter max-lg:pt-2.5 max-lg:pb-[13px]">
+          {/* At 390 the index scrolls under a soft fade at the right, 120 wide to the column's edge, with room after the last number to scroll it clear. */}
+          <div aria-hidden="true" className="index-fade pointer-events-none absolute top-px -right-gutter z-10 h-[60px] w-[calc(7.5rem+var(--spacing-gutter))] md:hidden" />
+          <div role="tablist" aria-label="Stories" onKeyDown={onKeyDown} className="relative mt-5 flex gap-10 overflow-x-auto scrollbar-none pb-[3px] max-lg:-mx-gutter max-lg:mt-2.5 max-lg:-mb-2.5 max-lg:px-gutter max-lg:pt-2.5 max-lg:pb-[13px] max-md:mt-1 max-md:gap-6 max-md:pr-30">
             {stories.map((s, i) => (
               <button
                 key={s.title}
@@ -200,11 +218,11 @@ export function Possibility({
               </button>
             ))}
           </div>
-          <div aria-hidden="true" className="tapering-rule mt-5" />
+          <div aria-hidden="true" className="tapering-rule mt-5 max-md:mt-[18px]" />
         </div>
 
         {/* The carousel puts 48 between the rules and the card on Landing, 40 where a reading leads. */}
-        <div id="possibility-story" role="tabpanel" aria-live="polite" className={card === LandingCard ? "mt-12" : "mt-10"}>
+        <div id="possibility-story" role="tabpanel" aria-live="polite" className={card === LandingCard ? "mt-12 max-md:mt-6" : "mt-10"}>
           <Card key={index} story={story} index={index} />
         </div>
       </Container>

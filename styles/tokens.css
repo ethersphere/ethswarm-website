@@ -189,19 +189,27 @@
 
 /*
  * The telemetry figures under the Landing hero (7669:10575). Not Figma text styles: the
- * frame sets them by hand (JetBrains Mono Medium 32/38 with a 20px unit, 11/14 labels).
+ * frame sets them by hand (JetBrains Mono Medium 32/38 with a 20px unit, 11/14 labels). At 390
+ * (8034:5256) 20/24 with a 12px unit, and 9.5/12 labels spaced 0.52.
  */
 @utility type-figure {
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: 2rem;
   line-height: 2.375rem;
+  @media (width < 48rem) {
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+  }
 }
 
 @utility type-figure-unit {
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: 1.25rem;
+  @media (width < 48rem) {
+    font-size: 0.75rem;
+  }
 }
 
 @utility type-figure-label {
@@ -210,6 +218,11 @@
   font-size: 0.6875rem;
   line-height: 0.875rem;
   text-transform: uppercase;
+  @media (width < 48rem) {
+    font-size: 0.59375rem;
+    line-height: 0.75rem;
+    letter-spacing: 0.0325rem;
+  }
 }
 
 /* Standalone links (#19: JetBrains Mono Regular 14/18; the orange sits on the mark). */
