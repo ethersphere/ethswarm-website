@@ -7,7 +7,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 function Chevron({ left }: { left?: boolean }) {
   return (
-    <svg viewBox="0 0 8.5 17" fill="none" stroke="currentColor" aria-hidden="true" className={cn("h-4 w-2 shrink-0", left && "rotate-180")}>
+    <svg viewBox="0 0 8.5 17" fill="none" stroke="currentColor" aria-hidden="true" className={cn("h-4 w-2 shrink-0 max-md:text-accent-default", left && "rotate-180")}>
       <path d="M.5.5 8 8.5.5 16.5" />
     </svg>
   );
@@ -21,7 +21,9 @@ function Chevron({ left }: { left?: boolean }) {
  * first story shows.
  *
  * At 390 (8034:5347) the strip moves under the card, where it closes it, the two halves stack
- * 24 apart and the "01 / 08" counter goes (Andrea, #48).
+ * 24 apart, the "01 / 08" counter goes (Andrea, #48), the chevrons are orange, and the card
+ * fits the story shown: the frame draws no gap under it (Gasper, 24 Oct). The tallest-story
+ * height (Andrea's desktop annotation, 19 Oct) holds from 768.
  */
 export function WhyCarousel() {
   const [index, setIndex] = useState(0);
@@ -82,7 +84,7 @@ export function WhyCarousel() {
               <div
                 key={s.title}
                 aria-hidden={i !== index}
-                className={cn("grid content-start [grid-area:1/1] md:grid-cols-[1fr_1px_1fr] md:gap-6", i !== index && "invisible")}
+                className={cn("grid content-start [grid-area:1/1] md:grid-cols-[1fr_1px_1fr] md:gap-6", i !== index && "invisible max-md:hidden")}
               >
                 <div className="pt-14 pb-8 max-md:p-0">
                   <p className="type-label text-text-muted">The problem</p>
