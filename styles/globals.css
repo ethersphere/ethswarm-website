@@ -160,6 +160,8 @@
   .art-blog-category-top-390 { background-image: url("./images/blog-masthead-category-390.webp"); }
   .art-blog-post-top-390 { background-image: url("./images/blog-masthead-post-390.webp"); }
   .art-run-top-390 { background-image: url("./images/run-hero-390.webp"); }
+  .art-access-top-390 { background-image: url("./images/access-hero-390.webp"); }
+  .art-grants-top-390 { background-image: url("./images/grants-hero-390.webp"); }
   .art-run-hero { background-image: url("./images/run-hero.webp"); }
   .art-run-glance { background-image: url("./images/run-glance.webp"); }
   .art-run-band { background-image: url("./images/run-band.webp"); }
@@ -201,6 +203,8 @@
     .art-blog-category-top-390 { background-image: url("./images/blog-masthead-category-390-2x.webp"); }
     .art-blog-post-top-390 { background-image: url("./images/blog-masthead-post-390-2x.webp"); }
     .art-run-top-390 { background-image: url("./images/run-hero-390-2x.webp"); }
+    .art-access-top-390 { background-image: url("./images/access-hero-390-2x.webp"); }
+    .art-grants-top-390 { background-image: url("./images/grants-hero-390-2x.webp"); }
     .art-run-hero { background-image: url("./images/run-hero-2x.webp"); }
     .art-run-glance { background-image: url("./images/run-glance-2x.webp"); }
     .art-run-band { background-image: url("./images/run-band-2x.webp"); }
@@ -693,16 +697,16 @@
  * Unlayered so it outranks the hero's own utilities; at desktop width nothing changes.
  */
 @media (width < 48rem) {
-  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero))),
-  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero)) {
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero))),
+  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero)) {
     display: flex;
     flex-direction: column;
     min-height: 100svh;
   }
   /* the band: the artwork's layer (Access, Events, …), or the
      artwork itself where it has none (Landing, Inside Swarm, Vision) */
-  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero))),
-  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero) {
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero))),
+  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero) {
     position: relative;
     inset: auto;
     flex: 1 0 15rem;
@@ -713,8 +717,8 @@
     display: none;
   }
   /* the fade: 0.55 of the band, at most 240, light for most of its run and closing in the last third */
-  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero)))::after,
-  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero)::after {
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero)))::after,
+  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero)::after {
     content: "";
     position: absolute;
     inset: auto 0 0;
@@ -729,8 +733,8 @@
     );
   }
   /* the copy */
-  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero))) > .max-w-content,
-  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero)) > .max-w-content {
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero))) > .max-w-content,
+  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero)) > .max-w-content {
     order: 2;
     padding-top: 2.5rem;
     padding-bottom: 1.5rem;
@@ -878,5 +882,27 @@
     background: none;
     color: var(--color-text-primary);
     font-weight: 500;
+  }
+}
+
+/*
+ * Grants at 390 (#56): the rule under a REQUIRES label is 96 wide, not the column's width, so it
+ * marks its own label instead of reading as "a new group starts here". Unlayered, to replace the
+ * list's border-t.
+ */
+@media (width < 48rem) {
+  .requires-rule {
+    position: relative;
+    border-top-width: 0;
+    padding-top: 0.8125rem;
+  }
+  .requires-rule::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6rem;
+    height: 1px;
+    background: var(--color-line-strong);
   }
 }

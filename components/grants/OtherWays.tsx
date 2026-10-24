@@ -9,13 +9,16 @@ import { cn } from "@/utils/cn";
  * "Other ways to get involved" (Figma 7560:809, "Resource row" 7669:6414). The whole row
  * is the link, with a rule under every row; on hover its edges light and the destination
  * goes bold. A row without a destination yet is plain text.
+ *
+ * At 390 (8100:5366, #56) rows run 24 above and below their parts, 32 under the title, with rules
+ * between rows only: the section's own closing rule follows the last.
  */
 export function OtherWays() {
   return (
     <section className="border-t border-line-read" aria-labelledby="other-ways">
       <Container className="pt-20 pb-[120px]">
         <SectionHeading id="other-ways" label="Beyond grants" title="Other ways to get involved" />
-        <ul className="mt-12">
+        <ul className="mt-12 max-md:mt-8">
           {otherWays.map((way) => {
             const row = (
               <>
@@ -31,12 +34,12 @@ export function OtherWays() {
                 )}
               </>
             );
-            const classes = "group flex flex-col gap-3 py-4 lg:flex-row lg:items-center lg:gap-0";
+            const classes = "group flex flex-col gap-3 py-4 max-md:py-6 lg:flex-row lg:items-center lg:gap-0";
             // "Resource row" Hover: the edges above and below light, over the row's own rules.
             const lit = cn(classes, "row-lit outline-none [--row-gap:0px] before:inset-x-0 after:inset-x-0 after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary");
             return (
               // Every row carries its 1px rule underneath, the last one too (the frame's row stroke).
-              <li key={way.name} className="border-b border-line-default">
+              <li key={way.name} className="border-b border-line-default max-md:last:border-b-0">
                 {!way.href ? (
                   <div className={classes}>{row}</div>
                 ) : /^https:\/\//.test(way.href) ? (

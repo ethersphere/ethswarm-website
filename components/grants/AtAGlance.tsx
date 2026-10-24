@@ -39,7 +39,8 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-/* "At a glance" (Figma 7558:2117): the information card over the dot field. */
+/* "At a glance" (Figma 7558:2117): the information card over the dot field. At 390 (#56) the card
+   starts 32 under the hero's rule, its facts 16 under the divider, 24 between facts and tiers. */
 export function AtAGlance() {
   return (
     <section className="relative overflow-x-clip" aria-labelledby="grants-at-a-glance">
@@ -48,7 +49,7 @@ export function AtAGlance() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[30px] flex h-[767px] justify-center overflow-x-clip">
         <div className="w-[1120px] shrink-0 bg-bg-page blur-[45px]" />
       </div>
-      <Container className="relative flex justify-center py-20">
+      <Container className="relative flex justify-center py-20 max-md:pt-8!">
         <div aria-hidden="true" className="vertical-rule absolute top-[-19.5px] left-[96.64%] hidden h-[986px] xl:block" />
         <InfoCard className="w-full max-w-[62.5rem] p-6 sm:p-10">
           <div className="flex items-center gap-4">
@@ -59,7 +60,7 @@ export function AtAGlance() {
           </div>
           <hr className="mt-7 border-line-default" />
 
-          <div className="mt-8 grid gap-8 md:grid-cols-3">
+          <div className="mt-8 grid gap-8 max-md:mt-4 max-md:gap-6 md:grid-cols-3">
             <dl className="contents">
               <Stat label="Total grant pool" value="100,000 USDC" />
               <Stat label="Applications" value="OPEN" />
@@ -68,7 +69,7 @@ export function AtAGlance() {
           </div>
           <hr className="mt-8 border-line-default" />
 
-          <ul className="mt-8 grid gap-8 md:grid-cols-3">
+          <ul className="mt-8 grid gap-8 max-md:gap-6 md:grid-cols-3">
             {tiers.map(({ glance }) => (
               <li key={glance.name}>
                 <h3 className="type-h3 text-text-primary">{glance.name}</h3>
