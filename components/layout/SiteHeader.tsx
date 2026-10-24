@@ -278,10 +278,10 @@ export function SiteHeader() {
                             </ul>
                           </details>
                         ) : (
-                          // A direct link (Run a Node) takes a right chevron rather than a down one (#44).
+                          // A page, not a group (Access, Run a Node): no mark; the caret means there is
+                          // more inside the row (Andrea, #43, 24 Oct, superseding #44's right chevron).
                           <Link href={group.href!} className={row}>
                             <span className={title}>{group.label}</span>
-                            <Caret className="-rotate-90 text-text-muted" />
                           </Link>
                         )}
                       </li>
