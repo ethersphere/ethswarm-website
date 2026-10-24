@@ -1,7 +1,8 @@
 /*
  * Vision page content, from the Figma frame "vision — dark pass" (7649:10215, #17). The
- * stories under "Possibility spaces" are shared (data/possibility.ts). Six media slots are
- * empty in the frame and say what belongs in them (`media`); "Historical roadmap" is
+ * stories under "Possibility spaces" are shared (data/possibility.ts). The media slots the frame
+ * left empty say what belongs in them (`media`); "Why decentralization matters" has none since
+ * 24 Oct (editorial); "Historical roadmap" is
  * switched off and not part of this build. Destinations from Andrea's link inventory (#20); the manifesto PDF is not here yet.
  */
 
@@ -23,14 +24,12 @@ export const inherited = {
         "Over time, the scale of participation outgrew the infrastructure that sustained it. Hosting, indexing, and communication required servers, and servers required funding.",
         "Gradually, most of the world’s data came to live on infrastructure owned by a few large providers. What was once distributed became centralized.",
       ],
-      media: "a graphic: scaling, centralized data silos",
     },
     {
       text: [
         "Social media amplified the effect. Platforms could now collect personal data, then learned they could monetize it. Every interaction added to their insight into user behavior, preferences, and relationships. Surveillance grew as a by-product of business models that treated data as currency.",
         "The same logic shaped the attention economy. Algorithms began to promote content that kept users engaged, but not necessarily informed. Advertising replaced service as the true source of revenue, turning the user from participant into product.",
       ],
-      media: "a GIF: surveillance and manipulation, the loss of autonomy",
     },
     {
       text: [
@@ -40,7 +39,6 @@ export const inherited = {
       after: [
         "The challenge is no longer access, but autonomy. The question of how to rebuild what was lost, without repeating the same mistakes, is what inspired Swarm’s inception.",
       ],
-      media: "a graphic: users produce value, platforms capture profit",
     },
   ],
 };

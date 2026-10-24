@@ -30,9 +30,9 @@ export function Hero() {
 }
 
 /*
- * "Why decentralization matters" (7649:10233): three rows of text beside a media slot, alternating sides.
- * At 390 (8034:5704) the layout is editorial: no media (the graphics were never made; Andrea, #48),
- * each row opening on its first sentence as a lead line, 20 above the rest.
+ * "Why decentralization matters" (7649:10233, re-drawn 24 Oct as 8046:8656; Andrea, #48): editorial,
+ * no media (the graphics were never made). Each row opens on its first sentence as a lead line:
+ * at desktop in a 440 column beside the rest (648, 72 apart), below it 20 above the rest.
  */
 const lead = (p: string) => {
   const end = p.indexOf(". ") + 1;
@@ -45,34 +45,28 @@ export function Inherited() {
       <Container>
         <SectionHeading id="the-web-we-inherited" label={inherited.label} title={inherited.title} />
         <div className="mt-16 flex flex-col gap-12">
-          {inherited.rows.map((row, i) => (
-            <div
-              key={i}
-              className={cn("flex flex-col gap-10 xl:flex-row xl:items-stretch xl:justify-between", i === 1 && "xl:flex-row-reverse")}
-            >
-              <div className="flex flex-col gap-3 xl:w-[540px] xl:shrink-0 xl:self-center">
-                {/* The frame's first row puts 16 between its first two paragraphs, 12 elsewhere. */}
-                {row.text.map((p, j) => (
-                  <p key={p} className={cn("type-body text-text-secondary", i === 0 && j === 1 && "max-md:mt-1 xl:mt-1")}>
-                    {j === 0 ? (
-                      <>
-                        <span className="max-md:type-voice-line max-md:mb-5 max-md:block">{lead(p)[0]}</span> {lead(p)[1]}
-                      </>
-                    ) : (
-                      p
-                    )}
-                  </p>
-                ))}
-                {row.quote && <p className="type-voice-line my-1 border-l border-green-name px-4 text-text-secondary">{row.quote}</p>}
-                {row.after?.map((p) => (
-                  <p key={p} className="type-body text-text-secondary">
-                    {p}
-                  </p>
-                ))}
+          {inherited.rows.map((row, i) => {
+            const [first, rest] = lead(row.text[0]);
+            return (
+              <div key={i} className="grid gap-y-5 lg:grid-cols-[minmax(0,440fr)_minmax(0,648fr)] lg:gap-x-18">
+                <p className="type-voice-line text-text-secondary">{first}</p>
+                <div className="flex flex-col gap-3">
+                  {/* The frame's first row puts 16 between its first two paragraphs, 12 elsewhere. */}
+                  {[rest, ...row.text.slice(1)].map((p, j) => (
+                    <p key={p} className={cn("type-body text-text-secondary", i === 0 && j === 1 && "mt-1")}>
+                      {p}
+                    </p>
+                  ))}
+                  {row.quote && <p className="type-voice-line my-1 border-l border-green-name px-4 text-text-secondary">{row.quote}</p>}
+                  {row.after?.map((p) => (
+                    <p key={p} className="type-body text-text-secondary">
+                      {p}
+                    </p>
+                  ))}
+                </div>
               </div>
-              <MediaSlot media={row.media} surface className="min-h-[254px] max-md:hidden xl:w-[548px] xl:shrink-0" />
-            </div>
-          ))}
+            );
+          })}
         </div>
       </Container>
     </section>
