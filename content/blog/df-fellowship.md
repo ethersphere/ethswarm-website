@@ -1,7 +1,7 @@
 +++
 slug = "announcing-fellowship-data-and-model-provenance-for-decentralised-ai"
-banner = "/uploads/df-fellowship.webp"
-images = [ "/uploads/df-fellowship.webp" ]
+banner = "/uploads/ecosystem-df-fellowship.webp"
+images = [ "/uploads/ecosystem-df-fellowship.webp" ]
 categories = [ "Ecosystem" ]
 date = 2024-09-16T00:00:00.000Z
 description = "Swarm fellowships are designed to support individuals and teams working on critical projects that help the Swarm network evolve and grow."
