@@ -153,6 +153,18 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 | Story card's Build state switch (Claimed / Yours to take): on this frame it is filled (bg/surface, no outline), a local change to its instance; the component and the Landing, Vision and Inside Swarm frames have the outline | outlined, as the component, on all four pages (question for Andrea) | `components/sections/Possibility.tsx` (`BuildState`) |
 | Story diagrams when the reading is opened ("Continue reading", State=Open; also Inside Swarm): the frames size each story by hand (most 544 wide, some narrower) and crop what overflows | one rule: 544 wide, a taller diagram scrolls inside the well from its middle (Gasper, 21 Oct); question whether the per-story sizes matter | `components/sections/LeadStory.tsx` (`DiagramViewer`) |
 
+## The Book of Swarm online (`/book-of-swarm/`, `/book-of-swarm/<chapter>/`)
+
+Built 24 Oct (Gasper) from the book's HTML build (ethersphere/the-book-of-swarm, branch
+html-build, "dist 2.zip": the 2024 printed edition) with `scripts/import-book.mjs`; no frame.
+
+| Missing | Now | Fill in |
+|---|---|---|
+| A design for the book's pages | drawn as a blog post: the dot-field masthead, the text on paper 720 wide, a rail with the page's sections and the chapters; previous and next at the foot | `pages/book-of-swarm/`, `components/book/`, `.book-body` in `styles/globals.css` |
+| Contents on phones and tablets | the rail shows from 1024 only; below that, previous and next at the foot of each page | `components/book/BookRail.tsx` |
+| Search description supplied by the designer | ours | `pages/book-of-swarm/` |
+| *Content:* whether the book will change (the maintainer of the html-build branch): a new build means re-running the import | asked | `scripts/import-book.mjs` |
+
 ## Paper Library (`/papers/`, `/papers/<paper>/`)
 
 Built 22 Oct from the lo-fi frames (papers_wireframe 7127:4598, paper – detail 7155:6164);
