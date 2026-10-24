@@ -247,7 +247,7 @@ function PostPage({ post }: { post: Post }) {
               {post.categories.map((name) => (
                 <span key={name} className="flex items-center gap-4">
                   <span aria-hidden="true" className="size-[3px] rounded-full bg-text-muted" />
-                  <Link href={`/blog/${categorySlug(name)}/`} className="uppercase hover:text-text-primary">
+                  <Link href={`/blog/${categorySlug(name)}/`} className="inline-block uppercase hover:text-text-primary">
                     {name}
                   </Link>
                 </span>

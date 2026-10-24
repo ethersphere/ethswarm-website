@@ -34,7 +34,7 @@ export function FieldNotes({ notes, id, className, closed = false }: { notes: Fi
             {/* Dividers are lines in the frame: drawn, but taking no height. */}
             {i > 0 && <hr aria-hidden="true" className="-mb-px border-line-default" />}
             <details className="group/note">
-              <summary className="row-lit flex after:bottom-[-17px] min-h-[30px] cursor-pointer list-none items-center gap-4 pr-4 text-text-secondary transition-colors outline-none hover:text-text-primary focus-visible:text-text-primary [&::-webkit-details-marker]:hidden">
+              <summary className="row-lit flex after:bottom-[-17px] min-h-[30px] max-lg:-my-[7px] max-lg:min-h-11 max-lg:[--row-gap:9px] max-lg:after:bottom-[-10px] cursor-pointer list-none items-center gap-4 pr-4 text-text-secondary transition-colors outline-none hover:text-text-primary focus-visible:text-text-primary [&::-webkit-details-marker]:hidden">
                 <span className="type-body-small flex-1">{note.question}</span>
                 <ChevronRightIcon strokeWidth={1} className="size-4 shrink-0 rotate-90 text-text-secondary group-open/note:-rotate-90" />
               </summary>

@@ -73,7 +73,7 @@ export default function PaperPage({ paper, size }: Props) {
         <Masthead art="post">
           <header className="max-w-[840px]">
             <p className="type-label-value flex flex-wrap items-center gap-x-4 gap-y-1 text-text-secondary">
-              <Link href="/papers/" className="hover:text-text-primary">
+              <Link href="/papers/" className="inline-block hover:text-text-primary">
                 <span aria-hidden="true">← </span>Paper Library
               </Link>
               <span aria-hidden="true" className="size-[3px] rounded-full bg-text-muted" />
