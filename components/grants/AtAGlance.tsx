@@ -63,7 +63,8 @@ export function AtAGlance() {
           <div className="mt-8 grid gap-8 max-md:mt-4 max-md:gap-6 md:grid-cols-3">
             <dl className="contents">
               <Stat label="Total grant pool" value="100,000 USDC" />
-              <Stat label="Applications" value="OPEN" />
+              {/* Applications are closed for now (Gasper, 24 Oct). */}
+              <Stat label="Applications" value="CLOSED" />
             </dl>
             <p className="type-body-small text-text-secondary">Grant amounts shown in USD for reference. Payments are made in BZZ.</p>
           </div>
