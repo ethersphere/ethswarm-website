@@ -162,7 +162,9 @@ for (const page of PAGES) {
   const titleHtml = head ? head[2] : "";
   const number = (titleHtml.match(/<span class=['"]titlemark['"]>([^<]*)<\/span>/)?.[1] ?? "").replace(/\s+/g, " ").trim();
   const title = text(titleHtml.replace(/<span class=['"]titlemark['"]>[^<]*<\/span>/, ""));
-  let content = head ? body.replace(head[0], "") : body;
+  // the title moves to the masthead; its anchor stays, as other pages link to a chapter's start (#network)
+  const anchor = head?.[0].match(/\sid=["']([^"']+)["']/)?.[1];
+  let content = head ? body.replace(head[0], anchor ? `<span id="${anchor}"></span>` : "") : body;
   content = content.replace(/<p class=["']noindent["']><a id=["']tail[^"']*["']><\/a>\s*<\/p>/, "");
   content = clean(links(fonts(content), page.slug)).replace(/<\/div>\s*$/, "");
   for (const m of content.matchAll(/src="\/book-of-swarm\/fig\/([^"]+)"/g)) figures.add(m[1]);

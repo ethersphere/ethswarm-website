@@ -45,7 +45,7 @@ export function FigureViewer({ within }: { within: string }) {
       {figure && (
         <figure>
           <img src={figure.src} alt="" className="mx-auto max-h-[78vh] w-full object-contain" />
-          {figure.caption && <figcaption className="type-body-small mx-auto mt-4 max-w-[720px] text-paper-text-muted">{figure.caption}</figcaption>}
+          {figure.caption && <figcaption className="type-body-small mt-4 max-w-[720px] text-paper-text-muted">{figure.caption}</figcaption>}
         </figure>
       )}
     </dialog>
