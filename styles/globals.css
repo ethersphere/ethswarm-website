@@ -65,6 +65,11 @@
   [data-menu-solid] .menu-dim {
     background: var(--color-bg-page);
   }
+  /* Behind the open menu the frame shows the hero's artwork only (menu · closed 8020:11810): the
+     hero's copy and figures step out while it is open (on Landing they sat under the menu rows). */
+  [data-menu-open] [data-hero] > :not([class*="art-"]):not(:has([class*="art-"])) {
+    visibility: hidden;
+  }
   /* The open group's title carries the soft line, 8 below the text and 8 past each end. */
   details[open] > summary > .menu-title::after {
     content: "";
