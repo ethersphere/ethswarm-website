@@ -1,7 +1,7 @@
 +++
 slug = "cryptomondays-partnership"
-banner = "/uploads/cryptomondays.webp"
-images = [ "/uploads/cryptomondays.webp" ]
+banner = "/uploads/ecosystem-cryptomondays.webp"
+images = [ "/uploads/ecosystem-cryptomondays.webp" ]
 categories = [ "Ecosystem" ]
 date = 2025-11-13T00:00:01.000Z
 description = "Swarm Foundation Partners with CryptoMondays to Power the Future of Decentralized Media"

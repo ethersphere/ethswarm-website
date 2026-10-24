@@ -181,7 +181,9 @@ function render(markdown: string, path: string): { html: string; toc: TocEntry[]
     // Site paths written to work under a Swarm node or gateway path too (lib/site-path.ts).
     .replace(/\s(src|href)="(\/(?!\/)[^"]*)"/g, (_, attr: string, target: string) => ` ${attr}="${sitePath(target)}"`)
     // A bare "#id" would resolve against <base> (the site root): give it the post's path.
-    .replace(/\shref="(#[^"]+)"/g, (_, hash: string) => ` href="${sitePath(`${path}${hash}`)}"`);
+    .replace(/\shref="(#[^"]+)"/g, (_, hash: string) => ` href="${sitePath(`${path}${hash}`)}"`)
+    // A link to a PDF opens in a new tab, as everywhere on the site (Gasper, 24 Oct).
+    .replace(/<a href="([^"]+\.pdf(?:[?#][^"]*)?)"(?![^>]*\starget=)/gi, '<a href="$1" target="_blank" rel="noopener"');
   return { html, toc };
 }
 

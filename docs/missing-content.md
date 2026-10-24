@@ -61,6 +61,7 @@ open points are editorial (Andrea, #15): content and comms decide them.
 | *Content:* link label on the featured card (frame: "Read the release notes →") | "Read the post →" | `pages/blog/index.tsx` |
 | *Content:* one-line summaries for the monthly update list (the frame has short hand-written lines) | the post's description, cut to one line | post front matter, `components/blog/Strands.tsx` |
 | *Content:* masthead artwork per category (one artwork designed; depends what the categories are for) | the same artwork on every category | `components/blog/Masthead.tsx` |
+| *Content:* the post's "Where to go next" on paper (BLOG POST · 390 8090:10357, #52): its copy is placeholder (Andrea), and it has no 1440 frame | not built | `content/where-to-go-next.json`, `pages/blog/[...path].tsx` |
 
 ## Landing (`/`, #16)
 
@@ -92,7 +93,6 @@ so "Build on Swarm", "Become a peer" and the Development rows lead to the 404 pa
 | Missing | Now | Fill in |
 |---|---|---|
 | *Content:* the six media (three graphics, a GIF, a video; one slot marked XXX is the story graphic area) | empty slots on bg/surface | `components/vision/Sections.tsx` (`MediaSlot`) |
-| *Content:* the manifesto PDF ("Read the manifesto", #20: `/papers/manifesto.pdf`) | a button without a link | `data/vision.ts` (`manifesto`) |
 | Historical roadmap (switched off in the frame) | not built | — |
 | Search description supplied by the designer | ours | `pages/vision.tsx` |
 

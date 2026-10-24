@@ -13,7 +13,7 @@ export function Resources() {
     <section className="pt-20 pb-40" aria-labelledby="resources">
       <Container>
         <SectionHeading id="resources" label={resources.label} title={resources.title} />
-        <ul className="mt-12 divide-y divide-line-default">
+        <ul className="mt-12 divide-y divide-line-default max-md:mt-8">
           {resources.rows.map((row) => (
             <li key={row.name}>
               <ResourceRow resource={row} large className="lg:pr-0" />

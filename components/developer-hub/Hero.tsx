@@ -24,7 +24,7 @@ const SHADE: [number, number][] = [
 function HeroArt() {
   const id = useId();
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-bg-page">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-bg-page max-md:hidden">
       <div className="art-devhub-hero absolute inset-0 bg-cover bg-center bg-no-repeat" />
       <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
         <defs>
@@ -47,18 +47,24 @@ function HeroArt() {
  * The Developer Hub hero (Figma 7802:7023): label, H1, the pitch and two actions. "Start
  * with the docs" leaves the site; "See what's live" scrolls to Build with (implementation
  * note). The tapering horizon closes it across the full width.
+ *
+ * At 390 (8079:8778, #49) banded like the other narrow heroes: the dot field across the top
+ * (exported with its fades), the copy from 468 with a shorter summary written for the width,
+ * the two actions stacked across the column.
  */
 export function Hero() {
   return (
-    <section data-hero className="relative min-h-[810px] overflow-hidden">
+    <section data-hero className="relative min-h-[810px] overflow-hidden max-md:min-h-0">
       <HeroArt />
-      <Container className="relative pt-24 pb-20 sm:pt-60">
+      <div aria-hidden="true" className="art-devhub-top-390 h-[min(calc(100vw*428/390),29.5rem)] bg-cover bg-top bg-no-repeat md:hidden" />
+      <Container className="relative pt-24 pb-20 max-md:pt-10! max-md:pb-14! sm:pt-60">
         <div className="max-w-[29.5rem]">
           <p className="type-label text-text-secondary">{hero.label}</p>
           <h1 className="type-h1 mt-2 text-text-primary">{hero.title}</h1>
-          <p className="type-body mt-8 text-text-secondary">{hero.text}</p>
+          <p className="type-body mt-8 text-text-secondary max-lg:hidden">{hero.text}</p>
+          <p data-pagefind-ignore className="type-body mt-8 text-text-secondary lg:hidden">{hero.textNarrow}</p>
         </div>
-        <div className="mt-8 flex flex-wrap gap-4">
+        <div className="mt-8 flex flex-wrap gap-4 max-md:flex-col">
           <Cta href={hero.docs.href}>{hero.docs.label}</Cta>
           <Cta href={hero.live.href} variant="secondary">
             {hero.live.label}

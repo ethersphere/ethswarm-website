@@ -9,9 +9,9 @@ import { community } from "@/data/run-a-node";
 export function Community() {
   return (
     <section aria-labelledby="community">
-      <Container className="pt-20 pb-[7.5rem]">
+      <Container className="pt-20 pb-[7.5rem] max-md:pb-14">
         <SectionHeading id="community" label={community.label} title={community.title} />
-        <div className="mt-6 grid items-start gap-12 md:grid-cols-2 md:gap-16">
+        <div className="mt-6 grid items-start gap-12 max-md:gap-6 md:grid-cols-2 md:gap-16">
           <div>
             <p className="type-body text-text-secondary">{community.text}</p>
             <ul className="mt-8 flex flex-wrap gap-2">
@@ -26,7 +26,8 @@ export function Community() {
               <TextLink label={community.link.label} href={community.link.href} />
             </div>
           </div>
-          <figure className="border-l-2 border-line-strong py-4 pr-8 pl-[30px]">
+          {/* At 390 the rule sits 16 from the copy and ends where it ends (#52). */}
+          <figure className="border-l-2 border-line-strong py-4 pr-8 pl-[30px] max-md:py-0 max-md:pr-0 max-md:pl-4">
             <figcaption className="type-label flex items-center gap-3 text-text-muted">
               <DiscordIcon className="size-8 shrink-0 text-text-primary" />
               {community.quote.label}

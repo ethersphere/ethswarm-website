@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { Community } from "@/components/run-a-node/Community";
-import { Economics } from "@/components/run-a-node/Economics";
+import { Economics, NarrowResources } from "@/components/run-a-node/Economics";
 import { Glance } from "@/components/run-a-node/Glance";
 import { Hero } from "@/components/run-a-node/Hero";
 import { Personas } from "@/components/run-a-node/Personas";
@@ -28,6 +28,7 @@ export default function RunANodePage() {
       <div aria-hidden="true" className="horizon-rule" />
       <div className="border-t border-line-read">
         <Economics />
+        <NarrowResources />
       </div>
       <div aria-hidden="true" className="horizon-rule" />
       <Personas />

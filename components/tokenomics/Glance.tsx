@@ -49,6 +49,8 @@ function Live({ label, unit, source, state }: { label: string; unit: string; sou
  * "At a glance — BZZ" (Figma 7871:13419): the information card over the dot field. Total
  * supply and Circulating are fixed text; storage price and the redistribution pot are read
  * from swarmscan in the browser, as on the current Get BZZ page.
+ *
+ * At 390 (8079:9512, #49) the card sits 32 under the hero, its groups 24 apart.
  */
 export function Glance() {
   const price = useLive(storagePrice);
@@ -66,10 +68,10 @@ export function Glance() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[30px] flex h-[589px] justify-center overflow-x-clip">
         <div className="w-[1120px] shrink-0 bg-bg-page blur-[45px]" />
       </div>
-      <Container className="relative flex justify-center py-20">
+      <Container className="relative flex justify-center py-20 max-md:pt-8!">
         <InfoCard shadow className="w-full max-w-[62.5rem] p-6 sm:p-10">
           {/* The header sits on the same three columns as the blocks below (40 / 357 / 675). */}
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="grid gap-8 max-md:gap-6 md:grid-cols-3">
             <div className="flex items-start gap-4">
               <GlanceIcon />
               <div className="min-w-0">
@@ -83,7 +85,7 @@ export function Glance() {
             <Fixed {...glance.circulating} />
           </div>
           <hr className="mt-7 border-line-default" />
-          <ul className="mt-8 grid gap-8 md:grid-cols-3">
+          <ul className="mt-8 grid gap-8 max-md:mt-4 max-md:gap-6 md:grid-cols-3">
             {glance.uses.map((use, i) => (
               <li key={use.title} className="flex flex-col gap-6">
                 <div>

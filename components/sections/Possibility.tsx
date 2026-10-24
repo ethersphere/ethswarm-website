@@ -50,7 +50,7 @@ export function PdfLink({ href, className }: { href?: string; className?: string
   return (
     <div className={cn("flex h-9 items-center", className)}>
       {href ? (
-        <a href={sitePath(href)} className="group type-link inline-flex items-center gap-1.5 text-text-secondary hover:font-medium hover:text-text-primary">
+        <a href={sitePath(href)} target="_blank" rel="noopener" className="group type-link inline-flex items-center gap-1.5 text-text-secondary hover:font-medium hover:text-text-primary">
           {body}
         </a>
       ) : (

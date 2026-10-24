@@ -28,7 +28,7 @@ function HeroArt() {
   const id = useId();
   const url = (name: string) => `url(#${id}${name})`;
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-bg-page">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-bg-page max-md:hidden">
       <div className="art-grants-hero absolute inset-0 bg-cover bg-center bg-no-repeat" />
       <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
         <defs>
@@ -58,20 +58,31 @@ function HeroArt() {
   );
 }
 
+/*
+ * At 390 (8100:5366, #56) banded like the other narrow heroes: the artwork across the top (428,
+ * exported with its 235 fade), the copy 40 under it, the actions stacked across the column and
+ * the section ending 56 under them, with no screen-high minimum.
+ */
 export function Hero() {
   return (
-    <section data-hero className="relative min-h-[810px]">
+    <section data-hero className="relative min-h-[810px] max-md:min-h-0">
       <HeroArt />
-      <Container className="relative pt-24 pb-20 sm:pt-60">
+      <div aria-hidden="true" className="art-grants-top-390 h-[min(calc(100vw*428/390),29.5rem)] bg-cover bg-top bg-no-repeat md:hidden" />
+      <Container className="relative pt-24 pb-20 max-md:pt-10! max-md:pb-[58px]! sm:pt-60">
         <div className="max-w-[29.5rem]">
           <p className="type-label text-text-label">Swarm Grants</p>
           <h1 className="type-h1 mt-2 text-text-primary">Build something real — we’ll back it</h1>
-          <p className="type-body mt-8 text-text-secondary">
+          <p className="type-body mt-8 text-text-secondary max-lg:hidden">
             The Swarm Foundation funds work that advances what&apos;s possible on the network. Useful products, essential primitives,
             infrastructure other builders depend on. The bar is substance — a clear idea, a defined scope, and evidence you
             understand the ecosystem you&apos;re building in.
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
+          {/* From the tablet breakpoint down, a shorter summary (#53). */}
+          <p data-pagefind-ignore className="type-body mt-8 text-text-secondary lg:hidden">
+            The Swarm Foundation funds work that advances what&apos;s possible on the network. The bar is substance — a clear idea and a
+            defined scope.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4 max-md:flex-col max-md:gap-3">
             <Cta href={DISCORD_INVITE}>Pitch your idea on Discord</Cta>
             <Cta href="/collaborations" variant="secondary">
               See who’s building

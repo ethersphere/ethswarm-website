@@ -44,12 +44,13 @@ function FundedArt() {
   );
 }
 
-/* `lead` is the space under the group label: the frame has 28px in the first group, 20px in the second. */
+/* `lead` is the space under the group label: the frame has 28px in the first group, 20px in the second
+   (40 and 32 at 390, where the rows also run 12 further apart, #56). */
 function Group({ label, rows, lead }: { label: string; rows: { name: string; text: string }[]; lead: string }) {
   return (
     <div className="pb-2">
       <h3 className="type-label text-text-muted">{label}</h3>
-      <dl className={cn("flex flex-col gap-4", lead)}>
+      <dl className={cn("flex flex-col gap-4 max-md:gap-7", lead)}>
         {rows.map((row) => (
           <div key={row.name} className="grid gap-x-10 gap-y-1 sm:grid-cols-[300px_1fr]">
             <dt className="type-h3 text-text-primary">{row.name}</dt>
@@ -61,12 +62,16 @@ function Group({ label, rows, lead }: { label: string; rows: { name: string; tex
   );
 }
 
-/* "What gets funded" (Figma 7558:2282): the heading column stays in view beside the lists. */
+/*
+ * "What gets funded" (Figma 7558:2282): the heading column stays in view beside the lists.
+ * At 390 (#56) the closing footnote steps down to text/muted, below the summaries above it, and
+ * the section opens on a full-bleed rule, as every section does there.
+ */
 export function Funded() {
   return (
-    <section className="relative" aria-labelledby="what-gets-funded">
+    <section className="relative max-md:border-t max-md:border-line-read" aria-labelledby="what-gets-funded">
       <FundedArt />
-      <Container className="relative flex flex-col gap-12 py-20 lg:flex-row lg:items-start lg:gap-20">
+      <Container className="relative flex flex-col gap-12 py-20 max-md:gap-8 lg:flex-row lg:items-start lg:gap-20">
         <div className="lg:sticky lg:top-20 lg:w-[340px] lg:shrink-0">
           <SectionHeading id="what-gets-funded" label="What gets funded" title="Where the work is" />
           <p className="type-body mt-9 text-text-secondary">
@@ -77,9 +82,9 @@ export function Funded() {
           </p>
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-12">
-          <Group label="Current focus" rows={currentFocus} lead="mt-7" />
-          <Group label="Always needed" rows={alwaysNeeded} lead="mt-5" />
-          <p className="type-body-small max-w-[45rem] border-t border-line-strong pt-3 text-text-primary">
+          <Group label="Current focus" rows={currentFocus} lead="mt-7 max-md:mt-10" />
+          <Group label="Always needed" rows={alwaysNeeded} lead="mt-5 max-md:mt-8" />
+          <p className="type-body-small max-w-[45rem] border-t border-line-strong pt-3 text-text-primary max-md:text-text-muted">
             This list is not exhaustive. If your project uses Swarm in a way that isn&apos;t represented here but addresses a real
             problem with a real implementation plan, it may still be a fit — make the case in the community first.
           </p>

@@ -10,6 +10,8 @@ export const hero = {
   label: "Access Swarm",
   title: "Connect directly, or\nthrough an on-ramp",
   text: "Direct access means running a Swarm client yourself — installed on your machine, or inside your browser. Indirect access means a service runs one for you. Both put your data on the network; only the first puts you on it.",
+  // From tablet down (ACCESS · 390, 8090:10973, #55).
+  textNarrow: "Run a client yourself, or let a service run one for you. Both put your data on the network; only the first puts you on it.",
 };
 
 export const direct = {

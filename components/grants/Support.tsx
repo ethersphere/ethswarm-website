@@ -15,17 +15,22 @@ function Column({ top, requires }: { top: ReactNode; requires: ReactNode }) {
     <div>
       <div className="lg:min-h-[644px]">{top}</div>
       <p className="type-label mt-12 text-text-muted">Requires</p>
-      <div className="type-body mt-3 border-t border-line-strong pt-3">{requires}</div>
+      <div className="type-body requires-rule mt-3 border-t border-line-strong pt-3">{requires}</div>
     </div>
   );
 }
 
-/* "Support and Fellowships" (Figma 7558:2351): during a grant, and after one. */
+/*
+ * "Support and Fellowships" (Figma 7558:2351): during a grant, and after one. At 390 (#56) the
+ * two halves are 56 apart, each REQUIRES keeps a 96 rule, and the inline Collaborations link
+ * grows a 44 hit area around itself (padding on an inline link leaves the lines where they are);
+ * the Includes items sit 12 apart, the fellowship bullets' text 28 in from its marker.
+ */
 export function Support() {
   return (
     <section>
       <div aria-hidden="true" className="horizon-rule" />
-      <Container className="grid gap-x-12 gap-y-20 py-20 lg:grid-cols-2">
+      <Container className="grid gap-x-12 gap-y-20 py-20 max-md:gap-y-14 lg:grid-cols-2">
         <Column
           top={
             <>
@@ -38,7 +43,7 @@ export function Support() {
                 <p>The Foundation isn&apos;t a co-founder — you own your project and your direction.</p>
               </div>
               <h3 className="type-label mt-12 text-text-muted">Includes</h3>
-              <dl className="mt-4 flex flex-col gap-4">
+              <dl className="mt-4 flex flex-col gap-4 max-md:gap-3">
                 {supportIncludes.map((item) => (
                   <div key={item.name}>
                     <dt className="type-body text-text-primary">{item.name}</dt>
@@ -76,7 +81,7 @@ export function Support() {
               <h3 className="type-label mt-12 text-text-muted">Fellowship work typically covers</h3>
               <ul className="type-body-small mt-4 flex flex-col gap-3 text-text-secondary">
                 {fellowshipCovers.map((item) => (
-                  <li key={item} className="relative pl-4">
+                  <li key={item} className="relative pl-4 max-md:pl-7">
                     <span aria-hidden="true" className="absolute top-2.5 left-0 size-1 bg-text-muted" />
                     {item}
                   </li>
@@ -92,7 +97,7 @@ export function Support() {
               </p>
               <p className="mt-3 text-text-secondary">
                 Current fellows and their projects are featured on the{" "}
-                <Link href="/collaborations" className="underline underline-offset-2">
+                <Link href="/collaborations" className="underline underline-offset-2 max-md:py-[11.5px]">
                   Collaborations page
                 </Link>
                 .

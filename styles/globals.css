@@ -153,9 +153,19 @@
   .art-events-hero { background-image: url("./images/events-hero.webp"); }
   .art-devhub-hero { background-image: url("./images/devhub-hero.webp"); }
   .art-devhub-band { background-image: url("./images/devhub-band.webp"); }
+  .art-devhub-top-390 { background-image: url("./images/devhub-hero-390.webp"); }
+  .art-collab-top-390 { background-image: url("./images/collaborations-hero-390.webp"); }
+  .art-tokenomics-top-390 { background-image: url("./images/tokenomics-hero-390.webp"); }
+  .art-blog-top-390 { background-image: url("./images/blog-masthead-390.webp"); }
+  .art-blog-category-top-390 { background-image: url("./images/blog-masthead-category-390.webp"); }
+  .art-blog-post-top-390 { background-image: url("./images/blog-masthead-post-390.webp"); }
+  .art-run-top-390 { background-image: url("./images/run-hero-390.webp"); }
+  .art-access-top-390 { background-image: url("./images/access-hero-390.webp"); }
+  .art-grants-top-390 { background-image: url("./images/grants-hero-390.webp"); }
   .art-run-hero { background-image: url("./images/run-hero.webp"); }
   .art-run-glance { background-image: url("./images/run-glance.webp"); }
   .art-run-band { background-image: url("./images/run-band.webp"); }
+  .art-run-personas-390 { background-image: url("./images/run-personas-390.webp"); }
   .art-tokenomics-hero { background-image: url("./images/tokenomics-hero.webp"); }
   .art-tokenomics-glance { background-image: url("./images/tokenomics-glance.webp"); }
   @media (min-resolution: 1.5dppx) {
@@ -187,9 +197,19 @@
     .art-access-hero { background-image: url("./images/access-hero-2x.webp"); }
     .art-devhub-hero { background-image: url("./images/devhub-hero-2x.webp"); }
     .art-devhub-band { background-image: url("./images/devhub-band-2x.webp"); }
+    .art-devhub-top-390 { background-image: url("./images/devhub-hero-390-2x.webp"); }
+    .art-collab-top-390 { background-image: url("./images/collaborations-hero-390-2x.webp"); }
+    .art-tokenomics-top-390 { background-image: url("./images/tokenomics-hero-390-2x.webp"); }
+    .art-blog-top-390 { background-image: url("./images/blog-masthead-390-2x.webp"); }
+    .art-blog-category-top-390 { background-image: url("./images/blog-masthead-category-390-2x.webp"); }
+    .art-blog-post-top-390 { background-image: url("./images/blog-masthead-post-390-2x.webp"); }
+    .art-run-top-390 { background-image: url("./images/run-hero-390-2x.webp"); }
+    .art-access-top-390 { background-image: url("./images/access-hero-390-2x.webp"); }
+    .art-grants-top-390 { background-image: url("./images/grants-hero-390-2x.webp"); }
     .art-run-hero { background-image: url("./images/run-hero-2x.webp"); }
     .art-run-glance { background-image: url("./images/run-glance-2x.webp"); }
     .art-run-band { background-image: url("./images/run-band-2x.webp"); }
+    .art-run-personas-390 { background-image: url("./images/run-personas-390-2x.webp"); }
     .art-tokenomics-hero { background-image: url("./images/tokenomics-hero-2x.webp"); }
     .art-tokenomics-glance { background-image: url("./images/tokenomics-glance-2x.webp"); }
   }
@@ -244,8 +264,14 @@
   .row-lit::after {
     bottom: calc(-1 * var(--row-gap));
   }
-  .row-lit:hover::before,
-  .row-lit:hover::after,
+  /* Only where there is a pointer to hover with: on a touch screen the hover sticks after a
+     tap, so tapped rows stayed lit beside unlit ones (Andrea, #52). */
+  @media (hover: hover) {
+    .row-lit:hover::before,
+    .row-lit:hover::after {
+      opacity: 1;
+    }
+  }
   .row-lit:focus-visible::before,
   .row-lit:focus-visible::after {
     opacity: 1;
@@ -339,6 +365,25 @@
       color-mix(in srgb, var(--color-bg-page) 0%, transparent) 100%
     );
   }
+  /* The same stroke at 390 (8090:10740), read off the frame: in from nothing over its first 52,
+     brightest there, then thinning down the rows and gone by 960 of its 1020. */
+  .persona-edge-390 {
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-horizon) 95%, transparent) 5%,
+      color-mix(in srgb, var(--color-light-horizon) 94%, transparent) 6%,
+      color-mix(in srgb, var(--color-light-horizon) 80%, transparent) 6.5%,
+      color-mix(in srgb, var(--color-light-horizon) 72%, transparent) 15%,
+      color-mix(in srgb, var(--color-light-horizon) 52%, transparent) 25%,
+      color-mix(in srgb, var(--color-light-horizon) 35%, transparent) 35%,
+      color-mix(in srgb, var(--color-light-horizon) 18%, transparent) 50%,
+      color-mix(in srgb, var(--color-light-horizon) 9%, transparent) 65%,
+      color-mix(in srgb, var(--color-light-horizon) 3.5%, transparent) 80%,
+      color-mix(in srgb, var(--color-light-horizon) 1%, transparent) 92%,
+      transparent 94%
+    );
+  }
   .persona-edge {
     background: linear-gradient(
       180deg,
@@ -360,6 +405,19 @@
       color-mix(in srgb, var(--color-bg-page) 28%, transparent) calc((100% - var(--spacing-gutter)) * 0.4),
       color-mix(in srgb, var(--color-bg-page) 61%, transparent) calc((100% - var(--spacing-gutter)) * 0.7),
       var(--color-bg-page) calc(100% - var(--spacing-gutter))
+    );
+  }
+  /* The fade Collaborations' and Developer Hub's tab rows draw at 390 (8079:8090, 8079:8777): solid from
+     two thirds of its width, easing in before that. */
+  .index-fade-early {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-bg-page) 11%, transparent) 13%,
+      color-mix(in srgb, var(--color-bg-page) 28%, transparent) 27%,
+      color-mix(in srgb, var(--color-bg-page) 49%, transparent) 40%,
+      color-mix(in srgb, var(--color-bg-page) 73%, transparent) 54%,
+      var(--color-bg-page) 67%
     );
   }
   /* Inside Swarm's comparison ledger at 390: the pinned column's edge, line/default fading out over
@@ -673,28 +731,28 @@
  * Unlayered so it outranks the hero's own utilities; at desktop width nothing changes.
  */
 @media (width < 48rem) {
-  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero), .art-blog-masthead, .art-blog-masthead-category)),
-  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero)) {
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero))),
+  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero)) {
     display: flex;
     flex-direction: column;
     min-height: 100svh;
   }
-  /* the band: the artwork's layer (Access, Events, the blog index and categories, …), or the
+  /* the band: the artwork's layer (Access, Events, …), or the
      artwork itself where it has none (Landing, Inside Swarm, Vision) */
-  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero), .art-blog-masthead, .art-blog-masthead-category)),
-  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero) {
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero))),
+  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero) {
     position: relative;
     inset: auto;
     flex: 1 0 15rem;
     min-height: 15rem;
     border-bottom: 1px solid var(--color-line-read);
   }
-  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category)) > :not([class*="art-"]) {
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"])) > :not([class*="art-"]) {
     display: none;
   }
   /* the fade: 0.55 of the band, at most 240, light for most of its run and closing in the last third */
-  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero), .art-blog-masthead, .art-blog-masthead-category))::after,
-  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero)::after {
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero)))::after,
+  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero)::after {
     content: "";
     position: absolute;
     inset: auto 0 0;
@@ -709,8 +767,8 @@
     );
   }
   /* the copy */
-  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero), .art-blog-masthead, .art-blog-masthead-category)) > .max-w-content,
-  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero)) > .max-w-content {
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero))) > .max-w-content,
+  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero)) > .max-w-content {
     order: 2;
     padding-top: 2.5rem;
     padding-bottom: 1.5rem;
@@ -808,7 +866,7 @@
      120 tall, black to nothing, protects the logo and the menu icon. Pages that open on a hero
      start under the nav; the rest start below it. */
   main { padding-top: 2.75rem; }
-  main:has(> [data-hero]:first-child) { padding-top: 0; }
+  main:has(> [data-hero]:first-child, > article:first-child > [data-hero]:first-child) { padding-top: 0; }
 }
 
 /*
@@ -858,5 +916,27 @@
     background: none;
     color: var(--color-text-primary);
     font-weight: 500;
+  }
+}
+
+/*
+ * Grants at 390 (#56): the rule under a REQUIRES label is 96 wide, not the column's width, so it
+ * marks its own label instead of reading as "a new group starts here". Unlayered, to replace the
+ * list's border-t.
+ */
+@media (width < 48rem) {
+  .requires-rule {
+    position: relative;
+    border-top-width: 0;
+    padding-top: 0.8125rem;
+  }
+  .requires-rule::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6rem;
+    height: 1px;
+    background: var(--color-line-strong);
   }
 }

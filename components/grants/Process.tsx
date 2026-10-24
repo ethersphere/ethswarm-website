@@ -7,10 +7,11 @@ import { cn } from "@/utils/cn";
 const tickTone = ["bg-light-edge/50", "bg-light-edge/65", "bg-light-edge/80", "bg-light-edge"];
 const numberTone = ["opacity-35", "opacity-50", "opacity-75", ""];
 
-/* "The process" (Figma 7558:2246): four steps under a path lit toward the last one. */
+/* "The process" (Figma 7558:2246): four steps under a path lit toward the last one. At 390 it opens
+   on a full-bleed rule, as every section does there (#56). */
 export function Process() {
   return (
-    <section aria-labelledby="how-to-apply">
+    <section className="max-md:border-t max-md:border-line-read" aria-labelledby="how-to-apply">
       <Container className="py-20">
         <SectionHeading id="how-to-apply" label="The process" title="How to apply" />
         <p className="type-body mt-9 max-w-[50rem] text-text-secondary">

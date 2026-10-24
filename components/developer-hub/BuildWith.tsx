@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { ExternalLinkIcon, GitHubIcon } from "@/components/icons";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/sections/SectionHeading";
@@ -52,12 +52,15 @@ function Card({ item, boxed }: { item: CatalogItem; boxed?: boolean }) {
     <li
       className={cn(
         "quiet-edges flex flex-col p-5 pb-4",
-        boxed ? "bg-bg-surface transition-colors [--quiet-edge:75.5%] hover:bg-bg-surface-hover" : "bg-bg-surface-quiet shadow-[inset_0_1px_0_var(--color-line-default)]",
+        boxed
+          ? "bg-bg-surface transition-colors [--quiet-edge:75.5%] hover:bg-bg-surface-hover"
+          : "bg-bg-surface-quiet shadow-[inset_0_1px_0_var(--color-line-default)] max-md:shadow-none max-md:[--quiet-edge:100%]",
         boxed && item.span === 2 && "lg:col-span-2",
         boxed && item.span === 4 && "lg:col-span-4",
       )}
     >
-      <div className={cn("flex items-center justify-between", boxed ? "gap-2" : "gap-4")}>
+      {/* At 390 the status sits on the title's top line, as drawn (8079:8777). */}
+      <div className={cn("flex items-center justify-between max-md:items-start", boxed ? "gap-2" : "gap-4")}>
         <h4 className="type-h3 min-w-0 text-text-primary">{item.name}</h4>
         <Status status={item.status} />
       </div>
@@ -95,7 +98,7 @@ function Rows({ items }: { items: CatalogItem[] }) {
   items.forEach((item, i) => {
     if (item.group && item.group !== items[i - 1]?.group)
       out.push(
-        <li key={`h-${item.group}`} className={cn("pb-3", i === 0 ? "pt-4" : "pt-12")}>
+        <li key={`h-${item.group}`} className={cn("pb-3 max-md:hidden", i === 0 ? "pt-4" : "pt-12")}>
           <h4 className="type-label text-text-muted">{item.group}</h4>
         </li>,
       );
@@ -120,10 +123,10 @@ function Tab({ category, active, onSelect, tabRef }: { category: CatalogCategory
       aria-controls={`catalog-${category.id}`}
       tabIndex={active ? 0 : -1}
       onClick={onSelect}
-      className="group -my-3 flex w-[104px] shrink-0 cursor-pointer items-center gap-2 py-3 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary"
+      className="group -my-3 flex w-[104px] shrink-0 cursor-pointer items-center gap-2 py-3 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary max-md:w-auto"
     >
-      <span className={cn("type-label transition-colors", active ? "text-text-primary" : "text-text-secondary group-hover:text-text-primary")}>{category.tab}</span>
-      <span aria-hidden="true" className="flex flex-1 items-center">
+      <span className={cn("type-label whitespace-nowrap transition-colors", active ? "text-text-primary" : "text-text-secondary group-hover:text-text-primary max-md:font-normal")}>{category.tab}</span>
+      <span aria-hidden="true" className="flex flex-1 items-center max-md:hidden">
         <span className={cn("h-px flex-1", active ? "tab-rule-lit" : "bg-line-default group-hover:tab-rule-lit")} />
         {active && <span className="size-[7px] shrink-0 rounded-full bg-light-glint" />}
       </span>
@@ -149,6 +152,26 @@ function Chip({ label, on, onClick }: { label: string; on: boolean; onClick: () 
     >
       {label}
     </button>
+  );
+}
+
+/* The filter row: in the band from 768, under it at 390 (caption over the chips, 12 apart; #49). */
+function Filters({ category, chosen, onAll, onToggle, className }: { category: CatalogCategory; chosen: string[]; onAll: () => void; onToggle: (chip: string) => void; className?: string }) {
+  if (!category.filter) return null;
+  return (
+    <div
+      className={cn("flex flex-wrap items-center gap-x-4 gap-y-2 max-md:flex-col max-md:items-start max-md:gap-y-3 lg:pr-6 xl:flex-nowrap", className)}
+      role="group"
+      aria-label={category.filter.caption.replace(/:$/, "")}
+    >
+      <p className="type-caption text-text-muted uppercase">{category.filter.caption}</p>
+      <div className="flex flex-wrap gap-1 max-md:gap-3">
+        <Chip label="All" on={chosen.length === 0} onClick={onAll} />
+        {category.filter.chips.map((chip) => (
+          <Chip key={chip} label={chip} on={chosen.includes(chip)} onClick={() => onToggle(chip)} />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -210,49 +233,67 @@ export function BuildWith() {
           <noscript>
             <style>{".catalog [role=tabpanel]{display:block!important}.catalog .catalog-band{display:none}"}</style>
           </noscript>
-          {/* Sticky from lg: on a phone the band wraps to three lines and would cover the catalog. */}
-          <div className="catalog-band z-20 -mx-gutter bg-bg-page px-gutter lg:sticky lg:top-9 xl:mx-0 xl:px-0">
+          {/* The band holds under the menu while the section scrolls (Andrea, #49: Tools is 21 rows).
+              At 390 it is one line: the categories with a middle dot between them and a chevron to
+              the next, the filters moved out of it to sit below (8079:9071). */}
+          <div className="catalog-band sticky top-11 z-20 -mx-gutter bg-bg-page px-gutter lg:top-9 xl:mx-0 xl:px-0">
             <div aria-hidden="true" className="tapering-rule" />
-            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5 xl:flex-nowrap">
-              <div role="tablist" aria-label="Catalog categories" onKeyDown={onKeyDown} className="flex flex-wrap gap-x-6 gap-y-3">
+            <div className="relative flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5 xl:flex-nowrap">
+              <div
+                role="tablist"
+                aria-label="Catalog categories"
+                onKeyDown={onKeyDown}
+                className="flex flex-wrap gap-x-6 gap-y-3 max-md:w-full max-md:flex-nowrap max-md:gap-x-[18px] max-md:overflow-x-auto max-md:scrollbar-none max-md:pr-[60px]"
+              >
                 {categories.map((c, i) => (
-                  <Tab
-                    key={c.id}
-                    category={c}
-                    active={i === current}
-                    onSelect={() => go(i)}
-                    tabRef={(el) => {
-                      tabs.current[i] = el;
-                    }}
-                  />
+                  <Fragment key={c.id}>
+                    {i > 0 && (
+                      <span aria-hidden="true" className="type-label text-text-secondary md:hidden">
+                        ·
+                      </span>
+                    )}
+                    <Tab
+                      category={c}
+                      active={i === current}
+                      onSelect={() => go(i)}
+                      tabRef={(el) => {
+                        tabs.current[i] = el;
+                      }}
+                    />
+                  </Fragment>
                 ))}
               </div>
-              {category.filter && (
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 lg:pr-6 xl:flex-nowrap" role="group" aria-label={category.filter.caption.replace(/:$/, "")}>
-                  <p className="type-caption text-text-muted uppercase">{category.filter.caption}</p>
-                  <div className="flex flex-wrap gap-1">
-                    <Chip label="All" on={chosen.length === 0} onClick={() => setPicked((all) => ({ ...all, [category.id]: [] }))} />
-                    {category.filter.chips.map((chip) => (
-                      <Chip key={chip} label={chip} on={chosen.includes(chip)} onClick={() => toggle(chip)} />
-                    ))}
-                  </div>
-                </div>
-              )}
+              <button
+                type="button"
+                aria-label="Next category"
+                onClick={() => go((current + 1) % categories.length)}
+                className="absolute top-1/2 right-0 z-10 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-end text-text-secondary hover:text-text-primary md:hidden"
+              >
+                <span className="bg-bg-page py-1 pl-2">
+                  <svg viewBox="0 0 8.5 17" fill="none" stroke="currentColor" aria-hidden="true" className="h-4 w-2">
+                    <path d="M.5.5 8 8.5.5 16.5" />
+                  </svg>
+                </span>
+              </button>
+              {category.filter && <Filters category={category} chosen={chosen} onAll={() => setPicked((all) => ({ ...all, [category.id]: [] }))} onToggle={toggle} className="max-md:hidden" />}
             </div>
             <div aria-hidden="true" className="tapering-rule" />
           </div>
+          {category.filter && <Filters category={category} chosen={chosen} onAll={() => setPicked((all) => ({ ...all, [category.id]: [] }))} onToggle={toggle} className="mt-8 md:hidden" />}
 
           {categories.map((c, i) => {
             const items = c.items.filter((item) => matches(item, c, picked[c.id] ?? []));
             return (
-              <div key={c.id} role="tabpanel" id={`catalog-${c.id}`} aria-labelledby={`catalog-tab-${c.id}`} className={cn("pt-12", i === current ? "panel-in block" : "hidden")}>
-                <h3 className="type-h3 text-text-primary">{c.title}</h3>
+              <div key={c.id} role="tabpanel" id={`catalog-${c.id}`} aria-labelledby={`catalog-tab-${c.id}`} className={cn("pt-12", c.filter ? "max-md:pt-7" : "max-md:pt-8", i === current ? "panel-in block" : "hidden")}>
+                {/* A heading over a set of items leads at 24 where the items sit at 16 (#49); 20 at desktop. At 390 it
+                    sits 28 under the maturity chips (the frame's row is 20 tall, its chips 24). */}
+                <h3 className="type-h3 text-text-primary max-md:type-h2">{c.title}</h3>
                 <p className="type-body mt-3 text-text-secondary">{c.text}</p>
-                <div className="mt-12">
+                <div className="mt-12 max-md:mt-8">
                   {c.layout === "rows" ? (
                     <Rows items={items} />
                   ) : (
-                    <ul className={cn("grid gap-5", c.layout === "cards" ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2 lg:grid-cols-4")}>
+                    <ul className={cn("grid gap-5 max-md:gap-8", c.layout === "cards" ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2 lg:grid-cols-4")}>
                       {items.map((item) => (
                         <Card key={item.name} item={item} boxed={c.layout === "grid"} />
                       ))}

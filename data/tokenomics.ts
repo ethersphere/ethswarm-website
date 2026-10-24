@@ -11,6 +11,8 @@ export const hero = {
   label: "Swarm tokenomics",
   title: "The role of the BZZ token",
   text: "BZZ is how Swarm prices storage, rewards honest nodes, and keeps the system in balance — automatically, without any central authority. Uploaders pay in BZZ to store data. Node operators earn BZZ for storing it honestly.",
+  // From the tablet breakpoint down (#53).
+  textNarrow: "BZZ prices storage, rewards honest nodes, and keeps the system in balance without any central authority.",
   primary: { label: "Get BZZ", href: "/tokenomics/#get-bzz" },
   // The Access page is planned (Andrea, 14 Oct; #20).
   secondary: { label: "Try Swarm", href: "/access/" },
@@ -60,6 +62,29 @@ export const howItWorks = {
     title: "The Swarm value loop",
     // The diagram is a generated image; its labels are part of the picture (the note).
     alt: "The Swarm value loop in four steps. 01, uploader buys stamps: prepaid, and it runs down; finite batches and new purchases and top-ups flow into 02, the payments pool, BZZ from every batch, held by the redistribution contract. 03, nodes prove storage: one neighborhood, every ~12 minutes, is selected and each node proves what it holds in the round. 04, winner is paid BZZ: random, weighted by stake density; one node is paid.",
+    // At 390 a portrait drawing of its own (8079:9628, #49), not the landscape one scaled: the
+    // drawing without its words (public/images/tokenomics/value-loop-390.webp, 342 × 960) and
+    // its eighteen labels set over it as text, at the frame's baselines.
+    narrow: [
+      ["UPLOADER BUYS STAMPS", 21.0, 39.5, "step", "primary"],
+      ["PREPAID, AND IT RUNS DOWN", 21.0, 58.2, "note", "strong"],
+      ["PREPAID /", 38.6, 86.3, "note", "strong"],
+      ["FINITE DURATION", 38.6, 100.3, "note", "strong"],
+      ["NEW PURCHASES", 228.8, 86.3, "note", "primary"],
+      ["AND TOP-UPS", 239.8, 100.3, "note", "primary"],
+      ["PAYMENTS POOL", 21.0, 237.7, "step", "primary"],
+      ["BZZ FROM EVERY BATCH", 21.0, 256.4, "note", "strong"],
+      ["REDISTRIBUTION CONTRACT", 104.8, 363.4, "note", "secondary"],
+      ["NODES PROVE STORAGE", 21.0, 402.6, "step", "primary"],
+      ["ONE NEIGHBORHOOD, EVERY ≈12 MIN", 21.0, 421.2, "note", "strong"],
+      ["SELECTED NEIGHBORHOOD", 110.3, 537.0, "note", "secondary"],
+      ["THE ROUND", 145.2, 727.3, "note", "secondary"],
+      ["EACH NODE PROVES WHAT IT HOLDS", 84.4, 748.3, "note", "strong"],
+      ["WINNER IS PAID BZZ", 21.0, 787.5, "step", "primary"],
+      ["RANDOM, WEIGHTED BY STAKE DENSITY", 21.0, 806.2, "note", "strong"],
+      ["BZZ", 181.5, 846.6, "note", "green"],
+      ["ONE NODE IS PAID", 124.8, 936.0, "note", "primary"],
+    ] as [string, number, number, "step" | "note", "primary" | "secondary" | "strong" | "green"][],
     close: { lead: "Storage is rented, not bought.", text: " Stamp batches have a time-to-live. Uploaders top up to keep data alive — or let it expire. As long as data persists on Swarm, BZZ flows into the reward pool." } as Lead,
   },
 };

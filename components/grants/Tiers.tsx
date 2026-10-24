@@ -40,7 +40,14 @@ function FundingScale() {
   );
 }
 
-/* "Grant tiers" (Figma 7558:2175). */
+/*
+ * "Grant tiers" (Figma 7558:2175).
+ *
+ * At 390 (8100:5366, #56) the tier gets a title: its name on H3 in Vend Sans Light, sentence
+ * case, text/primary (the label style it has at 1440 is the REQUIRES line's, so it read as
+ * metadata); the amount stays the loudest thing. 64 between tiers, and REQUIRES keeps a 96 rule
+ * of its own instead of the full-width one, which at 342 reads as a new group.
+ */
 export function Tiers() {
   return (
     <section className="relative border-t border-line-read bg-bg-page" aria-labelledby="grant-tiers">
@@ -53,16 +60,16 @@ export function Tiers() {
 
         <div className="mt-16">
           <FundingScale />
-          <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-3">
+          <ul className="mt-12 grid gap-x-8 gap-y-12 max-md:gap-y-16 md:grid-cols-3">
             {tiers.map((tier) => (
               <li key={tier.name}>
                 <h3 className="flex flex-col gap-2">
-                  <span className="type-label text-text-muted">{tier.name}</span>
+                  <span className="type-label text-text-muted max-md:type-h3 max-md:font-[300] max-md:tracking-normal max-md:normal-case max-md:text-text-primary">{tier.name}</span>
                   <span className="type-h2 text-text-primary">{tier.range}</span>
                 </h3>
                 <p className="type-body-small mt-6 text-text-secondary md:min-h-30">{tier.text}</p>
                 <p className="type-label mt-6 text-text-muted">Requires</p>
-                <ul className="type-body-small mt-3 flex flex-col gap-2 border-t border-line-strong pt-3 text-text-primary">
+                <ul className="type-body-small requires-rule mt-3 flex flex-col gap-2 border-t border-line-strong pt-3 text-text-primary">
                   {tier.requires.map((item) => (
                     <li key={item}>{item}</li>
                   ))}

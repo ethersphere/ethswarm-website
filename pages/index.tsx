@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { GetStaticProps } from "next";
 import Head from "next/head";
 import { Book } from "@/components/landing/Book";
@@ -10,7 +12,8 @@ import { Possibility } from "@/components/sections/Possibility";
 import { possibility } from "@/data/landing";
 import { possibilityStories } from "@/data/possibility";
 import { listPosts } from "@/lib/blog/load";
-import { CATEGORIES, type PostSummary } from "@/lib/blog/types";
+import type { CategoryName, PostSummary } from "@/lib/blog/types";
+import { allEvents } from "@/lib/events";
 import { loadSla, type Sla } from "@/lib/sla/load";
 
 /*
@@ -46,12 +49,37 @@ export default function Home({ sla, news }: { sla: Sla; news: NewsTab[] }) {
   );
 }
 
-/** Per tab, the four newest posts (a lead and three), read from content/blog at build time. */
+/*
+ * Per tab, the four newest items (a lead and three), read at build time (Gasper, 24 Oct): the
+ * blog's Development updates, Events and Ecosystem; Network, the State of the Network reports;
+ * Workshops, from the Events page's list (content/events.json: no blog posts), each opening its
+ * recording; All, the newest posts. Grants and Tutorials are left out (their
+ * newest posts are from 2023–24); they stay on the blog.
+ */
+const workshopBanner = (date: string) => `/images/events/banners/workshop-${date}.webp`;
+
 function newsTabs(): NewsTab[] {
   const posts = listPosts();
   const pick = (list: PostSummary[]): NewsPost[] =>
     list.slice(0, 4).map((p) => ({ title: p.title, date: p.date, banner: p.banner, category: p.categories[0] ?? null, path: p.path }));
-  const tabs = CATEGORIES.map((c) => ({ name: c.name, posts: pick(posts.filter((p) => p.categories.includes(c.name))) })).filter((t) => t.posts.length > 0);
+  const blog = (name: CategoryName) => ({ name: name as string, posts: pick(posts.filter((p) => p.categories.includes(name))) });
+  const network = { name: "Network", posts: pick(posts.filter((p) => /^State of the Network\b/i.test(p.title))) };
+  const workshops = {
+    name: "Workshops",
+    posts: allEvents()
+      .filter((e) => e.kind === "Workshop")
+      .slice(0, 4)
+      .map((e) => ({
+        title: e.title,
+        date: e.date,
+        // The workshop's banner from the social assets' Workshops row (public/images/events/banners/), else its event picture.
+        banner: existsSync(join(process.cwd(), "public", workshopBanner(e.date))) ? workshopBanner(e.date) : e.image,
+        category: "Workshop",
+        // Straight to the recording (Gasper, 24 Oct); a workshop without one opens the Events page's workshops.
+        path: e.links.find((l) => /recording/i.test(l.label))?.href ?? "/events/workshops/",
+      })),
+  };
+  const tabs = [blog("Development updates"), blog("Events"), network, workshops, blog("Ecosystem")].filter((t) => t.posts.length > 0);
   return [...tabs, { name: "All", posts: pick(posts) }];
 }
 

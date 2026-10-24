@@ -9,6 +9,10 @@ export { sitePath };
  */
 type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 
+/** A link to one of our PDFs (a paper, the manifesto, a use case): it opens in a new tab (Gasper, 24 Oct). */
+export const isPdf = (href: string) => /\.pdf(?:[?#]|$)/i.test(href);
+
 export default function Link({ href, ...props }: LinkProps) {
-  return <a href={sitePath(href)} {...props} />;
+  const pdf = isPdf(href) ? { target: "_blank", rel: "noopener" } : {};
+  return <a href={sitePath(href)} {...pdf} {...props} />;
 }

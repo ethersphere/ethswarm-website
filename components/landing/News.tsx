@@ -18,10 +18,25 @@ function Picture({ post, className }: { post: NewsPost; className: string }) {
   return post.banner ? <img src={sitePath(post.banner)} alt="" loading="lazy" className={`${frame} object-cover`} /> : <div aria-hidden="true" className={frame} />;
 }
 
+/* A card opens its post on the site, or a workshop's recording in a new tab. */
+function CardLink({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {
+  if (/^https?:\/\//.test(href))
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+        {children}
+      </a>
+    );
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
+
 /*
  * "Swarm news" (Landing frame 7669:10385, the section before the footer): the newest
- * posts from our blog. The frame's tabs (Network, Events, Ecosystem, Media, All) are
- * placeholders for categories; these are the blog's own, All first selected as in the
+ * posts from our blog, and the workshops. The frame's tabs (Network, Events, Ecosystem, Media,
+ * All) are placeholders; ours are chosen in pages/index.tsx (newsTabs), All selected as in the
  * frame. Without JavaScript the All tab shows. The frame's "Author" is left out: posts
  * have no author (docs/missing-content.md). The lead's headline sits under its picture, not
  * on it: blog banners carry their own title (Andrea, #29).
@@ -43,7 +58,7 @@ export function News({ tabs }: { tabs: NewsTab[] }) {
         <CategoryTabs narrow="slider" className="mt-12 max-md:mt-6" label="News by category" tabs={tabs.map((t) => t.name)} current={current} onSelect={setCurrent} panel="swarm-news-posts" />
         <div id="swarm-news-posts" role="tabpanel" aria-live="polite" className="mt-12 max-md:mt-6">
           {lead && (
-            <Link href={lead.path} className="flex flex-col gap-6 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary">
+            <CardLink href={lead.path} className="flex flex-col gap-6 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary">
               <Picture post={lead} className="w-full" />
               <span className="flex max-w-[860px] flex-col gap-3">
                 {lead.category && <span className="type-label text-green-name">{lead.category}</span>}
@@ -52,13 +67,13 @@ export function News({ tabs }: { tabs: NewsTab[] }) {
                   {longDate(lead.date)}
                 </time>
               </span>
-            </Link>
+            </CardLink>
           )}
           {rest.length > 0 && (
             <ul className="mt-12 grid gap-5 max-md:mt-6 max-md:grid-cols-2 max-md:gap-3 md:grid-cols-3">
               {rest.map((post, i) => (
-                <li key={post.path} className={i === 2 ? "max-md:hidden" : undefined}>
-                  <Link href={post.path} className="flex flex-col gap-4 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary">
+                <li key={`${post.path}${post.title}`} className={i === 2 ? "max-md:hidden" : undefined}>
+                  <CardLink href={post.path} className="flex flex-col gap-4 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary">
                     <Picture post={post} className="w-full" />
                     <span className="flex flex-col gap-2">
                       {post.category && <span className="type-label text-green-name">{post.category}</span>}
@@ -67,7 +82,7 @@ export function News({ tabs }: { tabs: NewsTab[] }) {
                         {longDate(post.date)}
                       </time>
                     </span>
-                  </Link>
+                  </CardLink>
                 </li>
               ))}
             </ul>

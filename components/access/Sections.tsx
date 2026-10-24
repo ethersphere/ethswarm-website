@@ -5,13 +5,17 @@ import { SectionHeading } from "@/components/sections/SectionHeading";
 import { browser, direct, indirect } from "@/data/access";
 import { cn } from "@/utils/cn";
 
-/* "Section / Resource list" rows: lines between rows only; the description as a label line. */
+/*
+ * "Section / Resource list" rows: lines between rows only; the description as a label line.
+ * At 390 (#55) the access points are cards, 16 apart: at 342 the row's columns stack and
+ * nothing holds the hierarchy up. The 1440 rows stay rows.
+ */
 function Rows({ rows, label }: { rows: Resource[]; label: string }) {
   return (
-    <ul className="mt-12 divide-y divide-line-default" aria-label={label}>
+    <ul className="mt-12 divide-y divide-line-default max-md:mt-8 max-md:flex max-md:flex-col max-md:gap-4 max-md:divide-y-0" aria-label={label}>
       {rows.map((row) => (
         <li key={row.name}>
-          <ResourceRow resource={row} meta className="lg:pr-0" />
+          <ResourceRow resource={row} meta card className="lg:pr-0" />
         </li>
       ))}
     </ul>
@@ -24,18 +28,21 @@ function Rows({ rows, label }: { rows: Resource[]; label: string }) {
  * and raises to text/primary on hover, keeping the underline), then the client rows.
  * "Let your browser run the client" is a subhead inside this section, not a section of its
  * own (implementation note): browser clients are a kind of direct access.
+ *
+ * At 390 (#55) the note moves below the cards: it names Swarm Desktop, which above them the
+ * reader had not met yet. Sections run 56 above and below, the cards 32 under the intro.
  */
 export function Direct() {
   const { note } = direct;
   return (
     <section id={direct.id} className="scroll-mt-9" aria-labelledby={`${direct.id}-title`}>
-      <Container className="pt-20">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+      <Container className="pt-20 max-md:flex max-md:flex-col max-md:pb-14">
+        <div className="flex flex-col gap-10 max-md:contents lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <div className="lg:w-[656px]">
             <SectionHeading id={`${direct.id}-title`} label={direct.label} title={direct.title} />
             <p className="type-body mt-3 max-w-[600px] text-text-secondary">{direct.text}</p>
           </div>
-          <aside className="border-l-2 border-green-name px-4 lg:w-[440px] lg:shrink-0">
+          <aside className="border-l-2 border-green-name px-4 max-md:order-1 max-md:mt-8 max-md:border-l max-md:pl-[15px] lg:w-[440px] lg:shrink-0">
             <p className="type-caption text-text-muted uppercase">{note.label}</p>
             <p className="type-body-small mt-2 text-text-secondary">
               {note.before}
