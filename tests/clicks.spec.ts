@@ -41,8 +41,11 @@ test("search: the nav field finds a post and opens it", async ({ page, baseURL }
   await expect(first).toBeVisible();
   const href = await first.evaluate((a: HTMLAnchorElement) => a.href);
   expect(href.startsWith(baseURL!)).toBe(true);
+  // The result's own page, not the 404 (under /bzz/ a doubled folder once led there).
+  expect(href.split("/bzz/").length).toBeLessThanOrEqual(2);
   await first.click();
   await expect(page).toHaveURL(href);
+  await expect(page).not.toHaveTitle(/Page not found/);
 });
 
 test("logo goes home", async ({ page, baseURL }) => {

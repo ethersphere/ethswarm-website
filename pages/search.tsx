@@ -25,6 +25,7 @@ type Data = {
   sub_results?: { title: string; url: string; excerpt: string; locations: number[] }[];
 };
 type Pagefind = {
+  options: (o: { baseUrl?: string; excerptLength?: number }) => Promise<void>;
   init: () => Promise<void>;
   search: (q: string) => Promise<{ results: { data: () => Promise<Data> }[] }>;
 };
@@ -67,6 +68,10 @@ const place = (url: string) => {
 let loading: Promise<Pagefind> | null = null;
 function pagefind() {
   loading ??= import(/* webpackIgnore: true */ /* turbopackIgnore: true */ new URL("pagefind/pagefind.js", document.baseURI).href).then(async (pf: Pagefind) => {
+    // Results as site paths ("/blog/…"), which Link places under the site's root itself; left to
+    // its default, Pagefind prefixes the folder it was loaded from, so under /bzz/<hash>/ every
+    // link carried that folder twice.
+    await pf.options({ baseUrl: "/" });
     await pf.init();
     return pf;
   });
