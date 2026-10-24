@@ -79,7 +79,7 @@ function newsTabs(): NewsTab[] {
         path: e.links.find((l) => /recording/i.test(l.label))?.href ?? "/events/workshops/",
       })),
   };
-  const tabs = [blog("Development updates"), network, blog("Events"), workshops, blog("Ecosystem")].filter((t) => t.posts.length > 0);
+  const tabs = [blog("Development updates"), blog("Events"), network, workshops, blog("Ecosystem")].filter((t) => t.posts.length > 0);
   return [...tabs, { name: "All", posts: pick(posts) }];
 }
 
