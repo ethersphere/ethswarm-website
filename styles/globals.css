@@ -851,3 +851,12 @@
     display: none;
   }
 }
+
+/* Site search (/search/): the words found, in the passage, as the lo-fi results frame marks them (7127:4752). */
+@layer components {
+  .search-excerpt mark {
+    background: none;
+    color: var(--color-text-primary);
+    font-weight: 500;
+  }
+}

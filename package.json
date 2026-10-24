@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node scripts/og-images.mjs && next dev",
-    "build": "node scripts/og-images.mjs && next build && node scripts/relativize-build.mjs && node scripts/check-out-paths.mjs && node scripts/check-paths-anywhere.mjs",
+    "build": "node scripts/og-images.mjs && next build && node scripts/relativize-build.mjs && node scripts/search-index.mjs && node scripts/check-out-paths.mjs && node scripts/check-paths-anywhere.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run lint && npm run check:tokens && npm run check:images",
@@ -36,6 +36,7 @@
     "@types/react-dom": "19.2.3",
     "eslint": "9.34.0",
     "eslint-config-next": "16.4.2",
+    "pagefind": "1.5.2",
     "sharp": "0.35.5",
     "tailwindcss": "4.1.18",
     "typescript": "5.9.2"

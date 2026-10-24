@@ -216,7 +216,7 @@ function PostPage({ post }: { post: Post }) {
         {/* Beside every part, not only the first (Gasper, 22 Oct: trial for Andrea; the frame draws it
             beside the first part only): after the dot band a long post keeps its contents in reach.
             Only the panel of the part being read shows, so the two never appear together. */}
-        <aside className="lg:sticky lg:top-24 lg:w-[320px] lg:shrink-0">
+        <aside data-pagefind-ignore="all" className="lg:sticky lg:top-24 lg:w-[320px] lg:shrink-0">
           <Rail path={post.path} sections={sections} part={several ? `post-part-${part}` : undefined} />
         </aside>
       </Container>
@@ -239,10 +239,12 @@ function PostPage({ post }: { post: Post }) {
         <meta key="twitter:card" name="twitter:card" content={post.banner ? "summary_large_image" : "summary"} />
         <meta key="twitter:site" name="twitter:site" content="@ethswarm" />
       </Head>
-      <article>
+      {/* The post's date for site search's results (the date line itself is left out of the index). */}
+      <article data-pagefind-meta={`date:${post.date.slice(0, 10)}`}>
         <Masthead art="post">
           <header className="max-w-[840px]">
-            <p className="type-label-value flex flex-wrap items-center gap-x-4 gap-y-1 text-text-secondary">
+            {/* Site search reads the post's text, not this line (scripts/search-index.mjs). */}
+            <p data-pagefind-ignore className="type-label-value flex flex-wrap items-center gap-x-4 gap-y-1 text-text-secondary">
               <time dateTime={post.date}>{longDate(post.date)}</time>
               {post.categories.map((name) => (
                 <span key={name} className="flex items-center gap-4">
