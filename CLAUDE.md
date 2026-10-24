@@ -56,7 +56,8 @@ a machine needs the browser: `npx playwright install chromium`.
   page still reads correctly with JavaScript off. Never show a made-up or stale number.
   One exception, on purpose: the Landing "Last 24 hours" figures come from
   `sla.ethswarm.org/api/v1/all`, which returns its whole ~23 MB history, so they are read
-  at build time (`lib/sla/load.ts`) and shown with the time they were measured. Don't move
+  at build time (`lib/sla/load.ts`); the time they were measured is not shown, as the frames
+  have none (Gasper, 24 Oct), so they are only as fresh as the last deploy. Don't move
   them to a browser fetch unless that server gets a "latest values" route.
 - **Content written once.** Anything shown on more than one page (projects, use cases,
   FAQs) lives in one file and is referenced, never copied.
