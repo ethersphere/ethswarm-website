@@ -156,15 +156,10 @@ export function SiteHeader() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeAll();
     };
-    // The mobile menu covers the page: stop the page scrolling behind it. It dims the hero
-    // artwork behind it (#44); anywhere else the page's text would show through, so it is solid.
-    // While it is open the hero's own copy is hidden, so only the artwork shows through, as drawn.
+    // The mobile menu covers the page with its own backdrop (.menu-dim): stop the page scrolling behind it.
     const onToggle = () => {
       const mobileOpen = header.querySelector<HTMLDetailsElement>("details[data-mobile-menu]")?.open;
       document.body.style.overflow = mobileOpen ? "hidden" : "";
-      document.documentElement.toggleAttribute("data-menu-open", !!mobileOpen);
-      const hero = document.querySelector("[data-hero]")?.getBoundingClientRect();
-      header.toggleAttribute("data-menu-solid", !hero || hero.top < -120);
     };
 
     document.addEventListener("mousedown", onClick);
@@ -177,7 +172,6 @@ export function SiteHeader() {
       header.removeEventListener("toggle", onToggle, true);
       router.events.off("routeChangeStart", closeAll);
       document.body.style.overflow = "";
-      document.documentElement.removeAttribute("data-menu-open");
     };
   }, [router.events]);
 
