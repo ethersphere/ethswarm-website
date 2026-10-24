@@ -940,3 +940,18 @@
     background: var(--color-line-strong);
   }
 }
+
+/*
+ * The Landing hero's thermal reveal (#54, components/landing/Hero.tsx): its canvas sits over the
+ * artwork at the crop the module copies from this stylesheet, and takes over from the CSS
+ * background once it is painting (until then, and without WebGL, the background is what shows).
+ * The canvas leaves the pointer to the artwork element it is mounted on.
+ */
+.thermal-hero-canvas {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.art-landing-hero.thermal-hero-ready {
+  background-image: none;
+}
