@@ -17,7 +17,7 @@ export type NavItem = {
 export type NavGroup = {
   label: string;
   description: string;
-  /** A group with an href and no items is a direct link (Run a Node). */
+  /** A group with an href and no items is a direct link (Access, Run a Node). */
   href?: string;
   items?: NavItem[];
 };
@@ -37,18 +37,9 @@ export const navigation: NavGroup[] = [
   {
     label: "Access",
     description: "Foundation-built ways into Swarm",
-    // Names and order of the dark menu's "Access open" variant (nav / dark 7390:913, 20 Oct).
-    items: [
-      {
-        name: "Gateway",
-        description: "Share files on Swarm from your browser",
-        href: "https://gateway.ethswarm.org/",
-        external: true,
-      },
-      // Access is one page (#28): Beeport and Swarm Desktop open its two sections.
-      { name: "Beeport", description: "Use Swarm without running a node", href: "/access/#indirect-access" },
-      { name: "Swarm Desktop", description: "Upload and manage your files with ease", href: "/access/#direct-access" },
-    ],
+    // A page, not a group (Andrea, #43, 24 Oct): Gateway, Beeport and Swarm Desktop are part of
+    // the merged Access page (#28), so the dropdown that predates it is gone.
+    href: "/access",
   },
   {
     label: "Build",
@@ -68,11 +59,13 @@ export const navigation: NavGroup[] = [
   {
     label: "Reading Room",
     description: "News, docs, papers, and media",
-    // "Reading Room open" variant: Docs and Media Archive dropped (Docs stays in the strip).
+    // "Reading Room open" variant, with Docs back at every width (Andrea, #44, 24 Oct: the sitemap
+    // puts it here; it had only been in the strip, which is gone at 390). Media Archive dropped.
     // Research Hub left out until its page exists (Gasper, 22 Oct; see plannedPages).
     items: [
       { name: "Papers", description: "Swarm's formalized research output", href: "/papers" },
       { name: "Blog", description: "News and updates from the ecosystem", href: "/blog" },
+      { name: "Docs", description: "Official Swarm documentation", href: "https://docs.ethswarm.org/", external: true },
     ],
   },
 ];

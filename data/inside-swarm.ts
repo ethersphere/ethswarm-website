@@ -52,6 +52,19 @@ export const bee = {
   label: "The Bee client",
   title: "Everything runs in Bee",
   text: "Every primitive that makes Swarm distinct is implemented in a single piece of open-source software. When you run Bee, you become a peer in the same network everyone else is building on.",
+  /* The narrow drawing's modules (INSIDE SWARM · 390, 8034:6320), top to bottom, alternating
+     sides of the spine: name, what it is, its steps as the drawing writes them (`lit`: the step it
+     highlights). */
+  modules: [
+    { name: "SWAP", what: "Bandwidth settlement", steps: ["TRAFFIC IN", "CHEQUE OUT"] },
+    { name: "Content addressing", what: "Links that can't break", steps: ["CONTENT", "HASH", "9f3a...c7e2"] },
+    { name: "Feeds", what: "One link, new content", steps: ["SIGN", "UPDATE", "FIND"], lit: "UPDATE" },
+    { name: "Access control", what: "Choose who can read", steps: ["ENCRYPT", "GRANT", "READ", "REVOKE"], lit: "GRANT" },
+    { name: "GSOC", what: "Many senders, one node", steps: ["POST", "SYNC", "RECEIVE"], lit: "POST" },
+    { name: "PSS", what: "Private messaging", steps: ["ENCRYPT", "ROUTE", "DELIVER"], lit: "ROUTE" },
+    { name: "Postage stamps", what: "Prepaid storage", steps: ["BUY", "APPLY", "STORE"], lit: "APPLY" },
+    { name: "Erasure coding", what: "Resilient storage", steps: ["SPLIT", "ADD SPARES", "REBUILD"] },
+  ] as { name: string; what: string; steps: string[]; lit?: string }[],
 };
 
 export const dataMoves = {
@@ -199,6 +212,8 @@ export const comparison = {
     },
     {
       feature: "Node incentive to store",
+      /* the pinned column's shorter label at 390 (8034:6817) */
+      short: "Incentive to store",
       values: ["Yes — redistribution rewards", "No", "Yes — deal payments", "Yes — endowment interest"],
     },
     {

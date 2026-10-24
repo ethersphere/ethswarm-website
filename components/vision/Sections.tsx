@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Cta } from "@/components/Cta";
 import Link, { sitePath } from "@/components/Link";
 import { Container } from "@/components/layout/Container";
@@ -28,42 +29,60 @@ export function Hero() {
   );
 }
 
-/* "Why decentralization matters" (7649:10233): three rows of text beside a media slot, alternating sides. */
+/*
+ * "Why decentralization matters" (7649:10233, re-drawn 24 Oct as 8046:8656; Andrea, #48): editorial,
+ * no media (the graphics were never made). Each row opens on its first sentence as a lead line:
+ * at desktop in a 440 column beside the rest (648, 72 apart), below it 20 above the rest.
+ */
+const lead = (p: string) => {
+  const end = p.indexOf(". ") + 1;
+  return end > 0 ? [p.slice(0, end), p.slice(end + 1)] : [p, ""];
+};
+
 export function Inherited() {
   return (
     <section className="py-20" aria-labelledby="the-web-we-inherited">
       <Container>
         <SectionHeading id="the-web-we-inherited" label={inherited.label} title={inherited.title} />
         <div className="mt-16 flex flex-col gap-12">
-          {inherited.rows.map((row, i) => (
-            <div
-              key={i}
-              className={cn("flex flex-col gap-10 xl:flex-row xl:items-stretch xl:justify-between", i === 1 && "xl:flex-row-reverse")}
-            >
-              <div className="flex flex-col gap-3 xl:w-[540px] xl:shrink-0 xl:self-center">
-                {/* The frame's first row puts 16 between its first two paragraphs, 12 elsewhere. */}
-                {row.text.map((p, j) => (
-                  <p key={p} className={cn("type-body text-text-secondary", i === 0 && j === 1 && "xl:mt-1")}>
-                    {p}
-                  </p>
-                ))}
-                {row.quote && <p className="type-voice-line my-1 border-l border-green-name px-4 text-text-secondary">{row.quote}</p>}
-                {row.after?.map((p) => (
-                  <p key={p} className="type-body text-text-secondary">
-                    {p}
-                  </p>
-                ))}
+          {inherited.rows.map((row, i) => {
+            const [first, rest] = lead(row.text[0]);
+            return (
+              <div key={i} className="grid gap-y-5 lg:grid-cols-[minmax(0,440fr)_minmax(0,648fr)] lg:gap-x-18">
+                <p className="type-voice-line text-text-secondary">{first}</p>
+                <div className="flex flex-col gap-3">
+                  {/* The frame's first row puts 16 between its first two paragraphs, 12 elsewhere. */}
+                  {[rest, ...row.text.slice(1)].map((p, j) => (
+                    <p key={p} className={cn("type-body text-text-secondary", i === 0 && j === 1 && "mt-1")}>
+                      {p}
+                    </p>
+                  ))}
+                  {row.quote && <p className="type-voice-line my-1 border-l border-green-name px-4 text-text-secondary">{row.quote}</p>}
+                  {row.after?.map((p) => (
+                    <p key={p} className="type-body text-text-secondary">
+                      {p}
+                    </p>
+                  ))}
+                </div>
               </div>
-              <MediaSlot media={row.media} surface className="min-h-[254px] xl:w-[548px] xl:shrink-0" />
-            </div>
-          ))}
+            );
+          })}
         </div>
       </Container>
     </section>
   );
 }
 
-/* "The collective mind of the internet" (7649:10261): the argument beside the lattice render. */
+/*
+ * "The collective mind of the internet" (7649:10261): the argument beside the lattice render.
+ * At 390 (8034:5729) the render comes back as three slices of one picture, each closing a part
+ * of the argument (after the second, third and fifth paragraphs), 24 under it; parts 48 apart.
+ * The same up to 1024 (at most 548 wide); from 1024 the render sits beside the text, as at 1440
+ * (Gasper, 24 Oct: between 768 and 1280 there was no picture at all).
+ */
+const LATTICE_AFTER: Record<number, number> = { 1: 1, 2: 2, 4: 3 };
+const LATTICE_GAP = ["", "", "max-lg:mt-12", "max-lg:mt-12", "max-lg:mt-4"];
+
 export function Commons() {
   return (
     <section className="relative overflow-hidden py-20" aria-labelledby="the-collective-mind-of-the-internet">
@@ -71,12 +90,22 @@ export function Commons() {
         <div className="max-w-[33.75rem]">
           <SectionHeading id="the-collective-mind-of-the-internet" label={commons.label} title={commons.title} />
         </div>
-        <div className="mt-16 flex flex-col gap-12 xl:flex-row xl:justify-between">
-          <div className="flex flex-col gap-3 xl:w-[540px]">
+        <div className="mt-16 flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-10">
+          <div className="flex flex-col gap-3 max-lg:gap-0 lg:min-w-0 lg:flex-1 xl:w-[540px] xl:flex-none">
             {commons.text.map((p, i) => (
-              <p key={i} className={cn("type-body text-text-secondary", (i === 2 || i === 3) && "lg:mt-9", i === 4 && "lg:mt-1")}>
-                {p}
-              </p>
+              <Fragment key={i}>
+                <p className={cn("type-body text-text-secondary", i === 1 && "max-lg:mt-3", LATTICE_GAP[i], (i === 2 || i === 3) && "lg:mt-9", i === 4 && "lg:mt-1")}>{p}</p>
+                {LATTICE_AFTER[i] && (
+                  <img
+                    src={sitePath(`/images/vision/lattice-390-${LATTICE_AFTER[i]}.webp`)}
+                    alt=""
+                    width={342}
+                    height={192}
+                    loading="lazy"
+                    className="mt-6 h-auto w-full max-w-[548px] lg:hidden"
+                  />
+                )}
+              </Fragment>
             ))}
           </div>
           <img
@@ -85,7 +114,7 @@ export function Commons() {
             width={548}
             height={740}
             loading="lazy"
-            className="hidden h-[740px] w-[548px] shrink-0 xl:block"
+            className="hidden h-auto w-[min(548px,45%)] shrink-0 self-start lg:block"
           />
         </div>
       </Container>
@@ -122,6 +151,8 @@ function Chevron() {
  * "Design principles" (7649:10298): four outlined cards over one artwork (the cluster
  * render, masked to the cards and shaded, exported with the section's shades).
  * The reading lines have no recorded destination yet: plain text.
+ * At 390 (8034:5775) the cards are scaled down, the text from the top in a 206 column, the
+ * artwork running on from card to card (one picture, cut per card, with its shades).
  */
 const PANELS = ["art-vision-principle-1", "art-vision-principle-2", "art-vision-principle-3", "art-vision-principle-4"];
 
@@ -136,7 +167,7 @@ export function Principles() {
         </div>
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {principles.cards.map((card, i) => (
-            <li key={card.title} className="relative isolate flex min-h-[460px] flex-col justify-end border border-line-default p-6">
+            <li key={card.title} className="relative isolate flex min-h-[460px] flex-col justify-end border border-line-default p-6 max-md:min-h-0 max-md:justify-start max-md:*:max-w-[206px]">
               {/* Below 1280 the cards move off the panels of the section's picture: each carries its own. */}
               <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 -z-10 bg-cover bg-top bg-no-repeat xl:hidden", PANELS[i])} />
               <h3 className="type-h3 text-text-primary">{card.title}</h3>
@@ -160,13 +191,19 @@ export function Principles() {
   );
 }
 
-/* "Manifesto" (7649:10374): the artwork seen through the dot field, its fades and the oval, as one layer. */
+/*
+ * "Manifesto" (7649:10374): the artwork seen through the dot field, its fades and the oval, as one layer.
+ * At 390 (8034:5894) the artwork frames the copy from above instead of sitting behind it: a band
+ * at the top of the column, the label starting 145 down, the column's edge rule beside it.
+ */
 export function Manifesto() {
   return (
-    <section className="relative overflow-hidden" aria-labelledby="manifesto">
-      <div aria-hidden="true" className="art-vision-manifesto pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat" />
+    <section className="relative overflow-x-clip" aria-labelledby="manifesto">
+      <div aria-hidden="true" className="art-vision-manifesto pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat max-md:hidden" />
+      <div aria-hidden="true" className="art-vision-manifesto-390 pointer-events-none absolute inset-x-0 top-0 aspect-[390/252] bg-cover bg-top bg-no-repeat md:hidden" />
       <div aria-hidden="true" className="vertical-rule absolute top-[-30px] left-[calc(50%+580px)] hidden h-[944px] xl:block" />
-      <Container className="relative pt-20 pb-20 sm:pt-80">
+      <div aria-hidden="true" className="vertical-rule absolute -top-[35px] right-gutter h-[642px] md:hidden" />
+      <Container className="relative pt-20 pb-20 max-md:pt-[145px]! sm:pt-80">
         <div className="max-w-[33.75rem]">
           <SectionHeading id="manifesto" label={manifesto.label} title={manifesto.title} />
           <div className="mt-8 flex flex-col gap-3">

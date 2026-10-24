@@ -26,7 +26,7 @@ export function Privacy() {
             </li>
           ))}
         </ul>
-        <p className="type-body-small mt-6 max-w-[552px] border-l border-green-name px-4 py-2.5 text-text-secondary">{privacy.note}</p>
+        <p className="type-body-small mt-6 max-w-[552px] border-l border-green-name px-4 py-2.5 text-text-secondary max-md:py-0">{privacy.note}</p>
       </Container>
     </section>
   );

@@ -26,7 +26,7 @@ export function Principles() {
     <section className="py-20" aria-labelledby="core-principles">
       <Container>
         <SectionHeading id="core-principles" label={principles.label} title={principles.title} />
-        <ul className="mt-12 divide-y divide-line-read">
+        <ul className="mt-12 divide-y divide-line-read max-md:mt-9">
           {principles.rows.map((row) => {
             const body = (
               <>
@@ -35,13 +35,14 @@ export function Principles() {
                   <h3 className="type-h3 mt-2 text-text-primary">{row.title}</h3>
                 </div>
                 <p className="type-body text-text-secondary lg:ml-20 lg:w-[480px] lg:shrink-0">{row.text}</p>
-                <p className="type-link flex items-center gap-1.5 text-text-secondary transition-colors group-hover:font-medium group-hover:text-text-primary lg:ml-auto lg:pr-4">
+                <p className="type-link flex items-center gap-1.5 text-text-secondary transition-colors group-hover:font-medium group-hover:text-text-primary max-md:h-11 lg:ml-auto lg:pr-4">
                   {row.action.label}
                   {row.action.href && <Chevron />}
                 </p>
               </>
             );
-            const classes = "flex flex-col gap-4 py-5 lg:flex-row lg:items-start lg:gap-0";
+            // At 390 (8034:5466) 12 between the parts, the reading line in its 44 row.
+            const classes = "flex flex-col gap-4 py-5 max-md:gap-3 lg:flex-row lg:items-start lg:gap-0";
             return (
               <li key={row.label}>
                 {row.action.href ? (

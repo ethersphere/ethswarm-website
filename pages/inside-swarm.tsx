@@ -32,8 +32,12 @@ export default function InsideSwarmPage() {
       <div className="border-t border-line-read">
         <Bee />
       </div>
-      <div aria-hidden="true" className="horizon-rule" />
+      {/* At 390 the frame closes the Bee client on a plain line and opens Incentive design on
+          the horizon and a plain line (8034:6542, 8034:6622/6623); at desktop the horizon after Bee. */}
+      <div aria-hidden="true" className="horizon-rule max-md:hidden" />
+      <div aria-hidden="true" className="h-px bg-line-read md:hidden" />
       <DataMoves />
+      <div aria-hidden="true" className="horizon-rule md:hidden" />
       <div className="border-t border-line-read">
         <Incentives />
       </div>

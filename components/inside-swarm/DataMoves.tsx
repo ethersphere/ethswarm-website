@@ -8,6 +8,7 @@ import { MediaSlot } from "@/components/sections/MediaSlot";
 /*
  * "How data moves in the network" (Figma 7649:9958): five steps behind a step index of
  * "Category tab"s; choosing one shows its step. Without JavaScript the first step shows.
+ * At 390 (8034:6543) a carousel: the steps in one scrolling row with a chevron to the next.
  */
 export function DataMoves() {
   const [index, setIndex] = useState(0);
@@ -20,8 +21,8 @@ export function DataMoves() {
           <SectionHeading id="how-data-moves-in-the-network" label={dataMoves.label} title={dataMoves.title} />
           <p className="type-body mt-8 text-text-secondary">{dataMoves.text}</p>
         </div>
-        <CategoryTabs className="mt-12" label="Steps" tabs={dataMoves.steps.map((s) => s.tab)} current={index} onSelect={setIndex} panel="data-moves-step" />
-        <div id="data-moves-step" role="tabpanel" aria-live="polite" className="mt-12 flex flex-col gap-10 lg:flex-row lg:gap-20">
+        <CategoryTabs narrow="steps" className="mt-12 max-md:mt-6" label="Steps" tabs={dataMoves.steps.map((s) => s.tab)} current={index} onSelect={setIndex} panel="data-moves-step" />
+        <div id="data-moves-step" role="tabpanel" aria-live="polite" className="mt-12 flex flex-col gap-10 max-md:mt-6 max-md:gap-6 lg:flex-row lg:gap-20">
           <div className="lg:w-[500px] lg:shrink-0">
             <h3 className="type-h3 text-text-primary">{step.title}</h3>
             {step.text.map((paragraph, i) => (

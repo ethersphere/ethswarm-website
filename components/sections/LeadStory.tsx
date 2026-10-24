@@ -28,6 +28,10 @@ const diagrams = {
   Development: { folder: "developer-hub", alt: "Development diagram", well: "h-[466px]", height: 466, fit: { x: 87, y: 38, w: 402, h: 390 } },
 };
 
+/* The diagram well's height at 390 ("Diagram preview", Inside Swarm 8034:6720: 342 x 220). */
+const NARROW_WELL = 220;
+const NARROW_DIAGRAM = 408;
+
 /* The prototype's Smart Animate between Collapsed and Expanded: 0.6s, ease in and out. */
 const MORPH = "600ms cubic-bezier(0.42, 0, 0.58, 1)";
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -47,7 +51,19 @@ type Box = { x: number; y: number; w: number; h: number };
 function DiagramViewer({ index, title, label, kind, open }: { index: number; title: string; label: string; kind: keyof typeof diagrams; open: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const pane = useRef<HTMLDivElement>(null);
-  const set = diagrams[kind];
+  const well = useRef<HTMLDivElement>(null);
+  // The well's width: 576 at desktop; at 390 the column's, 220 tall, the diagram fitted 16 inside it.
+  const [width, setWidth] = useState(576);
+  useEffect(() => {
+    const el = well.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setWidth(el.clientWidth || 576));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const narrow = width < 576;
+  const base = diagrams[kind];
+  const set = narrow ? { ...base, height: NARROW_WELL, fit: { x: 16, y: 16, w: width - 32, h: NARROW_WELL - 32 } } : base;
   // The picture's own size, once loaded; until then it sits contained in its fit box.
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   const picture = useRef<HTMLImageElement>(null);
@@ -63,13 +79,19 @@ function DiagramViewer({ index, title, label, kind, open }: { index: number; tit
   // Closing from scroll mode: where the scrolled picture stood, held for one frame.
   const [hold, setHold] = useState<number | null>(null);
 
-  const fit: Box | null = size && (() => {
+  // At 390 the preview is the diagram drawn 408 tall (or the well's width, whichever is smaller),
+  // centred, from the top of a tall one; the well crops the rest (Inside Swarm 8034:6720).
+  const fit: Box | null = size && (narrow ? (() => {
+    const k = Math.min((width - 32) / size.w, NARROW_DIAGRAM / size.h);
+    const w = size.w * k, h = size.h * k;
+    return { x: (width - w) / 2, y: h > NARROW_WELL ? -2 : (NARROW_WELL - h) / 2, w, h };
+  })() : (() => {
     const k = Math.min(set.fit.w / size.w, set.fit.h / size.h);
     const w = size.w * k, h = size.h * k;
     return { x: set.fit.x + (set.fit.w - w) / 2, y: set.fit.y + (set.fit.h - h) / 2, w, h };
-  })();
+  })());
   const wide: Box | null = size && (() => {
-    const w = 576 - 32, h = (w * size.h) / size.w;
+    const w = width - 32, h = (w * size.h) / size.w;
     return { x: 16, y: (set.height - h) / 2, w, h };
   })();
   const tall = !!wide && wide.h > set.height;
@@ -129,8 +151,8 @@ function DiagramViewer({ index, title, label, kind, open }: { index: number; tit
     return () => d?.removeEventListener("click", close);
   }, []);
   return (
-    <figure className="flex flex-col gap-2 pb-2 lg:w-[576px] lg:shrink-0">
-      <div className={cn("diagram-marks group relative bg-bg-surface transition-colors hover:bg-bg-surface-hover", set.well)}>
+    <figure className="flex flex-col gap-2 pb-2 max-md:order-3 max-md:mt-6 lg:w-[576px] lg:shrink-0">
+      <div ref={well} style={narrow ? { height: NARROW_WELL } : undefined} className={cn("diagram-marks group relative bg-bg-surface transition-colors hover:bg-bg-surface-hover", set.well)}>
         <div ref={pane} className={cn("absolute inset-0", scroll ? "overflow-y-auto [scrollbar-width:thin]" : "overflow-hidden")}>
           <img
             src={src}
@@ -146,7 +168,7 @@ function DiagramViewer({ index, title, label, kind, open }: { index: number; tit
           type="button"
           onClick={() => dialog.current?.showModal()}
           aria-label="Open the diagram"
-          className="absolute top-3 right-3 grid size-[31px] cursor-pointer place-items-center border border-text-primary/40 text-text-primary outline-none hover:border-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
+          className="absolute top-3 right-3 grid size-[31px] cursor-pointer place-items-center border border-text-primary/40 text-text-primary max-md:border-text-primary outline-none hover:border-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
         >
           <ExpandIcon />
         </button>
@@ -175,7 +197,7 @@ function DiagramViewer({ index, title, label, kind, open }: { index: number; tit
 /* Vision's figure ("Graphic — vision", 576x328): the export carries its trim marks, 27px and 18px outside. */
 function VisionGraphic({ index, title, label }: { index: number; title: string; label: string }) {
   return (
-    <figure className="flex flex-col gap-2 pb-2 lg:w-[576px] lg:shrink-0">
+    <figure className="flex flex-col gap-2 pb-2 max-md:order-first max-md:mb-6 lg:w-[576px] lg:shrink-0">
       <div className="relative aspect-[576/328]">
         <img
           src={sitePath(`/images/vision/story-${String(index + 1).padStart(2, "0")}.webp`)}
@@ -196,6 +218,10 @@ function VisionGraphic({ index, title, label }: { index: number; title: string; 
  * reading". On Inside Swarm and Developer Hub the building blocks or tools follow as chips
  * ("Pill / Kind=Chip": 0.5 border, #19) and the figure is the diagram viewer; on Vision it
  * is the story's graphic.
+ *
+ * At 390 (Vision 8034:5811, Inside Swarm 8034:6720; Andrea, #48) the lead reading comes first,
+ * its figure above its name and text, and the other readings follow it as muted rows (65%) with
+ * their chevrons, a rule above each. A diagram's text is clamped to 11 lines there, 12 elsewhere.
  */
 function LeadStory({ story, index, lead }: { story: PossibilityStory; index: number; lead: "Architecture" | "Vision" | "Development" }) {
   const [open, setOpen] = useState(false);
@@ -242,36 +268,37 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
   const reading = lead === "Architecture" ? story.architecture : lead === "Development" ? story.development : story.vision;
   const chips = lead === "Vision" ? null : lead === "Architecture" ? { label: "Building blocks", items: story.architecture.chips } : { label: "Tools", items: story.development.chips };
   return (
-    <>
+    <div className="max-md:flex max-md:flex-col">
       <StoryHead story={story} twoLines />
-      <ul className="mt-1 border-t border-line-default">
+      <ul className="mt-1 border-t border-line-default max-md:order-3 max-md:mt-0 max-md:border-t-0">
         {closed.map((row) => (
-          <li key={row.label} className="border-b border-line-default">
+          <li key={row.label} className="border-b border-line-default max-md:border-t max-md:border-b-0">
             <Link
               href={registerHref(story, row.label)}
-              className="group row-lit flex min-h-24 flex-col gap-2 pt-4 pr-4 pb-6 outline-none [--row-gap:0px] before:inset-x-0 after:inset-x-0 after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary md:flex-row md:items-center md:gap-10"
+              className="group row-lit flex min-h-24 flex-col gap-2 pt-4 pr-4 pb-6 outline-none [--row-gap:0px] before:inset-x-0 after:inset-x-0 after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary max-md:grid max-md:min-h-0 max-md:grid-cols-[1fr_1.5rem] max-md:gap-0 max-md:py-4 max-md:pr-0 md:flex-row md:items-center md:gap-10"
             >
               {/* "Register row" (7639:5029, #26): the title lights to text/primary with the rules.
                   Title and summary share a top line; the pair is centred in the row. */}
-              <div className="flex flex-1 flex-col gap-2 md:mr-6 md:flex-row md:gap-10">
-                <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary">
+              <div className="flex flex-1 flex-col gap-2 max-md:gap-2.5 max-md:opacity-65 md:mr-6 md:flex-row md:gap-10">
+                <p className="type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary max-md:w-auto">
                   Read it as {row.label.toLowerCase()}
                 </p>
                 <p className="type-body-small flex-1 text-text-secondary">{row.text}</p>
               </div>
-              <RowChevron center className="md:ml-auto" />
+              <RowChevron center className="max-md:opacity-65 md:ml-auto" />
             </Link>
           </li>
         ))}
       </ul>
-      <div className="pt-6 pb-6">
-        <p className="type-label text-text-primary">{lead}</p>
-        <div className="mt-5 flex flex-col gap-11 lg:flex-row">
-          <div className="min-w-0 flex-1">
-            <div className="relative">
+      <div className="pt-6 pb-6 max-md:order-2 max-md:mt-1 max-md:flex max-md:flex-col">
+        <p className={cn("type-label text-text-primary", lead !== "Vision" && "max-md:order-1")}>{lead}</p>
+        <div className="mt-5 flex flex-col gap-11 max-md:contents lg:flex-row">
+          {/* At 390 a diagram follows the text (Inside Swarm 8034:6720), the graphic leads it (Vision). */}
+          <div className={cn("min-w-0 flex-1", lead === "Vision" ? "max-md:mt-6" : "max-md:contents")}>
+            <div className={cn("relative", lead !== "Vision" && "max-md:order-2 max-md:mt-5")}>
               {/* "Clamp (12 lines)": 12 lines, paragraphs 16 apart; "Continue reading" sits in a
                   360-wide band at the bottom right that fades in over its first 28px. */}
-              <div ref={textRef} className={cn("type-body-small overflow-hidden text-text-secondary", clamped && "line-clamp-[12]")}>
+              <div ref={textRef} className={cn("type-body-small overflow-hidden text-text-secondary", clamped && "line-clamp-[12]", clamped && lead !== "Vision" && "max-md:line-clamp-[11]")}>
                 {reading.text.split("\n").map((paragraph, i) => (
                   <p key={i} className={i ? "mt-4" : undefined}>
                     {paragraph}
@@ -284,7 +311,7 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
                 aria-expanded={open}
                 className={cn(
                   "type-body-small cursor-pointer text-left text-text-primary underline", // underlined in all three frames; no hover state, on purpose (#26)
-                  open ? "mt-3" : "absolute right-0 bottom-0 w-[360px] max-w-full bg-linear-to-r from-transparent via-bg-page via-8% to-bg-page pl-7",
+                  open ? "mt-3" : "absolute right-0 bottom-0 w-[360px] max-w-full bg-linear-to-r from-transparent via-bg-page via-8% to-bg-page pl-7 max-md:left-0 max-md:w-full max-md:bg-none max-md:bg-bg-page max-md:pl-0",
                 )}
               >
                 {open ? "Show less" : "Continue reading"}
@@ -292,18 +319,18 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
             </div>
             {chips && (
               <>
-                <hr className="hairline-t mt-4 h-px w-[518px] max-w-full border-0" />
+                <hr className="hairline-t mt-4 h-px w-[518px] max-w-full border-0 max-md:hidden" />
                 {/* Inside Swarm's chips sit at the top of their 106 row; Developer Hub's "Tool row" centres them. */}
-                <ul className={cn("mt-4 flex flex-wrap gap-2 lg:min-h-[106px]", lead === "Development" ? "content-center" : "content-start")} aria-label={chips.label}>
+                <ul className={cn("mt-4 flex flex-wrap gap-2 max-md:order-4 max-md:min-h-[106px] max-md:content-start max-md:gap-3 lg:min-h-[106px]", lead === "Development" ? "content-center" : "content-start")} aria-label={chips.label}>
                   {chips.items.map((chip) => (
-                    <li key={chip} className="type-caption hairline px-3 py-1.5 text-text-muted">
+                    <li key={chip} className="type-caption hairline px-3 py-1.5 text-text-muted max-md:py-[4.5px]">
                       {chip}
                     </li>
                   ))}
                 </ul>
               </>
             )}
-            <PdfLink href={story.pdf} className="mt-4" />
+            <PdfLink href={story.pdf} className="mt-4 max-md:order-5" />
           </div>
           {lead !== "Vision" ? (
             <DiagramViewer index={index} title={story.title} label={reading.figure} kind={lead} open={open} />
@@ -312,7 +339,7 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
           )}
         </div>
       </div>
-    </>
+    </div>
   );
 }
 

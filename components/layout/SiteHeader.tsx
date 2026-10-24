@@ -156,13 +156,10 @@ export function SiteHeader() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeAll();
     };
-    // The mobile menu covers the page: stop the page scrolling behind it. It dims the hero
-    // artwork behind it (#44); anywhere else the page's text would show through, so it is solid.
+    // The mobile menu covers the page with its own backdrop (.menu-dim): stop the page scrolling behind it.
     const onToggle = () => {
       const mobileOpen = header.querySelector<HTMLDetailsElement>("details[data-mobile-menu]")?.open;
       document.body.style.overflow = mobileOpen ? "hidden" : "";
-      const hero = document.querySelector("[data-hero]")?.getBoundingClientRect();
-      header.toggleAttribute("data-menu-solid", !hero || hero.top < -120);
     };
 
     document.addEventListener("mousedown", onClick);
@@ -278,10 +275,10 @@ export function SiteHeader() {
                             </ul>
                           </details>
                         ) : (
-                          // A direct link (Run a Node) takes a right chevron rather than a down one (#44).
+                          // A page, not a group (Access, Run a Node): no mark; the caret means there is
+                          // more inside the row (Andrea, #43, 24 Oct, superseding #44's right chevron).
                           <Link href={group.href!} className={row}>
                             <span className={title}>{group.label}</span>
-                            <Caret className="-rotate-90 text-text-muted" />
                           </Link>
                         )}
                       </li>
