@@ -13,7 +13,7 @@
  * - turns the font classes tex4ht uses for emphasis into tags (italic, bold, code, small caps);
  * - moves headings down one level (the chapter title is the page's h1), keeps their ids;
  * - points links at the site's pages (/book-of-swarm/<chapter>/#id) and figures at
- *   /book-of-swarm/fig/.
+ *   /book-of-swarm/fig/, each figure a link to itself so it can be opened full size.
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -126,7 +126,10 @@ function links(html, slug) {
       const path = target ? `${BASE}${target}/` : BASE;
       return ` href="${path}${hash && target ? `#${hash}` : ""}"`;
     })
-    .replace(/\ssrc=(['"])([^'"]*)\1/g, (_, q, src) => ` src="${BASE}fig/${basename(src)}" loading="lazy"`);
+    .replace(/\ssrc=(['"])([^'"]*)\1/g, (_, q, src) => ` src="${BASE}fig/${basename(src)}" loading="lazy"`)
+    // every figure opens full size: in a viewer on the page (pages/book-of-swarm/[chapter].tsx), or without
+    // JavaScript in a new tab
+    .replace(/<img ([^>]*?)src="([^"]+)"([^>]*)\/?>/g, '<a class="book-zoom" href="$2" target="_blank" rel="noopener"><img $1src="$2"$3 /></a>');
 }
 
 function clean(html) {
