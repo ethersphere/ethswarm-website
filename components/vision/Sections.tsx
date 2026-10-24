@@ -77,9 +77,11 @@ export function Inherited() {
  * "The collective mind of the internet" (7649:10261): the argument beside the lattice render.
  * At 390 (8034:5729) the render comes back as three slices of one picture, each closing a part
  * of the argument (after the second, third and fifth paragraphs), 24 under it; parts 48 apart.
+ * The same up to 1024 (at most 548 wide); from 1024 the render sits beside the text, as at 1440
+ * (Gasper, 24 Oct: between 768 and 1280 there was no picture at all).
  */
 const LATTICE_AFTER: Record<number, number> = { 1: 1, 2: 2, 4: 3 };
-const LATTICE_GAP = ["", "", "max-md:mt-12", "max-md:mt-12", "max-md:mt-4"];
+const LATTICE_GAP = ["", "", "max-lg:mt-12", "max-lg:mt-12", "max-lg:mt-4"];
 
 export function Commons() {
   return (
@@ -88,11 +90,11 @@ export function Commons() {
         <div className="max-w-[33.75rem]">
           <SectionHeading id="the-collective-mind-of-the-internet" label={commons.label} title={commons.title} />
         </div>
-        <div className="mt-16 flex flex-col gap-12 xl:flex-row xl:justify-between">
-          <div className="flex flex-col gap-3 max-md:gap-0 xl:w-[540px]">
+        <div className="mt-16 flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-10">
+          <div className="flex flex-col gap-3 max-lg:gap-0 lg:min-w-0 lg:flex-1 xl:w-[540px] xl:flex-none">
             {commons.text.map((p, i) => (
               <Fragment key={i}>
-                <p className={cn("type-body text-text-secondary", i === 1 && "max-md:mt-3", LATTICE_GAP[i], (i === 2 || i === 3) && "lg:mt-9", i === 4 && "lg:mt-1")}>{p}</p>
+                <p className={cn("type-body text-text-secondary", i === 1 && "max-lg:mt-3", LATTICE_GAP[i], (i === 2 || i === 3) && "lg:mt-9", i === 4 && "lg:mt-1")}>{p}</p>
                 {LATTICE_AFTER[i] && (
                   <img
                     src={sitePath(`/images/vision/lattice-390-${LATTICE_AFTER[i]}.webp`)}
@@ -100,7 +102,7 @@ export function Commons() {
                     width={342}
                     height={192}
                     loading="lazy"
-                    className="mt-6 h-auto w-full md:hidden"
+                    className="mt-6 h-auto w-full max-w-[548px] lg:hidden"
                   />
                 )}
               </Fragment>
@@ -112,7 +114,7 @@ export function Commons() {
             width={548}
             height={740}
             loading="lazy"
-            className="hidden h-[740px] w-[548px] shrink-0 xl:block"
+            className="hidden h-auto w-[min(548px,45%)] shrink-0 self-start lg:block"
           />
         </div>
       </Container>
