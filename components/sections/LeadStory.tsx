@@ -30,6 +30,7 @@ const diagrams = {
 
 /* The diagram well's height at 390 ("Diagram preview", Inside Swarm 8034:6720: 342 x 220). */
 const NARROW_WELL = 220;
+const NARROW_DIAGRAM = 408;
 
 /* The prototype's Smart Animate between Collapsed and Expanded: 0.6s, ease in and out. */
 const MORPH = "600ms cubic-bezier(0.42, 0, 0.58, 1)";
@@ -78,11 +79,17 @@ function DiagramViewer({ index, title, label, kind, open }: { index: number; tit
   // Closing from scroll mode: where the scrolled picture stood, held for one frame.
   const [hold, setHold] = useState<number | null>(null);
 
-  const fit: Box | null = size && (() => {
+  // At 390 the preview is the diagram drawn 408 tall (or the well's width, whichever is smaller),
+  // centred, from the top of a tall one; the well crops the rest (Inside Swarm 8034:6720).
+  const fit: Box | null = size && (narrow ? (() => {
+    const k = Math.min((width - 32) / size.w, NARROW_DIAGRAM / size.h);
+    const w = size.w * k, h = size.h * k;
+    return { x: (width - w) / 2, y: h > NARROW_WELL ? -2 : (NARROW_WELL - h) / 2, w, h };
+  })() : (() => {
     const k = Math.min(set.fit.w / size.w, set.fit.h / size.h);
     const w = size.w * k, h = size.h * k;
     return { x: set.fit.x + (set.fit.w - w) / 2, y: set.fit.y + (set.fit.h - h) / 2, w, h };
-  })();
+  })());
   const wide: Box | null = size && (() => {
     const w = width - 32, h = (w * size.h) / size.w;
     return { x: 16, y: (set.height - h) / 2, w, h };
@@ -161,7 +168,7 @@ function DiagramViewer({ index, title, label, kind, open }: { index: number; tit
           type="button"
           onClick={() => dialog.current?.showModal()}
           aria-label="Open the diagram"
-          className="absolute top-3 right-3 grid size-[31px] cursor-pointer place-items-center border border-text-primary/40 text-text-primary outline-none hover:border-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
+          className="absolute top-3 right-3 grid size-[31px] cursor-pointer place-items-center border border-text-primary/40 text-text-primary max-md:border-text-primary outline-none hover:border-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
         >
           <ExpandIcon />
         </button>
@@ -312,7 +319,7 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
             </div>
             {chips && (
               <>
-                <hr className="hairline-t mt-4 h-px w-[518px] max-w-full border-0 max-md:order-4" />
+                <hr className="hairline-t mt-4 h-px w-[518px] max-w-full border-0 max-md:hidden" />
                 {/* Inside Swarm's chips sit at the top of their 106 row; Developer Hub's "Tool row" centres them. */}
                 <ul className={cn("mt-4 flex flex-wrap gap-2 max-md:order-4 lg:min-h-[106px]", lead === "Development" ? "content-center" : "content-start")} aria-label={chips.label}>
                   {chips.items.map((chip) => (
