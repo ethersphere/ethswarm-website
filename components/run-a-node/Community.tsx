@@ -9,9 +9,9 @@ import { community } from "@/data/run-a-node";
 export function Community() {
   return (
     <section aria-labelledby="community">
-      <Container className="pt-20 pb-[7.5rem]">
+      <Container className="pt-20 pb-[7.5rem] max-md:pb-14">
         <SectionHeading id="community" label={community.label} title={community.title} />
-        <div className="mt-6 grid items-start gap-12 md:grid-cols-2 md:gap-16">
+        <div className="mt-6 grid items-start gap-12 max-md:gap-6 md:grid-cols-2 md:gap-16">
           <div>
             <p className="type-body text-text-secondary">{community.text}</p>
             <ul className="mt-8 flex flex-wrap gap-2">

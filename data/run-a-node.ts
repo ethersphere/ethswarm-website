@@ -95,6 +95,8 @@ export const economics = {
     },
     {
       label: "Bandwidth incentives (SWAP)",
+      // The tab's name at 390 (8090:10425, #52).
+      tab: "Bandwidth incentives",
       media: "SWAP accounting",
       animation: "bandwidth-incentives",
       text: "This system runs quietly in the background. The more traffic flows through your node, the more credit you accumulate.",

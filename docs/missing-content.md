@@ -61,6 +61,7 @@ open points are editorial (Andrea, #15): content and comms decide them.
 | *Content:* link label on the featured card (frame: "Read the release notes →") | "Read the post →" | `pages/blog/index.tsx` |
 | *Content:* one-line summaries for the monthly update list (the frame has short hand-written lines) | the post's description, cut to one line | post front matter, `components/blog/Strands.tsx` |
 | *Content:* masthead artwork per category (one artwork designed; depends what the categories are for) | the same artwork on every category | `components/blog/Masthead.tsx` |
+| *Content:* the post's "Where to go next" on paper (BLOG POST · 390 8090:10357, #52): its copy is placeholder (Andrea), and it has no 1440 frame | not built | `content/where-to-go-next.json`, `pages/blog/[...path].tsx` |
 
 ## Landing (`/`, #16)
 

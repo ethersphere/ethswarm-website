@@ -23,10 +23,11 @@ export function ResourceRow({ resource, meta = false, large = false, className }
       {/* At 390 a name leads at 16 (H3) over its 14 description, as on Developer Hub's Resources (#52). */}
       <p className={cn("text-text-primary lg:w-[220px] lg:shrink-0", large ? "type-h3" : "type-body", !large && !meta && "max-md:type-h3")}>{name}</p>
       <p className={cn("min-w-0 flex-1 text-text-secondary", meta ? "type-label uppercase" : "type-body-small")}>{text}</p>
-      <p className="type-link flex items-center gap-1.5 text-text-primary opacity-75 transition-opacity group-hover:font-medium group-hover:opacity-100 lg:min-w-[300px] lg:shrink-0 lg:justify-end lg:whitespace-nowrap">
-        {/* Below desktop width a long address may break (Access: docs.ethswarm.org/docs/desktop/introduction), so its mark stays on screen. */}
+      <p className="type-link flex items-center gap-1.5 text-text-primary opacity-75 transition-opacity group-hover:font-medium group-hover:opacity-100 max-md:block lg:min-w-[300px] lg:shrink-0 lg:justify-end lg:whitespace-nowrap">
+        {/* Below desktop width a long address may break (Access: docs.ethswarm.org/docs/desktop/introduction), so its mark stays on screen;
+            at 390 the mark follows the last line, 6 from the text (#49), rather than the column's edge. */}
         <span className="min-w-0 [overflow-wrap:anywhere] lg:[overflow-wrap:normal]">{destination}</span>
-        {noMark ? <span aria-hidden="true" className="size-4 shrink-0" /> : <DestinationMark kind={kind} />}
+        {noMark ? <span aria-hidden="true" className="size-4 shrink-0 max-md:inline-block max-md:align-top" /> : <DestinationMark kind={kind} className="max-md:relative max-md:top-px max-md:ml-1.5 max-md:inline max-md:align-top" />}
       </p>
     </>
   );

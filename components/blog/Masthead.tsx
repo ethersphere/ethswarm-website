@@ -65,16 +65,24 @@ const artwork = { index: "art-blog-masthead", category: "art-blog-masthead-categ
  * stand 810 high; the post carries the dot field and is as tall as its copy needs. All
  * three start their copy at the 240 line, like every other hero (Andrea, #15: the 346 in
  * the index and category frames was a mistake, fixed 13 Oct).
+ *
+ * At 390 (BLOG FRONT 8087:10302, POST 8090:10357, CATEGORY 8090:10412; #52) all three are banded
+ * like the other narrow heroes: their own crop of the artwork, 428 from the top under the nav,
+ * its fade closing on the band's foot, the copy on page black 40 below it and the section 56
+ * under the copy. No shade behind the copy, and no full-screen height.
  */
+const narrowArt = { index: "art-blog-top-390", category: "art-blog-category-top-390", post: "art-blog-post-top-390" };
+
 export function Masthead({ art, children }: { art: "index" | "category" | "post"; children: ReactNode }) {
   const post = art === "post";
   return (
     <section data-hero className={cn("relative overflow-hidden bg-bg-page", !post && "lg:min-h-[810px]")}>
-      <div aria-hidden="true" className={cn("pointer-events-none absolute inset-x-0 top-0 overflow-hidden text-bg-page", post ? "h-[592px]" : "h-full min-h-[810px]")}>
+      <div aria-hidden="true" className={cn("pointer-events-none absolute inset-x-0 top-0 overflow-hidden text-bg-page max-md:hidden", post ? "h-[592px]" : "h-full min-h-[810px]")}>
         <div className={cn("absolute inset-0 bg-cover bg-no-repeat", post ? "bg-left-top" : "bg-center", artwork[art])} />
         <Shades art={art} />
       </div>
-      <Container className="relative pt-24 pb-20 sm:pt-60">{children}</Container>
+      <div aria-hidden="true" className={cn("h-[min(calc(100vw*428/390),29.5rem)] bg-cover bg-top bg-no-repeat md:hidden", narrowArt[art])} />
+      <Container className="relative pt-24 pb-20 max-md:pt-10! max-md:pb-14! sm:pt-60">{children}</Container>
     </section>
   );
 }

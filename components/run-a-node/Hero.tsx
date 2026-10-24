@@ -31,7 +31,7 @@ const SHADE: [number, number][] = [
 function HeroArt() {
   const id = useId();
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-bg-page">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-bg-page max-md:hidden">
       <div className="art-run-hero absolute inset-0 bg-cover bg-center bg-no-repeat" />
       <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
         <defs>
@@ -62,8 +62,8 @@ function paidAt(time: Date) {
 function Figure({ label, children, note }: { label: string; children: React.ReactNode; note: string }) {
   return (
     // Below desktop width a figure keeps its number's width, so the second one moves under the first rather than off the screen.
-    <div className="flex flex-1 flex-col gap-2 lg:min-w-0">
-      <p className="type-label whitespace-nowrap text-text-secondary">{label}</p>
+    <div className="flex flex-1 flex-col gap-2 max-md:min-w-0 lg:min-w-0">
+      <p className="type-label text-text-secondary md:whitespace-nowrap">{label}</p>
       <div>
         <p className="type-h2 whitespace-nowrap text-text-primary">{children}</p>
         <p className="type-caption text-text-secondary">{note}</p>
@@ -81,12 +81,12 @@ function NetworkFigures() {
   const ok = stats.status === "ok" ? stats.value : null;
   const unavailable = stats.status === "error" ? "unavailable" : " ";
   return (
-    <div className="flex flex-wrap gap-8 lg:w-[550px] lg:flex-nowrap">
+    <div className="flex flex-wrap gap-8 max-md:flex-nowrap max-md:gap-6 lg:w-[550px] lg:flex-nowrap">
       <Figure label="Last paid to one node" note={ok ? paidAt(ok.lastTime) : unavailable}>
-        <LiveFigure state={stats} format={(v) => `${bzz.format(v.lastAmount)} BZZ`} className="min-w-[7.25rem]" />
+        <LiveFigure state={stats} format={(v) => `${bzz.format(v.lastAmount)} BZZ`} className="min-w-[7.25rem] max-md:min-w-0" />
       </Figure>
       <Figure label="Paid to node operators" note={ok ? "since launch" : unavailable}>
-        <LiveFigure state={stats} format={(v) => `${bzzWhole.format(v.total)} BZZ`} className="min-w-[11.375rem]" />
+        <LiveFigure state={stats} format={(v) => `${bzzWhole.format(v.total)} BZZ`} className="min-w-[11.375rem] max-md:min-w-0" />
       </Figure>
     </div>
   );
@@ -153,27 +153,36 @@ function RecentlyActive() {
   );
 }
 
-/* The Run a Node hero (Figma 7802:6826). */
+/*
+ * The Run a Node hero (Figma 7802:6826).
+ *
+ * At 390 (8090:10426, #52) banded like the other narrow heroes: the dot field across the top
+ * (exported with its fade), the two network figures side by side over it, the copy 40 below it
+ * and the actions stacked. Recently active is not in the narrow frame.
+ */
 export function Hero() {
   return (
-    <section data-hero className="relative min-h-[810px]">
+    <section data-hero className="relative min-h-[810px] max-md:min-h-0">
       <HeroArt />
-      <Container className="relative flex flex-col gap-16 pt-24 pb-20 sm:pt-60 lg:flex-row lg:justify-between">
+      <div aria-hidden="true" className="art-run-top-390 absolute inset-x-0 top-0 h-[min(calc(100vw*428/390),29.5rem)] bg-cover bg-top bg-no-repeat md:hidden" />
+      <Container className="relative flex flex-col gap-16 pt-24 pb-20 max-md:pt-[calc(min(100vw*428/390,29.5rem)+2.5rem)]! max-md:pb-14! sm:pt-60 lg:flex-row lg:justify-between">
         <div className="max-w-[29.5rem]">
           <p className="type-label text-text-label">{hero.label}</p>
           <h1 className="type-h1 mt-2 whitespace-pre-line text-text-primary">{hero.title}</h1>
           <p className="type-body mt-8 text-text-secondary max-lg:hidden">{hero.text}</p>
           <p data-pagefind-ignore className="type-body mt-8 text-text-secondary lg:hidden">{hero.textNarrow}</p>
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-wrap gap-4 max-md:flex-col">
             <Cta href={hero.primary.href}>{hero.primary.label}</Cta>
             <Cta href={hero.secondary.href} variant="secondary">
               {hero.secondary.label}
             </Cta>
           </div>
         </div>
-        <div className="flex flex-col gap-[84px]">
+        <div className="flex flex-col gap-[84px] max-md:absolute max-md:inset-x-gutter max-md:top-[114px]">
           <NetworkFigures />
-          <RecentlyActive />
+          <div className="max-md:hidden">
+            <RecentlyActive />
+          </div>
         </div>
       </Container>
     </section>
