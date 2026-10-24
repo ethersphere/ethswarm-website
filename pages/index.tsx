@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { GetStaticProps } from "next";
 import Head from "next/head";
 import { Book } from "@/components/landing/Book";
@@ -50,10 +52,12 @@ export default function Home({ sla, news }: { sla: Sla; news: NewsTab[] }) {
 /*
  * Per tab, the four newest items (a lead and three), read at build time (Gasper, 24 Oct): the
  * blog's Development updates, Events and Ecosystem; Network, the State of the Network reports;
- * Workshops, from the Events page's list (content/events.json: no blog posts), opening the
- * Events page's workshops; All, the newest posts. Grants and Tutorials are left out (their
+ * Workshops, from the Events page's list (content/events.json: no blog posts), each opening its
+ * recording; All, the newest posts. Grants and Tutorials are left out (their
  * newest posts are from 2023–24); they stay on the blog.
  */
+const workshopBanner = (date: string) => `/images/events/banners/workshop-${date}.webp`;
+
 function newsTabs(): NewsTab[] {
   const posts = listPosts();
   const pick = (list: PostSummary[]): NewsPost[] =>
@@ -65,7 +69,15 @@ function newsTabs(): NewsTab[] {
     posts: allEvents()
       .filter((e) => e.kind === "Workshop")
       .slice(0, 4)
-      .map((e) => ({ title: e.title, date: e.date, banner: e.image, category: "Workshop", path: "/events/workshops/" })),
+      .map((e) => ({
+        title: e.title,
+        date: e.date,
+        // The workshop's banner from the social assets' Workshops row (public/images/events/banners/), else its event picture.
+        banner: existsSync(join(process.cwd(), "public", workshopBanner(e.date))) ? workshopBanner(e.date) : e.image,
+        category: "Workshop",
+        // Straight to the recording (Gasper, 24 Oct); a workshop without one opens the Events page's workshops.
+        path: e.links.find((l) => /recording/i.test(l.label))?.href ?? "/events/workshops/",
+      })),
   };
   const tabs = [blog("Development updates"), network, blog("Events"), workshops, blog("Ecosystem")].filter((t) => t.posts.length > 0);
   return [...tabs, { name: "All", posts: pick(posts) }];
