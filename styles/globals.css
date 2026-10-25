@@ -146,6 +146,7 @@
   .art-events-hero { background-image: url("./images/events-hero.webp"); }
   .art-devhub-hero { background-image: url("./images/devhub-hero.webp"); }
   .art-devhub-band { background-image: url("./images/devhub-band.webp"); }
+  .art-devhub-band-768 { background-image: url("./images/devhub-buildwith-768.webp"); }
   .art-devhub-top-390 { background-image: url("./images/devhub-hero-390.webp"); }
   .art-collab-top-390 { background-image: url("./images/collaborations-hero-390.webp"); }
   .art-tokenomics-top-390 { background-image: url("./images/tokenomics-hero-390.webp"); }
@@ -194,6 +195,7 @@
     .art-access-hero { background-image: url("./images/access-hero-2x.webp"); }
     .art-devhub-hero { background-image: url("./images/devhub-hero-2x.webp"); }
     .art-devhub-band { background-image: url("./images/devhub-band-2x.webp"); }
+    .art-devhub-band-768 { background-image: url("./images/devhub-buildwith-768-2x.webp"); }
     .art-devhub-top-390 { background-image: url("./images/devhub-hero-390-2x.webp"); }
     .art-collab-top-390 { background-image: url("./images/collaborations-hero-390-2x.webp"); }
     .art-tokenomics-top-390 { background-image: url("./images/tokenomics-hero-390-2x.webp"); }
@@ -839,15 +841,40 @@
   }
 }
 
+/*
+ * Tablet heroes (Andrea, #66): one fixed geometry on every page, the dot-field heroes too. 844 tall
+ * (not the screen, not the copy), the copy from 480, and a shader over the artwork ending on the
+ * hero's foot, 240 tall, less where the artwork is already dark there (--hero-shade on the page).
+ * Landing and Vision draw their own foot (the live band; Vision's fade), so they take no shader.
+ */
 @media (48rem <= width < 64rem) {
-  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category)),
-  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero)) {
-    min-height: 100lvh;
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category)),
+  [data-hero]:has(> [class*="art-"][class*="-hero"]) {
+    min-height: 52.75rem;
   }
-  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero), .art-blog-masthead, .art-blog-masthead-category)) > .max-w-content,
-  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero)) > .max-w-content {
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category)) > .max-w-content,
+  [data-hero]:has(> [class*="art-"][class*="-hero"]) > .max-w-content {
+    position: relative;
+    z-index: 1;
     padding-top: 30rem;
     padding-bottom: 1.5rem;
+  }
+  [data-hero]:has(> div > [class*="art-"][class*="-hero"], > [class*="art-"][class*="-hero"]):not(:has(.art-landing-hero, .art-vision-hero))::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--hero-shade, 15rem);
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, var(--color-bg-page));
+  }
+  [data-hero] > .horizon-rule { z-index: 1; }
+  /* The frames' own crops (INSIDE SWARM · 768 8119:10662, ACCESS · 768 8119:11300): the strands clear
+     of the copy. Access's sits low, a 768 × 596 band from 248, under its own two fades. */
+  .art-inside-hero { background-image: url("./images/inside-hero-768.webp"); background-position: top; }
+  .art-access-hero { background-image: url("./images/access-hero-768.webp"); background-size: 100% auto; background-position: 0 15.5rem; }
+  @media (min-resolution: 1.5dppx) {
+    .art-inside-hero { background-image: url("./images/inside-hero-768-2x.webp"); }
+    .art-access-hero { background-image: url("./images/access-hero-768-2x.webp"); }
   }
   [data-hero] > [class*="art-"][class*="-hero"] { top: 0; }
   /* Vision is not the fold (no live band to land on a screen's edge): its hero ends 132 under the
@@ -856,8 +883,11 @@
   section[data-hero]:has(> [class*="art-"][class*="-hero"].art-vision-hero) > .max-w-content { padding-bottom: 8.25rem; }
 }
 
-@media (width < 64rem) {
+@media (width < 48rem) {
   [data-hero]:has(> div > :is(.art-devhub-hero, .art-run-hero)) { min-height: 0; }
+}
+
+@media (width < 64rem) {
   /* Developer Hub's field, stretched to the hero's width, ran its dense middle behind the copy: drawn
      at its 1440 size instead and pulled right, so the sparse edge of the field sits behind the text
      and the dense part at the screen's right edge, as Run a Node's falls (Gasper, 23 Oct). */

@@ -24,14 +24,14 @@ export function Bee() {
     <section className="overflow-x-clip py-30 max-md:pb-0!" aria-labelledby="the-bee-client">
       <Container>
         <SectionHeading id="the-bee-client" label={bee.label} title={bee.title} />
-        <p className="type-body mt-8 max-w-[37.5rem] text-text-secondary">{bee.text}</p>
+        <p className="type-body mt-8 max-w-[37.5rem] text-text-secondary md:max-lg:mt-3">{bee.text}</p>
         <img
           src={sitePath("/images/inside-swarm/bee-schematic.webp")}
           alt={ALT}
           width={1032}
           height={600}
           loading="lazy"
-          className="mt-16 h-auto w-full max-md:hidden lg:px-16"
+          className="mt-16 h-auto w-full max-md:hidden md:max-lg:mt-12 lg:px-16"
         />
         <figure className="relative left-1/2 mt-14 h-[1317px] w-[390px] -translate-x-1/2 md:hidden">
           <img src={sitePath("/images/inside-swarm/bee-schematic-390.webp")} alt={ALT} width={390} height={1317} loading="lazy" className="absolute inset-0" />

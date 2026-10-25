@@ -7,7 +7,8 @@ import { glance } from "@/data/inside-swarm";
  * "Swarm network at a glance" (Figma 7649:9896): the information card over the dot field,
  * the field and its page-black falloff exported as one layer.
  * At 390 (8034:6249) the card reaches 16 from the screen's edges, the entries run as one
- * column 48 apart, and the narrow field sits at its lower left.
+ * column 48 apart, and the narrow field sits at its lower left. At 768 (8119:10662; #66) one column
+ * in the full card, 24 apart and 32 between the two groups of three, 12 under the rule.
  */
 export function Glance() {
   return (
@@ -22,9 +23,9 @@ export function Glance() {
             </h2>
           </div>
           <hr className="mt-7 border-line-default max-md:mt-4" />
-          <ul className="mt-8 grid gap-x-8 gap-y-8 max-md:mt-10 max-md:gap-y-12 md:grid-cols-3">
-            {glance.items.map((item) => (
-              <li key={item.label}>
+          <ul className="mt-8 grid gap-x-8 gap-y-8 max-lg:mt-3 max-lg:gap-y-6 max-md:mt-10 max-md:gap-y-12 lg:grid-cols-3">
+            {glance.items.map((item, i) => (
+              <li key={item.label} className={i === 3 ? "md:max-lg:mt-2" : undefined}>
                 <p className="type-label text-green-name">{item.label}</p>
                 <h3 className="type-h3 mt-2 whitespace-pre-line text-text-primary max-md:mt-1 max-md:whitespace-normal">{item.title}</h3>
                 <p className="type-body-small mt-4 text-text-secondary">{item.text}</p>

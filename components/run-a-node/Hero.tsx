@@ -159,6 +159,7 @@ function RecentlyActive() {
  * At 390 (8090:10426, #52) banded like the other narrow heroes: the dot field across the top
  * (exported with its fade), the two network figures side by side over it, the copy 40 below it
  * and the actions stacked. Recently active is not in the narrow frame.
+ * At 768 (RUN A NODE · 768 8119:11109; #66) the figures sit at 200 over the field, the copy at 480.
  */
 export function Hero() {
   return (
@@ -171,16 +172,16 @@ export function Hero() {
           <h1 className="type-h1 mt-2 whitespace-pre-line text-text-primary">{hero.title}</h1>
           <p className="type-body mt-8 text-text-secondary max-lg:hidden">{hero.text}</p>
           <p data-pagefind-ignore className="type-body mt-8 text-text-secondary lg:hidden">{hero.textNarrow}</p>
-          <div className="mt-8 flex flex-wrap gap-4 max-md:flex-col">
+          <div className="mt-8 flex flex-wrap gap-4 max-[26.875rem]:flex-col">
             <Cta href={hero.primary.href}>{hero.primary.label}</Cta>
             <Cta href={hero.secondary.href} variant="secondary">
               {hero.secondary.label}
             </Cta>
           </div>
         </div>
-        <div className="flex flex-col gap-[84px] max-md:absolute max-md:inset-x-gutter max-md:top-[114px]">
+        <div className="flex flex-col gap-[84px] max-lg:absolute max-lg:inset-x-gutter max-lg:top-[200px] max-md:top-[114px]">
           <NetworkFigures />
-          <div className="max-md:hidden">
+          <div className="max-lg:hidden">
             <RecentlyActive />
           </div>
         </div>

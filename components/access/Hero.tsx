@@ -12,7 +12,7 @@ import { hero } from "@/data/access";
  */
 export function Hero() {
   return (
-    <section data-hero className="relative min-h-[810px] overflow-hidden max-md:min-h-0">
+    <section data-hero className="relative min-h-[810px] overflow-hidden [--hero-shade:0rem] max-md:min-h-0">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 max-md:hidden">
         <div className="art-access-hero absolute inset-0 bg-cover bg-center bg-no-repeat" />
         <div className="fade-from-top absolute inset-x-0 top-0 h-45" />

@@ -31,18 +31,20 @@ function Rows({ rows, label }: { rows: Resource[]; label: string }) {
  *
  * At 390 (#55) the note moves below the cards: it names Swarm Desktop, which above them the
  * reader had not met yet. Sections run 56 above and below, the cards 32 under the intro.
+ * At 768 (ACCESS · 768 8119:11300; Andrea, #66) the tablet layout, not the phone's: the heading
+ * across the column, the intro (360) beside the note, 24 apart, and the rows as rows.
  */
 export function Direct() {
   const { note } = direct;
   return (
     <section id={direct.id} className="scroll-mt-9" aria-labelledby={`${direct.id}-title`}>
       <Container className="pt-20 max-md:flex max-md:flex-col max-md:pb-14">
-        <div className="flex flex-col gap-10 max-md:contents lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-          <div className="lg:w-[656px]">
-            <SectionHeading id={`${direct.id}-title`} label={direct.label} title={direct.title} />
-            <p className="type-body mt-3 max-w-[600px] text-text-secondary">{direct.text}</p>
+        <div className="flex flex-col gap-10 max-md:contents md:max-lg:grid md:max-lg:grid-cols-[22.5rem_1fr] md:max-lg:gap-x-6 md:max-lg:gap-y-0 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+          <div className="md:max-lg:contents lg:w-[656px]">
+            <SectionHeading id={`${direct.id}-title`} label={direct.label} title={direct.title} className="md:max-lg:col-span-2" />
+            <p className="type-body mt-3 max-w-[600px] text-text-secondary md:max-lg:mt-6">{direct.text}</p>
           </div>
-          <aside className="border-l-2 border-green-name px-4 max-md:order-1 max-md:mt-8 max-md:border-l max-md:pl-[15px] lg:w-[440px] lg:shrink-0">
+          <aside className="border-l-2 border-green-name px-4 max-md:order-1 max-md:mt-8 max-md:border-l max-md:pl-[15px] md:max-lg:mt-6 md:max-lg:self-start md:max-lg:border-l md:max-lg:pl-[15px] lg:w-[440px] lg:shrink-0">
             <p className="type-caption text-text-muted uppercase">{note.label}</p>
             <p className="type-body-small mt-2 text-text-secondary">
               {note.before}

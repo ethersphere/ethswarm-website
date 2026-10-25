@@ -52,7 +52,7 @@ export function Hero() {
           <h1 className="type-h1 mt-2 text-text-primary">{hero.title}</h1>
           <p className="type-body mt-8 text-text-secondary max-lg:hidden">{hero.text}</p>
           <p data-pagefind-ignore className="type-body mt-8 text-text-secondary lg:hidden">{hero.textNarrow}</p>
-          <div className="mt-8 flex flex-wrap gap-4 max-md:flex-col">
+          <div className="mt-8 flex flex-wrap gap-4 max-[26.875rem]:flex-col">
             <Cta href={hero.primary.href}>{hero.primary.label}</Cta>
             <Cta href={hero.secondary.href} variant="secondary">
               {hero.secondary.label}

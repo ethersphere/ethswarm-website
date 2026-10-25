@@ -60,7 +60,7 @@ function Card({ item, boxed }: { item: CatalogItem; boxed?: boolean }) {
       )}
     >
       {/* At 390 the status sits on the title's top line, as drawn (8079:8777). */}
-      <div className={cn("flex items-center justify-between max-md:items-start", boxed ? "gap-2" : "gap-4")}>
+      <div className={cn("flex items-center justify-between max-md:items-start md:max-lg:items-baseline", boxed ? "gap-2" : "gap-4")}>
         <h4 className="type-h3 min-w-0 text-text-primary">{item.name}</h4>
         <Status status={item.status} />
       </div>
@@ -123,10 +123,10 @@ function Tab({ category, active, onSelect, tabRef }: { category: CatalogCategory
       aria-controls={`catalog-${category.id}`}
       tabIndex={active ? 0 : -1}
       onClick={onSelect}
-      className="group -my-3 flex w-[104px] shrink-0 cursor-pointer items-center gap-2 py-3 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary max-md:w-auto"
+      className="group -my-3 flex w-[104px] shrink-0 cursor-pointer items-center gap-2 py-3 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary max-lg:w-auto"
     >
       <span className={cn("type-label whitespace-nowrap transition-colors", active ? "text-text-primary" : "text-text-secondary group-hover:text-text-primary max-md:font-normal")}>{category.tab}</span>
-      <span aria-hidden="true" className="flex flex-1 items-center max-md:hidden">
+      <span aria-hidden="true" className="flex flex-1 items-center max-md:hidden md:max-lg:w-11 md:max-lg:flex-none">
         <span className={cn("h-px flex-1", active ? "tab-rule-lit" : "bg-line-default group-hover:tab-rule-lit")} />
         {active && <span className="size-[7px] shrink-0 rounded-full bg-light-glint" />}
       </span>
@@ -155,7 +155,8 @@ function Chip({ label, on, onClick }: { label: string; on: boolean; onClick: () 
   );
 }
 
-/* The filter row: in the band from 768, under it at 390 (caption over the chips, 12 apart; #49). */
+/* The filter row: in the band from 1024; under it below that: its own row 16 under the band at 768
+   (8119:10996; Andrea, #66), the caption over the chips, 12 apart, at 390 (#49). */
 function Filters({ category, chosen, onAll, onToggle, className }: { category: CatalogCategory; chosen: string[]; onAll: () => void; onToggle: (chip: string) => void; className?: string }) {
   if (!category.filter) return null;
   return (
@@ -222,6 +223,8 @@ export function BuildWith() {
     <section id={buildWith.id} className="relative scroll-mt-9 overflow-x-clip pt-20 pb-20" aria-labelledby="build-with-title">
       {/* The band artwork (7802:7109, mirrored as in the frame) over the column, down to the band. */}
       <div aria-hidden="true" className="art-devhub-band pointer-events-none absolute top-0 left-1/2 hidden h-[336px] w-[1160px] -translate-x-1/2 bg-cover bg-right bg-no-repeat lg:block" />
+      {/* At 768 its own crop (8119:10996): 619 × 180 behind the intro, ending on the column's edge. */}
+      <div aria-hidden="true" className="art-devhub-band-768 pointer-events-none absolute top-[136px] right-gutter hidden h-[180px] w-[619px] bg-size-[100%_100%] bg-no-repeat md:max-lg:block" />
       {/* The frame's tapering stroke on the column edge (x 1300), from 101 above the section, 582 tall. */}
       <div aria-hidden="true" className="vertical-rule pointer-events-none absolute top-[-101px] left-[calc(50%+580px)] z-10 hidden h-[582px] rotate-180 xl:block" />
 
@@ -275,11 +278,11 @@ export function BuildWith() {
                   </svg>
                 </span>
               </button>
-              {category.filter && <Filters category={category} chosen={chosen} onAll={() => setPicked((all) => ({ ...all, [category.id]: [] }))} onToggle={toggle} className="max-md:hidden" />}
+              {category.filter && <Filters category={category} chosen={chosen} onAll={() => setPicked((all) => ({ ...all, [category.id]: [] }))} onToggle={toggle} className="max-lg:hidden" />}
             </div>
             <div aria-hidden="true" className="tapering-rule" />
           </div>
-          {category.filter && <Filters category={category} chosen={chosen} onAll={() => setPicked((all) => ({ ...all, [category.id]: [] }))} onToggle={toggle} className="mt-8 md:hidden" />}
+          {category.filter && <Filters category={category} chosen={chosen} onAll={() => setPicked((all) => ({ ...all, [category.id]: [] }))} onToggle={toggle} className="mt-8 md:max-lg:mt-4 lg:hidden" />}
 
           {categories.map((c, i) => {
             const items = c.items.filter((item) => matches(item, c, picked[c.id] ?? []));
