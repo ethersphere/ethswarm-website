@@ -39,7 +39,7 @@ function Figure({ figure, label, format }: { figure: SlaFigure | null; label: st
           {figure ? (
             <>
               {format(figure.value)}
-              <span className="type-figure-unit text-text-secondary">{figure.unit === "%" ? "%" : ` ${figure.unit}`}</span>
+              <span className="type-figure-unit leading-none text-text-secondary">{figure.unit === "%" ? "%" : ` ${figure.unit}`}</span>
             </>
           ) : (
             <span title="Unavailable">—</span>

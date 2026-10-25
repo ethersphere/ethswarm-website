@@ -111,6 +111,7 @@
   .art-grants-hero { background-image: url("./images/grants-hero.webp"); }
   .art-dots-glance { background-image: url("./images/dot-field-glance.webp"); }
   .art-dots-next { background-image: url("./images/dot-field-next.webp"); }
+  .art-dots-next-768 { background-image: url("./images/dots-next-768.webp"); }
   .art-dots-funded { background-image: url("./images/dot-field-funded.webp"); }
   .art-collaborations-hero { background-image: url("./images/collaborations-hero.webp"); }
   .art-dots-month { background-image: url("./images/dot-field-month.webp"); }
@@ -124,6 +125,7 @@
   .art-inside-hero { background-image: url("./images/inside-hero.webp"); }
   .art-vision-hero { background-image: url("./images/vision-hero.webp"); }
   .art-vision-principles { background-image: url("./images/vision-principles.webp"); }
+  .art-vision-principles-768 { background-image: url("./images/vision-principles-768.webp"); }
   /* the four panels of vision-principles, one per card, for widths where the cards leave the
      places the picture puts them (below 1280); cut from the 2x file at the 1440 card boxes */
   .art-vision-principle-1 { background-image: url("./images/vision-principle-1.webp"); }
@@ -132,12 +134,14 @@
   .art-vision-principle-4 { background-image: url("./images/vision-principle-4.webp"); }
   .art-vision-manifesto { background-image: url("./images/vision-manifesto.webp"); }
   .art-vision-manifesto-390 { background-image: url("./images/vision-manifesto-390.webp"); }
+  .art-vision-manifesto-768 { background-image: url("./images/vision-manifesto-768.webp"); }
   .art-inside-glance { background-image: url("./images/inside-glance.webp"); }
   .art-inside-incentives-390 { background-image: url("./images/inside-incentives-390.webp"); }
   .art-inside-incentives { background-image: url("./images/inside-incentives.webp"); }
   .art-landing-book { background-image: url("./images/landing-book.webp"); }
   .art-possibility-signature { background-image: url("./images/possibility-signature.webp"); }
   .art-possibility-signature-390 { background-image: url("./images/possibility-signature-390.webp"); }
+  .art-possibility-signature-768 { background-image: url("./images/possibility-signature-768.webp"); }
   .art-access-hero { background-image: url("./images/access-hero.webp"); }
   .art-events-hero { background-image: url("./images/events-hero.webp"); }
   .art-devhub-hero { background-image: url("./images/devhub-hero.webp"); }
@@ -162,6 +166,7 @@
     .art-events-hero { background-image: url("./images/events-hero-2x.webp"); }
     .art-dots-glance { background-image: url("./images/dot-field-glance-2x.webp"); }
     .art-dots-next { background-image: url("./images/dot-field-next-2x.webp"); }
+    .art-dots-next-768 { background-image: url("./images/dots-next-768-2x.webp"); }
     .art-dots-funded { background-image: url("./images/dot-field-funded-2x.webp"); }
     .art-collaborations-hero { background-image: url("./images/collaborations-hero-2x.webp"); }
     .art-dots-month { background-image: url("./images/dot-field-month-2x.webp"); }
@@ -175,14 +180,17 @@
     .art-inside-hero { background-image: url("./images/inside-hero-2x.webp"); }
     .art-vision-hero { background-image: url("./images/vision-hero-2x.webp"); }
     .art-vision-principles { background-image: url("./images/vision-principles-2x.webp"); }
+    .art-vision-principles-768 { background-image: url("./images/vision-principles-768-2x.webp"); }
     .art-vision-manifesto { background-image: url("./images/vision-manifesto-2x.webp"); }
     .art-vision-manifesto-390 { background-image: url("./images/vision-manifesto-390-2x.webp"); }
+    .art-vision-manifesto-768 { background-image: url("./images/vision-manifesto-768-2x.webp"); }
     .art-inside-glance { background-image: url("./images/inside-glance-2x.webp"); }
     .art-inside-incentives-390 { background-image: url("./images/inside-incentives-390-2x.webp"); }
     .art-inside-incentives { background-image: url("./images/inside-incentives-2x.webp"); }
     .art-landing-book { background-image: url("./images/landing-book-2x.webp"); }
     .art-possibility-signature { background-image: url("./images/possibility-signature-2x.webp"); }
     .art-possibility-signature-390 { background-image: url("./images/possibility-signature-390-2x.webp"); }
+    .art-possibility-signature-768 { background-image: url("./images/possibility-signature-768-2x.webp"); }
     .art-access-hero { background-image: url("./images/access-hero-2x.webp"); }
     .art-devhub-hero { background-image: url("./images/devhub-hero-2x.webp"); }
     .art-devhub-band { background-image: url("./images/devhub-band-2x.webp"); }
@@ -842,6 +850,10 @@
     padding-bottom: 1.5rem;
   }
   [data-hero] > [class*="art-"][class*="-hero"] { top: 0; }
+  /* Vision is not the fold (no live band to land on a screen's edge): its hero ends 132 under the
+     copy, 844 at 768, not one viewport tall (Andrea, #63; VISION · 768 8113:5985). */
+  section[data-hero]:has(> [class*="art-"][class*="-hero"].art-vision-hero) { min-height: 0; }
+  section[data-hero]:has(> [class*="art-"][class*="-hero"].art-vision-hero) > .max-w-content { padding-bottom: 8.25rem; }
 }
 
 @media (width < 64rem) {

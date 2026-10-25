@@ -26,23 +26,24 @@ export function Principles() {
     <section className="py-20" aria-labelledby="core-principles">
       <Container>
         <SectionHeading id="core-principles" label={principles.label} title={principles.title} />
-        <ul className="mt-12 divide-y divide-line-read max-md:mt-9">
+        <ul className="mt-12 divide-y divide-line-read max-lg:mt-8 max-md:mt-9">
           {principles.rows.map((row) => {
             const body = (
               <>
-                <div className="lg:w-[280px] lg:shrink-0">
+                <div className="md:max-lg:row-span-2 lg:w-[280px] lg:shrink-0">
                   <p className="type-label text-text-secondary">{row.label}</p>
                   <h3 className="type-h3 mt-2 text-text-primary">{row.title}</h3>
                 </div>
                 <p className="type-body text-text-secondary lg:ml-20 lg:w-[480px] lg:shrink-0">{row.text}</p>
-                <p className="type-link flex items-center gap-1.5 text-text-secondary transition-colors group-hover:font-medium group-hover:text-text-primary max-md:h-11 lg:ml-auto lg:pr-4">
+                <p className="type-link flex items-center gap-1.5 text-text-secondary transition-colors group-hover:font-medium group-hover:text-text-primary max-lg:h-11 lg:ml-auto lg:pr-4">
                   {row.action.label}
                   {row.action.href && <Chevron />}
                 </p>
               </>
             );
-            // At 390 (8034:5466) 12 between the parts, the reading line in its 44 row.
-            const classes = "flex flex-col gap-4 py-5 max-md:gap-3 lg:flex-row lg:items-start lg:gap-0";
+            // At 390 (8034:5466) 12 between the parts, the reading line in its 44 row. At 768 (8113:5419;
+            // Andrea, #63) still a row: the principle in 240, the prose and its reading line in 432, 32 apart.
+            const classes = "flex flex-col gap-4 py-5 max-md:gap-3 md:max-lg:grid md:max-lg:grid-cols-[15rem_27rem] md:max-lg:gap-x-8 md:max-lg:gap-y-4 lg:flex-row lg:items-start lg:gap-0";
             return (
               <li key={row.label}>
                 {row.action.href ? (

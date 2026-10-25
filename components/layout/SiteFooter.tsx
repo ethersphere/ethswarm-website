@@ -48,11 +48,11 @@ export function SiteFooter() {
           </div>
 
           <div className="flex flex-col gap-8 md:flex-row md:gap-12 lg:gap-20">
-            {/* 215 wide at every width, the signup row included at 390 (Andrea, #44, 25 Oct). */}
-            <div className="w-[13.4375rem]">
+            <div className="md:w-[13.4375rem]">
               <h2 className="type-caption text-text-muted max-md:type-label">NEWSLETTER</h2>
               <form method="post" action={newsletter.action} className="mt-4">
-                <label className="flex h-9 items-center gap-2 border-b border-line-strong pr-2">
+                {/* The signup row is 215 at every width, also in the 342 column at 390 (Andrea, #44, 25 Oct). */}
+                <label className="flex h-9 w-[13.4375rem] items-center gap-2 border-b border-line-strong pr-2">
                   <span className="sr-only">Email address</span>
                   <input
                     type="email"
@@ -81,7 +81,8 @@ export function SiteFooter() {
               </form>
             </div>
 
-            <div>
+            {/* 102 wide at 768 (footer · 768, 8020:11943), so the identity column is the frame's 307. */}
+            <div className="md:max-lg:w-[6.375rem]">
               <h2 className="type-caption text-text-muted max-md:type-label">COMMUNITY</h2>
               {/* Below 768, two to a row (Discord, Twitter/X / LinkedIn, Reddit / YouTube). */}
               <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 md:block">

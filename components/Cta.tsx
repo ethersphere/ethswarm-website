@@ -7,14 +7,14 @@ import { cn } from "@/utils/cn";
  * all three 36 tall. Primary is the solid orange block with a near-black label; secondary
  * is flat and bordered with a white label, its stroke climbing on hover; tertiary is a
  * quiet text link, flush with its column, with the orange on the external-link mark.
- * Focus: a 2px light ring outside the control.
+ * Focus: a 2px light ring outside the control. At 768 the label sits 16 in, not 20 (the 768 frames, #63).
  * Without an `href` (no destination recorded yet) it is drawn the same but is not a link.
  */
 const FOCUS = "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-text-primary";
 const styles = {
-  primary: "h-9 px-5 bg-accent-default text-text-on-accent hover:bg-accent-hover active:bg-accent-pressed focus-visible:outline-offset-[3px]",
+  primary: "h-9 px-5 md:max-lg:px-4 bg-accent-default text-text-on-accent hover:bg-accent-hover active:bg-accent-pressed focus-visible:outline-offset-[3px]",
   secondary:
-    "h-9 px-5 border border-line-default text-text-primary hover:border-line-strong hover:bg-bg-surface active:border-line-default active:bg-bg-surface-hover focus-visible:outline-offset-[3px]",
+    "h-9 px-5 md:max-lg:px-4 border border-line-default text-text-primary hover:border-line-strong hover:bg-bg-surface active:border-line-default active:bg-bg-surface-hover focus-visible:outline-offset-[3px]",
   // A 30px hit area around the drawn 24px line, cancelled by negative margins (component note).
   tertiary: "type-body-small! -mx-2 -my-1.5 gap-1.5 px-2 py-1.5 text-text-secondary hover:text-text-primary focus-visible:outline-offset-0",
 };

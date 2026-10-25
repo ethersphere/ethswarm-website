@@ -79,9 +79,15 @@ export function Inherited() {
  * of the argument (after the second, third and fifth paragraphs), 24 under it; parts 48 apart.
  * The same up to 1024 (at most 548 wide); from 1024 the render sits beside the text, as at 1440
  * (Gasper, 24 Oct: between 768 and 1280 there was no picture at all).
+ *
+ * At 768 (VISION · 768 8113:5985; Andrea, #63) the copy sets at 440 with the render in a 224 column
+ * beside it: one 224 × 1121 picture (from 135 above the copy) cut twice, page black in the two 48
+ * gaps between the parts, so it reads as three bands of one image. The cuts ride on the parts they
+ * open, so they stay in the gaps whatever the text's height.
  */
 const LATTICE_AFTER: Record<number, number> = { 1: 1, 2: 2, 4: 3 };
 const LATTICE_GAP = ["", "", "max-lg:mt-12", "max-lg:mt-12", "max-lg:mt-4"];
+const LATTICE_CUT = "md:max-lg:relative md:max-lg:before:absolute md:max-lg:before:-top-12 md:max-lg:before:left-[30rem] md:max-lg:before:h-12 md:max-lg:before:w-56 md:max-lg:before:bg-bg-page";
 
 export function Commons() {
   return (
@@ -90,11 +96,22 @@ export function Commons() {
         <div className="max-w-[33.75rem]">
           <SectionHeading id="the-collective-mind-of-the-internet" label={commons.label} title={commons.title} />
         </div>
-        <div className="mt-16 flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-10">
-          <div className="flex flex-col gap-3 max-lg:gap-0 lg:min-w-0 lg:flex-1 xl:w-[540px] xl:flex-none">
+        <div className="mt-16 flex flex-col gap-12 md:max-lg:relative lg:flex-row lg:justify-between lg:gap-10">
+          <div aria-hidden="true" className="absolute inset-y-0 left-[30rem] hidden w-56 overflow-hidden md:max-lg:block">
+            <img
+              src={sitePath("/images/vision/lattice-768.webp")}
+              srcSet={`${sitePath("/images/vision/lattice-768.webp")} 1x, ${sitePath("/images/vision/lattice-768-2x.webp")} 2x`}
+              alt=""
+              width={224}
+              height={1121}
+              loading="lazy"
+              className="absolute -top-[135px] left-0 max-w-none"
+            />
+          </div>
+          <div className="flex flex-col gap-3 max-lg:gap-0 md:max-lg:w-[27.5rem] lg:min-w-0 lg:flex-1 xl:w-[540px] xl:flex-none">
             {commons.text.map((p, i) => (
               <Fragment key={i}>
-                <p className={cn("type-body text-text-secondary", i === 1 && "max-lg:mt-3", LATTICE_GAP[i], (i === 2 || i === 3) && "lg:mt-9", i === 4 && "lg:mt-1")}>{p}</p>
+                <p className={cn("type-body text-text-secondary", i === 1 && "max-lg:mt-3", LATTICE_GAP[i], (i === 2 || i === 3) && cn("lg:mt-9", LATTICE_CUT), i === 4 && "lg:mt-1")}>{p}</p>
                 {LATTICE_AFTER[i] && (
                   <img
                     src={sitePath(`/images/vision/lattice-390-${LATTICE_AFTER[i]}.webp`)}
@@ -102,7 +119,7 @@ export function Commons() {
                     width={342}
                     height={192}
                     loading="lazy"
-                    className="mt-6 h-auto w-full max-w-[548px] lg:hidden"
+                    className="mt-6 h-auto w-full max-w-[548px] md:hidden"
                   />
                 )}
               </Fragment>
@@ -153,8 +170,12 @@ function Chevron() {
  * The reading lines have no recorded destination yet: plain text.
  * At 390 (8034:5775) the cards are scaled down, the text from the top in a 206 column, the
  * artwork running on from card to card (one picture, cut per card, with its shades).
+ * At 768 (8113:5985; Andrea, #63) two by two, 400 tall: one continuous picture behind all four,
+ * masked to the cards with its own shading per card (exported together, each card showing its
+ * quarter), the first row's text from the top, clear of the artwork, the second row's from the foot.
  */
 const PANELS = ["art-vision-principle-1", "art-vision-principle-2", "art-vision-principle-3", "art-vision-principle-4"];
+const QUARTERS = ["bg-left-top", "bg-right-top", "bg-left-bottom", "bg-right-bottom"];
 
 export function Principles() {
   return (
@@ -162,14 +183,15 @@ export function Principles() {
       <div aria-hidden="true" className="art-vision-principles pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat max-xl:hidden" />
       <Container className="relative">
         <div className="max-w-[45.6rem]">
-          <SectionHeading id="design-principles" label={principles.label} title={principles.title} />
+          <SectionHeading id="design-principles" label={principles.label} title={principles.title} className="md:max-lg:max-w-[27.5625rem]" />
           <p className="type-body mt-8 text-text-secondary">{principles.text}</p>
         </div>
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {principles.cards.map((card, i) => (
-            <li key={card.title} className="relative isolate flex min-h-[460px] flex-col justify-end border border-line-default p-6 max-md:min-h-0 max-md:justify-start max-md:*:max-w-[206px]">
+            <li key={card.title} className={cn("relative isolate flex min-h-[460px] flex-col justify-end border border-line-default p-6 max-md:min-h-0 max-md:justify-start max-md:*:max-w-[206px] md:max-lg:min-h-[400px]", i < 2 && "md:max-lg:justify-start")}>
               {/* Below 1280 the cards move off the panels of the section's picture: each carries its own. */}
-              <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 -z-10 bg-cover bg-top bg-no-repeat xl:hidden", PANELS[i])} />
+              <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 -z-10 bg-cover bg-top bg-no-repeat md:max-lg:hidden xl:hidden", PANELS[i])} />
+              <div aria-hidden="true" className={cn("art-vision-principles-768 pointer-events-none absolute inset-0 -z-10 hidden bg-size-[205.85%_205%] bg-no-repeat md:max-lg:block", QUARTERS[i])} />
               <h3 className="type-h3 text-text-primary">{card.title}</h3>
               <p className="type-body-small mt-4 text-text-secondary">{card.text}</p>
               {card.action.href ? (
@@ -195,15 +217,20 @@ export function Principles() {
  * "Manifesto" (7649:10374): the artwork seen through the dot field, its fades and the oval, as one layer.
  * At 390 (8034:5894) the artwork frames the copy from above instead of sitting behind it: a band
  * at the top of the column, the label starting 145 down, the column's edge rule beside it.
+ * At 768 its own band above the copy (below).
  */
 export function Manifesto() {
   return (
     <section className="relative overflow-x-clip" aria-labelledby="manifesto">
-      <div aria-hidden="true" className="art-vision-manifesto pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat max-md:hidden" />
+      <div aria-hidden="true" className="art-vision-manifesto pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat max-lg:hidden" />
       <div aria-hidden="true" className="art-vision-manifesto-390 pointer-events-none absolute inset-x-0 top-0 aspect-[390/252] bg-cover bg-top bg-no-repeat md:hidden" />
       <div aria-hidden="true" className="vertical-rule absolute top-[-30px] left-[calc(50%+580px)] hidden h-[944px] xl:block" />
       <div aria-hidden="true" className="vertical-rule absolute -top-[35px] right-gutter h-[642px] md:hidden" />
-      <Container className="relative pt-20 pb-20 max-md:pt-[145px]! sm:pt-80">
+      <div aria-hidden="true" className="vertical-rule absolute -top-11 right-gutter bottom-0 hidden md:max-lg:block" />
+      <Container className="relative pt-20 pb-20 max-md:pt-[145px]! sm:pt-80 md:max-lg:pt-0!">
+        {/* At 768 (8113:5985; Andrea, #63) the artwork is a 704 × 300 band above the copy, its left and
+            bottom fades and the shade under the heading baked in, the column's rule on its right edge. */}
+        <div aria-hidden="true" className="art-vision-manifesto-768 hidden aspect-[704/300] bg-cover bg-no-repeat md:max-lg:block" />
         <div className="max-w-[33.75rem]">
           <SectionHeading id="manifesto" label={manifesto.label} title={manifesto.title} />
           <div className="mt-8 flex flex-col gap-3">

@@ -9,6 +9,7 @@ import { ecosystem } from "@/data/landing";
  * (.quiet-edges). The logos are the projects' own marks, exported from the frame.
  * At 390 (8034:5532) the cards stack 16 apart, as tall as their text, the name 4 under its
  * role, each mark at its own shape, the text at 14/20 in at least five lines' height.
+ * At 768 (8113:5419) two across, 16 apart and 32 under the heading, each card 223 tall.
  */
 /* At 390 each mark keeps its own shape, as the frame sizes it (the exports are 3x); 55 x 55 otherwise. */
 const MARKS: Record<string, [number, number]> = { metaprovide: [52, 59], shtuka: [55, 46] };
@@ -20,9 +21,9 @@ export function Ecosystem() {
         <h2 id="ecosystem-highlights" className="type-h2 text-text-primary">
           {ecosystem.title}
         </h2>
-        <ul className="mt-12 grid gap-5 max-md:mt-8 max-md:gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-5 max-lg:mt-8 max-lg:gap-4 md:grid-cols-2 lg:grid-cols-3">
           {ecosystem.cards.map((card) => (
-            <li key={card.name} className="quiet-edges min-h-[243px] bg-bg-surface-quiet p-6 max-md:min-h-0">
+            <li key={card.name} className="quiet-edges min-h-[243px] bg-bg-surface-quiet p-6 max-lg:min-h-[223px] max-md:min-h-0">
               <div className="flex items-start justify-between gap-0.5">
                 <div className="min-w-0">
                   <p className="type-label text-text-muted">{card.role}</p>
@@ -41,7 +42,7 @@ export function Ecosystem() {
             </li>
           ))}
         </ul>
-        <Cta href={ecosystem.action.href} variant="secondary" className="mt-12 max-md:mt-10">
+        <Cta href={ecosystem.action.href} variant="secondary" className="mt-12 max-lg:mt-10">
           {ecosystem.action.label}
         </Cta>
       </Container>
