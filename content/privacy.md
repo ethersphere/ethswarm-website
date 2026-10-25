@@ -1,7 +1,9 @@
 <!-- The privacy policy, copied word for word from www.ethswarm.org/privacy (22 Oct 2026).
      Do not edit the wording here without the Foundation's sign-off.
      22 Oct 2026 (Gasper): "Plugins and tools / Google Web Fonts" removed; this site self-hosts
-     its fonts and loads nothing from Google. -->
+     its fonts and loads nothing from Google.
+     25 Oct 2026: the bot section's heading keeps the old site's anchor, #discord-bot, which the
+     Discord bot's terms link to. -->
 
 This Privacy Policy sets out how we, Swarm, obtain, store and use your personal information. The effective date of this Privacy Policy is 10th May 2021.
 
@@ -74,7 +76,7 @@ We do not knowingly contact or collect personal information from children under 
 
 It is possible that we may receive information pertaining to children under the age of 13 by fraud or deception. If we are notified of this, as soon as we verify the information, we will immediately obtain the appropriate parental consent to use that information or, if we are unable to obtain such parental consent, we will delete the information from our servers. If you would like to notify us of our receipt of information about children under the age of 13, please do so by sending an email to info@ethswarm.org.
 
-## Swarm Support Watcher (Discord bot)
+<h2 id="discord-bot">Swarm Support Watcher (Discord bot)</h2>
 
 The Swarm Foundation operates **Swarm Support Watcher**, a Discord application on the official Swarm Discord server. It helps the Developer Relations team notice and answer community questions faster. This section describes how it handles data. Effective date: 2 September 2026.
 

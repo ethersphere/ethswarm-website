@@ -32,6 +32,7 @@ const PAGES = [
   "foundation/",
   "jobs/",
   "privacy/",
+  "discord-bot-terms/",
 ];
 const WIDTHS = [1440, 768, 390];
 const BG_PAGE = readFileSync("styles/tokens.css", "utf8").match(/--color-bg-page:\s*([^;]+);/)![1].trim();
