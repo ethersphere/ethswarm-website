@@ -48,7 +48,8 @@ export function SiteFooter() {
           </div>
 
           <div className="flex flex-col gap-8 md:flex-row md:gap-12 lg:gap-20">
-            <div className="md:w-[13.4375rem]">
+            {/* 215 wide at every width, the signup row included at 390 (Andrea, #44, 25 Oct). */}
+            <div className="w-[13.4375rem]">
               <h2 className="type-caption text-text-muted max-md:type-label">NEWSLETTER</h2>
               <form method="post" action={newsletter.action} className="mt-4">
                 <label className="flex h-9 items-center gap-2 border-b border-line-strong pr-2">

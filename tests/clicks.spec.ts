@@ -23,8 +23,8 @@ test("mobile menu opens, a group expands, a link goes to its page", async ({ pag
   const menu = page.locator("details[data-mobile-menu]");
   await menu.locator("> summary").click();
   await expect(menu).toHaveAttribute("open", "");
-  await menu.locator('details[name="mobile-nav"] > summary').first().click();
-  const link = menu.locator('details[name="mobile-nav"][open] a').first();
+  await menu.locator('li > details > summary').first().click();
+  const link = menu.locator('li > details[open] a').first();
   await expect(link).toBeVisible();
   const href = await link.evaluate((a: HTMLAnchorElement) => a.href);
   await link.click();

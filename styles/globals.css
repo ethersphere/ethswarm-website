@@ -53,29 +53,18 @@
   }
 
   /* The menu below 1024 (#44): its own backdrop, the same on every page (menu · closed 8020:11810):
-     the artwork across its top, faded into page black, under a 68% dim; the page does not show
-     through (Gasper, 24 Oct: the page's own hero showed behind it). */
+     the artwork across its top, faded into page black, under a dim; the page does not show
+     through (Gasper, 24 Oct: the page's own hero showed behind it). The export carries a 68% dim;
+     the flat layer over it takes that to 90% (Andrea, #44, 25 Oct: 1 - 0.32 x 0.3125 = 0.90). */
   .menu-dim {
-    background: url("./images/menu-backdrop.webp") top / 100% auto no-repeat, var(--color-bg-page);
+    background: linear-gradient(color-mix(in srgb, var(--color-bg-page) 68.75%, transparent)),
+      url("./images/menu-backdrop.webp") top / 100% auto no-repeat, var(--color-bg-page);
   }
   @media (min-resolution: 1.5dppx) {
     .menu-dim {
-      background: url("./images/menu-backdrop-2x.webp") top / 100% auto no-repeat, var(--color-bg-page);
+      background: linear-gradient(color-mix(in srgb, var(--color-bg-page) 68.75%, transparent)),
+        url("./images/menu-backdrop-2x.webp") top / 100% auto no-repeat, var(--color-bg-page);
     }
-  }
-  /* The open group's title carries the soft line, 8 below the text and 8 past each end. */
-  details[open] > summary > .menu-title::after {
-    content: "";
-    position: absolute;
-    inset: auto -0.5rem -0.5rem;
-    height: 2px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      color-mix(in srgb, var(--color-text-primary) 80%, transparent) 15%,
-      color-mix(in srgb, var(--color-text-primary) 80%, transparent) 85%,
-      transparent
-    );
   }
 }
 
@@ -280,9 +269,9 @@
 
 /*
  * Landing (7669:10385).
- * .telemetry-bar   one hour of a "Last 24 hours" figure: bright at the top, falling to a
+ * .telemetry-bar   one bar of a "Last 24 hours" field: bright near the top, falling to a
  *                  dark foot.
- * .telemetry-band  the well the figures sit in, dark at the left and open to the right.
+ * .telemetry-band  the scrim the figures sit on, 58% at the left and open to the right (#60).
  * .story-divider   the rule between "The problem" and "Swarm's answer", fading downward.
  * .quiet-edges     an Ecosystem card's two lit hairlines: 0.5px along the top, brightening
  *                  to the right, and 0.3px down the right edge, gone after 170 of 243
@@ -294,18 +283,18 @@
     background: linear-gradient(
       180deg,
       transparent,
-      color-mix(in srgb, var(--color-light-glint) 95%, transparent) 14%,
+      color-mix(in srgb, var(--color-light-glint) 95%, transparent) 13%,
       color-mix(in srgb, var(--color-light-edge) 87%, transparent) 52%,
-      color-mix(in srgb, var(--color-light-dim) 74%, transparent) 86%,
+      color-mix(in srgb, var(--color-light-dim) 74%, transparent) 87%,
       transparent
     );
   }
   .telemetry-band {
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--color-bg-page) 84%, transparent),
-      color-mix(in srgb, var(--color-bg-page) 80%, transparent) 58%,
-      color-mix(in srgb, var(--color-bg-page) 42%, transparent) 80%,
+      color-mix(in srgb, var(--color-bg-page) 58%, transparent),
+      color-mix(in srgb, var(--color-bg-page) 54%, transparent) 58%,
+      color-mix(in srgb, var(--color-bg-page) 28%, transparent) 80%,
       transparent
     );
   }

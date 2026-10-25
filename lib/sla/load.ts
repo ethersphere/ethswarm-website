@@ -9,15 +9,11 @@
 
 const URL = "https://sla.ethswarm.org/api/v1/all";
 const TIMEOUT_MS = 60_000;
-// The server keeps one reading every 6 hours (each already a 24-hour average): four a day.
-const BARS = 4;
 
 export type SlaFigure = {
   /** The latest rolling 24-hour value. */
   value: number;
   unit: string;
-  /** The readings of the last 24 hours, oldest first (0–1, for the bar heights); a missing one is 0. */
-  bars: number[];
 };
 
 export type Sla = {
@@ -29,22 +25,13 @@ export type Sla = {
 
 type Series = { values?: unknown; unit?: unknown };
 
-function figure(series: Series | undefined, scale: (value: number, max: number) => number): SlaFigure | null {
+function figure(series: Series | undefined): SlaFigure | null {
   if (!series || !Array.isArray(series.values) || typeof series.unit !== "string") return null;
   const points = series.values
     .map((p) => (Array.isArray(p) ? [Date.parse(String(p[0])), Number(p[1])] : [NaN, NaN]))
     .filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v) && v >= 0);
   if (points.length === 0) return null;
-  const last = points[points.length - 1];
-  // The real readings only, not each repeated to fill an hourly row (Andrea, #29).
-  const bars = points.filter(([t]) => last[0] - t < 24 * 3_600_000).slice(-BARS).map(([, v]) => v);
-  while (bars.length < BARS) bars.unshift(NaN);
-  const max = Math.max(...bars.filter(Number.isFinite), last[1]);
-  return {
-    value: last[1],
-    unit: series.unit,
-    bars: bars.map((v) => (Number.isFinite(v) ? scale(v, max) : 0)),
-  };
+  return { value: points[points.length - 1][1], unit: series.unit };
 }
 
 let cache: Promise<Sla> | null = null;
@@ -57,11 +44,9 @@ export function loadSla(): Promise<Sla> {
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const json = (await response.json()) as Record<string, Series & { lastUpdated?: unknown }>;
-      const percent = (v: number) => Math.min(1, v / 100);
-      const relative = (v: number, max: number) => (max > 0 ? v / max : 0);
-      const download = figure(json.download_success_24h, percent);
-      const upload = figure(json.upload_success_24h, percent);
-      const speed = figure(json.file_download_speed_24h, relative);
+      const download = figure(json.download_success_24h);
+      const upload = figure(json.upload_success_24h);
+      const speed = figure(json.file_download_speed_24h);
       if (!download || !upload || !speed) throw new Error("unexpected shape");
       const times = [json.download_success_24h, json.upload_success_24h, json.file_download_speed_24h].map((s) => {
         const values = s.values as unknown[][];

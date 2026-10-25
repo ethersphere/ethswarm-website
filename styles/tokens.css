@@ -192,11 +192,17 @@
  * frame sets them by hand (JetBrains Mono Medium 32/38 with a 20px unit, 11/14 labels). At 390
  * (8034:5256) 20/24 with a 12px unit, and 9.5/12 labels spaced 0.52.
  */
+/* The hero's "Last 24 hours" figures, Light (Andrea, #60, 25 Oct): 32 / 20 at 1440,
+ * 24 / 14 at 768 (#63), 20 / 12 at 390, the unit a second run. */
 @utility type-figure {
   font-family: var(--font-mono);
-  font-weight: 500;
+  font-weight: 300;
   font-size: 2rem;
   line-height: 2.375rem;
+  @media (width < 64rem) {
+    font-size: 1.5rem;
+    line-height: 1.75rem;
+  }
   @media (width < 48rem) {
     font-size: 1.25rem;
     line-height: 1.5rem;
@@ -205,23 +211,31 @@
 
 @utility type-figure-unit {
   font-family: var(--font-mono);
-  font-weight: 500;
+  font-weight: 300;
   font-size: 1.25rem;
+  @media (width < 64rem) {
+    font-size: 0.875rem;
+  }
   @media (width < 48rem) {
     font-size: 0.75rem;
   }
 }
 
+/* 11/14 at 1440, 10/12 at 768, 12/16 at 390 (Andrea, #60). */
 @utility type-figure-label {
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: 0.6875rem;
   line-height: 0.875rem;
+  letter-spacing: 0.0325rem;
   text-transform: uppercase;
-  @media (width < 48rem) {
-    font-size: 0.59375rem;
+  @media (width < 64rem) {
+    font-size: 0.625rem;
     line-height: 0.75rem;
-    letter-spacing: 0.0325rem;
+  }
+  @media (width < 48rem) {
+    font-size: 0.75rem;
+    line-height: 1rem;
   }
 }
 
