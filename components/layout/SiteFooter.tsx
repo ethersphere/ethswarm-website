@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import { community, foundationLinks, mission, newsletter, privacyHref } from "@/data/footer";
 import { Logo } from "@/components/icons";
 import { Container } from "@/components/layout/Container";
+import { NewsletterReply } from "@/components/layout/NewsletterReply";
 
 const buildYear = new Date(process.env.BUILD_TIME ?? Date.now()).getUTCFullYear();
 
@@ -50,7 +51,7 @@ export function SiteFooter() {
           <div className="flex flex-col gap-8 md:flex-row md:gap-12 lg:gap-20">
             <div className="md:w-[13.4375rem]">
               <h2 className="type-caption text-text-muted max-md:type-label">NEWSLETTER</h2>
-              <form method="post" action={newsletter.action} className="mt-4">
+              <form id="newsletter" method="post" action={newsletter.action} className="mt-4 scroll-mt-24">
                 {/* The signup row is 215 at every width, also in the 342 column at 390 (Andrea, #44, 25 Oct). */}
                 <label className="flex h-9 w-[13.4375rem] items-center gap-2 border-b border-line-strong pr-2">
                   <span className="sr-only">Email address</span>
@@ -69,9 +70,9 @@ export function SiteFooter() {
                     →
                   </button>
                 </label>
+                <NewsletterReply />
                 <input type="hidden" name="mauticform[formId]" value={newsletter.formId} />
                 <input type="hidden" name="mauticform[formName]" value={newsletter.formName} />
-                <input type="hidden" name="mauticform[return]" value="" />
                 <input type="hidden" name="mauticform[gdpr_accepted]" value="1" />
                 <input type="hidden" name="mauticform[i_consent_to_gathering_an]" value="1" />
                 {/* 13/24 in Figma, not one of the text styles. */}
