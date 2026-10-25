@@ -2,8 +2,8 @@ name: Swarm Upload
 
 # Publishes the static export to Swarm and updates a per-branch feed, so each
 # branch has one stable link: ethswarm-website-staging and ethswarm-website-main.
-# It must never write the live `swarm-homepage` feed; switching to it is part
-# of the launch cutover agreed with ops (infra_tasks#100).
+# main also writes the live `swarm-homepage` feed (cutover, infra_tasks#100);
+# staging must never write it.
 on:
   push:
     branches:
@@ -36,9 +36,11 @@ jobs:
       - name: Check
         run: npm run check
 
-      # NEXT_PUBLIC_MATOMO_SITE_ID stays unset until the build that goes live.
+      # Analytics only on the live (main) build; empty disables the snippet.
       - name: Build
         run: npm run build
+        env:
+          NEXT_PUBLIC_MATOMO_SITE_ID: ${{ github.ref_name == 'main' && '4' || '' }}
 
       - name: Upload to Swarm
         uses: ethersphere/swarm-actions/upload-dir@3b70cb9979d0c00ad958a9db44e408f26a60e3ce # v2.0.3
@@ -60,6 +62,18 @@ jobs:
         with:
           reference: ${{ steps.upload.outputs.reference }}
           topic: ethswarm-website-${{ github.ref_name }}
+          postage-batch-id: ${{ secrets.PRIVATE_POSTAGE_BATCH_ID }}
+          bee-url: ${{ secrets.PRIVATE_BEE_URL }}
+          signer: ${{ secrets.PRIVATE_SIGNER }}
+          headers: |
+            authorization: ${{ secrets.PRIVATE_API_TOKEN }}
+
+      - name: Write live feed (swarm-homepage)
+        if: github.ref_name == 'main'
+        uses: ethersphere/swarm-actions/write-feed@3b70cb9979d0c00ad958a9db44e408f26a60e3ce # v2.0.3
+        with:
+          reference: ${{ steps.upload.outputs.reference }}
+          topic: swarm-homepage
           postage-batch-id: ${{ secrets.PRIVATE_POSTAGE_BATCH_ID }}
           bee-url: ${{ secrets.PRIVATE_BEE_URL }}
           signer: ${{ secrets.PRIVATE_SIGNER }}
