@@ -695,6 +695,9 @@
  */
 @layer components {
   .book-body h2 .book-num, .book-body h3 .book-num, .book-body h4 .book-num { color: var(--color-paper-text-muted); }
+  /* Every spot a link can land on (sections, citations, equations, figures) clears the sticky header,
+     as the site's own headings do (scroll-mt-28; the anchor test caught 237 under it). */
+  .book-body [id] { scroll-margin-top: 7rem; }
   .book-body figure { margin-block: 2rem; }
   .book-body figure figure { margin: 0; }
   /* Figures at the column's width (at their own size they were too small to read, Gasper 24 Oct), at
