@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erasure coding — 02 Redundancy</title>
+<link rel="stylesheet" href="fonts.css">
+<script src="player.js"></script>
+<style>
+  html, body { margin:0; background:#000; }
+  .sp-wrap { width:100%; max-width:600px; margin:0 auto; }
+  .sp-wrap canvas { display:block; width:100%; height:auto; aspect-ratio:600/310; background:#000; }
+</style>
+</head>
+<body>
+<div class="sp-wrap">
+  <canvas id="sp" role="img"
+    aria-label="The file's 107 chunks sit in a grid of 128 places. The level starts at Medium, the default, and the uploader moves it to Strong. Lines from all 107 chunks meet in one point, and 21 parity chunks appear at the same moment, filling the grid to 128; a moment later nothing marks which ones are parity. 21 chunks go dark, a mix of data and parity, and are rebuilt from the rest; then a different 21 go dark and are rebuilt again: any 107 of 128 are enough. The 128 chunks then leave for the network, and the next upload starts again at the default, Medium."></canvas>
+</div>
+<script>
+// Shared drawing core for the Swarm website loops (Inside Swarm, Run a Node).
+// Drawn at 600×310 for a ~600px article column, 1px lines, black ground, a quiet dot field,
+// mono text. Colour roles as in 01 Upload v6: green names things (addresses, f6e2, bzz://),
+// orange marks only what a person does (a choice, a key, a write). Each graphic supplies
+// BEATS, STEPS (captions), SPOTS (what is in focus) and draw(t); this file does the rest:
+// soft easing, a hold after each step, captions with step ticks, dimming of everything
+// outside the current step, and a fade to the empty stage at the loop seam.
+(() => {
+  const W = 600, H = 310, TAU = Math.PI * 2;
+  const C = {
+    page: '#000000', surface: '#101411', line: '#313A34', emph: '#6F7872', dots: '#999999', text: '#C9CCCA',
+    orange: '#F47A20', green: '#A5D367', white: '#F2F2F2',
+  };
+  const MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
+
+  // ---------- time ----------
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const ease = (x) => 0.5 - Math.cos(Math.PI * clamp(x)) / 2;          // sine in/out: soft, no overshoot
+  const es = (t, a, b) => ease(seg(t, a, b));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const bump = (t, a, m, b) => t <= a || t >= b ? 0 : t < m ? ease((t - a) / (m - a)) : ease((b - t) / (b - m));
+
+  // BEATS: [[name, seconds], ...] in order. Returns B[name] = [start, end], the loop length T,
+  // at(name, a, b) for a sub-window, and E(t, name, a, b) for an eased 0..1 over it.
+  // one speed for the whole set: every beat lasts SLOW times its written length
+  // holdAfter: beats that end a step; each gets a still moment after it, before the next starts
+  // rest: the finished picture stays this long after the last beat, before the seam fades it out
+  // (graphics that clear themselves in their last beat pass a short rest)
+  const SLOW = 1.45, HOLD = 0.8, REST = 2.6;
+  function beats(list, holdAfter = [], rest = REST) {
+    const B = {}, end = {}; let T = 0;
+    for (const [name, d0] of list) {
+      const d = d0 * SLOW; B[name] = [T, T + d]; T += d;
+      if (holdAfter.includes(name)) T += HOLD;
+      end[name] = T;                                   // the beat's end, including its hold
+    }
+    T += rest; end[list[list.length - 1][0]] = T;     // the last caption stays through the rest
+    B._end = end;
+    const at = (name, a = 0, b = 1) => { const [s, e] = B[name]; return [lerp(s, e, a), lerp(s, e, b)]; };
+    const E = (t, name, a = 0, b = 1) => es(t, ...at(name, a, b));
+    const drift = (t, ph, k = 2) => Math.sin(TAU * k * t / T + ph);   // whole cycles per loop: seamless
+    return { B, T, at, E, drift };
+  }
+
+  function rng(seed) {
+    return () => {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let r = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r;
+      return ((r ^ r >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const mixHex = (a, b, k) => '#' + [1, 3, 5].map((i) =>
+    Math.round(lerp(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), clamp(k))).toString(16).padStart(2, '0')).join('');
+
+  // ---------- chunks: 4x4 dots, four brightnesses, and an 8-bar name strip ----------
+  const D = 4, Q = 9, S = D * Q;
+  const LEVEL_ALPHA = [0, 0.32, 0.58, 0.9];
+  function nameOf(levels) {
+    let h = 0x811c9dc5;
+    for (let k = 0; k < levels.length; k++) { h ^= levels[k] + k * 4; h = Math.imul(h, 0x01000193); }
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+    return ((h >>> 16) & 0xffff).toString(16).padStart(4, '0');
+  }
+  const randLevels = (r) => Array.from({ length: D * D }, () => {
+    const x = r(); return x < 0.3 ? 0 : x < 0.6 ? 1 : x < 0.82 ? 2 : 3;
+  });
+  // the f6e2 content, found the same way as in 01 push sync (seed 7157), so the thread is one chunk
+  const F6E2 = (() => { const r = rng(7157); let lv; do { lv = randLevels(r); } while (nameOf(lv) !== 'f6e2'); return lv; })();
+  const STRIP_Y = S + 3, STRIP_H = 5, BAR_W = 2.8;
+  const slotX = (j) => (j >> 1) * 9.2 + (j & 1) * 3.6 + 0.6;
+  const digitsOf = (name) => [...name].flatMap((ch) => { const v = parseInt(ch, 16); return [v >> 2, v & 3]; });
+  const strip = (name) => digitsOf(name).map((d, j) => ({ x: slotX(j), h: (d + 1) / 4 * STRIP_H }));
+
+  // ---------- canvas and playback ----------
+  // tall = true: the graphic also has a portrait layout (360×640), used when its column is narrower
+  // than 480px. draw(g, t) reads g.W, g.H and g.layout ('wide' | 'tall'); g.top is where the stage starts.
+  function mount(canvas, { T, B, draw, still, steps = [], spots = [], tall = false }) {
+    const ctx = canvas.getContext('2d');
+    const g = makeGfx(ctx);
+    let scale = 1;
+    g.W = W; g.H = H; g.layout = 'wide'; g.top = 40;
+    function resize() {
+      const col = (canvas.parentElement && canvas.parentElement.clientWidth) || canvas.clientWidth || W;
+      g.layout = tall && col < 480 ? 'tall' : 'wide';
+      [g.W, g.H] = g.layout === 'tall' ? [360, 640] : [W, H];
+      g.top = g.layout === 'tall' ? 60 : 40;
+      canvas.style.aspectRatio = `${g.W}/${g.H}`;
+      const dpr = window.devicePixelRatio || 1;
+      scale = ((canvas.clientWidth || g.W) * dpr) / g.W;
+      canvas.width = Math.round(g.W * scale); canvas.height = Math.round(g.H * scale);
+    }
+    const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+    const spotsFor = () => Array.isArray(spots) ? (g.layout === 'wide' ? spots : []) : (spots[g.layout] || []);
+    function frame(real) {
+      const t = ((real % T) + T) % T;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.globalAlpha = 1; ctx.fillStyle = C.page; ctx.fillRect(0, 0, g.W, g.H);
+      draw(g, t);
+      ctx.globalAlpha = 1; ctx.setLineDash([]);
+      const sp = spotsFor();
+      if (B && sp.length) focus(t, sp);
+      if (B && steps.length) captions(g, t, B, steps);
+      // the seam: fade out to the empty stage, and back in
+      const f = Math.max(1 - es(t, 0, 0.5), es(t, T - 0.8, T));
+      if (f > 0) { ctx.globalAlpha = f; ctx.fillStyle = C.page; ctx.fillRect(0, g.top, g.W, g.H - g.top); ctx.globalAlpha = 1; }
+    }
+    // dim everything outside the current step's rectangles; the window glides between steps
+    function focus(t, spots) {
+      const full = [[0, g.top, g.W, g.H - g.top]];
+      let i = -1;
+      spots.forEach(([from], k) => { if (t >= B[from][0]) i = k; });
+      if (i < 0) return;
+      const start = B[spots[i][0]][0], k = es(t, start, start + 0.7);
+      let cur = spots[i][1] || full, prev = i > 0 ? (spots[i - 1][1] || full) : full;
+      const n = Math.max(cur.length, prev.length);
+      const pad = (r) => Array.from({ length: n }, (_, j) => r[Math.min(j, r.length - 1)]);
+      cur = pad(cur); prev = pad(prev);
+      const rects = cur.map((r, j) => r.map((v, q) => lerp(prev[j][q], v, k)));
+      if (mask.width !== canvas.width || mask.height !== canvas.height) { mask.width = canvas.width; mask.height = canvas.height; }
+      mctx.setTransform(scale, 0, 0, scale, 0, 0);
+      mctx.globalCompositeOperation = 'source-over'; mctx.clearRect(0, 0, g.W, g.H);
+      mctx.fillStyle = 'rgba(0,0,0,0.62)'; mctx.fillRect(0, g.top, g.W, g.H - g.top);
+      mctx.globalCompositeOperation = 'destination-out'; mctx.fillStyle = '#000';
+      for (const [x, y, w, h] of rects) mctx.fillRect(x, y, w, h);
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(mask, 0, 0);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    }
+    window.spGraphic = { draw: (t) => { resize(); frame(t); }, duration: T, get size() { return [g.W, g.H]; }, get layout() { return g.layout; } };
+    // waits on the finished picture; plays once, up to the seam's fade (player.js)
+    window.swarmPlayer({ canvas, frame, resize, still, end: T - 0.85, marks: steps.filter((s) => s[2]).map((s) => B[s[0]][0]) });
+  }
+
+  // the step being shown, top left: number, sentence, and a tick per numbered step
+  function captions(g, t, B, list) {
+    const numbered = list.filter((s) => s[2]);
+    const maxW = g.W - 66;
+    let cur = -1;
+    for (const [from, to, n, s] of list) {
+      const a0 = B[from][0], a1 = B._end[to];
+      const a = (a0 === 0 ? 1 : es(t, a0, a0 + 0.35)) * (1 - es(t, a1 - 0.3, a1));
+      if (a <= 0) continue;
+      if (n) g.text(n, 24, 21, 12, C.emph, a, 'left');
+      // a long sentence wraps onto a second line (the tall layout has room for it)
+      let lines = [s];
+      if (g.textWidth(s, 13) > maxW) {
+        const words = s.split(' '); let first = '';
+        while (words.length && g.textWidth((first + ' ' + words[0]).trim(), 13) <= maxW) first = (first + ' ' + words.shift()).trim();
+        lines = [first, words.join(' ')];
+      }
+      lines.forEach((ln, k) => g.text(ln, n ? 42 : 24, 21 + k * 16, 13, C.text, a, 'left'));
+    }
+    numbered.forEach((st, i) => { if (B[st[0]][0] <= t) cur = i; });
+    const ty = g.layout === 'tall' ? 50 : 33;
+    numbered.forEach((s, i) => g.rect(24 + i * 11, ty, 7, 2, i === cur ? C.text : i < cur ? C.emph : C.line, 1));
+  }
+
+  // ---------- drawing helpers bound to one context ----------
+  function makeGfx(ctx) {
+    const g = { ctx };
+    g.alpha = (a) => { ctx.globalAlpha = Math.max(0, Math.min(1, a)); };
+    g.rect = (x, y, w, h, col, a = 1) => { if (a <= 0) return; g.alpha(a); ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+    g.box = (x, y, w, h, col, a = 1, dash) => {
+      if (a <= 0) return;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (dash) ctx.setLineDash(dash === true ? [3, 3] : dash);
+      ctx.strokeRect(x, y, w, h);
+      if (dash) ctx.setLineDash([]);
+    };
+    g.line = (x1, y1, x2, y2, col, a = 1, dash) => {
+      if (a <= 0) return;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (dash) ctx.setLineDash(dash === true ? [3, 3] : dash);
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      if (dash) ctx.setLineDash([]);
+    };
+    // a quadratic arc from p1 to p2 bowed by `bow` px, drawn up to fraction k (0..1)
+    g.arc = (x1, y1, x2, y2, bow, col, a = 1, k = 1, dash) => {
+      if (a <= 0 || k <= 0) return;
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - bow;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (dash) ctx.setLineDash(dash === true ? [3, 3] : dash);
+      ctx.beginPath(); ctx.moveTo(x1, y1);
+      const n = 24, m = Math.max(1, Math.round(n * k));
+      for (let i = 1; i <= m; i++) { const u = (i / n); const p = g.quad(x1, y1, mx, my, x2, y2, u); ctx.lineTo(p[0], p[1]); }
+      ctx.stroke();
+      if (dash) ctx.setLineDash([]);
+    };
+    g.quad = (x1, y1, cx, cy, x2, y2, u) => [(1 - u) ** 2 * x1 + 2 * (1 - u) * u * cx + u * u * x2, (1 - u) ** 2 * y1 + 2 * (1 - u) * u * cy + u * u * y2];
+    g.arcPoint = (x1, y1, x2, y2, bow, u) => g.quad(x1, y1, (x1 + x2) / 2, (y1 + y2) / 2 - bow, x2, y2, u);
+    g.text = (s, x, y, size, col, a = 1, align = 'center') => {
+      if (a <= 0) return;
+      if (size <= 10) size += 1;                       // small labels one step larger, for 600px
+      g.alpha(a); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+      ctx.font = `400 ${size}px ${MONO}`; ctx.fillText(s, x, y);
+    };
+    g.textWidth = (s, size) => { ctx.font = `400 ${size}px ${MONO}`; return ctx.measureText(s).width; };
+
+    // the dot-field substrate; warp(x, y) may return [x, y] to bend it
+    g.substrate = (x0, x1, a = 0.1, pitch = 10, warp) => {
+      a *= 0.6; pitch = Math.round(pitch * 1.3);       // quieter: the texture stays, the diagrams lead
+      g.alpha(a); ctx.fillStyle = C.dots; ctx.beginPath();
+      for (let y = 5; y < H; y += pitch) for (let x = x0 + 5; x < x1 - 4; x += pitch) {
+        const [px, py] = warp ? warp(x, y) : [x, y];
+        ctx.rect(px - 0.6, py - 0.6, 1.2, 1.2);
+      }
+      ctx.fill();
+    };
+
+    // a chunk: dots (levels), frame, optional strip. o: {a, frame, frameA, strip, stripCol, dots: alpha mult,
+    // scramble: 0..1 replaces dots with noise, skip: index, glyphs}
+    g.chunk = (lv, x, y, sc, o = {}) => {
+      const a = o.a ?? 1;
+      if (a <= 0) return;
+      const size = 4 * Math.min(sc, 1.8);
+      for (let lvl = 1; lvl <= 3; lvl++) {
+        g.alpha(LEVEL_ALPHA[lvl] * a * (o.dots ?? 1)); ctx.fillStyle = o.dotCol || C.dots; ctx.beginPath();
+        for (let k = 0; k < D * D; k++) {
+          if (lv[k] !== lvl || k === o.skip) continue;
+          const r = Math.floor(k / D), c = k % D;
+          ctx.rect(x + (c * Q + Q / 2) * sc - size / 2, y + (r * Q + Q / 2) * sc - size / 2, size, size);
+        }
+        ctx.fill();
+      }
+      if (o.frame !== false) g.box(x - 3 * sc, y - 3 * sc, (S + 6) * sc, (S + 6) * sc, o.frame || C.line, (o.frameA ?? 1) * a, o.dash);
+      if (o.strip) {
+        g.alpha(a * (o.stripA ?? 1)); ctx.fillStyle = o.stripCol || C.dots;
+        for (const b of o.strip) if (b.h > 0) ctx.fillRect(x + b.x * sc, y + (STRIP_Y + STRIP_H - b.h) * sc, BAR_W * sc, b.h * sc);
+      }
+    };
+
+    // a node: a storage bin with its address under it; `fill` 0..1 shows how much reserve it holds
+    g.node = (x, y, w, h, addr, o = {}) => {
+      const a = o.a ?? 1;
+      if (a <= 0) return;
+      g.box(x, y, w, h, o.col || C.emph, a, o.dash);
+      if (o.reserve) {                          // the reserve: a faint grid of held chunks
+        g.alpha(0.22 * a); ctx.fillStyle = C.dots; ctx.beginPath();
+        for (let yy = y + 5; yy < y + h - 3; yy += 5) for (let xx = x + 5; xx < x + w - 3; xx += 5) ctx.rect(xx - 0.7, yy - 0.7, 1.4, 1.4);
+        ctx.fill();
+      }
+      if (addr) g.text(addr, x + w / 2, y + h + 10, 10, o.labelCol || C.emph, a * (o.labelA ?? 1));
+    };
+
+    // The Book of Swarm's diagram vocabulary: field tables, braces, labelled arrows.
+    // a table of fields, stacked: rows = [[label, size?, colour?], ...]
+    g.table = (x, y, w, rows, o = {}) => {
+      const rh = o.rh || 22, a = o.a ?? 1;
+      if (a <= 0) return;
+      if (o.title) g.text(o.title, x, y - 11, 10, C.dots, a, 'left');
+      rows.forEach(([label, size, col, ra], i) => {
+        const ry = y + i * rh, rA = a * (ra ?? 1);
+        g.box(x + 0.5, ry + 0.5, w - 1, rh, o.frame || C.emph, rA);
+        g.text(label, x + w / 2, ry + rh / 2 + 1, o.size || 11, col || C.dots, rA);
+        if (size !== undefined && size !== null) g.text(String(size), x + w + 8, ry + rh / 2 + 1, 10, C.line, rA * 1.6, 'left');
+      });
+    };
+    // a curly brace on the right of [y0, y1] at x, opening right
+    g.brace = (x, y0, y1, col = C.emph, a = 1) => {
+      if (a <= 0) return;
+      const m = (y0 + y1) / 2, w = 6;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.moveTo(x, y0); ctx.quadraticCurveTo(x + w, y0, x + w, y0 + 6); ctx.lineTo(x + w, m - 5);
+      ctx.quadraticCurveTo(x + w, m, x + w * 2, m); ctx.quadraticCurveTo(x + w, m, x + w, m + 5);
+      ctx.lineTo(x + w, y1 - 6); ctx.quadraticCurveTo(x + w, y1, x, y1); ctx.stroke();
+      return [x + w * 2, m];
+    };
+    // an arrow along a quadratic curve (bow px), drawn up to fraction k, with an italic-free mono label
+    g.arrow = (x1, y1, x2, y2, o = {}) => {
+      const a = o.a ?? 1, k = o.k ?? 1, bow = o.bow || 0, col = o.col || C.emph;
+      if (a <= 0 || k <= 0) return null;
+      const mx = (x1 + x2) / 2 - (y2 - y1) * bow / 100, my = (y1 + y2) / 2 + (x2 - x1) * bow / 100;
+      const P = (u) => [(1 - u) ** 2 * x1 + 2 * (1 - u) * u * mx + u * u * x2, (1 - u) ** 2 * y1 + 2 * (1 - u) * u * my + u * u * y2];
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (o.dash) ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(x1, y1);
+      const n = 24, m = Math.max(1, Math.round(n * k));
+      for (let i = 1; i <= m; i++) ctx.lineTo(...P(i / n * (k * n / m)));
+      ctx.stroke(); if (o.dash) ctx.setLineDash([]);
+      const end = P(k), pre = P(Math.max(0, k - 0.04)), ang = Math.atan2(end[1] - pre[1], end[0] - pre[0]);
+      if (k >= 0.98) {
+        ctx.fillStyle = col; ctx.beginPath();
+        ctx.moveTo(end[0], end[1]); ctx.lineTo(end[0] - 7 * Math.cos(ang - 0.4), end[1] - 7 * Math.sin(ang - 0.4));
+        ctx.lineTo(end[0] - 7 * Math.cos(ang + 0.4), end[1] - 7 * Math.sin(ang + 0.4)); ctx.closePath(); ctx.fill();
+      }
+      if (o.label) { const [lx, ly] = P(0.5); g.text(o.label, lx + (o.lx || 0), ly + (o.ly ?? -9), 10, o.labelCol || C.emph, a * clamp(k * 2 - 0.6), o.align || 'center'); }
+      return end;
+    };
+    // a key, drawn: bow, shaft, two teeth
+    g.key = (x, y, col = C.dots, a = 1, dash) => {
+      if (a <= 0) return;
+      g.alpha(a); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      if (dash) ctx.setLineDash([2, 2]);
+      ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 4.5, y); ctx.lineTo(x + 20, y); ctx.moveTo(x + 15, y); ctx.lineTo(x + 15, y + 4); ctx.moveTo(x + 19, y); ctx.lineTo(x + 19, y + 5); ctx.stroke();
+      if (dash) ctx.setLineDash([]);
+    };
+
+    // a fading trail behind anything that moves: fn(t) gives its position (or null)
+    g.trail = (fn, t, col = C.dots, o = {}) => {
+      const n = o.n || 10, dt = o.dt || 0.035, a0 = o.a ?? 0.45;
+      let prev = fn(t);
+      for (let i = 1; i <= n && prev; i++) {
+        const p = fn(t - i * dt);
+        if (!p) break;
+        g.line(prev[0], prev[1], p[0], p[1], col, a0 * (1 - i / n));
+        prev = p;
+      }
+    };
+
+    // the edge between your machine and the network
+    g.edge = (x, left = 'your Bee node', right = 'the network', a = 1) => {
+      g.line(x + 0.5, 30, x + 0.5, H - 12, C.emph, a);
+      if (left) g.text(left, x - 9, 16, 13, C.dots, a, 'right');
+      if (right) g.text(right, x + 9, 16, 13, C.dots, a, 'left');
+    };
+    // the step being shown, top left, as in 01 Upload v6: [fromBeat, toBeat, number, sentence]
+    g.steps = (t, B, list) => {
+      for (const [from, to, n, s] of list) {
+        const a0 = B[from][0], a1 = B[to][1];
+        const a = (a0 === 0 ? 1 : es(t, a0, a0 + 0.3)) * (1 - es(t, a1 - 0.25, a1));
+        if (n) g.text(n, 24, 22, 11, C.emph, a, 'left');
+        g.text(s, n ? 40 : 24, 22, 12, C.text, a, 'left');
+      }
+    };
+    // a small label with a 1px leader to the thing it names
+    g.tag = (s, x, y, tx, ty, a = 1, col = C.dots, align = 'left') => {
+      if (a <= 0) return;
+      g.line(x, y, tx, ty, C.line, a);
+      g.text(s, x + (align === 'left' ? 4 : align === 'right' ? -4 : 0), y, 10, col, a, align);
+    };
+    return g;
+  }
+
+  window.SP = {
+    W, H, TAU, C, MONO, SLOW, clamp, seg, ease, es, lerp, bump, beats, rng, mixHex,
+    D, Q, S, LEVEL_ALPHA, nameOf, randLevels, F6E2, STRIP_Y, STRIP_H, BAR_W, slotX, digitsOf, strip, mount,
+  };
+})();
+
+</script>
+<script>
+(() => {
+  // 02 Redundancy: extra pieces added up front, and recovery from an incomplete set.
+  // Default level is Medium (Bee: pkg/file/redundancy/level.go, DefaultUploadLevel = MEDIUM; the brief's
+  // "no redundancy by default" is out of date). Numbers on screen come from the copy: Strong = any 107 of 128 (+21, about +20%),
+  // Medium about +8%, Paranoid +237%. Insane has no figure in the copy, so none is shown.
+  const { W, H, C, lerp, clamp, seg, ease, es, bump, rng, mixHex } = SP;
+
+  const HOLDS = ['choose', 'blend', 'lose1', 'rebuild1', 'rebuild2', 'any'];   // each ends a step: a still moment follows
+  const { B, T, at, E } = SP.beats([
+    ['arrive', 1.2],    // the 107 chunks slide in
+    ['h1', 0.4],
+    ['choose', 1.8],    // the uploader moves the level from the default to Strong
+    ['h2', 0.3],
+    ['compute', 2.4],   // all 107 meet in one point; 21 parity chunks appear at once
+    ['blend', 1.0],     // nothing marks the parity any more
+    ['lose1', 1.1],     // 21 go dark
+    ['rebuild1', 1.6],  // rebuilt from the rest
+    ['lose2', 1.0],     // a different 21
+    ['rebuild2', 1.5],
+    ['any', 1.4],       // any 107 of 128
+    ['send', 1.6],      // the 128 leave for the network; the level returns to the default, Medium, for the next upload
+  ], HOLDS, 0.9);
+  const STEPS = [
+    ['arrive', 'h1', '1', 'the file’s 107 chunks'],
+    ['choose', 'h2', '2', 'the uploader picks a level: Strong'],
+    ['compute', 'blend', '3', '21 parity chunks, made from all 107'],
+    ['lose1', 'lose1', '4', 'any 21 chunks can go missing'],
+    ['rebuild1', 'rebuild1', '5', 'they are rebuilt from the other 107'],
+    ['lose2', 'rebuild2', '', 'a different 21: rebuilt again'],
+    ['any', 'any', '', 'any 107 of the 128 recover the file'],
+    ['send', 'send', '6', 'all 128 are pushed to the network'],
+  ];
+
+  // ---------- the grid: 128 places, 16 x 8; data first, parity in the last 21 ----------
+  const COLS = 16, CELL = 14, DATA = 107, ALL = 128, PAR = ALL - DATA;
+  // the layout: wide (600×310) or tall (360×640); set at the start of each frame
+  const WIDE = { PITCH: 18, GX: 40, GY: 52, MIX: [338, 122], LX: (k) => 62 + k * 62, LY: 228, EDGE: 498,
+    count: [425, 108], any: [425, 166] };
+  const TALL = { PITCH: 17, GX: 24, GY: 146, MIX: [160, 304], LX: (k) => 52 + k * 64, LY: 362, EDGE: 440,
+    count: [160, 102], any: [160, 304] };
+  let L = WIDE, GX, GY, PITCH, MIX, LX, LY, EDGE;
+  const cellXY = (i) => [GX + (i % COLS) * PITCH, GY + Math.floor(i / COLS) * PITCH];
+  const r1 = rng(128);
+  const dots = Array.from({ length: ALL }, () => Array.from({ length: 4 }, () => { const x = r1(); return x < 0.25 ? 0 : x < 0.55 ? 1 : x < 0.8 ? 2 : 3; }));
+  function pick(seed, n) {
+    const r = rng(seed), idx = Array.from({ length: ALL }, (_, i) => i);
+    for (let i = ALL - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    return new Set(idx.slice(0, n));
+  }
+  const LOST1 = pick(21, PAR), LOST2 = pick(2121, PAR);
+
+  // ---------- the level scale ----------
+  const LEVELS = [['None', ''], ['Medium', '+8%'], ['Strong', '+20%'], ['Insane', ''], ['Paranoid', '+237%']];
+
+  function cell(g, i, x, y, o = {}) {
+    const a = o.a ?? 1;
+    if (a <= 0) return;
+    g.box(x + 0.5, y + 0.5, CELL - 1, CELL - 1, o.frame || C.line, a, o.dash);
+    if (o.dots === 0) return;
+    const d = dots[i];
+    for (let k = 0; k < 4; k++) {
+      if (!d[k]) continue;
+      g.rect(x + 3 + (k & 1) * 5, y + 3 + (k >> 1) * 5, 3, 3, C.dots, SP.LEVEL_ALPHA[d[k]] * a * (o.dots ?? 1));
+    }
+  }
+
+  function draw(g, t) {
+    const tall = g.layout === 'tall';
+    L = tall ? TALL : WIDE; ({ GX, GY, PITCH, MIX, LX, LY, EDGE } = L);
+    if (tall) {                                     // the edge runs across: your node above, the network below
+      g.substrate(0, g.W, 0.09);
+      g.line(16, EDGE + 0.5, g.W - 16, EDGE + 0.5, C.emph, 1);
+      g.text('your Bee node', 16, EDGE - 12, 13, C.dots, 1, 'left');
+      g.text('the network', 16, EDGE + 16, 13, C.dots, 1, 'left');
+    } else {
+      g.substrate(0, EDGE, 0.09);
+      g.substrate(EDGE, W, 0.16, 14);
+      g.edge(EDGE);
+    }
+
+    // the level scale: the uploader's choice, made once, before anything is sent
+    const toStrong = E(t, 'choose', 0.1, 0.85), back = E(t, 'send', 0.3, 1);
+    const sel = lerp(lerp(1, 2, toStrong), 1, back);      // from the default, Medium, to Strong and back
+    g.line(LX(0) - 22, LY + 9, LX(4) + 26, LY + 9, C.line, 1);
+    LEVELS.forEach(([name, cost], k) => {
+      const near = clamp(1 - Math.abs(sel - k) * 1.6);
+      g.text(name, LX(k), LY, 10, mixHex(C.emph, C.orange, near), 1);
+      g.text(cost, LX(k), LY + 22, 10, C.emph, cost ? 0.5 + 0.5 * near : 0);
+      if (k === 1) g.text('default', LX(k), LY + 36, 9, C.emph, 1);
+    });
+    g.rect(LX(0) + (LX(1) - LX(0)) * sel - 14, LY + 8, 28, 3, C.orange, 1);
+    g.text('redundancy level', GX, LY - 20, 10, C.dots, 1, 'left');
+
+    // 128 places, faint, always there
+    for (let i = 0; i < ALL; i++) { const [x, y] = cellXY(i); g.box(x + 0.5, y + 0.5, CELL - 1, CELL - 1, C.line, 0.35, [2, 3]); }
+
+    const arrive = E(t, 'arrive'), sendK = E(t, 'send', 0, 0.75), sendFade = seg(t, ...at('send', 0.35, 0.9));
+    const offX = lerp(-360, 0, arrive) + (tall ? 0 : lerp(0, 520, sendK)), offY = tall ? lerp(0, 340, sendK) : 0;
+    const parityIn = E(t, 'compute', 0.72, 0.82);   // all 21 at the same moment
+    const marked = 1 - E(t, 'blend', 0.2, 1);       // briefly marked as new, then indistinguishable
+    const lostA = (set, lose, rebuild) => (set ? E(t, lose, 0, 0.6) * (1 - E(t, rebuild, 0.55, 1)) : 0);
+
+    // lines from all 107 into one point, and out to the 21
+    const conv = E(t, 'compute', 0.05, 0.5), fan = E(t, 'compute', 0.5, 0.75), lines = 1 - E(t, 'compute', 0.8, 1);
+    if (conv > 0 && lines > 0) {
+      for (let i = 0; i < DATA; i++) {
+        const [x, y] = cellXY(i), cx = x + CELL / 2, cy = y + CELL / 2;
+        g.line(cx, cy, lerp(cx, MIX[0], conv), lerp(cy, MIX[1], conv), C.line, 0.8 * lines);
+      }
+      if (fan > 0) for (let i = DATA; i < ALL; i++) {
+        const [x, y] = cellXY(i);
+        g.line(MIX[0], MIX[1], lerp(MIX[0], x + CELL / 2, fan), lerp(MIX[1], y + CELL / 2, fan), C.emph, 0.8 * lines);
+      }
+      g.rect(MIX[0] - 2, MIX[1] - 2, 4, 4, C.white, conv * lines);
+    }
+
+    // rebuilding: the survivors meet in the same point, and the lost are drawn again
+    for (const [set, lose, rebuild] of [[LOST1, 'lose1', 'rebuild1'], [LOST2, 'lose2', 'rebuild2']]) {
+      const c2 = E(t, rebuild, 0, 0.45), f2 = E(t, rebuild, 0.4, 0.7), l2 = 1 - E(t, rebuild, 0.75, 1);
+      if (c2 <= 0 || l2 <= 0) continue;
+      for (let i = 0; i < ALL; i++) {
+        const [x, y] = cellXY(i), cx = x + CELL / 2, cy = y + CELL / 2;
+        if (!set.has(i)) g.line(cx, cy, lerp(cx, MIX[0], c2), lerp(cy, MIX[1], c2), C.line, 0.7 * l2);
+        else if (f2 > 0) g.line(MIX[0], MIX[1], lerp(MIX[0], cx, f2), lerp(MIX[1], cy, f2), C.emph, 0.8 * l2);
+      }
+      g.rect(MIX[0] - 2, MIX[1] - 2, 4, 4, C.white, c2 * l2);
+    }
+
+    // the chunks
+    for (let i = 0; i < ALL; i++) {
+      const parity = i >= DATA;
+      const [x, y] = cellXY(i);
+      let a = parity ? parityIn : 1;
+      if (t < B.arrive[0] + 0.01 && !parity) a = 0;
+      const lost = Math.max(lostA(LOST1.has(i), 'lose1', 'rebuild1'), lostA(LOST2.has(i), 'lose2', 'rebuild2'));
+      const fade = 1 - sendFade;
+      if (a * fade <= 0) continue;
+      const frame = parity && marked > 0 ? mixHex(C.line, C.white, marked * parityIn) : C.line;
+      cell(g, i, x + offX, y + offY, { a: a * fade, frame: lost > 0 ? mixHex(frame, C.emph, lost) : frame, dash: lost > 0.5, dots: 1 - lost });
+    }
+
+    // the count
+    const count = (() => {
+      const l1 = lostA(true, 'lose1', 'rebuild1'), l2 = lostA(true, 'lose2', 'rebuild2');
+      if (t < B.compute[0] + 1.3) return ['107', 'chunks of the file', 1];
+      if (l1 > 0.5 || l2 > 0.5) return ['107', '21 lost', 1];
+      return ['128', '107 + 21 parity', 1];
+    })();
+    const ca = (1 - E(t, 'send', 0.2, 0.6)) * Math.max(E(t, 'arrive', 0.3, 1), 0);
+    g.text(count[0], L.count[0], L.count[1], 22, C.white, ca);
+    g.text(count[1], L.count[0], L.count[1] + 24, 10, C.emph, ca);
+    g.text('any 107 of 128', L.any[0], L.any[1], 12, C.white, E(t, 'any', 0, 0.4) * (1 - E(t, 'send', 0, 0.4)));
+
+    // what the rows are: data first, then the parity, which soon looks like any other chunk
+    const dataTag = E(t, 'arrive', 0.6, 1) * (1 - E(t, 'blend', 0.3, 1));
+    g.tag('data', GX + COLS * PITCH + 6, GY + 50, GX + COLS * PITCH - 2, GY + 50, dataTag * (1 - sendK));
+    const parTag = E(t, 'compute', 0.75, 0.9) * (1 - E(t, 'blend', 0.5, 1));
+    g.tag('parity', GX + COLS * PITCH + 6, GY + 7 * PITCH + 7, GX + COLS * PITCH - 2, GY + 7 * PITCH + 7, parTag, C.white);
+
+    // leaving: the block dissolves into the network's dots past the edge
+    if (sendK > 0 && sendFade < 1) {
+      const r = rng(77);
+      for (let k = 0; k < 60; k++) {
+        const x = tall ? GX + r() * 270 : EDGE + 6 + r() * 50, y = tall ? EDGE + 30 + r() * 90 : GY + r() * 150;
+        g.rect(x + (tall ? 0 : (r() - 0.5) * 20 * sendFade), y + (tall ? (r() - 0.5) * 20 * sendFade : 0), 1.6, 1.6, C.dots, 0.6 * bump(t, ...at('send', 0.4, 0.6), at('send', 0.6, 1)[1]));
+      }
+    }
+  }
+
+  // what is in focus during each step; everything else dims
+  const SPOTS = {
+    wide: [
+      ['arrive', [[32, 46, 320, 156], [352, 84, 140, 96]]],
+      ['choose', [[30, 198, 312, 86]]],
+      ['compute', [[32, 46, 320, 156], [352, 84, 140, 96]]],
+      ['send', null],
+    ],
+    tall: [
+      ['arrive', [[14, 80, 340, 206]]],
+      ['choose', [[14, 330, 332, 80]]],
+      ['compute', [[14, 80, 340, 236]]],
+      ['send', null],
+    ],
+  };
+
+  SP.mount(document.getElementById('sp'), { T, B, steps: STEPS, spots: SPOTS, draw, tall: true, still: B.any[0] + 0.6 });
+})();
+</script>
+</body>
+</html>

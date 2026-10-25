@@ -1,81 +1,86 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import type { GetStaticProps } from "next";
 import Head from "next/head";
-import { Container } from "@/components/layout/Container";
+import { Book } from "@/components/landing/Book";
+import { Ecosystem } from "@/components/landing/Ecosystem";
+import { Hero } from "@/components/landing/Hero";
+import { News, type NewsPost, type NewsTab } from "@/components/landing/News";
+import { Principles } from "@/components/landing/Principles";
+import { WhyCarousel } from "@/components/landing/WhyCarousel";
+import { Possibility } from "@/components/sections/Possibility";
+import { possibility } from "@/data/landing";
+import { possibilityStories } from "@/data/possibility";
+import { listPosts } from "@/lib/blog/load";
+import type { CategoryName, PostSummary } from "@/lib/blog/types";
+import { allEvents } from "@/lib/events";
+import { loadSla, type Sla } from "@/lib/sla/load";
 
-// Temporary: shows every design token so they can be checked against Figma.
-// Replaced by the real home page.
-
-const colours = [
-  "page-bg",
-  "surface",
-  "surface-2",
-  "text-primary",
-  "text-secondary",
-  "text-muted",
-  "text-on-accent",
-  "border",
-  "border-strong",
-  "accent",
-  "accent-hover",
-  "accent-pressed",
-  "status-live",
-  "placeholder-status-active",
-  "placeholder-status-done",
-  "placeholder-topic",
-  "placeholder-filter",
-];
-
-const textStyles = [
-  ["type-h1", "H1 — Storage for the free world"],
-  ["type-h2", "H2 — Run a node"],
-  ["type-h3", "H3 — Release Catalog"],
-  ["type-panel-title", "Panel title"],
-  ["type-card-title", "Card title"],
-  ["type-body", "Body — Swarm is a decentralized storage and communication network."],
-  ["type-body-small", "Body small — Sándor, Gašper, Andrea: latin-ext check."],
-  ["type-inline-emphasis", "Inline emphasis"],
-  ["type-label", "LABEL"],
-  ["type-caption", "Caption"],
-  ["type-date-numeral", "22"],
-  ["type-voice-line", "A voice line, set in Spectral italic."],
-  ["type-link", "Link"],
-  ["type-link-small", "Link small"],
-];
-
-export default function Home() {
+/*
+ * Landing, from the Figma frame "landing — dark pass" (7669:10385, #16). Sections meet on
+ * the frame's rules: a tapering horizon (.horizon-rule) or a plain closing line. "Swarm
+ * news" shows the newest posts from our blog.
+ */
+export default function Home({ sla, news }: { sla: Sla; news: NewsTab[] }) {
   return (
     <>
       <Head>
-        <title>Swarm</title>
+        <title>Swarm · Decentralized server</title>
+        <meta name="description" content="Swarm is a decentralized storage and communication network: everything a server does, without a single off switch." />
       </Head>
-      <Container className="py-16">
-        <h1 className="type-h1">Design tokens</h1>
-        <p className="mt-2 text-text-secondary">
-          From the Figma sticker sheet. Temporary page — replaced by Home.
-        </p>
-
-        <h2 className="type-h2 mt-12">Colours</h2>
-        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {colours.map((name) => (
-            <li key={name} className="rounded border border-border bg-surface p-2">
-              <div
-                className="h-12 rounded border border-border"
-                style={{ backgroundColor: `var(--color-${name})` }}
-              />
-              <p className="type-caption mt-2 text-text-secondary">{name}</p>
-            </li>
-          ))}
-        </ul>
-
-        <h2 className="type-h2 mt-12">Text styles</h2>
-        <ul className="mt-4 space-y-4">
-          {textStyles.map(([cls, sample]) => (
-            <li key={cls} className="border-b border-border pb-4">
-              <p className="type-caption text-text-muted">{cls}</p>
-              <p className={cls}>{sample}</p>
-            </li>
-          ))}
-        </ul>
-      </Container>
+      <Hero sla={sla} />
+      <div aria-hidden="true" className="horizon-rule" />
+      <WhyCarousel />
+      <div className="border-t border-line-read">
+        <Possibility label={possibility.label} title={possibility.title} text={possibility.text} stories={possibilityStories} />
+      </div>
+      <div aria-hidden="true" className="horizon-rule" />
+      <Principles />
+      <div className="border-t border-line-read">
+        <Book />
+      </div>
+      <div className="border-t border-line-read">
+        <Ecosystem />
+      </div>
+      <div className="border-t border-line-read">
+        <News tabs={news} />
+      </div>
     </>
   );
 }
+
+/*
+ * Per tab, the four newest items (a lead and three), read at build time (Gasper, 24 Oct): the
+ * blog's Development updates, Events and Ecosystem; Network, the State of the Network reports;
+ * Workshops, from the Events page's list (content/events.json: no blog posts), each opening its
+ * recording; All, the newest posts. Grants and Tutorials are left out (their
+ * newest posts are from 2023–24); they stay on the blog.
+ */
+const workshopBanner = (date: string) => `/images/events/banners/workshop-${date}.webp`;
+
+function newsTabs(): NewsTab[] {
+  const posts = listPosts();
+  const pick = (list: PostSummary[]): NewsPost[] =>
+    list.slice(0, 4).map((p) => ({ title: p.title, date: p.date, banner: p.banner, category: p.categories[0] ?? null, path: p.path }));
+  const blog = (name: CategoryName) => ({ name: name as string, posts: pick(posts.filter((p) => p.categories.includes(name))) });
+  const network = { name: "Network", posts: pick(posts.filter((p) => /^State of the Network\b/i.test(p.title))) };
+  const workshops = {
+    name: "Workshops",
+    posts: allEvents()
+      .filter((e) => e.kind === "Workshop")
+      .slice(0, 4)
+      .map((e) => ({
+        title: e.title,
+        date: e.date,
+        // The workshop's banner from the social assets' Workshops row (public/images/events/banners/), else its event picture.
+        banner: existsSync(join(process.cwd(), "public", workshopBanner(e.date))) ? workshopBanner(e.date) : e.image,
+        category: "Workshop",
+        // Straight to the recording (Gasper, 24 Oct); a workshop without one opens the Events page's workshops.
+        path: e.links.find((l) => /recording/i.test(l.label))?.href ?? "/events/workshops/",
+      })),
+  };
+  const tabs = [blog("Development updates"), blog("Events"), network, workshops, blog("Ecosystem")].filter((t) => t.posts.length > 0);
+  return [...tabs, { name: "All", posts: pick(posts) }];
+}
+
+export const getStaticProps: GetStaticProps<{ sla: Sla; news: NewsTab[] }> = async () => ({ props: { sla: await loadSla(), news: newsTabs() } });

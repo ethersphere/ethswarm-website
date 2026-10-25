@@ -13,6 +13,14 @@ import { SinceControl } from "./SinceControl";
  */
 const subscribeToNothing = () => () => {};
 
+// Below 640px the design shortens the search placeholder; the server renders the long one.
+const PHONE = "(max-width: 639px)";
+const subscribeToPhone = (onChange: () => void) => {
+  const query = window.matchMedia(PHONE);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+
 export function ReleaseCatalog({ releases }: { releases: Release[] }) {
   // A shared link's filters come from the URL; the server renders the unfiltered view.
   const search = useSyncExternalStore(subscribeToNothing, () => window.location.search, () => "");
@@ -21,6 +29,7 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
   const [chosen, setChosen] = useState<Filters | null>(null);
   const filters = chosen ?? urlFilters;
   const searchRef = useRef<HTMLInputElement>(null);
+  const phone = useSyncExternalStore(subscribeToPhone, () => window.matchMedia(PHONE).matches, () => false);
 
   const years = useMemo(() => [...new Set(releases.map((r) => r.date.slice(0, 4)))].sort().reverse(), [releases]);
 
@@ -29,11 +38,6 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
     [releases, filters.since],
   );
   const visible = useMemo(() => new Set(releases.filter((r) => matches(r, filters, sinceSet))), [releases, filters, sinceSet]);
-  // The mobile repo tabs filter only the merged list; desktop lanes stay whole.
-  const visibleMobile = useMemo(
-    () => new Set([...visible].filter((r) => !filters.repo || r.repo === filters.repo)),
-    [visible, filters.repo],
-  );
 
   // Keep the URL in sync so any view can be shared as a link.
   useEffect(() => {
@@ -67,62 +71,51 @@ export function ReleaseCatalog({ releases }: { releases: Release[] }) {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-3">
-        <label className="flex h-10 min-w-0 flex-1 basis-80 items-center gap-2 rounded-md border border-border-strong bg-surface px-3">
-          <SearchIcon className="size-4 shrink-0 text-text-muted" />
+      {/* Pinned under the site header while the lanes scroll past (desktop). */}
+      <div className="mt-8 flex flex-wrap items-center gap-3 border-b border-line-default bg-bg-page pb-3 sm:sticky sm:top-11 sm:z-30 lg:top-9 sm:mt-9 sm:pt-3 sm:pr-4">
+        <label className="flex h-9 w-142 max-w-full items-center gap-2 border border-line-default bg-bg-page px-3 transition-colors focus-within:border-light-edge">
+          <SearchIcon className="size-5 shrink-0 text-text-secondary opacity-75" />
           <span className="sr-only">Search releases</span>
           <input
             ref={searchRef}
             type="search"
             value={filters.query}
             onChange={(e) => update({ query: e.target.value })}
-            placeholder="Search releases, e.g. “stake” or “encrypt” — press / to focus"
-            className="type-body-small w-full bg-transparent text-text-primary outline-none placeholder:text-text-muted"
+            placeholder={phone ? "search releases" : "search releases, e.g. 'stake' or 'encrypt'… (press / to focus)"}
+            className="type-label-value w-full bg-transparent text-text-primary outline-none placeholder:text-text-muted"
           />
         </label>
         <button
           type="button"
           aria-pressed={filters.breakingOnly}
+          title="Show only confirmed breaking changes"
           onClick={() => update({ breakingOnly: !filters.breakingOnly })}
           className={cn(
-            "type-body-small h-10 rounded-md border px-4",
+            "type-caption inline-flex h-6 items-center border bg-bg-page px-2 whitespace-nowrap transition-colors sm:ml-auto",
             filters.breakingOnly
-              ? "border-text-primary bg-text-primary text-surface"
-              : "border-border-strong bg-surface text-text-primary hover:border-text-muted",
+              ? "border-light-edge text-text-primary"
+              : "border-line-default text-text-secondary hover:border-bg-page hover:bg-bg-surface", // "Filter" Hover (7348:3637)
           )}
         >
           Breaking only
         </button>
-        <p className="type-caption text-text-muted tabular-nums" aria-live="polite">
-          {visible.size} / {releases.length} releases
+        <p className="type-caption whitespace-nowrap text-text-muted tabular-nums" aria-live="polite">
+          {visible.size} / {releases.length} entries
         </p>
       </div>
 
-      <div className="mt-4">
-        <SinceControl
-          releases={releases}
-          since={filters.since}
-          onApply={(since) => update({ since })}
-          onClear={() => update({ since: null })}
-        />
-      </div>
+      <SinceControl
+        // A shared link's version fills the selects once the URL has been read.
+        key={filters.since ? `${filters.since.repo}@${filters.since.version}` : "none"}
+        releases={releases}
+        since={filters.since}
+        onApply={(since) => update({ since })}
+        onClear={() => update({ since: null })}
+      />
 
-      <div className="mt-8">
-        {visible.size === 0 && (
-          <p className="type-body mb-6 rounded-md border border-border bg-surface p-4 text-text-secondary">
-            No releases match. Try a different word, or clear the filters.
-          </p>
-        )}
-        <Lanes releases={releases} years={years} visible={visible} term={filters.query.trim()} focusRepo={filters.since?.repo ?? null} />
-        <MobileList
-          releases={releases}
-          years={years}
-          visible={visibleMobile}
-          term={filters.query.trim()}
-          repo={filters.repo}
-          onRepoChange={(repo) => update({ repo })}
-        />
-      </div>
+      <Lanes releases={releases} years={years} visible={visible} term={filters.query.trim()} focusRepo={filters.since?.repo ?? null} />
+      <MobileList releases={releases} years={years} visible={visible} term={filters.query.trim()} />
+      {visible.size === 0 && <p className="type-body-small py-15 text-center text-text-secondary">No entries match that search.</p>}
     </div>
   );
 }

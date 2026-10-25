@@ -26,9 +26,9 @@ export function FaqSection({
   if (faqs.length === 0) return null;
 
   return (
-    <section className={tone === "page" ? "bg-page-bg" : "bg-surface"} aria-labelledby={`faq-${page}`}>
+    <section className={tone === "page" ? "bg-bg-page" : "bg-bg-surface"} aria-labelledby={`faq-${page}`}>
       <Container className="py-20">
-        <div className="border-l-2 border-accent pl-[13px]">
+        <div className="border-l-2 border-accent-default pl-[13px]">
           <p className="type-label text-text-muted uppercase">{label}</p>
           <h2 id={`faq-${page}`} className="type-h3 mt-3 text-text-primary">
             {title}
@@ -36,7 +36,7 @@ export function FaqSection({
         </div>
         <div className="mt-6">
           {faqs.map((faq) => (
-            <details key={faq.id} className="group border-b border-border-strong last:border-b-0">
+            <details key={faq.id} className="group border-b border-line-strong last:border-b-0">
               <summary
                 className={cn(
                   "type-body flex cursor-pointer list-none items-center justify-between gap-6 py-4.5 text-text-secondary",

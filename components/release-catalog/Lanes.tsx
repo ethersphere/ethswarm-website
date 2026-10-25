@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { REPO_INFO, REPOS, type Release, type Repo } from "@/lib/releases/types";
 import { cn } from "@/utils/cn";
 import { ReleaseCard } from "./ReleaseCard";
+import { REPO_STYLE } from "./repo-style";
 
 /* A small overshoot then settle; every lane takes the same time so they land together. */
 function easeOutBack(t: number) {
@@ -14,10 +15,15 @@ function animateScrollTo(el: HTMLElement, target: number, duration: number) {
   const start = el.scrollTop;
   const end = Math.max(0, Math.min(target, el.scrollHeight - el.clientHeight));
   const startTime = performance.now();
+  // Scroll snapping would re-snap on every frame and flatten the overshoot into a plain
+  // glide, so it stands down for the animation; the target is itself a snap position.
+  const snap = el.style.scrollSnapType;
+  el.style.scrollSnapType = "none";
   const step = (now: number) => {
     const t = Math.min((now - startTime) / duration, 1);
     el.scrollTop = start + (end - start) * easeOutBack(t);
     if (t < 1) requestAnimationFrame(step);
+    else el.style.scrollSnapType = snap;
   };
   requestAnimationFrame(step);
 }
@@ -31,9 +37,12 @@ type LanesProps = {
   focusRepo: Repo | null;
 };
 
+const columns = "grid grid-cols-[54px_repeat(3,minmax(0,1fr))]";
+const thinScrollbar = "[scrollbar-color:var(--color-line-default)_transparent] [scrollbar-width:thin]";
+
 /*
- * Desktop view: three lanes (bee, bee-js, swarm-cli) that scroll independently,
- * with a year rail on the left that moves all three to the same year.
+ * Desktop view: three lanes (bee, bee-js, swarm-cli) that scroll independently inside a
+ * 640px window, with a year axis on the left that moves all three to the same year.
  */
 export function Lanes({ releases, years, visible, term, focusRepo }: LanesProps) {
   const laneRefs = useRef<Partial<Record<Repo, HTMLDivElement | null>>>({});
@@ -44,9 +53,12 @@ export function Lanes({ releases, years, visible, term, focusRepo }: LanesProps)
     let maxDistance = 0;
     REPOS.forEach((repo) => {
       const lane = laneRefs.current[repo];
-      const marker = lane?.querySelector<HTMLElement>(`[data-year="${year}"]`);
-      if (!lane || !marker) return;
-      const target = Math.max(0, Math.min(marker.offsetTop - 4, lane.scrollHeight - lane.clientHeight));
+      const group = lane?.querySelector<HTMLElement>(`[data-year="${year}"]`);
+      if (!lane || !group) return;
+      // Aim at the year's first visible card, 10px below the top, as the lane rests on load.
+      const anchor = group.querySelector<HTMLElement>("[data-card]:not(.hidden)") ?? group;
+      const offset = anchor.getBoundingClientRect().top - lane.getBoundingClientRect().top + lane.scrollTop;
+      const target = Math.max(0, Math.min(offset - 10, lane.scrollHeight - lane.clientHeight));
       maxDistance = Math.max(maxDistance, Math.abs(target - lane.scrollTop));
       jobs.push({ lane, target });
     });
@@ -54,18 +66,18 @@ export function Lanes({ releases, years, visible, term, focusRepo }: LanesProps)
     jobs.forEach(({ lane, target }) => animateScrollTo(lane, target, duration));
   };
 
-  // The bee lane decides which year is "current" on the rail.
+  // The bee lane decides which year is current on the axis.
   const updateCurrentYear = useCallback(() => {
     const lane = laneRefs.current.bee;
     if (!lane) return;
-    const top = lane.getBoundingClientRect().top + 24;
+    const threshold = lane.getBoundingClientRect().top + 4;
     let current = years[0];
     let closest = -Infinity;
-    lane.querySelectorAll<HTMLElement>("[data-year]").forEach((marker) => {
-      const rectTop = marker.getBoundingClientRect().top;
-      if (rectTop <= top && rectTop > closest) {
-        closest = rectTop;
-        current = marker.dataset.year!;
+    lane.querySelectorAll<HTMLElement>("[data-year]").forEach((group) => {
+      const top = group.getBoundingClientRect().top;
+      if (top <= threshold && top > closest) {
+        closest = top;
+        current = group.dataset.year!;
       }
     });
     setCurrentYear(current);
@@ -73,16 +85,31 @@ export function Lanes({ releases, years, visible, term, focusRepo }: LanesProps)
 
   useEffect(updateCurrentYear, [updateCurrentYear, visible]);
 
+  // A filter changes what each lane holds: start every lane again at its first visible
+  // card, so the card tops line up across the three lanes (Andrea, #8).
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    REPOS.forEach((repo) => {
+      const lane = laneRefs.current[repo];
+      if (lane) lane.scrollTop = 0;
+    });
+    updateCurrentYear();
+  }, [visible, updateCurrentYear]);
+
   return (
     <div className="hidden sm:block">
-      <div className="grid grid-cols-[3.5rem_repeat(3,minmax(0,1fr))] gap-x-4 border-b border-border pb-3">
+      <div className={cn(columns, "mt-12 border-b border-line-default")}>
         <span />
         {REPOS.map((repo) => {
           const total = releases.filter((r) => r.repo === repo).length;
           const shown = releases.filter((r) => r.repo === repo && visible.has(r)).length;
           return (
-            <p key={repo} className={cn("flex items-baseline gap-2", focusRepo && focusRepo !== repo && "opacity-40")}>
-              <span className="type-card-title text-text-primary">{REPO_INFO[repo].label}</span>
+            <p key={repo} className="flex items-baseline gap-2 px-4 pt-2.5 pb-[9px]">
+              <span className={cn("type-action", REPO_STYLE[repo].text)}>{REPO_INFO[repo].label}</span>
               <span className="type-caption text-text-muted">{REPO_INFO[repo].description}</span>
               <span className="type-caption ml-auto text-text-muted tabular-nums">
                 {shown === total ? total : `${shown}/${total}`}
@@ -92,24 +119,24 @@ export function Lanes({ releases, years, visible, term, focusRepo }: LanesProps)
         })}
       </div>
 
-      <div className="grid h-160 grid-cols-[3.5rem_repeat(3,minmax(0,1fr))] gap-x-4">
-        <nav aria-label="Jump to year" className="relative pt-4">
-          <span aria-hidden="true" className="absolute top-6 bottom-0 left-[3px] w-px bg-border" />
-          <ul className="space-y-2">
+      <div className={cn(columns, "h-160")}>
+        <nav aria-label="Jump to year" className="relative overflow-hidden pt-2">
+          <span aria-hidden="true" className="absolute top-2 bottom-0 left-[7px] w-px bg-line-default" />
+          <ul>
             {years.map((year) => (
               <li key={year}>
                 <button
                   type="button"
+                  title={`Jump to ${year}`}
                   onClick={() => jumpTo(year)}
                   className={cn(
-                    "type-caption relative flex items-center gap-2 tabular-nums hover:text-text-primary",
-                    currentYear === year ? "font-medium text-accent" : "text-text-muted",
+                    "type-label-value relative block py-[5px] pl-[17px] transition-colors hover:text-text-primary",
+                    "before:absolute before:top-1/2 before:left-1 before:-mt-[3.5px] before:size-[7px] before:rounded-full before:transition-transform",
+                    currentYear === year
+                      ? "text-text-primary before:scale-130 before:bg-text-primary"
+                      : "text-text-muted before:bg-line-default",
                   )}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={cn("size-[7px] rounded-full", currentYear === year ? "scale-125 bg-accent" : "bg-border-strong")}
-                  />
                   {year}
                 </button>
               </li>
@@ -125,22 +152,39 @@ export function Lanes({ releases, years, visible, term, focusRepo }: LanesProps)
             }}
             onScroll={repo === "bee" ? updateCurrentYear : undefined}
             className={cn(
-              "h-full overflow-y-auto overscroll-contain pr-1 pb-10 transition-opacity",
-              focusRepo && focusRepo !== repo && "opacity-25",
+              "h-full snap-y snap-proximity scroll-pt-2.5 overflow-y-auto overscroll-contain transition-opacity",
+              thinScrollbar,
+              focusRepo && focusRepo !== repo && "opacity-[0.22]",
             )}
           >
-            {/* One group per year, always rendered, so the rail can find every year even when filtered. */}
-            {years.map((year) => (
-              <section key={year} data-year={year} aria-label={`${REPO_INFO[repo].label} ${year}`} className="space-y-3 pt-4">
-                {releases
-                  .filter((r) => r.repo === repo && r.date.startsWith(year))
-                  .map((release) => (
-                    <div key={release.version} className={visible.has(release) ? undefined : "hidden"}>
-                      <ReleaseCard release={release} term={term} />
-                    </div>
-                  ))}
-              </section>
-            ))}
+            <div className="px-4 pb-10">
+              {/*
+               * One group per year, always rendered, so the axis can find every year even when
+               * filtered. A group with nothing visible takes no space, so the first visible card
+               * sits 10px below the top in every lane.
+               */}
+              {(() => {
+                const groups = years.map((year) => {
+                  const cards = releases.filter((r) => r.repo === repo && r.date.startsWith(year));
+                  return { year, cards, shown: cards.some((r) => visible.has(r)) };
+                });
+                const first = groups.findIndex((g) => g.shown);
+                return groups.map(({ year, cards, shown }, i) => (
+                  <section
+                    key={year}
+                    data-year={year}
+                    aria-label={`${REPO_INFO[repo].label} ${year}`}
+                    className={!shown ? undefined : i === first ? "pt-2.5" : "pt-7"}
+                  >
+                    {cards.map((release) => (
+                      <div key={release.version} data-card className={cn("mb-6 snap-start", !visible.has(release) && "hidden")}>
+                        <ReleaseCard release={release} term={term} />
+                      </div>
+                    ))}
+                  </section>
+                ));
+              })()}
+            </div>
           </div>
         ))}
       </div>

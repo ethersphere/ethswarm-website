@@ -1,191 +1,278 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useRouter } from "next/router";
-import { useEffect, useRef, useState } from "react";
-import { navigation } from "@/data/navigation";
-import { ChevronDownIcon, ChevronRightIcon, CloseIcon, Logo, MenuIcon } from "@/components/icons";
-import { Container } from "@/components/layout/Container";
-import { NavLink } from "@/components/layout/NavLink";
+import { useEffect, useRef } from "react";
+import { navigation, type NavGroup, type NavItem } from "@/data/navigation";
+import { CloseIcon, Logo, MenuIcon } from "@/components/icons";
 import { SearchField } from "@/components/layout/SearchField";
+import { Container } from "@/components/layout/Container";
 import { cn } from "@/utils/cn";
 
 /*
- * Main navigation, from the Figma "main nav" component and its dropdown states.
- * Desktop (lg+): a 56px bar; groups open a full-width panel whose list lines up
- * under the group's label. Below lg: a menu button opens a full-screen panel
- * with collapsible groups.
+ * Main navigation, the dark "nav / dark" component (Figma 7363:533, as used on the Release
+ * Catalog hi-fi frame 7348:4496): states Default, Hover, Current and <group> open.
+ *
+ * Built on <details>/<summary>, so every menu opens as soon as the HTML arrives, before
+ * (or without) JavaScript — on Swarm the scripts can take ~10 s on a first visit. The
+ * `name` attribute keeps only one dropdown open. JavaScript only adds: close on outside
+ * click, Escape and page change, and no page scrolling behind the mobile menu.
+ *
+ * Desktop (lg+): 36px bar. The current section is the white label; the underline follows
+ * the pointer (useNavIndicator). A dropdown has no panel of its own: its links sit under
+ * the label, over a black band that dims the page. Below lg: the compact nav, 44 tall, logo
+ * left and menu icon right (#44); the menu opens over the page behind the same kind of dim
+ * band, with the groups as large titles and the open one's pages indented beneath it.
  */
+/** The page belongs to this item (its path, or a page under it). */
+function isCurrentItem(item: NavItem, path: string) {
+  if (item.external || item.planned) return false;
+  const href = item.href.split("#")[0].replace(/\/$/, "");
+  return path === href || path.startsWith(`${href}/`);
+}
+
+function isCurrentGroup(group: NavGroup, path: string) {
+  if (group.href) return isCurrentItem({ name: group.label, description: "", href: group.href }, path);
+  return (group.items ?? []).some((item) => isCurrentItem(item, path));
+}
+
+/* A dropdown entry ("Menu item", 7458:883): the name only; brighter on hover, and in the action weight when current. */
+function DropdownLink({ item, current }: { item: NavItem; current: boolean }) {
+  const classes = cn("block py-2 outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary", current ? "type-action text-text-primary" : "type-nav text-text-secondary hover:text-text-primary");
+  if (item.planned) {
+    return (
+      <span className={cn(classes, "opacity-60")} title="Coming soon">
+        {item.name}
+      </span>
+    );
+  }
+  if (item.external) {
+    return (
+      <a href={item.href} className={classes} target="_blank" rel="noopener noreferrer">
+        {item.name}
+      </a>
+    );
+  }
+  return (
+    <Link href={item.href} className={classes} aria-current={current ? "page" : undefined}>
+      {item.name}
+    </Link>
+  );
+}
+
+/* The menu's caret ("caret", 12×6, 1.5 stroke). */
+function Caret({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 12 6" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className={cn("h-1.5 w-3 shrink-0 overflow-visible transition-transform", className)}>
+      <path d="M0.5 0.5 6 5.5 11.5 0.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/* A child of an open group in the menu: Geist 16/28, 44 tall, no chevron and no rule. */
+function MenuLink({ item, current }: { item: NavItem; current: boolean }) {
+  const classes = cn("type-body block w-fit outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary", current ? "text-text-primary" : "text-text-secondary hover:text-text-primary");
+  if (item.planned) {
+    return (
+      <span className={cn(classes, "opacity-60")} title="Coming soon">
+        {item.name}
+      </span>
+    );
+  }
+  if (item.external) {
+    return (
+      <a href={item.href} className={classes} target="_blank" rel="noopener noreferrer">
+        {item.name}
+      </a>
+    );
+  }
+  return (
+    <Link href={item.href} className={classes} aria-current={current ? "page" : undefined}>
+      {item.name}
+    </Link>
+  );
+}
+
+/*
+ * The underline follows the pointer (#19, "IMPLEMENTATION — Main nav"): hidden at rest,
+ * it appears under the item the pointer is on and slides between items; it also stays under
+ * an open dropdown. It never marks the current page: that is the white label.
+ */
+function useNavIndicator() {
+  const listRef = useRef<HTMLUListElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const list = listRef.current;
+    const bar = barRef.current;
+    if (!list || !bar) return;
+    const items = () => Array.from(list.children).filter((el): el is HTMLLIElement => el instanceof HTMLLIElement);
+    const place = (item: HTMLElement | undefined) => {
+      if (!item) {
+        bar.style.opacity = "0";
+        return;
+      }
+      // Appearing: jump into place without sliding in from the last item.
+      if (bar.style.opacity !== "1") bar.style.transitionProperty = "opacity";
+      bar.style.left = `${item.offsetLeft - 8}px`;
+      bar.style.width = `${item.offsetWidth + 16}px`;
+      bar.style.opacity = "1";
+      requestAnimationFrame(() => (bar.style.transitionProperty = ""));
+    };
+    const open = () => items().find((li) => li.querySelector("details[open]"));
+    const onOver = (event: PointerEvent) => place(items().find((li) => li.contains(event.target as Node)));
+    const onLeave = () => place(open());
+    const onToggle = () => place(items().find((li) => li.matches(":hover")) ?? open());
+    list.addEventListener("pointerover", onOver);
+    list.addEventListener("pointerleave", onLeave);
+    list.addEventListener("toggle", onToggle, true);
+    return () => {
+      list.removeEventListener("pointerover", onOver);
+      list.removeEventListener("pointerleave", onLeave);
+      list.removeEventListener("toggle", onToggle, true);
+    };
+  }, []);
+  return { listRef, barRef };
+}
+
 export function SiteHeader() {
   const router = useRouter();
-  const [openGroup, setOpenGroup] = useState<string | null>(null);
-  const [listOffset, setListOffset] = useState(0);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
+  const { listRef, barRef } = useNavIndicator();
+  // The path without the query or fragment, and without a trailing slash.
+  const path = router.asPath.split(/[?#]/)[0].replace(/\/$/, "");
 
-  // Close everything on navigation.
   useEffect(() => {
-    const close = () => {
-      setOpenGroup(null);
-      setMobileOpen(false);
-    };
-    router.events.on("routeChangeStart", close);
-    return () => router.events.off("routeChangeStart", close);
-  }, [router.events]);
+    const header = headerRef.current;
+    if (!header) return;
+    const all = () => Array.from(header.querySelectorAll<HTMLDetailsElement>("details[open]"));
+    const closeAll = () => all().forEach((d) => (d.open = false));
 
-  // Escape and clicks outside close the desktop panel.
-  useEffect(() => {
-    if (!openGroup) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpenGroup(null);
+    // Outside the header, or on the band that dims the page under an open dropdown
+    // (Figma: "click outside to close"), which belongs to the header.
+    // Closing a dropdown during a mousedown inside it froze Chrome, so a band click
+    // closes it on the next frame, after the event is done.
     const onClick = (event: MouseEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) setOpenGroup(null);
+      const target = event.target as Element;
+      if (!header.contains(target)) closeAll();
+      else if (target.closest("[data-nav-dim]")) requestAnimationFrame(closeAll);
     };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("mousedown", onClick);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("mousedown", onClick);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeAll();
     };
-  }, [openGroup]);
+    // The mobile menu covers the page with its own backdrop (.menu-dim): stop the page scrolling behind it.
+    const onToggle = () => {
+      const mobileOpen = header.querySelector<HTMLDetailsElement>("details[data-mobile-menu]")?.open;
+      document.body.style.overflow = mobileOpen ? "hidden" : "";
+    };
 
-  // The mobile panel covers the page; stop the page scrolling behind it.
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    header.addEventListener("toggle", onToggle, true);
+    router.events.on("routeChangeStart", closeAll);
     return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+      header.removeEventListener("toggle", onToggle, true);
+      router.events.off("routeChangeStart", closeAll);
       document.body.style.overflow = "";
     };
-  }, [mobileOpen]);
-
-  function toggleGroup(label: string, trigger: HTMLElement) {
-    const barLeft = barRef.current?.getBoundingClientRect().left ?? 0;
-    setListOffset(trigger.getBoundingClientRect().left - barLeft);
-    setOpenGroup((current) => (current === label ? null : label));
-  }
-
-  const activeGroup = navigation.find((group) => group.label === openGroup);
+  }, [router.events]);
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 border-b border-border bg-surface">
+    <header ref={headerRef} className="nav-shade fixed inset-x-0 top-0 z-40 lg:sticky lg:border-b lg:border-line-default lg:bg-bg-page">
       <Container>
-        <div ref={barRef} className="flex h-14 items-center">
-          <Link href="/" aria-label="Swarm home" className="shrink-0 text-text-primary">
-            <Logo className="h-[25px] w-24" />
+        <div className="flex h-11 items-center lg:h-[35px]">
+          <Link href="/" aria-label="Swarm home" className="shrink-0 text-logo-rest hover:text-logo-hover">
+            <Logo className="h-[25px] w-24 lg:h-[19px] lg:w-18" />
           </Link>
 
           {/* Desktop */}
-          <nav aria-label="Main" className="mr-8 ml-8 hidden lg:block xl:ml-10">
-            <ul className="flex items-center gap-7 whitespace-nowrap xl:gap-10">
-              {navigation.map((group) => (
-                <li key={group.label}>
-                  {group.items ? (
-                    <button
-                      type="button"
-                      aria-expanded={openGroup === group.label}
-                      aria-controls="nav-panel"
-                      onClick={(event) => toggleGroup(group.label, event.currentTarget)}
-                      className={cn(
-                        "type-body-small text-text-primary hover:text-accent",
-                        openGroup === group.label && "font-medium",
-                      )}
-                    >
-                      {group.label}
-                    </button>
-                  ) : (
-                    <Link href={group.href!} className="type-body-small text-text-primary hover:text-accent">
-                      {group.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <SearchField className="ml-auto hidden h-8 w-full max-w-[26.3125rem] min-w-40 lg:flex" />
-
-          {/* Mobile */}
-          <button
-            type="button"
-            className="ml-auto text-text-primary lg:hidden"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMobileOpen((open) => !open)}
-          >
-            {mobileOpen ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
-          </button>
-        </div>
-      </Container>
-
-      {/* Desktop dropdown panel */}
-      {activeGroup?.items && (
-        <div id="nav-panel" className="absolute inset-x-0 top-full hidden border-b border-border bg-surface shadow-sm lg:block">
-          <Container>
-            <div className="w-90 pt-8 pb-4" style={{ marginLeft: listOffset }}>
-              <p className="type-body-small text-text-muted">{activeGroup.description}</p>
-              <ul className="mt-2">
-                {activeGroup.items.map((item) => (
-                  <li key={item.name} className="border-b border-border last:border-b-0">
-                    <NavLink item={item} onNavigate={() => setOpenGroup(null)} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Container>
-        </div>
-      )}
-
-      {/* Mobile panel */}
-      {mobileOpen && (
-        <div id="mobile-menu" className="fixed inset-x-0 top-14 bottom-0 overflow-y-auto bg-surface lg:hidden">
-          <div className="px-4 pt-3 pb-24">
-            <SearchField className="h-10" />
-            <ul className="mt-2">
+          <nav aria-label="Main" className="relative ml-14 hidden self-stretch lg:block">
+            <ul ref={listRef} className="flex h-full items-center gap-7 whitespace-nowrap">
               {navigation.map((group) => {
-                const expanded = mobileGroup === group.label;
-                const heading = (
-                  <>
-                    <span className="min-w-0 flex-1">
-                      <span className="type-card-title block text-text-primary">{group.label}</span>
-                      <span className="type-body-small block text-text-secondary">{group.description}</span>
-                    </span>
-                    {group.items ? (
-                      <ChevronDownIcon className={cn("size-4 text-text-muted", expanded && "rotate-180")} />
-                    ) : (
-                      <ChevronRightIcon className="size-4 text-text-muted" />
-                    )}
-                  </>
+                const current = isCurrentGroup(group, path);
+                const label = cn(
+                  "type-nav cursor-pointer list-none transition-colors hover:text-text-primary outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary",
+                  current ? "text-text-primary" : "text-text-secondary",
                 );
                 return (
-                  <li key={group.label} className="border-b border-border last:border-b-0">
+                  <li key={group.label} className="relative flex h-full items-center">
                     {group.items ? (
-                      <button
-                        type="button"
-                        aria-expanded={expanded}
-                        onClick={() => setMobileGroup(expanded ? null : group.label)}
-                        className="flex w-full items-center gap-4 py-3.5 text-left"
-                      >
-                        {heading}
-                      </button>
+                      <details name="main-nav" className="group">
+                        <summary className={cn(label, "group-open:text-text-primary [&::-webkit-details-marker]:hidden")}>
+                          {group.label}
+                        </summary>
+                        <div aria-hidden="true" data-nav-dim className="nav-dim fixed inset-x-0 top-9 h-63" />
+                        <ul className="absolute top-full -left-6 flex w-70 flex-col gap-1 px-6 pt-4 pb-18 whitespace-normal">
+                          {group.items.map((item) => (
+                            <li key={item.name}>
+                              <DropdownLink item={item} current={isCurrentItem(item, path)} />
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
                     ) : (
-                      <Link href={group.href!} className="flex items-center gap-4 py-3.5">
-                        {heading}
+                      <Link href={group.href!} className={label}>
+                        {group.label}
                       </Link>
-                    )}
-                    {expanded && group.items && (
-                      <ul className="mb-3 rounded-lg bg-page-bg px-3">
-                        {group.items.map((item) => (
-                          <li key={item.name} className="border-b border-border last:border-b-0">
-                            <NavLink item={item} onNavigate={() => setMobileOpen(false)} />
-                          </li>
-                        ))}
-                      </ul>
                     )}
                   </li>
                 );
               })}
             </ul>
-          </div>
+            <span
+              ref={barRef}
+              aria-hidden="true"
+              className="nav-indicator pointer-events-none absolute -bottom-px h-px opacity-0 transition-[left,width,opacity] duration-200 ease-out motion-reduce:transition-none"
+            />
+          </nav>
+          <SearchField className="ml-auto hidden w-50 items-center gap-1 py-0.5 pr-3 pl-2 lg:flex" placeholderClass="placeholder:text-text-secondary" />
+
+          {/* Below 1024: the compact nav and the menu it opens ("menu · closed", "menu · Explore open", #44). */}
+          <details data-mobile-menu className="group/menu ml-auto -mr-3 lg:hidden">
+            <summary className="grid size-11 cursor-pointer list-none place-items-center text-text-secondary outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:-outline-offset-4 focus-visible:outline-text-primary group-open/menu:text-text-primary [&::-webkit-details-marker]:hidden">
+              <span className="sr-only">Menu</span>
+              <MenuIcon className="size-5 group-open/menu:hidden" />
+              <CloseIcon className="hidden size-5 group-open/menu:block" />
+            </summary>
+            {/* The page shows through the same dim band as the desktop dropdown, no panel of its own. */}
+            <div className="menu-dim fixed inset-0 -z-10 overflow-y-auto">
+              <Container className="pt-16 pb-24">
+                <SearchField className="flex h-13 items-center gap-2.5" placeholderClass="placeholder:text-text-muted" />
+                {/* Rows hug their text and the gaps do the work: 8 between a group's pages, 12 from a
+                    group's label to its first page, 32 between groups (Andrea, #44, 25 Oct). */}
+                <ul className="mt-4 flex flex-col gap-8">
+                  {navigation.map((group) => {
+                    const focus = "outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary";
+                    return (
+                      <li key={group.label}>
+                        {group.items ? (
+                          // A group name opens its pages, it goes nowhere, so it is a quiet label; the
+                          // caret alone says which group is open. Groups open independently (no shared name).
+                          <details className="group/group">
+                            <summary className={cn("flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden", focus)}>
+                              <span className="type-label text-text-muted">{group.label}</span>
+                              <Caret className="text-text-muted group-open/group:rotate-180 group-open/group:text-text-primary" />
+                            </summary>
+                            <ul className="mt-3 flex flex-col gap-2">
+                              {group.items.map((item) => (
+                                <li key={item.name}>
+                                  <MenuLink item={item} current={isCurrentItem(item, path)} />
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        ) : (
+                          // A page, not a group (Access, Run a Node): a destination, set like the open group's pages.
+                          <MenuLink item={{ name: group.label, description: "", href: group.href! }} current={isCurrentGroup(group, path)} />
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Container>
+            </div>
+          </details>
         </div>
-      )}
+      </Container>
     </header>
   );
 }

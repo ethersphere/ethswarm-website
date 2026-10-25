@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swarm — Release Catalog</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ---------------------------------------------------------------------------
+   Dark design-system dress. Structure and behaviour are unchanged from the
+   original page; only the surface treatment is new.
+
+   Colours are the production `Color` collection (Brand mode) from the Figma
+   file tiy8tk6OENyIMfD9bEIO0J. Say the role, not the value.
+   Type is Vend Sans / Geist / JetBrains Mono. Vend Sans is not a Google font —
+   it falls back to Geist where it is not installed.
+   --------------------------------------------------------------------------- */
+
+:root {
+  /* roles */
+  --page:        #000000;
+  --surface:     #101411;
+  --surface-hov: #1E2621;
+  --line:        #313A34;
+  --line-strong: #6F7872;
+  --ink:         #F2F2F2;   /* text/primary   */
+  --ink-2:       #B5B5B5;   /* text/secondary */
+  --muted:       #6F7872;   /* text/muted — never on --surface, it drops to 4.07:1 */
+  --accent:      #F47A20;   /* the action, and nothing else */
+  --accent-hov:  #F79C5A;
+  --green:       #A5D367;   /* names things */
+  --edge:        #979E7C;   /* the light */
+
+  /* the three projects, from the palette frame */
+  --bee:   #A5D367;
+  --beejs: #979E7C;
+  --cli:   #B5B5B5;
+
+  /* type */
+  --display: 'Vend Sans', 'Geist', system-ui, sans-serif;
+  --sans:    'Geist', system-ui, sans-serif;
+  --mono:    'JetBrains Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--page); color: var(--ink); line-height: 1.5; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px 120px; }
+
+/* ---- header -------------------------------------------------------------- */
+header { position: relative; padding: 120px 0 0; }
+.dotfield {
+  /* Andrea's crop from the Figma frame, with its falloff baked into the alpha —
+     re-export from the `Dot field` rectangle if she moves it again */
+  position: absolute; top: 13px; left: 0; right: 0; height: 264px; z-index: 0;
+  background: url("data:image/png;base64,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") no-repeat right top;
+  background-size: 968px 264px; pointer-events: none;
+}
+header .eyebrow, header h1 { position: relative; z-index: 1; }
+.eyebrow {
+  font-family: var(--mono); font-weight: 500; font-size: 13px; line-height: 16px;
+  letter-spacing: 0.52px; text-transform: uppercase; color: var(--green); margin-bottom: 8px;
+}
+h1 { font-family: var(--display); font-size: 48px; line-height: 52px; font-weight: 500; letter-spacing: -0.72px; }
+
+/* ---- toolbar ------------------------------------------------------------- */
+.toolbar {
+  position: sticky; top: 0; z-index: 30; background: var(--page);
+  padding: 12px 16px 12px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  border-bottom: 1px solid var(--line); margin-top: 36px;
+}
+.search {
+  width: 568px; max-width: 100%; height: 36px; display: flex; align-items: center; gap: 8px;
+  background: transparent; border: 1px solid var(--line); border-radius: 0; padding: 0 12px;
+  font-family: var(--mono); transition: border-color .15s;
+}
+.search::before {
+  content: ''; flex: none; width: 20px; height: 20px;
+  background: url("data:image/svg+xml,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M16.236%2016.7948L11.0177%2011.5765C10.601%2011.9315%2010.1219%2012.2062%209.58021%2012.4006C9.03854%2012.5951%208.4941%2012.6923%207.94687%2012.6923C6.61243%2012.6923%205.48299%2012.2304%204.55854%2011.3065C3.6341%2010.3826%203.17188%209.25341%203.17188%207.91896C3.17187%206.58452%203.63354%205.45479%204.55687%204.52979C5.48021%203.60479%206.6091%203.14174%207.94354%203.14063C9.27799%203.13952%2010.408%203.60174%2011.3335%204.52729C12.2591%205.45285%2012.7219%206.58257%2012.7219%207.91646C12.7219%208.49535%2012.6194%209.05563%2012.4144%209.59729C12.2094%2010.139%2011.9399%2010.6023%2011.606%2010.9873L16.8244%2016.2048L16.236%2016.7948ZM7.94771%2011.8581C9.05326%2011.8581%209.9866%2011.4776%2010.7477%2010.7165C11.5088%209.95535%2011.8894%209.02174%2011.8894%207.91563C11.8894%206.80952%2011.5088%205.87618%2010.7477%205.11563C9.9866%204.35507%209.05326%203.97452%207.94771%203.97396C6.84215%203.9734%205.90854%204.35396%205.14687%205.11563C4.38521%205.87729%204.00465%206.81063%204.00521%207.91563C4.00576%209.02063%204.38632%209.95396%205.14687%2010.7156C5.90743%2011.4773%206.84076%2011.8579%207.94687%2011.8573%22%20fill%3D%22%23B5B5B5%22%2F%3E%3C%2Fsvg%3E") center / 20px 20px no-repeat; opacity: .75;
+}
+.search:focus-within { border-color: var(--edge); }
+.search input {
+  border: none; outline: none; background: transparent; color: var(--ink);
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.52px; width: 100%;
+}
+.search input::placeholder { color: var(--muted); }
+.count { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+/* the breaking filter and the count sit together on the right */
+#breakingToggle { margin-left: auto; }
+
+.chip {
+  font-family: var(--mono); font-size: 13px; line-height: 16px; letter-spacing: 0.52px; color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: 0; height: 24px; padding: 0 8px;
+  display: inline-flex; align-items: center; cursor: pointer;
+  user-select: none; white-space: nowrap; transition: all .15s;
+}
+.chip:hover { border-color: var(--line-strong); color: var(--ink); }
+.chip.active { background: transparent; border-color: var(--edge); color: var(--ink); }
+mark { background: rgba(151,158,124,0.35); color: var(--ink); padding: 0 2px; border-radius: 0; }
+
+/* ---- the upgrade check: open, on the information card's surface ---------- */
+.since-toggle-row { display: none; }           /* no disclosure — the panel is always open */
+.since-panel {
+  display: block; position: relative; border: 0; border-radius: 0;
+  margin: 48px 0 0; padding: 32px; font-size: 14px;
+  background:
+    linear-gradient(90deg, var(--line) 0%, var(--edge) 100%)                 100% 0   / 82% 1px no-repeat,
+    linear-gradient(180deg, var(--line) 0%, rgba(49,58,52,0) 100%)           0 100%   / 1px 75% no-repeat,
+    linear-gradient(135deg,
+      rgba(16,20,17,0) 0%, rgba(16,20,17,.94) 24%,
+      rgba(16,20,17,.94) 80%, rgba(16,20,17,.65) 100%);
+}
+.since-panel::before {                          /* the bottom edge, overhanging left */
+  content: ''; position: absolute; left: -20px; bottom: 0; width: 65%; height: 1px;
+  background: linear-gradient(90deg, rgba(49,58,52,0) 0%, var(--line) 100%);
+}
+.since-panel::after {                           /* a trim mark */
+  content: ''; position: absolute; right: -11px; top: 0; width: 14px; height: 1px;
+  background: linear-gradient(90deg, rgba(151,158,124,.6) 0%, var(--edge) 100%);
+}
+.since-panel .panel-label {
+  font-family: var(--mono); font-weight: 500; font-size: 13px; line-height: 16px;
+  letter-spacing: 0.52px; text-transform: uppercase; color: var(--ink-2); margin-bottom: 8px;
+}
+.since-panel h2 {
+  font-family: var(--display); font-size: 20px; line-height: 28px; font-weight: 500;
+  color: var(--ink); margin-bottom: 8px;
+}
+.since-panel p { color: var(--ink-2); margin-bottom: 24px; font-size: 14px; line-height: 24px; }
+.since-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+.custom-select { position: relative; font-family: var(--mono); font-size: 13px; }
+.custom-select-trigger {
+  height: 36px; display: flex; align-items: center;
+  background: transparent url("data:image/svg+xml,%3Csvg%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M1%201L5%205L9%201%22%20stroke%3D%22%23B5B5B5%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") no-repeat right 12px center;
+  color: var(--ink); border: 1px solid var(--line); border-radius: 0;
+  padding: 0 32px 0 12px; cursor: pointer; min-width: 140px; letter-spacing: 0.52px;
+}
+.custom-select-trigger:hover { border-color: var(--line-strong); }
+.custom-select-panel {
+  display: none; position: absolute; top: calc(100% + 4px); left: 0; z-index: 40;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 0;
+  max-height: 240px; overflow-y: auto; min-width: 100%;
+}
+.custom-select.open .custom-select-panel { display: block; }
+.custom-select-option { padding: 9px 12px; cursor: pointer; color: var(--ink); white-space: nowrap; }
+.custom-select-option:hover { background: var(--surface-hov); }
+
+.since-go {                                     /* CTA / Primary */
+  font-family: var(--sans); font-weight: 500; font-size: 14px; line-height: 20px;
+  background: var(--surface); color: var(--accent); border: 1px solid var(--line);
+  border-radius: 0; height: 36px; padding: 0 20px; display: inline-flex; align-items: center;
+  cursor: pointer; transition: all .15s;
+}
+.since-go:hover { background: var(--surface-hov); color: var(--accent-hov); }
+
+.since-summary {
+  display: none; align-items: center; gap: 12px; margin-left: 4px;
+  font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--ink);
+}
+.since-summary.open { display: flex; }
+.since-summary .breaking-note {
+  color: var(--ink); font-weight: 400; font-size: 12px; font-family: var(--mono);
+}
+.since-summary .clear {
+  cursor: pointer; color: var(--ink-2); font-family: var(--mono); font-size: 18px; font-weight: 400;
+  line-height: 1; padding: 3px 5px; margin: -3px -5px; transition: color .15s;
+}
+.since-summary .clear:hover { color: var(--ink); }
+
+/* ---- repo tabs ----------------------------------------------------------- */
+.repo-tabs { display: flex; width: 100%; margin: 48px 0 0; border-bottom: 1px solid var(--line); }
+.repo-tab {
+  flex: 1; display: flex; align-items: baseline; gap: 8px;
+  font-family: var(--sans); font-weight: 500; font-size: 14px; line-height: 20px;
+  padding: 10px 16px 9px; user-select: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; opacity: 0.5; transition: all .15s;
+}
+.repo-tab-sub, .repo-tab-count { font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--muted); display: none; }
+.repo-bee   { color: var(--bee); }
+.repo-beejs { color: var(--beejs); }
+.repo-cli   { color: var(--cli); }
+.repo-tab { cursor: pointer; }
+.repo-tab:hover { opacity: 0.8; }
+.repo-bee.active   { border-bottom-color: var(--bee);   opacity: 1; }
+.repo-beejs.active { border-bottom-color: var(--beejs); opacity: 1; }
+.repo-cli.active   { border-bottom-color: var(--cli);   opacity: 1; }
+
+@media (min-width: 641px) {
+  .repo-tab { opacity: 1; cursor: default; }
+  .repo-tab:hover { opacity: 1; }
+  .repo-tab.active { border-bottom-color: transparent; }
+  .repo-tab-sub, .repo-tab-count { display: inline; }
+  .repo-tab-count { margin-left: auto; }
+  /* match .rivers' column structure so each tab sits above its own lane */
+  .repo-tabs { display: grid; grid-template-columns: 54px repeat(3, 1fr); }
+  .repo-tabs::before { content: ''; }
+}
+
+/* ---- scrollbars --------------------------------------------------------- */
+.lane, .custom-select-panel, .year-scroller-inner {
+  scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+}
+.lane::-webkit-scrollbar,
+.custom-select-panel::-webkit-scrollbar { width: 8px; height: 8px; }
+.lane::-webkit-scrollbar-track,
+.custom-select-panel::-webkit-scrollbar-track { background: transparent; }
+.lane::-webkit-scrollbar-thumb,
+.custom-select-panel::-webkit-scrollbar-thumb { background: var(--line); border-radius: 0; }
+.lane::-webkit-scrollbar-thumb:hover,
+.custom-select-panel::-webkit-scrollbar-thumb:hover { background: var(--line-strong); }
+.lane::-webkit-scrollbar-corner,
+.custom-select-panel::-webkit-scrollbar-corner { background: transparent; }
+
+/* ---- the three lanes ----------------------------------------------------- */
+.rivers { display: grid; grid-template-columns: 54px repeat(3, 1fr); margin-top: 0; height: 640px; }
+
+.axis { position: relative; overflow: hidden; }
+.axis-line { position: absolute; left: 7px; top: 8px; bottom: 0; width: 1px; background: var(--line); }
+.axis-year {
+  font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: 0.52px; color: var(--muted);
+  padding: 5px 0 5px 20px; cursor: pointer; position: relative; transition: color .15s;
+}
+.axis-year:hover { color: var(--ink); }
+.axis-year::before {
+  content: ''; position: absolute; left: 4px; top: 50%; margin-top: -3.5px;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background .15s, transform .15s;
+}
+.axis-year.active { color: var(--ink); }
+.axis-year.active::before { background: var(--ink); transform: scale(1.3); }
+.axis-sticky { padding-top: 4px; }
+
+.lane {
+  transition: opacity .18s; height: 100%; overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+  /* a card comes to rest below the divider rather than half-cut by it;
+     10px is the same gap the lanes already carry on load and after a year jump */
+  scroll-snap-type: y proximity; scroll-padding-top: 10px;
+}
+.row { scroll-snap-align: start; scroll-snap-stop: normal; }
+.lane.dimmed { opacity: 0.22; }
+.lane-scroll-inner { padding: 0 16px 40px; }
+
+.year-group { padding-top: 28px; }
+.year-group:first-child { padding-top: 10px; }
+
+/* ---- the release card ---------------------------------------------------- */
+.row {
+  position: relative; background: var(--surface); padding: 24px; margin-bottom: 24px;
+  transition: background .15s;
+}
+.bee-lane   { --repo-color: var(--bee); }
+.beejs-lane { --repo-color: var(--beejs); }
+.cli-lane   { --repo-color: var(--cli); }
+
+.row::before {                                   /* the project's spine */
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--repo-color, var(--line-strong));
+}
+.row:hover { background: var(--surface-hov); }
+.row.hidden-search { display: none; }
+.ver { font-family: var(--sans); font-weight: 500; font-size: 14px; line-height: 20px; color: var(--ink); padding-right: 28px; }
+.date { font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--ink-2); margin-top: 8px; }
+.row ul { list-style: none; padding-left: 0; margin-top: 8px; }
+.row li {
+  font-size: 14px; line-height: 24px; color: var(--ink-2); margin-bottom: 4px;
+  position: relative; padding-left: 14px;
+}
+.row li::before { content: '\2022'; position: absolute; left: 0; color: var(--ink-2); }
+.row a {                                         /* the whole card is the link; this is its marker */
+  position: absolute; top: 24px; right: 24px; display: block; width: 16px; height: 16px;
+  font-size: 0; color: transparent; text-decoration: none;
+  background: url("data:image/svg+xml,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M6.66797%202.66699H4.0013C3.64768%202.66699%203.30854%202.80747%203.05849%203.05752C2.80844%203.30756%202.66797%203.6467%202.66797%204.00033V12.0003C2.66797%2012.3539%202.80844%2012.6931%203.05849%2012.9431C3.30854%2013.1932%203.64768%2013.3337%204.0013%2013.3337H12.0013C12.3549%2013.3337%2012.6941%2013.1932%2012.9441%2012.9431C13.1942%2012.6931%2013.3346%2012.3539%2013.3346%2012.0003V9.33366M8.0013%208.00033L13.3346%202.66699M10.0013%202.66699H13.3346V6.00033%22%20stroke%3D%22%23B5B5B5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / 16px 16px no-repeat; opacity: .8;
+}
+.row a:hover { opacity: 1; }
+.row.empty ul { display: none; }
+.row.empty .placeholder { font-family: var(--mono); font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+
+.breaking-badge {
+  display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 400;
+  letter-spacing: 0.6px; text-transform: uppercase; color: var(--ink-2);
+  margin-left: 10px; vertical-align: baseline;
+}
+.no-results { display: none; padding: 60px 0; text-align: center; color: var(--ink-2); font-size: 14px; }
+
+/* ---- the merged list, below 640 ------------------------------------------ */
+.mobile-list { display: none; }
+.year-scroller { display: none; background: var(--page); border-bottom: 1px solid var(--line); padding: 10px 0; }
+.year-scroller.js-pinned { position: fixed; top: 58px; left: 0; right: 0; z-index: 25; }
+.year-scroller-placeholder { display: none; }
+.year-scroller-placeholder.show { display: block; }
+.year-scroller-inner {
+  overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch;
+  max-width: 1160px; margin: 0 auto; padding: 0 24px;
+}
+.year-scroller-inner::-webkit-scrollbar { display: none; }
+.year-pill {
+  display: inline-block; font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: 0.52px;
+  color: var(--muted); border: 1px solid var(--line); border-radius: 0; padding: 6px 13px; margin-right: 8px;
+  cursor: pointer; transition: all .15s;
+}
+.year-pill.active { color: var(--ink); border-color: var(--edge); }
+
+.mob-entry { position: relative; background: var(--surface); padding: 20px; margin-bottom: 20px; }
+.mob-entry::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--repo-color, var(--line-strong));
+}
+.mob-entry.hidden-search { display: none; }
+.mob-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.mob-badge {
+  font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.52px;
+  color: var(--repo-color); border: 1px solid var(--repo-color); border-radius: 0; padding: 2px 7px;
+}
+.mob-ver { font-family: var(--sans); font-weight: 500; font-size: 14px; line-height: 20px; color: var(--ink); padding-right: 28px; }
+.mob-date { font-family: var(--mono); font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+.mob-entry ul { list-style: none; padding-left: 0; margin-top: 8px; }
+.mob-entry li {
+  font-size: 14px; line-height: 24px; color: var(--ink-2); margin-bottom: 4px;
+  position: relative; padding-left: 14px;
+}
+.mob-entry li::before { content: '\2022'; position: absolute; left: 0; color: var(--ink-2); }
+.mob-entry a {
+  position: absolute; top: 20px; right: 20px; display: block; width: 16px; height: 16px;
+  font-size: 0; color: transparent; text-decoration: none;
+  background: url("data:image/svg+xml,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M6.66797%202.66699H4.0013C3.64768%202.66699%203.30854%202.80747%203.05849%203.05752C2.80844%203.30756%202.66797%203.6467%202.66797%204.00033V12.0003C2.66797%2012.3539%202.80844%2012.6931%203.05849%2012.9431C3.30854%2013.1932%203.64768%2013.3337%204.0013%2013.3337H12.0013C12.3549%2013.3337%2012.6941%2013.1932%2012.9441%2012.9431C13.1942%2012.6931%2013.3346%2012.3539%2013.3346%2012.0003V9.33366M8.0013%208.00033L13.3346%202.66699M10.0013%202.66699H13.3346V6.00033%22%20stroke%3D%22%23B5B5B5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / 16px 16px no-repeat; opacity: .8;
+}
+.mob-entry.empty ul { display: none; }
+.mob-entry .placeholder { font-family: var(--mono); font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+
+@media (max-width: 640px) {
+  header { padding-top: 96px; }
+  h1 { font-size: 34px; line-height: 40px; }
+  .dotfield { top: 0; height: 180px; background-size: cover; }
+  .search { width: 100%; }
+  #breakingToggle { margin-left: 0; }
+  .rivers { display: none; }
+  .year-scroller { display: block; }
+  .mobile-list { display: block; margin-top: 4px; }
+  .since-panel { padding: 24px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="dotfield" aria-hidden="true"></div>
+    <div class="eyebrow">Swarm development history</div>
+    <h1>Release catalog</h1>
+  </header>
+
+  <div class="toolbar">
+    <div class="search"><input id="q" placeholder="search releases, e.g. 'stake' or 'encrypt'… (press / to focus)"></div>
+    <div class="chip" id="breakingToggle" title="Show only confirmed breaking changes">Breaking only</div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="since-toggle-row"><div class="since-toggle" id="sinceToggle">What's changed since your version?</div></div>
+  <div class="since-panel open" id="sincePanel">
+    <div class="panel-label">Upgrade check</div>
+    <h2>What’s changed since your version?</h2>
+    <p>Pick the release you're running and see everything that's shipped since.</p>
+    <div class="since-row">
+      <div class="custom-select" id="sinceRepo" data-value="bee">
+        <div class="custom-select-trigger">bee</div>
+        <div class="custom-select-panel">
+          <div class="custom-select-option" data-value="bee">bee</div>
+          <div class="custom-select-option" data-value="beejs">bee-js</div>
+          <div class="custom-select-option" data-value="cli">swarm-cli</div>
+        </div>
+      </div>
+      <div class="custom-select" id="sinceVersion" data-value="">
+        <div class="custom-select-trigger"></div>
+        <div class="custom-select-panel"></div>
+      </div>
+      <button class="since-go" id="sinceGo">Go</button>
+      <div class="since-summary" id="sinceSummary"></div>
+    </div>
+  </div>
+  <div class="year-scroller-placeholder" id="yearScrollerPlaceholder"></div>
+  <div class="year-scroller" id="yearScrollerOuter"><div class="year-scroller-inner" id="yearScroller"></div></div>
+  <div class="mobile-list" id="mobileList"></div>
+
+  <div class="repo-tabs" id="repoTabs">
+    <div class="repo-tab repo-bee" data-repo="bee"><span class="repo-tab-name">bee</span><span class="repo-tab-sub">core client</span><span class="repo-tab-count" id="n-bee-tab"></span></div>
+    <div class="repo-tab repo-beejs" data-repo="beejs"><span class="repo-tab-name">bee-js</span><span class="repo-tab-sub">JS/TS SDK</span><span class="repo-tab-count" id="n-beejs-tab"></span></div>
+    <div class="repo-tab repo-cli" data-repo="cli"><span class="repo-tab-name">swarm-cli</span><span class="repo-tab-sub">command line</span><span class="repo-tab-count" id="n-cli-tab"></span></div>
+  </div>
+
+  <div class="rivers">
+    <div class="axis"><div class="axis-sticky" id="axis"></div></div>
+    <div class="lane bee-lane" id="lane-bee">
+      <div class="lane-scroll-inner"><div class="rows" id="rows-bee"></div></div>
+    </div>
+    <div class="lane beejs-lane" id="lane-beejs">
+      <div class="lane-scroll-inner"><div class="rows" id="rows-beejs"></div></div>
+    </div>
+    <div class="lane cli-lane" id="lane-cli">
+      <div class="lane-scroll-inner"><div class="rows" id="rows-cli"></div></div>
+    </div>
+  </div>
+  <div class="no-results" id="noresults">No entries match that search.</div>
+</div>
+
+<script>
+const TOPIC_CATEGORIES = {
+  'Storage & chunks': [/chunks?/i, /postage\s*stamp/i, /stamps?/i, /batch(es)?/i, /\bDISC\b/, /erasure\s*cod/i, /reserve/i, /pin(ning|ned)?/i, /content-address/i, /single-owner\s*chunk/i, /\bSOC\b/, /manifest/i, /sharky/i, /localstore/i, /redundan/i, /\bfeed/i, /wrap(ping|ped)?/i, /storage/i],
+  'Network & connectivity': [/kademlia/i, /overlay/i, /underlay/i, /neighbo[u]?rhood/i, /\bdepth\b/i, /proximity\s*order/i, /handshake/i, /libp2p/i, /peer/i, /topology/i, /\bhive\b/i, /pushsync/i, /pullsync/i, /\bp2p\b/i, /connectivity/i, /AutoTLS/i, /WebSocket/i, /reachab/i],
+  'Payments & tokens': [/\bBZZ\b/, /xBZZ/i, /cheque/i, /\bswap\b/i, /\bDAI\b/, /xDAI/i, /\bPLUR\b/, /wallet/i, /RPC\s*endpoint/i, /gnosis/i],
+  'Incentives & staking': [/incentiv/i, /stak(e|ing)/i, /redistribution/i, /price\s*oracle/i, /bandwidth\s*incentiv/i, /reward/i, /schelling/i],
+  'Access control': [/\bACT\b/, /access\s*control/i, /encrypt/i, /grantee/i, /publisher/i, /session\s*key/i],
+  'Messaging': [/\bPSS\b/, /\bGSOC\b/, /postal\s*service/i, /messag/i],
+};
+const TOPIC_ORDER = Object.keys(TOPIC_CATEGORIES).concat(['SDK/tooling']);
+function classifyTopics(item) {
+  const text = item.version + ' ' + item.bullets.join(' ');
+  const hits = [];
+  for (const [cat, patterns] of Object.entries(TOPIC_CATEGORIES)) {
+    if (patterns.some(p => p.test(text))) hits.push(cat);
+  }
+  return hits.length ? hits : ['SDK/tooling'];
+}
+const DATA = [{"repo": "cli", "repoLabel": "swarm-cli", "version": "v3.6.0", "date": "2026-09-02", "dateLabel": "Sep 2, 2026", "bullets": ["Trigger re-release of 3.5.0"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.6.0", "breaking": false, "audience": "Everyone"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v3.5.0", "date": "2026-08-26", "dateLabel": "Aug 26, 2026", "bullets": ["Move reupload command to root level", "Add stamp rename command", "Erasure coding can be turned off at upload"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.5.0", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.8.2", "date": "2026-08-26", "dateLabel": "Aug 26, 2026", "bullets": ["Security hardening: malformed peer messages, corrupted local state, and misbehaving RPC providers can no longer crash the node", "Tracing moved from Jaeger/OpenTracing to OpenTelemetry (OTLP)", "Tighter data-directory permissions; recovered panics are logged"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.8.2", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v13.0.0", "date": "2026-08-25", "dateLabel": "Aug 25, 2026", "bullets": ["Methods split into separate namespaces (bee.data.upload, bee.stamp.getAll, …)", "Swarm primitives extracted to the new core SDK; Bee-JS consumes it", "Codemods published for migration"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v13.0.0", "breaking": true, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v3.4.0", "date": "2026-07-08", "dateLabel": "Jul 8, 2026", "bullets": ["Trigger release of bee-js update"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.4.0", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v12.3.1", "date": "2026-07-07", "dateLabel": "Jul 7, 2026", "bullets": ["Update openapi and bee version"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v12.3.1", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v12.3.0", "date": "2026-07-07", "dateLabel": "Jul 7, 2026", "bullets": ["Add function for getting a specific global batch", "Add minimumValidityBlocks to chainstate response", "Add postage batch label update endpoint"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v12.3.0", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.8.1", "date": "2026-07-07", "dateLabel": "Jul 7, 2026", "bullets": ["SIMD-accelerated chunk hashing", "Client-side stamping over WebSocket", "Reduced blockchain RPC traffic"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.8.1", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v12.2.2", "date": "2026-06-10", "dateLabel": "Jun 10, 2026", "bullets": ["Remove BeeDev class, use bee-factory instead"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v12.2.2", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v3.3.0", "date": "2026-06-05", "dateLabel": "Jun 5, 2026", "bullets": ["Improve access control user experience", "Modify access list command and introduce access show", "Prompt for stamp, when not provided for access init"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.3.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v3.2.0", "date": "2026-06-02", "dateLabel": "Jun 2, 2026", "bullets": ["Add neighborhood doubling related info warnings", "Add qr option for upload command", "Allow to omit stamp when bee url is a gateway"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.2.0", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.8.0", "date": "2026-05-26", "dateLabel": "May 26, 2026", "bullets": ["Stronger peer address records", "Optional on-chain chequebook check", "Caps on peer address lists"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.8.0", "breaking": true, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v12.2.1", "date": "2026-05-19", "dateLabel": "May 19, 2026", "bullets": ["ExtendStorage should throw sensible error when it is no-op"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v12.2.1", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v12.2.0", "date": "2026-05-18", "dateLabel": "May 18, 2026", "bullets": ["Handle long filenames in tar"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v12.2.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v3.1.0", "date": "2026-05-14", "dateLabel": "May 14, 2026", "bullets": ["Show time data at stamp expiration", "Show warning when new swarm-cli version is available", "Use amount argument and unit option for stake deposit"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.1.0", "breaking": false, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v3.0.0", "date": "2026-05-04", "dateLabel": "May 4, 2026", "bullets": ["Add unit flag for cheque deposit and withdraw", "Add upload history enable, disable and status commands", "Implement upload history"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.0.0", "breaking": true, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v12.1.0", "date": "2026-04-27", "dateLabel": "Apr 27, 2026", "bullets": ["Add toFloat and fromFloat to BZZ and DAI classes", "Use depth over postageBatchId in calculateTopUpForBzz"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v12.1.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v12.0.0", "date": "2026-04-20", "dateLabel": "Apr 20, 2026", "bullets": ["Update axios to v1.15.x to receive security fixes"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v12.0.0", "breaking": true, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v11.2.0", "date": "2026-04-20", "dateLabel": "Apr 20, 2026", "bullets": ["Add utility method to calculate topup amount based on bzz input"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v11.2.0", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.7.1", "date": "2026-03-23", "dateLabel": "Mar 23, 2026", "bullets": ["P2P: Fresh connection timeout per underlay address", "P2P: Transport-aware address selection and filtering", "P2P: Update peer address on reconnect and optimize reacher"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.7.1", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v11.1.1", "date": "2026-02-20", "dateLabel": "Feb 20, 2026", "bullets": ["Replace uint8array body"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v11.1.1", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v11.1.0", "date": "2026-02-16", "dateLabel": "Feb 16, 2026", "bullets": ["Add AbortController support for cancelling uploads"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v11.1.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v11.0.0", "date": "2026-02-10", "dateLabel": "Feb 10, 2026", "bullets": ["Update to bee v2.7.0 api", "Expose convertEnvelopeToMarshaledStamp and UploadProgress type"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v11.0.0", "breaking": true, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.7.0", "date": "2026-02-10", "dateLabel": "Feb 10, 2026", "bullets": ["Nodes can now advertise multiple underlay addresses", "Added AutoTLS support for secure WebSocket connections", "Both feed versions race together automatically"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.7.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v10.4.0", "date": "2026-01-16", "dateLabel": "Jan 16, 2026", "bullets": ["Add utils function to map postage batch"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.4.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v10.3.0", "date": "2026-01-15", "dateLabel": "Jan 15, 2026", "bullets": ["Improve soc developer api", "Retain existing amount in extendStorage"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.3.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v10.2.0", "date": "2026-01-06", "dateLabel": "Jan 6, 2026", "bullets": ["Add recursive ACT support for mantaray structures"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.2.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v10.1.2", "date": "2026-01-05", "dateLabel": "Jan 5, 2026", "bullets": ["Do not allow decreasing depth in getExtensionCost", "Release 10.1.2"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.1.2", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.37.0", "date": "2025-12-17", "dateLabel": "Dec 17, 2025", "bullets": ["Rename utility get-bee command to quickstart"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.37.0", "breaking": false, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.36.1", "date": "2025-11-07", "dateLabel": "Nov 7, 2025", "bullets": ["Stream manifest download"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.36.1", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v10.1.1", "date": "2025-10-08", "dateLabel": "Oct 8, 2025", "bullets": ["Allow fetching stamps with custom effective size calculations"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.1.1", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v10.1.0", "date": "2025-10-02", "dateLabel": "Oct 2, 2025", "bullets": ["Add helpers to parse Size and Duration from string"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.1.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.36.0", "date": "2025-10-01", "dateLabel": "Oct 1, 2025", "bullets": ["Add price to status", "Do not error out in status when swap is disabled"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.36.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v10.0.1", "date": "2025-09-30", "dateLabel": "Sep 30, 2025", "bullets": ["Add fallback in bytes ctor when class information is lost"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.0.1", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v10.0.0", "date": "2025-08-25", "dateLabel": "Aug 25, 2025", "bullets": ["Add required onClose handler for pss and gsoc", "Add erasure code and encryption parameters to storage methods", "Add generic extend storage method"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v10.0.0", "breaking": true, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.8.1", "date": "2025-08-11", "dateLabel": "Aug 11, 2025", "bullets": ["Fix reference length bug in manifest unmarshalling"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.8.1", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.8.0", "date": "2025-08-11", "dateLabel": "Aug 11, 2025", "bullets": ["Add debug package"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.8.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.7.1", "date": "2025-08-11", "dateLabel": "Aug 11, 2025", "bullets": ["Allow setting index and error document in streamDirectory"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.7.1", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.35.0", "date": "2025-08-11", "dateLabel": "Aug 11, 2025", "bullets": ["Display manifest root metadata"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.35.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.7.0", "date": "2025-08-04", "dateLabel": "Aug 4, 2025", "bullets": ["Add isWarmingUp flag to getStatus"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.7.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.34.0", "date": "2025-07-31", "dateLabel": "Jul 31, 2025", "bullets": ["Bump get-bee to download bee v2.6.0", "Allow buying stamps in dev mode", "Decrypt encrypted file during download"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.34.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.6.1", "date": "2025-07-30", "dateLabel": "Jul 30, 2025", "bullets": ["Allow unmarshaling encrypted manifests"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.6.1", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.6.0", "date": "2025-07-22", "dateLabel": "Jul 22, 2025", "bullets": ["Handshake protocol bumped to v14.0.0", "Import batches from postage events snapshot file", "Nodes rely on kademlia peer stabilization to determine readiness"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.6.0", "breaking": true, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.33.0", "date": "2025-07-03", "dateLabel": "Jul 3, 2025", "bullets": ["Improve gateway checks"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.33.0", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.6.0", "date": "2025-07-03", "dateLabel": "Jul 3, 2025", "bullets": ["Add isGateway method"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.6.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.32.0", "date": "2025-07-02", "dateLabel": "Jul 2, 2025", "bullets": ["Add stake command group", "Add wallet command group", "Handle out of balance during postage batch creation"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.32.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.5.0", "date": "2025-06-25", "dateLabel": "Jun 25, 2025", "bullets": ["Add withdrawable stake related methods", "Add withdrawal to external wallets"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.5.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.4.1", "date": "2025-06-24", "dateLabel": "Jun 24, 2025", "bullets": ["Fix property merging when request body is a large buffer"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.4.1", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.31.0", "date": "2025-06-23", "dateLabel": "Jun 23, 2025", "bullets": ["Add rchash command", "Add reserve information to status", "Allow specifying bzz as staking unit"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.31.0", "breaking": false, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.30.0", "date": "2025-06-14", "dateLabel": "Jun 14, 2025", "bullets": ["Use wrapped feed"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.30.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.29.0", "date": "2025-06-05", "dateLabel": "Jun 5, 2025", "bullets": ["Print current path for upload and timeout", "Handle epipe on stdout and stderr silently"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.29.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.28.1", "date": "2025-06-02", "dateLabel": "Jun 2, 2025", "bullets": ["Change order of status checks so chainsync comes earlier"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.28.1", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.4.0", "date": "2025-05-29", "dateLabel": "May 29, 2025", "bullets": ["Add represent convenience function to data classes"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.4.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.3.0", "date": "2025-05-12", "dateLabel": "May 12, 2025", "bullets": ["Add rchash method"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.3.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.2.1", "date": "2025-05-08", "dateLabel": "May 8, 2025", "bullets": ["Rename get batch methods"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.2.1", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.28.0", "date": "2025-05-07", "dateLabel": "May 7, 2025", "bullets": ["Update to new batch effective utilization table"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.28.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.2.0", "date": "2025-05-07", "dateLabel": "May 7, 2025", "bullets": ["Update effective batch thresholds"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.2.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.1.2", "date": "2025-05-07", "dateLabel": "May 7, 2025", "bullets": ["Fix minimum postage batch amount being off by one"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.1.2", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.27.0", "date": "2025-04-24", "dateLabel": "Apr 24, 2025", "bullets": ["Add command to create external batch"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.27.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.1.1", "date": "2025-04-17", "dateLabel": "Apr 17, 2025", "bullets": ["Handle case when manifest fork fully contains the new path"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.1.1", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.26.1", "date": "2025-04-01", "dateLabel": "Apr 1, 2025", "bullets": ["Apply axios vulnerability fix"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.26.1", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.1.0", "date": "2025-04-01", "dateLabel": "Apr 1, 2025", "bullets": ["Add network option, require explicit block time", "Apply axios vulnerability fix"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.1.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.26.0", "date": "2025-03-25", "dateLabel": "Mar 25, 2025", "bullets": ["Add cid command"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.26.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.25.0", "date": "2025-03-18", "dateLabel": "Mar 18, 2025", "bullets": ["Upgrade bee-js to 9.0.3", "Act download"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.25.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.0.3", "date": "2025-03-17", "dateLabel": "Mar 17, 2025", "bullets": ["Add missing feedIndexNext fields", "Update return type of Span.fromBigInt"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.0.3", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.24.0", "date": "2025-03-12", "dateLabel": "Mar 12, 2025", "bullets": ["Add act commands"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.24.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.0.2", "date": "2025-03-11", "dateLabel": "Mar 11, 2025", "bullets": ["Do not discard actHistoryAddress header for uploads"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.0.2", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.5.0", "date": "2025-03-11", "dateLabel": "Mar 11, 2025", "bullets": ["Added a new profiling tool method under /debug/fgprof", "Fixed an issue with the chunk streams API where tag stats were not updated", "Fixed a stewardship iterator bug"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.5.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.23.0", "date": "2025-03-10", "dateLabel": "Mar 10, 2025", "bullets": ["Add stamp extend command", "Update get-bee to fetch bee 2.4.0"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.23.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.0.1", "date": "2025-03-10", "dateLabel": "Mar 10, 2025", "bullets": ["Fail Reference.isValid for odd-length hex strings"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.0.1", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v9.0.0", "date": "2025-03-10", "dateLabel": "Mar 10, 2025", "bullets": ["Rework library for better developer experience", "Wrong JSDoc links"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v9.0.0", "breaking": true, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.4.0", "date": "2025-01-22", "dateLabel": "Jan 22, 2025", "bullets": ["Dedicated to the memory of ldeffenb, who recently passed away", "Fixed a bug where pushsync requests would get stuck"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.4.0", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.3.2", "date": "2024-12-24", "dateLabel": "Dec 24, 2024", "bullets": ["Fixes a bug where ultra-light nodes were unable to start due to chequebook related rule changes"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.3.2", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.3.1", "date": "2024-12-13", "dateLabel": "Dec 13, 2024", "bullets": ["Fixes a bug where feeds uploaded prior to v2.3.0 were not retrievable"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.3.1", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.22.0", "date": "2024-12-09", "dateLabel": "Dec 9, 2024", "bullets": ["Add chainsync info to status command"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.22.0", "breaking": false, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.21.0", "date": "2024-12-09", "dateLabel": "Dec 9, 2024", "bullets": ["Improve onboarding flow"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.21.0", "breaking": false, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.20.0", "date": "2024-12-08", "dateLabel": "Dec 8, 2024", "bullets": ["Optionally deploy config in get-bee command"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.20.0", "breaking": false, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.19.0", "date": "2024-12-05", "dateLabel": "Dec 5, 2024", "bullets": ["Add stamp create, utility get-bee and utility redeem commands"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.19.0", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.3.0", "date": "2024-12-04", "dateLabel": "Dec 4, 2024", "bullets": ["Allow user to specify the retrieval redundancy level in download headers", "Reserve size doubling allows participation in multiple sister neighborhoods", "Added status/neighborhoods endpoint"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.3.0", "breaking": true, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v8.3.1", "date": "2024-11-06", "dateLabel": "Nov 6, 2024", "bullets": ["Set tar header size"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v8.3.1", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.18.0", "date": "2024-11-02", "dateLabel": "Nov 2, 2024", "bullets": ["Upgrade to bee-js 8.3"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.18.0", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v8.3.0", "date": "2024-10-24", "dateLabel": "Oct 24, 2024", "bullets": ["Add gateway constant", "Add support for custom http and https agents", "Do not wrap array in data object"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v8.3.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v8.2.0", "date": "2024-10-24", "dateLabel": "Oct 24, 2024", "bullets": ["Add envelope endpoint", "Add head bytes endpoint", "Add null_topic and null_stamp"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v8.2.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.17.0", "date": "2024-10-03", "dateLabel": "Oct 3, 2024", "bullets": ["Update to bee-js 8.1.0"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.17.0", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v8.1.0", "date": "2024-10-03", "dateLabel": "Oct 3, 2024", "bullets": ["Harden internals", "Handle null pinnings as empty list"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v8.1.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.16.0", "date": "2024-09-17", "dateLabel": "Sep 17, 2024", "bullets": ["Add verbose hint to stamp list command"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.16.0", "breaking": false, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.15.0", "date": "2024-09-17", "dateLabel": "Sep 17, 2024", "bullets": ["Upgrade to bee-js 8", "Handle missing chequebook in addresses command"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.15.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v8.0.2", "date": "2024-09-16", "dateLabel": "Sep 16, 2024", "bullets": ["Handle bad request in feed index lookup"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v8.0.2", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v8.0.1", "date": "2024-09-16", "dateLabel": "Sep 16, 2024", "bullets": ["Allow collection items with zero size"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v8.0.1", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v8.0.0", "date": "2024-09-13", "dateLabel": "Sep 13, 2024", "bullets": ["Add act"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v8.0.0", "breaking": true, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.2.0", "date": "2024-09-12", "dateLabel": "Sep 12, 2024", "bullets": ["Added the last synced block to the status endpoint", "ACT feature", "Added the ability to carry the stake to new neighborhoods and withdraw part of the stake"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.2.0", "breaking": true, "audience": "Everyone"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.14.0", "date": "2024-09-11", "dateLabel": "Sep 11, 2024", "bullets": ["Allow setting default stamp with stamp env", "Update to bee-js 7.1.2"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.14.0", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v7.1.2", "date": "2024-09-10", "dateLabel": "Sep 10, 2024", "bullets": ["Fix tar padding"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.1.2", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v7.1.1", "date": "2024-08-08", "dateLabel": "Aug 8, 2024", "bullets": ["Correct jsdocs links"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.1.1", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.13.1", "date": "2024-08-08", "dateLabel": "Aug 8, 2024", "bullets": ["Support identity in feed print"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.13.1", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v7.1.0", "date": "2024-07-17", "dateLabel": "Jul 17, 2024", "bullets": ["Add capitalizeAddressERC55 function"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.1.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v7.0.4", "date": "2024-07-17", "dateLabel": "Jul 17, 2024", "bullets": ["Add chaintip field"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.0.4", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.13.0", "date": "2024-06-26", "dateLabel": "Jun 26, 2024", "bullets": ["Print feed update references", "Do not require stamp for feed print"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.13.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.12.0", "date": "2024-06-26", "dateLabel": "Jun 26, 2024", "bullets": ["Add cheque withdraw-all command", "Disambiguate xdai and xbzz values", "Improve stamp capacity listing"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.12.0", "breaking": false, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.11.0", "date": "2024-06-18", "dateLabel": "Jun 18, 2024", "bullets": ["Upgrade bee-js to 7.0.3"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.11.0", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v7.0.3", "date": "2024-06-18", "dateLabel": "Jun 18, 2024", "bullets": ["Ignore errors while waiting for stamp"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.0.3", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v7.0.2", "date": "2024-06-17", "dateLabel": "Jun 17, 2024", "bullets": ["Allow falsy feed index"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.0.2", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v7.0.1", "date": "2024-06-17", "dateLabel": "Jun 17, 2024", "bullets": ["Floor update feed timestamp"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.0.1", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.10.0", "date": "2024-06-03", "dateLabel": "Jun 3, 2024", "bullets": ["Merge api"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.10.0", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v7.0.0", "date": "2024-06-02", "dateLabel": "Jun 2, 2024", "bullets": ["Merge api"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v7.0.0", "breaking": true, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.1.0", "date": "2024-05-28", "dateLabel": "May 28, 2024", "bullets": ["New redistribution contract controls the freezing limit", "Fixed an error when uploading the same file with pinning multiple times", "Fixed a data race in the reserve sampler"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.1.0", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.0.1", "date": "2024-04-25", "dateLabel": "Apr 25, 2024", "bullets": ["Update libp2p to latest version, fixing a memory leak"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.0.1", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.9.1", "date": "2024-04-24", "dateLabel": "Apr 24, 2024", "bullets": ["Add index param to feed writer"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.9.1", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.9.0", "date": "2024-04-15", "dateLabel": "Apr 15, 2024", "bullets": ["Add redundancy options"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.9.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.9.0", "date": "2024-03-27", "dateLabel": "Mar 27, 2024", "bullets": ["Add redundancy options and utils"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.9.0", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v2.0.0", "date": "2024-03-26", "dateLabel": "Mar 26, 2024", "bullets": ["Uploads may now be equipped with erasure coding", "Added endpoint to obtain content type and length via /bzz with HEAD", "Sepolia testnet migration"], "link": "https://github.com/ethersphere/bee/releases/tag/v2.0.0", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.8.1", "date": "2024-03-13", "dateLabel": "Mar 13, 2024", "bullets": ["Add types under exports"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.8.1", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.8.0", "date": "2024-03-12", "dateLabel": "Mar 12, 2024", "bullets": ["Upgrade axios"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.8.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.7.4", "date": "2024-02-27", "dateLabel": "Feb 27, 2024", "bullets": ["Do not dispose arraybuffer in browser"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.7.4", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.8.0", "date": "2024-02-08", "dateLabel": "Feb 8, 2024", "bullets": ["Speed up manifest sync", "Upgrade to bee-js 6.7.2"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.8.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.7.3", "date": "2024-02-08", "dateLabel": "Feb 8, 2024", "bullets": ["Increase wait for usable time"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.7.3", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.7.2", "date": "2024-01-17", "dateLabel": "Jan 17, 2024", "bullets": ["Change feed index type to index"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.7.2", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.7.1", "date": "2024-01-17", "dateLabel": "Jan 17, 2024", "bullets": ["Allow feed index to be 0 when downloading", "Wait for stamp in edge cases"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.7.1", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.18.2", "date": "2023-12-14", "dateLabel": "Dec 14, 2023", "bullets": ["Fixed a panic when running compact with an empty db", "Puller historical syncing rate limited to 500 chunks/second", "Puller sync intervals reset to sync missing chunks"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.18.2", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.18.1", "date": "2023-12-07", "dateLabel": "Dec 7, 2023", "bullets": ["Patch release that properly resets the batchstore"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.18.1", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.18.0", "date": "2023-12-06", "dateLabel": "Dec 6, 2023", "bullets": ["Delivery of the last phase of storage incentives", "Introduction of a command that lists all chunk hashes for a file", "Swarm cache header added to several API endpoints"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.18.0", "breaking": true, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.7.0", "date": "2023-12-04", "dateLabel": "Dec 4, 2023", "bullets": ["Add stamp effective byte util", "Expose stamp effective volume util"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.7.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.7.0", "date": "2023-11-30", "dateLabel": "Nov 30, 2023", "bullets": ["Add all manifest commands"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.7.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.6.0", "date": "2023-11-28", "dateLabel": "Nov 28, 2023", "bullets": ["Add reverse functions for depth and amount", "Re-introduce BeeResponseError"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.6.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.6.0", "date": "2023-11-13", "dateLabel": "Nov 13, 2023", "bullets": ["Upgrade to bee-js 6.5.1"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.6.0", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.5.1", "date": "2023-11-13", "dateLabel": "Nov 13, 2023", "bullets": ["Enable unlimited uploads"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.5.1", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.17.6", "date": "2023-11-09", "dateLabel": "Nov 9, 2023", "bullets": ["Fixed a bug where parallel uploads can cause a race condition", "New DB cmd validates chunks in the chunkstore", "Added multiplexing to the retrieval protocol"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.17.6", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.5.0", "date": "2023-11-05", "dateLabel": "Nov 5, 2023", "bullets": ["Add global batches endpoint"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.5.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.4.1", "date": "2023-10-31", "dateLabel": "Oct 31, 2023", "bullets": ["Use compatible axios"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.4.1", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.17.5", "date": "2023-10-16", "dateLabel": "Oct 16, 2023", "bullets": ["Fixed a bug where a node can get stuck syncing", "New localstore compaction command", "New logging guideline for contributors"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.17.5", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.17.4", "date": "2023-09-21", "dateLabel": "Sep 21, 2023", "bullets": ["Pullsync intervals reset when peer's localstore epoch timestamp changes", "Fixed issue passing a \"0\" parameter in the API", "Fixed cachestore context cancellation bug"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.17.4", "breaking": true, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.5.1", "date": "2023-08-31", "dateLabel": "Aug 31, 2023", "bullets": ["Track sync progress on uploads"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.5.1", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.17.3", "date": "2023-08-31", "dateLabel": "Aug 31, 2023", "bullets": ["Fixed a mutex bug in the localstore migration step", "Fixed a light node panic bug", "Fixed a localstore leak"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.17.3", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.4.0", "date": "2023-08-31", "dateLabel": "Aug 31, 2023", "bullets": ["Add debug status endpoint", "Update to new tag type"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.4.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.5.0", "date": "2023-08-30", "dateLabel": "Aug 30, 2023", "bullets": ["Add hash command", "Estimate stamp cost, capacity and ttl", "Print less in dev mode in status command"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.5.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.3.0", "date": "2023-08-30", "dateLabel": "Aug 30, 2023", "bullets": ["Add stamp utils"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.3.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.4.1", "date": "2023-08-30", "dateLabel": "Aug 30, 2023", "bullets": ["Remove duplicate property from status command"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.4.1", "breaking": false, "audience": "Everyone"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.4.0", "date": "2023-08-14", "dateLabel": "Aug 14, 2023", "bullets": ["Add utility lock and unlock commands", "Show stamp mutability"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.4.0", "breaking": false, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.3.0", "date": "2023-08-12", "dateLabel": "Aug 12, 2023", "bullets": ["Add redistribution state to status", "Add staking support", "Add stamp capacity"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.3.0", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.17.2", "date": "2023-08-10", "dateLabel": "Aug 10, 2023", "bullets": ["Added isHealthy to redistributionstate", "Simplify batch expiration and unreserve interaction", "Simplify cache handling"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.17.2", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.17.1", "date": "2023-08-04", "dateLabel": "Aug 4, 2023", "bullets": ["Patch release on top of the 1.17.0 release"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.17.1", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.17.0", "date": "2023-08-04", "dateLabel": "Aug 4, 2023", "bullets": ["Support multiple stamps on chunks", "Stewardship PUT endpoint allows configuring a stamp for re-upload", "/tags endpoint consolidated on the main API"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.17.0", "breaking": true, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.2.0", "date": "2023-08-03", "dateLabel": "Aug 3, 2023", "bullets": ["Add new redistribution state properties"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.2.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.1.0", "date": "2023-08-01", "dateLabel": "Aug 1, 2023", "bullets": ["Add http adapter option to bee and bee debug"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.1.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v6.0.0", "date": "2023-05-22", "dateLabel": "May 22, 2023", "bullets": ["Adds streaming upload support for single files", "Fixes a segmentation fault when running tests", "Fixes incompatibilities between Node versions 16, 18 and 19"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v6.0.0", "breaking": true, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.16.1", "date": "2023-05-19", "dateLabel": "May 19, 2023", "bullets": ["Fixed a panic in the salud service"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.16.1", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.16.0", "date": "2023-05-17", "dateLabel": "May 17, 2023", "bullets": ["Status protocol now includes peer reachability and batch commitment", "Fixed last played round field in redistribution state endpoint", "Loosened pushsync protocol requirements"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.16.0", "breaking": true, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.2.0", "date": "2023-05-11", "dateLabel": "May 11, 2023", "bullets": ["Upgrade to latest bee-js"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.2.0", "breaking": false, "audience": "Everyone"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.15.0", "date": "2023-05-01", "dateLabel": "May 1, 2023", "bullets": ["Pushsync forwarding nodes multiplex the chunk to multiple storer nodes", "Blocklist endpoint correctly displays mode and reason", "Storage radius decrease threshold increased back to 50%"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.15.0", "breaking": true, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.14.1", "date": "2023-04-19", "dateLabel": "Apr 19, 2023", "bullets": ["Fix inaccurate active-node count reported to Swarm Scanner", "Light nodes are no longer rejected by peers with a full topology bin"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.14.1", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.14.0", "date": "2023-04-11", "dateLabel": "Apr 11, 2023", "bullets": ["Handshake protocol bumped for new redistribution contract", "New global \"sticky\" skiplist for the retrieval protocol", "New debugging \"status\" protocol for peer storage radius/reserve"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.14.0", "breaking": true, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.1.0", "date": "2023-03-29", "dateLabel": "Mar 29, 2023", "bullets": ["Add streaming upload for single files"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.1.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.0.1", "date": "2023-03-28", "dateLabel": "Mar 28, 2023", "bullets": ["Fix stamp invalid date error"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.0.1", "breaking": false, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v2.0.0", "date": "2023-03-16", "dateLabel": "Mar 16, 2023", "bullets": ["Drop node 12 support", "Upgrade bee-js to support bee 1.13", "Change \"supported version\" to \"tested with\""], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v2.0.0", "breaking": true, "audience": "Everyone"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.13.0", "date": "2023-03-06", "dateLabel": "Mar 6, 2023", "bullets": ["Skip the redistribution game on insufficient funds", "Redistribution endpoint panic fix", "Disallow unknown parameters in config"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.13.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v5.2.0", "date": "2023-02-20", "dateLabel": "Feb 20, 2023", "bullets": ["Add redistribution state endpoint"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v5.2.0", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.12.0", "date": "2023-02-16", "dateLabel": "Feb 16, 2023", "bullets": ["Puller also syncs proximity order bin with peers outside neighborhood", "Rewrote the retrieval protocol", "Increased pullsync request batch size"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.12.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v5.1.2", "date": "2023-02-03", "dateLabel": "Feb 3, 2023", "bullets": ["Update Ky HTTP library and restructure its usage to keep CommonJS backward compatibility"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v5.1.2", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.11.1", "date": "2023-01-20", "dateLabel": "Jan 20, 2023", "bullets": ["Ignore errors that are not fatal on the residual migration"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.11.1", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.11.0", "date": "2023-01-19", "dateLabel": "Jan 19, 2023", "bullets": ["Node interruptible while waiting for NAT initialization", "Batch synchronization can be gracefully suspended on interrupt", "Removed old overlay mining logic"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.11.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v5.1.1", "date": "2022-12-21", "dateLabel": "Dec 21, 2022", "bullets": ["Backward compatibility for wallet ep", "Staking ep url change"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v5.1.1", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.10.0", "date": "2022-12-20", "dateLabel": "Dec 20, 2022", "bullets": ["Rewrite of the puller and pullsync package", "localstore package heavily refactored", "Wallet endpoint fields renamed, new wallet address field"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.10.0", "breaking": true, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v5.1.0", "date": "2022-11-11", "dateLabel": "Nov 11, 2022", "bullets": ["Add readiness endpoint", "Staking endpoint support"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v5.1.0", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.9.0", "date": "2022-10-17", "dateLabel": "Oct 17, 2022", "bullets": ["Second phase of the storage incentives", "Deprecated the gateway mode", "Mined or new overlays preserved on db nuke"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.9.0", "breaking": true, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.8.2", "date": "2022-09-23", "dateLabel": "Sep 23, 2022", "bullets": ["New accurate reserve size calculation for depthmonitor"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.8.2", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.8.1", "date": "2022-09-15", "dateLabel": "Sep 15, 2022", "bullets": ["Postage stamp contract address update and batchstore reset", "Set stamp expired field to false if batch exists in batchstore"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.8.1", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.8.0", "date": "2022-09-13", "dateLabel": "Sep 13, 2022", "bullets": ["Postage contract update makes batches redistributable", "Overlay address calculation change", "Depth Monitor dynamically adjusts storage depth"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.8.0", "breaking": true, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v1.12.0", "date": "2022-08-31", "dateLabel": "Aug 31, 2022", "bullets": ["Add top level balance command", "Calculate and show stamp cost", "Display stamp expiration date"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.12.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v5.0.0", "date": "2022-07-28", "dateLabel": "Jul 28, 2022", "bullets": ["Removed interfaces DebugPostageBatch, NodesInfo", "cid property of UploadResultWithCid is now a function", "Enabled by default waiting for new postage batches to be usable"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v5.0.0", "breaking": true, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.7.0", "date": "2022-07-24", "dateLabel": "Jul 24, 2022", "bullets": ["Rolled back library updates from the previous release", "Improve postage snapshot bootstrapper reliability", "Add support for OPTIONS method on API endpoints"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.7.0", "breaking": true, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.6.3", "date": "2022-07-20", "dateLabel": "Jul 20, 2022", "bullets": ["Fix high CPU consumption of Bee nodes on mainnet", "Update to go 1.18", "Retry push sync when overdraft peer might be closest"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.6.3", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.6.2", "date": "2022-06-29", "dateLabel": "Jun 29, 2022", "bullets": ["Improve kademlia saturation peers count calculation", "Increase kademlia bit suffix length to improve bin population", "Make postage snapshot bootstrapper more resilient"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.6.2", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.6.1", "date": "2022-06-01", "dateLabel": "Jun 1, 2022", "bullets": ["Segment inclusion Merkle proofs added", "Logging reduced on startup during bootstrapping", "Peer connection attempt skipped if peer already blocklisted"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.6.1", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v4.1.1", "date": "2022-05-26", "dateLabel": "May 26, 2022", "bullets": ["Move sleep to have all code in src"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v4.1.1", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v4.1.0", "date": "2022-05-26", "dateLabel": "May 26, 2022", "bullets": ["Cids support", "Expose underlying undici error messages", "Support for waiting on stamp to be usable"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v4.1.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v4.0.0", "date": "2022-05-19", "dateLabel": "May 19, 2022", "bullets": ["Updated getReserveState() interface based on Bee 1.6.0", "Ens support for download methods", "Fetch specific feed index update"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v4.0.0", "breaking": true, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.6.0", "date": "2022-05-13", "dateLabel": "May 13, 2022", "bullets": ["Global pinning discontinued", "Nodes connect to mainnet by default", "Chain syncing errors again result in 24h blocking"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.6.0", "breaking": true, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v1.11.0", "date": "2022-04-14", "dateLabel": "Apr 14, 2022", "bullets": ["Add top level --yes option", "Display stamp label", "Update to bee-js 3.3.4 version"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.11.0", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v3.3.4", "date": "2022-04-12", "dateLabel": "Apr 12, 2022", "bullets": ["Nodeinfo interface", "Remove browser blob polyfill for service workers support"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.3.4", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.5.1", "date": "2022-04-07", "dateLabel": "Apr 7, 2022", "bullets": ["Hotfix release over v1.5.0"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.5.1", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v3.3.3", "date": "2022-03-25", "dateLabel": "Mar 25, 2022", "bullets": ["Relax es version requirements"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.3.3", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v3.3.2", "date": "2022-03-21", "dateLabel": "Mar 21, 2022", "bullets": ["Add cross-env to devDeps", "Add ultra light bee mode", "Replace deprecated type DebugPostageBatch with PostageBatch"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.3.2", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.5.0", "date": "2022-03-21", "dateLabel": "Mar 21, 2022", "bullets": ["Major changes to how the bee node stores data locally", "Allow duplicate handshakes", "Stamps endpoint amount value OpenAPI specification"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.5.0", "breaking": true, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v3.3.1", "date": "2022-02-16", "dateLabel": "Feb 16, 2022", "bullets": ["Patch release for issues introduced by the ESM hybrid build", "Utils.readableWebToNode() now requires a stream polyfill in browsers", "readable-stream made optional; js suffix added to ESM imports; minified browser bundle published"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.3.1", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v3.3.0", "date": "2022-02-10", "dateLabel": "Feb 10, 2022", "bullets": ["isSupportedVersion() renamed to isSupportedExactVersion(); old name deprecated", "isSupportedMainApiVersion() and isSupportedDebugApiVersion() added"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.3.0", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.4.3", "date": "2022-02-08", "dateLabel": "Feb 8, 2022", "bullets": ["Fix chainsync stream leak", "Revert libp2p update and increase config limits"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.4.3", "breaking": false, "audience": "Node operators"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.4.2", "date": "2022-02-08", "dateLabel": "Feb 8, 2022", "bullets": ["Increase kademlia minimum neighborhood size", "Avoid peer pruning while peer is blocklisted", "Refine chainsyncer logic to be less aggressive"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.4.2", "breaking": false, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v1.10.0", "date": "2022-02-04", "dateLabel": "Feb 4, 2022", "bullets": ["Add identity show command", "Add identity rename command", "Improve identity command workflows"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.10.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v3.2.0", "date": "2022-01-25", "dateLabel": "Jan 25, 2022", "bullets": ["DebugPostageBatch renamed to PostageBatch", "NodesInfo renamed to NodeInfo", "Direct upload support"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.2.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v1.9.0", "date": "2021-12-21", "dateLabel": "Dec 21, 2021", "bullets": ["Add feed download", "Add node info to status command", "Bzz.link support"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.9.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v3.1.0", "date": "2021-12-10", "dateLabel": "Dec 10, 2021", "bullets": ["Exposing chunk functionality", "Node endpoint support", "Stamp usage utility function"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.1.0", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.4.1", "date": "2021-12-08", "dateLabel": "Dec 8, 2021", "bullets": ["Time-based settlements enforce 10% of observed mainnet performance for light nodes", "Bee node creates Eth V3 compatible key by default", "Kademlia balancing improved"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.4.1", "breaking": true, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v1.8.0", "date": "2021-11-26", "dateLabel": "Nov 26, 2021", "bullets": ["Add bee 1.4.0 compatibility and upgrade to bee-js 3.0.0"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.8.0", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v3.0.0", "date": "2021-11-25", "dateLabel": "Nov 25, 2021", "bullets": ["Dropping postage stamps methods from Bee class", "Openapi versions in /health endpoint and methods"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v3.0.0", "breaking": true, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.4.0", "date": "2021-11-24", "dateLabel": "Nov 24, 2021", "bullets": ["Only nodes reachable from public CIDRs used for core protocols", "Deprecated /stamps endpoints on normal API removed", "Node waits up to ten minutes before forcing restart on stalled blockchain"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.4.0", "breaking": true, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v1.7.0", "date": "2021-11-18", "dateLabel": "Nov 18, 2021", "bullets": ["Add --stdin option to upload command", "Add --hide-usage option to stamp list command", "Add --header global option"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.7.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v2.1.1", "date": "2021-11-08", "dateLabel": "Nov 8, 2021", "bullets": ["Sourcemap", "Readable-stream should be dependency", "Limit scope of files published to npm"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v2.1.1", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v1.6.0", "date": "2021-11-04", "dateLabel": "Nov 4, 2021", "bullets": ["Add top level download command", "Display number of updates in feed print command", "Print curl commands in distinct color"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.6.0", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.3.0", "date": "2021-10-27", "dateLabel": "Oct 27, 2021", "bullets": ["Chainsync protocol blocks peers on different block hash", "Removed support for QUIC protocol", "Removed dead code from bitvector package"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.3.0", "breaking": true, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v1.5.0", "date": "2021-10-15", "dateLabel": "Oct 15, 2021", "bullets": ["Add bee 1.2.0 and bee-js 2.1.0 compatibility", "Add content-type flag and mime detection", "Add dilute and topup stamp commands"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.5.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v2.1.0", "date": "2021-10-13", "dateLabel": "Oct 13, 2021", "bullets": ["Increased max pss target limit", "Is reference retrievable support", "Topup and dilute batch methods"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v2.1.0", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.2.0", "date": "2021-10-07", "dateLabel": "Oct 7, 2021", "bullets": ["Avoid advertising private CIDR underlays to public network", "Kademlia periodically pings peers, blocklists non-responders", "Pushsync continues forwarding if replication fails"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.2.0", "breaking": false, "audience": "Node operators"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v1.4.0", "date": "2021-09-29", "dateLabel": "Sep 29, 2021", "bullets": ["Add manifest commands", "Improve error logging and troubleshooting", "Print bee api urls in status command"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.4.0", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v2.0.0", "date": "2021-09-23", "dateLabel": "Sep 23, 2021", "bullets": ["Requests reported with User-Agent: bee-js/<version>", "Utils.setDefaultHeaders() removed in favor of instance option", "Utils.hooks.* removed in favor of onRequest / onResponse instance options"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v2.0.0", "breaking": true, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v1.2.1", "date": "2021-08-27", "dateLabel": "Aug 27, 2021", "bullets": ["Bee 1.1.0 version reporting workaround"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v1.2.1", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v1.3.0", "date": "2021-08-25", "dateLabel": "Aug 25, 2021", "bullets": ["Add bee 1.1.0 compatibility", "Add immutable flag to stamp buy command", "Enforce explicit debug api when normal api is provided"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.3.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v1.2.0", "date": "2021-08-24", "dateLabel": "Aug 24, 2021", "bullets": ["List pending transactions", "Rebroadcast already created (pending) transaction", "Cancel a pending transaction"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v1.2.0", "breaking": false, "audience": "Developers"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.1.0", "date": "2021-08-23", "dateLabel": "Aug 23, 2021", "bullets": ["Renamed log field traceid to traceID", "Standalone mode phased out in favor of dev mode", "PATCH under /bzz endpoint moved to stewardship endpoint"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.1.0", "breaking": true, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v1.2.0", "date": "2021-07-21", "dateLabel": "Jul 21, 2021", "bullets": ["Add --curl global option", "Add auto-completion system", "Add spinner to feed operations"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.2.0", "breaking": false, "audience": "Everyone"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v1.1.1", "date": "2021-07-21", "dateLabel": "Jul 21, 2021", "bullets": ["Provide all request headers"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v1.1.1", "breaking": false, "audience": "Developers"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v1.1.0", "date": "2021-07-20", "dateLabel": "Jul 20, 2021", "bullets": ["Hooks system", "New tags endpoints"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v1.1.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v1.1.0", "date": "2021-07-05", "dateLabel": "Jul 5, 2021", "bullets": ["Switch to streaming upload in case of single files", "Add --encrypt to upload", "Add --drop-name to upload"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.1.0", "breaking": false, "audience": "Developers"}, {"repo": "cli", "repoLabel": "swarm-cli", "version": "v1.0.0", "date": "2021-06-22", "dateLabel": "Jun 22, 2021", "bullets": ["Add addresses command", "Add new stamp properties", "Add filter, sort and limit to stamp list"], "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.0.0", "breaking": false, "audience": "Node operators"}, {"repo": "beejs", "repoLabel": "bee-js", "version": "v1.0.0", "date": "2021-06-22", "dateLabel": "Jun 22, 2021", "bullets": ["Release 1.0.0 - bumps supported Bee version to 1.0.0 (mainnet launch)"], "link": "https://github.com/ethersphere/bee-js/releases/tag/v1.0.0", "breaking": false, "audience": "Everyone"}, {"repo": "bee", "repoLabel": "bee", "version": "v1.0.0", "date": "2021-06-21", "dateLabel": "Jun 21, 2021", "bullets": ["The mainnet will become operational", "Goerli testnet reset", "BZZ token addresses deployed"], "link": "https://github.com/ethersphere/bee/releases/tag/v1.0.0", "breaking": true, "audience": "Everyone"}];
+const REPOS = ['bee','beejs','cli'];
+const YEARS = [...new Set(DATA.map(d => d.date.slice(0,4)))].sort().reverse();
+
+const TOTALS = { bee: DATA.filter(d=>d.repo==='bee').length, beejs: DATA.filter(d=>d.repo==='beejs').length, cli: DATA.filter(d=>d.repo==='cli').length };
+document.getElementById('n-bee-tab').textContent = TOTALS.bee;
+document.getElementById('n-beejs-tab').textContent = TOTALS.beejs;
+document.getElementById('n-cli-tab').textContent = TOTALS.cli;
+
+let breakingOnly = false;
+let sinceFilter = null; // { repo, afterDate } — only entries strictly newer than afterDate, same repo
+let activeRepos = new Set(); // empty = show all repos
+// The repo filter is a mobile-only control (on desktop the repo tabs are just
+// labels), so it's ignored while the desktop layout is showing — otherwise a
+// ?repos= link from a phone would empty lanes with no way to clear them.
+const desktopLayout = window.matchMedia('(min-width: 641px)');
+function effectiveRepos() { return desktopLayout.matches ? new Set() : activeRepos; }
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function highlight(text, term) {
+  const safe = escapeHtml(text);
+  if (!term) return safe;
+  const escTerm = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return safe.replace(new RegExp('(' + escTerm + ')', 'ig'), '<mark>$1</mark>');
+}
+
+// Overshoots slightly past the target then settles back — a small "landing" bounce,
+// each lane travels a different distance but takes the same time, so they arrive together.
+function easeOutBack(t) {
+  const c1 = 0.45; // small overshoot — a gentle settle, not a spring
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+}
+function animateScrollTo(container, targetY, duration) {
+  const startY = container.scrollTop;
+  const clampedTarget = Math.max(0, Math.min(targetY, container.scrollHeight - container.clientHeight));
+  const distance = clampedTarget - startY;
+  const startTime = performance.now();
+  // Scroll snapping would re-snap after every frame of this animation, which flattens
+  // the easeOutBack overshoot into a plain glide. Stand it down for the duration and
+  // put it back at the end — the target is itself a snap position, so nothing jumps.
+  const prevSnap = container.style.scrollSnapType;
+  container.style.scrollSnapType = 'none';
+  function step(now) {
+    const elapsed = now - startTime;
+    const t = Math.min(elapsed / duration, 1);
+    container.scrollTop = startY + distance * easeOutBack(t);
+    if (t < 1) requestAnimationFrame(step);
+    else container.style.scrollSnapType = prevSnap;
+  }
+  requestAnimationFrame(step);
+}
+
+function buildAxis() {
+  const axis = document.getElementById('axis');
+  axis.innerHTML = '';
+  YEARS.forEach(y => {
+    const el = document.createElement('div');
+    el.className = 'axis-year';
+    el.textContent = y;
+    el.dataset.year = y;
+    el.title = 'Jump to ' + y;
+    el.addEventListener('click', () => {
+      // First pass: work out how far each lane actually needs to travel, so the
+      // shared duration reflects the longest trip rather than a fixed guess.
+      const jobs = [];
+      let maxDistance = 0;
+      REPOS.forEach(repo => {
+        const target = document.getElementById('year-' + repo + '-' + y);
+        const laneEl = document.getElementById('lane-' + repo);
+        if (target && laneEl) {
+          // Measure against the lane itself (offsetTop would be relative to <body>,
+          // overshooting by everything above the lanes) and aim at the year's first
+          // visible card, leaving the same 10px gap as the lane's initial view.
+          const firstRow = [...target.querySelectorAll('.row')].find(r => !r.classList.contains('hidden-search'));
+          const anchor = firstRow || target;
+          const offsetInLane = anchor.getBoundingClientRect().top - laneEl.getBoundingClientRect().top + laneEl.scrollTop;
+          const destination = Math.max(0, Math.min(offsetInLane - 10, laneEl.scrollHeight - laneEl.clientHeight));
+          const distance = Math.abs(destination - laneEl.scrollTop);
+          maxDistance = Math.max(maxDistance, distance);
+          jobs.push({ laneEl, destination });
+        }
+      });
+      const duration = Math.min(1700, Math.max(500, maxDistance * 0.55));
+      jobs.forEach(job => animateScrollTo(job.laneEl, job.destination, duration));
+    });
+    axis.appendChild(el);
+  });
+}
+
+function renderMobile(filterText) {
+  const list = document.getElementById('mobileList');
+  list.innerHTML = '';
+  const items = DATA
+    .filter(d => (!breakingOnly || d.breaking))
+    .filter(d => !sinceFilter || (d.repo === sinceFilter.repo && d.date > sinceFilter.afterDate))
+    .filter(d => activeRepos.size === 0 || activeRepos.has(d.repo))
+    .filter(d => {
+      const haystack = (d.version + ' ' + d.bullets.join(' ')).toLowerCase();
+      return !filterText || haystack.includes(filterText.toLowerCase());
+    })
+    .sort((a,b) => b.date.localeCompare(a.date));
+
+  const repoLabels = { bee: 'bee', beejs: 'bee-js', cli: 'swarm-cli' };
+  let lastYear = null;
+  items.forEach(item => {
+    const year = item.date.slice(0,4);
+    if (year !== lastYear) {
+      const marker = document.createElement('div');
+      marker.id = 'mob-year-' + year;
+      marker.style.position = 'relative'; marker.style.top = '-70px'; // offset for sticky header
+      list.appendChild(marker);
+      lastYear = year;
+    }
+    const isEmpty = item.bullets.length === 0;
+    const row = document.createElement('div');
+    row.className = 'mob-entry ' + item.repo + (isEmpty ? ' empty' : '');
+    row.style.setProperty('--repo-color', item.repo === 'bee' ? 'var(--bee)' : item.repo === 'beejs' ? 'var(--beejs)' : 'var(--cli)');
+    const verHtml = highlight(item.version, filterText) + (item.breaking ? '<span class="breaking-badge">breaking</span>' : '');
+    row.innerHTML = `
+      <div class="mob-top"><span class="mob-badge">${repoLabels[item.repo]}</span></div>
+      <div class="mob-ver">${verHtml}</div>
+      <div class="mob-date">${item.dateLabel}</div>
+      ${isEmpty ? '<div class="placeholder">no changelog body</div>' : '<ul>' + item.bullets.map(b => `<li>${highlight(b, filterText)}</li>`).join('') + '</ul>'}
+      <a href="${item.link}" target="_blank" rel="noopener">GitHub →</a>`;
+    list.appendChild(row);
+  });
+
+  buildYearScroller();
+  updateMobileCurrentYear(); // the rebuilt pills start with none highlighted
+}
+
+function buildYearScroller() {
+  const scroller = document.getElementById('yearScroller');
+  scroller.innerHTML = '';
+  YEARS.forEach(y => {
+    const pill = document.createElement('div');
+    pill.className = 'year-pill';
+    pill.textContent = y;
+    pill.dataset.year = y;
+    pill.addEventListener('click', () => {
+      const target = document.getElementById('mob-year-' + y);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    scroller.appendChild(pill);
+  });
+}
+
+function updateMobileCurrentYear() {
+  const markers = [...document.querySelectorAll('[id^="mob-year-"]')];
+  // Until a year marker scrolls past the line (i.e. at the top of the list), the
+  // newest year shown is current — falling back to the oldest highlighted 2021.
+  let current = markers.length ? markers[0].id.replace('mob-year-', '') : YEARS[0];
+  let closest = -Infinity;
+  markers.forEach(m => {
+    const rect = m.getBoundingClientRect();
+    if (rect.top <= 90 && rect.top > closest) { closest = rect.top; current = m.id.replace('mob-year-', ''); }
+  });
+  document.querySelectorAll('.year-pill').forEach(p => {
+    const active = p.dataset.year === current;
+    p.classList.toggle('active', active);
+    if (active) p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+}
+window.addEventListener('scroll', updateMobileCurrentYear, { passive: true });
+
+// Mimics sticky positioning via real position:fixed, toggled by scroll math,
+// since native position:sticky proved unreliable in this environment.
+let yearScrollerNaturalTop = null;
+function pinYearScroller() {
+  const outer = document.getElementById('yearScrollerOuter');
+  const placeholder = document.getElementById('yearScrollerPlaceholder');
+  if (getComputedStyle(outer).display === 'none') return; // desktop view, not applicable
+  if (yearScrollerNaturalTop === null || !outer.classList.contains('js-pinned')) {
+    // capture natural position only while unpinned, so it doesn't drift once fixed
+    if (!outer.classList.contains('js-pinned')) {
+      yearScrollerNaturalTop = outer.getBoundingClientRect().top + window.scrollY;
+    }
+  }
+  const shouldPin = window.scrollY >= yearScrollerNaturalTop;
+  if (shouldPin && !outer.classList.contains('js-pinned')) {
+    placeholder.style.height = outer.offsetHeight + 'px';
+    placeholder.classList.add('show');
+    outer.classList.add('js-pinned');
+  } else if (!shouldPin && outer.classList.contains('js-pinned')) {
+    outer.classList.remove('js-pinned');
+    placeholder.classList.remove('show');
+  }
+}
+window.addEventListener('scroll', pinYearScroller, { passive: true });
+window.addEventListener('resize', () => { yearScrollerNaturalTop = null; });
+setTimeout(pinYearScroller, 300); // initial check after layout settles
+
+function render(filterText) {
+  let totalVisible = 0;
+  const perLaneVisible = { bee: 0, beejs: 0, cli: 0 };
+  REPOS.forEach(repo => {
+    const container = document.getElementById('rows-' + repo);
+    container.innerHTML = '';
+    let lastYear = null;
+    const items = DATA.filter(d => d.repo === repo).sort((a,b) => b.date.localeCompare(a.date));
+    items.forEach(item => {
+      const year = item.date.slice(0,4);
+      const haystack = (item.version + ' ' + item.bullets.join(' ')).toLowerCase();
+      const matchesText = !filterText || haystack.includes(filterText.toLowerCase());
+      const matchesBreaking = !breakingOnly || item.breaking;
+      const matchesSince = !sinceFilter || (item.repo === sinceFilter.repo && item.date > sinceFilter.afterDate);
+      const shownRepos = effectiveRepos();
+      const matchesRepo = shownRepos.size === 0 || shownRepos.has(repo);
+      const show = matchesText && matchesBreaking && matchesSince && matchesRepo;
+      if (show) { totalVisible++; perLaneVisible[repo]++; }
+
+      if (year !== lastYear) {
+        const yg = document.createElement('div');
+        yg.className = 'year-group';
+        yg.dataset.year = year;
+        yg.id = 'year-' + repo + '-' + year;
+        container.appendChild(yg);
+        lastYear = year;
+      }
+      const groups = container.querySelectorAll('.year-group');
+      const target = groups[groups.length - 1];
+
+      const row = document.createElement('div');
+      const isEmpty = item.bullets.length === 0;
+      row.className = 'row' + (show ? '' : ' hidden-search') + (isEmpty ? ' empty' : '');
+      const verHtml = highlight(item.version, filterText) + (item.breaking ? '<span class="breaking-badge">breaking</span>' : '');
+      row.innerHTML = `
+        <div class="ver">${verHtml}</div>
+        <div class="date">${item.dateLabel}</div>
+        ${isEmpty ? '<div class="placeholder">no changelog body</div>' : '<ul>' + item.bullets.map(b => `<li>${highlight(b, filterText)}</li>`).join('') + '</ul>'}
+        <a href="${item.link}" target="_blank" rel="noopener">GitHub →</a>`;
+      target.appendChild(row);
+    });
+  });
+  document.getElementById('count').textContent = totalVisible + ' / ' + DATA.length + ' entries';
+  document.getElementById('noresults').style.display = totalVisible === 0 ? 'block' : 'none';
+
+  const filtering = !!filterText || breakingOnly || effectiveRepos().size > 0;
+  REPOS.forEach(repo => {
+    document.getElementById('n-' + repo + '-tab').textContent = filtering
+      ? perLaneVisible[repo] + '/' + TOTALS[repo]
+      : TOTALS[repo];
+  });
+
+  // keep URL in sync so a search can be shared as a link
+  const params = new URLSearchParams();
+  if (filterText) params.set('q', filterText);
+  if (sinceFilter) params.set('sinceRepo', sinceFilter.repo);
+  if (sinceFilter) params.set('sinceDate', sinceFilter.afterDate);
+  if (breakingOnly) params.set('breaking', '1');
+  if (activeRepos.size) params.set('repos', [...activeRepos].join(','));
+  const qs = params.toString();
+  try {
+    history.replaceState(null, '', qs ? ('?' + qs) : location.pathname);
+  } catch (err) {
+    // Some embedded/sandboxed contexts (e.g. srcdoc iframes) block history URL changes.
+    // The rest of the page works fine either way — just skip the shareable-link update here.
+  }
+}
+
+let isolated = null; // now only ever set by the "since" flow, not by clicking a lane header
+
+// --- "What's changed since your version?" panel ---
+const repoLabels = { bee: 'bee', beejs: 'bee-js', cli: 'swarm-cli' };
+
+// Generic wiring for a .custom-select: click trigger to open/close, click an
+// option to select it (updates trigger text + data-value), click outside to close.
+function wireCustomSelect(id, onChange) {
+  const el = document.getElementById(id);
+  const trigger = el.querySelector('.custom-select-trigger');
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    document.querySelectorAll('.custom-select.open').forEach(o => { if (o !== el) o.classList.remove('open'); });
+    el.classList.toggle('open');
+  });
+  el.addEventListener('click', (e) => {
+    const opt = e.target.closest('.custom-select-option');
+    if (!opt) return;
+    el.dataset.value = opt.dataset.value;
+    trigger.textContent = opt.textContent;
+    el.classList.remove('open');
+    if (onChange) onChange(opt.dataset.value);
+  });
+}
+document.addEventListener('click', () => {
+  document.querySelectorAll('.custom-select.open').forEach(o => o.classList.remove('open'));
+});
+
+function populateSinceVersions() {
+  const repo = document.getElementById('sinceRepo').dataset.value;
+  const versionSelect = document.getElementById('sinceVersion');
+  const panel = versionSelect.querySelector('.custom-select-panel');
+  const trigger = versionSelect.querySelector('.custom-select-trigger');
+  const options = DATA.filter(d => d.repo === repo).sort((a,b) => b.date.localeCompare(a.date));
+  panel.innerHTML = options.map(d => `<div class="custom-select-option" data-value="${d.date}">${d.version} — ${d.dateLabel}</div>`).join('');
+  if (options.length) {
+    versionSelect.dataset.value = options[0].date;
+    trigger.textContent = options[0].version + ' — ' + options[0].dateLabel;
+  }
+}
+
+wireCustomSelect('sinceRepo', () => populateSinceVersions());
+wireCustomSelect('sinceVersion');
+
+document.getElementById('sinceToggle').addEventListener('click', () => {
+  const panel = document.getElementById('sincePanel');
+  const isOpen = panel.classList.toggle('open');
+  document.getElementById('sinceToggle').classList.toggle('open', isOpen);
+  if (isOpen) populateSinceVersions();
+});
+
+document.getElementById('sinceGo').addEventListener('click', () => {
+  const repo = document.getElementById('sinceRepo').dataset.value;
+  const afterDate = document.getElementById('sinceVersion').dataset.value;
+  sinceFilter = { repo, afterDate };
+
+  isolated = repo;
+  updateLaneDimming();
+
+  const since = DATA.find(d => d.repo === repo && d.date === afterDate);
+  const newer = DATA.filter(d => d.repo === repo && d.date > afterDate);
+  const breakingCount = newer.filter(d => d.breaking).length;
+
+  const topicCounts = {};
+  newer.forEach(item => { classifyTopics(item).forEach(t => { topicCounts[t] = (topicCounts[t] || 0) + 1; }); });
+
+  const summary = document.getElementById('sinceSummary');
+  summary.classList.add('open');
+  summary.innerHTML = `
+    <span>${newer.length} release${newer.length === 1 ? '' : 's'} since${breakingCount ? `<span class="breaking-note"> · ${breakingCount} breaking</span>` : ''}</span>
+    <span class="clear" id="sinceClear" role="button" tabindex="0" title="Clear the filter" aria-label="Clear the filter">✕</span>`;
+  document.getElementById('sinceClear').addEventListener('click', clearSinceFilter);
+  document.getElementById('sinceClear').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clearSinceFilter(); }
+  });
+
+
+  render(document.getElementById('q').value);
+  renderMobile(document.getElementById('q').value);
+});
+
+// A lane is dimmed while the "since" flow focuses another repo, or while a repo
+// tab (mobile) selects another repo. Recomputed from that state every time, so
+// clearing either one restores the lanes instead of leaving them stuck dimmed.
+function updateLaneDimming() {
+  document.querySelectorAll('.lane').forEach(lane => {
+    const repo = lane.id.replace('lane-', '');
+    const outsideSince = !!sinceFilter && sinceFilter.repo !== repo;
+    const shownRepos = effectiveRepos();
+    const outsideRepos = shownRepos.size > 0 && !shownRepos.has(repo);
+    lane.classList.toggle('dimmed', outsideSince || outsideRepos);
+  });
+}
+
+function clearSinceFilter() {
+  sinceFilter = null;
+  document.getElementById('sinceSummary').classList.remove('open');
+  updateLaneDimming();
+  render(document.getElementById('q').value);
+  renderMobile(document.getElementById('q').value);
+}
+
+document.getElementById('breakingToggle').addEventListener('click', () => {
+  breakingOnly = !breakingOnly;
+  document.getElementById('breakingToggle').classList.toggle('active', breakingOnly);
+  render(document.getElementById('q').value); renderMobile(document.getElementById('q').value);
+});
+
+document.querySelectorAll('.repo-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    if (window.matchMedia('(min-width: 641px)').matches) return; // desktop: informational only
+    const r = tab.dataset.repo;
+    const alreadyActive = activeRepos.has(r);
+    activeRepos.clear();
+    document.querySelectorAll('.repo-tab').forEach(t => t.classList.remove('active'));
+    if (!alreadyActive) {
+      activeRepos.add(r);
+      tab.classList.add('active');
+    }
+    // On desktop, empty lanes look broken rather than isolated — dim the ones
+    // not selected instead, the same treatment the "since" flow already uses.
+    updateLaneDimming();
+    render(document.getElementById('q').value);
+    renderMobile(document.getElementById('q').value);
+  });
+});
+
+document.getElementById('q').addEventListener('input', e => { render(e.target.value); renderMobile(e.target.value); });
+
+// "/" focuses search from anywhere on the page; Escape clears it
+window.addEventListener('keydown', e => {
+  const q = document.getElementById('q');
+  if (e.key === '/' && document.activeElement !== q) {
+    e.preventDefault();
+    q.focus();
+  } else if (e.key === 'Escape' && document.activeElement === q) {
+    q.value = '';
+    q.blur();
+    render('');
+  }
+});
+
+buildAxis();
+populateSinceVersions();
+
+// restore state from a shared URL, if present
+const initParams = new URLSearchParams(location.search);
+const initQ = initParams.get('q') || '';
+const initBreaking = initParams.get('breaking') === '1';
+const initRepos = (initParams.get('repos') || '').split(',').filter(Boolean);
+if (initQ) document.getElementById('q').value = initQ;
+if (initBreaking) {
+  breakingOnly = true;
+  document.getElementById('breakingToggle').classList.add('active');
+}
+initRepos.forEach(r => {
+  activeRepos.add(r);
+  const tab = document.querySelector('.repo-tab[data-repo="' + r + '"]');
+  if (tab) tab.classList.add('active');
+});
+updateLaneDimming();
+render(initQ);
+renderMobile(initQ);
+// Re-apply when the layout flips (rotate / resize), since the repo filter only counts on mobile.
+desktopLayout.addEventListener('change', () => {
+  updateLaneDimming();
+  render(document.getElementById('q').value);
+});
+updateMobileCurrentYear();
+
+function updateCurrentYear() {
+  const beeLane = document.getElementById('lane-bee');
+  const threshold = beeLane.getBoundingClientRect().top + 4; // lane no longer has its own internal header
+  const markers = beeLane.querySelectorAll('.year-group[data-year]');
+  let current = YEARS[YEARS.length - 1];
+  let closest = -Infinity;
+  markers.forEach(m => {
+    const rect = m.getBoundingClientRect();
+    if (rect.top <= threshold && rect.top > closest) { closest = rect.top; current = m.dataset.year; }
+  });
+  document.querySelectorAll('.axis-year').forEach(el => {
+    el.classList.toggle('active', el.dataset.year === current);
+  });
+}
+// Each lane now scrolls independently, so a window-level scroll listener alone
+// would miss it — listen on each lane directly. The 'bee' lane is used as the
+// reference for which year is "current", since the primary interaction (clicking
+// a year) keeps all three in sync; manually scrolling just one lane out of sync
+// won't move the indicator until bee's own position changes.
+REPOS.forEach(repo => {
+  document.getElementById('lane-' + repo).addEventListener('scroll', updateCurrentYear, { passive: true });
+});
+window.addEventListener('scroll', updateCurrentYear, { passive: true });
+updateCurrentYear();
+</script>
+</body>
+</html>

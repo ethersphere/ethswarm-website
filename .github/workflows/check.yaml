@@ -1,0 +1,105 @@
+name: Check
+
+# PRs into staging get the quick checks: lint, build and the link crawl. The full browser
+# suite runs on PRs into main and after every merge into staging.
+on:
+  pull_request:
+    branches:
+      - staging
+      - main
+  push:
+    branches:
+      - staging
+
+permissions:
+  contents: read
+
+# A new push to a PR (or to staging) cancels the run still going for the previous one.
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+
+  # Whether the PR touches anything that ends up in the built site. Notes, docs and repo
+  # metadata don't, so e2e is skipped for them. The workflow itself still runs on every PR:
+  # `check` is required on main, and a skipped workflow would leave it pending.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      site: ${{ steps.diff.outputs.site }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT" != pull_request ] || git diff --name-only "$BASE" HEAD | grep -qvE '^(README\.md|CLAUDE\.md|\.claude/|docs/|design/|\.github/ISSUE_TEMPLATE/|\.github/CODEOWNERS)'; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "site=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  # PRs into staging: every link on the site leads somewhere, at a root and under
+  # /bzz/<hash>/ (tests/links.spec.ts). Plain HTTP requests, so no browser is installed.
+  links:
+    needs: changes
+    if: github.event_name == 'pull_request' && github.base_ref == 'staging' && needs.changes.outputs.site == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:e2e -- tests/links.spec.ts
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+  # Browser tests (tests/): every page and link, anchors in view, the clicks that matter,
+  # at a root and under /bzz/<hash>/. Links to other sites are checked weekly instead
+  # (external-links.yaml): they flake and shouldn't block a merge.
+  e2e:
+    needs: changes
+    if: needs.changes.outputs.site == 'true' && (github.event_name != 'pull_request' || github.base_ref == 'main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

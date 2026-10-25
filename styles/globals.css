@@ -3,7 +3,1023 @@
 @import "./tokens.css";
 
 @layer base {
-  body {
-    @apply bg-page-bg text-text-primary type-body;
+  :root {
+    /* Native controls (selects, scrollbars) in their dark form, to match the design. */
+    color-scheme: dark;
   }
+  body {
+    @apply bg-bg-page text-text-primary type-body;
+    /* Grayscale smoothing, as Figma draws text: macOS's default thickens light text on dark. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/*
+ * Main menu, dark (Figma 7363:533, "nav / dark"): a soft light line under the hovered,
+ * open or current item, and a black band that dims the page under an open dropdown.
+ * 75% black, full bleed (#19, 13 Oct; 50% in #8): artwork now runs under the nav, and the
+ * menu names must hold against it (6.07:1 at 75%).
+ */
+@layer components {
+  .nav-indicator {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-text-primary) 55%, transparent) 15%,
+      color-mix(in srgb, var(--color-text-primary) 55%, transparent) 85%,
+      transparent
+    );
+  }
+  .nav-dim {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg-page) 75%, transparent) 84%,
+      transparent
+    );
+  }
+
+  /* Below 1024 the nav has no bar (#43): one shade, 120 tall, black at the top edge fading to nothing. */
+  @media (width < 64rem) {
+    .nav-shade::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: -1;
+      height: 7.5rem;
+      pointer-events: none;
+      background: linear-gradient(180deg, var(--color-bg-page), transparent);
+    }
+  }
+
+  /* The menu below 1024 (#44): its own backdrop, the same on every page (menu · closed 8020:11810):
+     the artwork across its top, faded into page black, under a dim; the page does not show
+     through (Gasper, 24 Oct: the page's own hero showed behind it). The export carries a 68% dim;
+     the flat layer over it takes that to 90% (Andrea, #44, 25 Oct: 1 - 0.32 x 0.3125 = 0.90). */
+  .menu-dim {
+    background: linear-gradient(color-mix(in srgb, var(--color-bg-page) 68.75%, transparent)),
+      url("./images/menu-backdrop.webp") top / 100% auto no-repeat, var(--color-bg-page);
+  }
+  @media (min-resolution: 1.5dppx) {
+    .menu-dim {
+      background: linear-gradient(color-mix(in srgb, var(--color-bg-page) 68.75%, transparent)),
+        url("./images/menu-backdrop-2x.webp") top / 100% auto no-repeat, var(--color-bg-page);
+    }
+  }
+}
+
+/*
+ * The dot field behind the Release Catalog header (Figma 7511:149, 8 Oct): Andrea's 2x
+ * export (2880x784, shown at 1440x392) plus a 1x copy for ordinary screens. Referenced
+ * from CSS so it resolves in dev, in the build and at any path. The shading over it is
+ * separate shapes, in HeroDotField.
+ */
+@layer components {
+  .dot-field {
+    background-image: url("./images/dot-field.webp");
+  }
+  /* A media query, not image-set(): the build only rewrites a plain url(). */
+  @media (min-resolution: 1.5dppx) {
+    .dot-field {
+      background-image: url("./images/dot-field-2x.webp");
+    }
+  }
+}
+
+/*
+ * The rule above the footer (Figma "stroke — horizon (tapering)", 7514:149): it fades in
+ * from the left and thickens from nothing to 1.5px at the right edge.
+ */
+@layer components {
+  .horizon-rule {
+    height: 1.5px;
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-horizon) 35%, transparent) 50%,
+      color-mix(in srgb, var(--color-light-horizon) 95%, transparent)
+    );
+  }
+}
+
+/*
+ * Section artwork (Grants frame 7558:2097, Collaborations frame 7523:2789), each a 2x export with a 1x copy for ordinary
+ * screens, as with .dot-field above. The shading over them is separate shapes.
+ */
+@layer components {
+  .art-grants-hero { background-image: url("./images/grants-hero.webp"); }
+  .art-dots-glance { background-image: url("./images/dot-field-glance.webp"); }
+  .art-dots-next { background-image: url("./images/dot-field-next.webp"); }
+  .art-dots-next-768 { background-image: url("./images/dots-next-768.webp"); }
+  .art-dots-funded { background-image: url("./images/dot-field-funded.webp"); }
+  .art-collaborations-hero { background-image: url("./images/collaborations-hero.webp"); }
+  .art-dots-month { background-image: url("./images/dot-field-month.webp"); }
+  .art-blog-masthead { background-image: url("./images/blog-masthead.webp"); }
+  .art-blog-masthead-category { background-image: url("./images/blog-masthead-category.webp"); }
+  .art-blog-masthead-post { background-image: url("./images/blog-masthead-post.webp"); }
+  .art-dot-band-index { background-image: url("./images/dot-band-index.webp"); }
+  .art-dot-band-post { background-image: url("./images/dot-band-post.webp"); }
+  .art-dot-band-category { background-image: url("./images/dot-band-category.webp"); }
+  .art-landing-hero { background-image: url("./images/landing-hero.webp"); }
+  .art-inside-hero { background-image: url("./images/inside-hero.webp"); }
+  .art-vision-hero { background-image: url("./images/vision-hero.webp"); }
+  .art-vision-principles { background-image: url("./images/vision-principles.webp"); }
+  .art-vision-principles-768 { background-image: url("./images/vision-principles-768.webp"); }
+  /* the four panels of vision-principles, one per card, for widths where the cards leave the
+     places the picture puts them (below 1280); cut from the 2x file at the 1440 card boxes */
+  .art-vision-principle-1 { background-image: url("./images/vision-principle-1.webp"); }
+  .art-vision-principle-2 { background-image: url("./images/vision-principle-2.webp"); }
+  .art-vision-principle-3 { background-image: url("./images/vision-principle-3.webp"); }
+  .art-vision-principle-4 { background-image: url("./images/vision-principle-4.webp"); }
+  .art-vision-manifesto { background-image: url("./images/vision-manifesto.webp"); }
+  .art-vision-manifesto-390 { background-image: url("./images/vision-manifesto-390.webp"); }
+  .art-vision-manifesto-768 { background-image: url("./images/vision-manifesto-768.webp"); }
+  .art-inside-glance { background-image: url("./images/inside-glance.webp"); }
+  .art-inside-incentives-390 { background-image: url("./images/inside-incentives-390.webp"); }
+  .art-inside-incentives { background-image: url("./images/inside-incentives.webp"); }
+  .art-landing-book { background-image: url("./images/landing-book.webp"); }
+  .art-possibility-signature { background-image: url("./images/possibility-signature.webp"); }
+  .art-possibility-signature-390 { background-image: url("./images/possibility-signature-390.webp"); }
+  .art-possibility-signature-768 { background-image: url("./images/possibility-signature-768.webp"); }
+  .art-access-hero { background-image: url("./images/access-hero.webp"); }
+  .art-events-hero { background-image: url("./images/events-hero.webp"); }
+  .art-devhub-hero { background-image: url("./images/devhub-hero.webp"); }
+  .art-devhub-band { background-image: url("./images/devhub-band.webp"); }
+  .art-devhub-band-768 { background-image: url("./images/devhub-buildwith-768.webp"); }
+  .art-devhub-top-390 { background-image: url("./images/devhub-hero-390.webp"); }
+  .art-collab-top-390 { background-image: url("./images/collaborations-hero-390.webp"); }
+  .art-tokenomics-top-390 { background-image: url("./images/tokenomics-hero-390.webp"); }
+  .art-blog-top-390 { background-image: url("./images/blog-masthead-390.webp"); }
+  .art-blog-category-top-390 { background-image: url("./images/blog-masthead-category-390.webp"); }
+  .art-blog-post-top-390 { background-image: url("./images/blog-masthead-post-390.webp"); }
+  .art-run-top-390 { background-image: url("./images/run-hero-390.webp"); }
+  .art-access-top-390 { background-image: url("./images/access-hero-390.webp"); }
+  .art-grants-top-390 { background-image: url("./images/grants-hero-390.webp"); }
+  .art-run-hero { background-image: url("./images/run-hero.webp"); }
+  .art-run-glance { background-image: url("./images/run-glance.webp"); }
+  .art-run-band { background-image: url("./images/run-band.webp"); }
+  .art-run-personas-390 { background-image: url("./images/run-personas-390.webp"); }
+  .art-tokenomics-hero { background-image: url("./images/tokenomics-hero.webp"); }
+  .art-tokenomics-glance { background-image: url("./images/tokenomics-glance.webp"); }
+  @media (min-resolution: 1.5dppx) {
+    .art-grants-hero { background-image: url("./images/grants-hero-2x.webp"); }
+    .art-events-hero { background-image: url("./images/events-hero-2x.webp"); }
+    .art-dots-glance { background-image: url("./images/dot-field-glance-2x.webp"); }
+    .art-dots-next { background-image: url("./images/dot-field-next-2x.webp"); }
+    .art-dots-next-768 { background-image: url("./images/dots-next-768-2x.webp"); }
+    .art-dots-funded { background-image: url("./images/dot-field-funded-2x.webp"); }
+    .art-collaborations-hero { background-image: url("./images/collaborations-hero-2x.webp"); }
+    .art-dots-month { background-image: url("./images/dot-field-month-2x.webp"); }
+    .art-blog-masthead { background-image: url("./images/blog-masthead-2x.webp"); }
+    .art-blog-masthead-category { background-image: url("./images/blog-masthead-category-2x.webp"); }
+    .art-blog-masthead-post { background-image: url("./images/blog-masthead-post-2x.webp"); }
+    .art-dot-band-index { background-image: url("./images/dot-band-index-2x.webp"); }
+    .art-dot-band-post { background-image: url("./images/dot-band-post-2x.webp"); }
+    .art-dot-band-category { background-image: url("./images/dot-band-category-2x.webp"); }
+    .art-landing-hero { background-image: url("./images/landing-hero-2x.webp"); }
+    .art-inside-hero { background-image: url("./images/inside-hero-2x.webp"); }
+    .art-vision-hero { background-image: url("./images/vision-hero-2x.webp"); }
+    .art-vision-principles { background-image: url("./images/vision-principles-2x.webp"); }
+    .art-vision-principles-768 { background-image: url("./images/vision-principles-768-2x.webp"); }
+    .art-vision-manifesto { background-image: url("./images/vision-manifesto-2x.webp"); }
+    .art-vision-manifesto-390 { background-image: url("./images/vision-manifesto-390-2x.webp"); }
+    .art-vision-manifesto-768 { background-image: url("./images/vision-manifesto-768-2x.webp"); }
+    .art-inside-glance { background-image: url("./images/inside-glance-2x.webp"); }
+    .art-inside-incentives-390 { background-image: url("./images/inside-incentives-390-2x.webp"); }
+    .art-inside-incentives { background-image: url("./images/inside-incentives-2x.webp"); }
+    .art-landing-book { background-image: url("./images/landing-book-2x.webp"); }
+    .art-possibility-signature { background-image: url("./images/possibility-signature-2x.webp"); }
+    .art-possibility-signature-390 { background-image: url("./images/possibility-signature-390-2x.webp"); }
+    .art-possibility-signature-768 { background-image: url("./images/possibility-signature-768-2x.webp"); }
+    .art-access-hero { background-image: url("./images/access-hero-2x.webp"); }
+    .art-devhub-hero { background-image: url("./images/devhub-hero-2x.webp"); }
+    .art-devhub-band { background-image: url("./images/devhub-band-2x.webp"); }
+    .art-devhub-band-768 { background-image: url("./images/devhub-buildwith-768-2x.webp"); }
+    .art-devhub-top-390 { background-image: url("./images/devhub-hero-390-2x.webp"); }
+    .art-collab-top-390 { background-image: url("./images/collaborations-hero-390-2x.webp"); }
+    .art-tokenomics-top-390 { background-image: url("./images/tokenomics-hero-390-2x.webp"); }
+    .art-blog-top-390 { background-image: url("./images/blog-masthead-390-2x.webp"); }
+    .art-blog-category-top-390 { background-image: url("./images/blog-masthead-category-390-2x.webp"); }
+    .art-blog-post-top-390 { background-image: url("./images/blog-masthead-post-390-2x.webp"); }
+    .art-run-top-390 { background-image: url("./images/run-hero-390-2x.webp"); }
+    .art-access-top-390 { background-image: url("./images/access-hero-390-2x.webp"); }
+    .art-grants-top-390 { background-image: url("./images/grants-hero-390-2x.webp"); }
+    .art-run-hero { background-image: url("./images/run-hero-2x.webp"); }
+    .art-run-glance { background-image: url("./images/run-glance-2x.webp"); }
+    .art-run-band { background-image: url("./images/run-band-2x.webp"); }
+    .art-run-personas-390 { background-image: url("./images/run-personas-390-2x.webp"); }
+    .art-tokenomics-hero { background-image: url("./images/tokenomics-hero-2x.webp"); }
+    .art-tokenomics-glance { background-image: url("./images/tokenomics-glance-2x.webp"); }
+  }
+}
+
+/*
+ * A card border lit toward its right edge ("Card / Destination", 7639:1584): line/default
+ * at the left, light/edge at the right.
+ */
+@layer components {
+  .lit-border {
+    border-image: linear-gradient(90deg, var(--color-line-default), var(--color-light-edge)) 1;
+  }
+  /* "Card / Destination", Level=Content, State=Hover: the outline and the lit edge take their
+     hover roles (line/hover, light/edge-hover) along with the surface (#13). */
+  .lit-border-hover:hover,
+  .lit-border-hover:focus-visible {
+    border-image: linear-gradient(90deg, var(--color-line-hover), var(--color-light-edge-hover)) 1;
+  }
+}
+
+/*
+ * A row list's hover ("Client row" / "Horizon row", 7728:1854, 7733:1928): the rules above
+ * and below the row under the pointer light up, running 16px past the column on both
+ * sides. `--row-gap` is the space between the row and its rules (16px, or 24px).
+ */
+@layer components {
+  .row-lit {
+    position: relative;
+    --row-gap: 1rem;
+  }
+  .row-lit::before,
+  .row-lit::after {
+    content: "";
+    position: absolute;
+    inset-inline: -1rem;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-edge) 75%, transparent) 25%,
+      color-mix(in srgb, var(--color-light-glint) 90%, transparent) 82%,
+      transparent
+    );
+  }
+  .row-lit::before {
+    top: calc(-1px - var(--row-gap));
+  }
+  .row-lit::after {
+    bottom: calc(-1 * var(--row-gap));
+  }
+  /* Only where there is a pointer to hover with: on a touch screen the hover sticks after a
+     tap, so tapped rows stayed lit beside unlit ones (Andrea, #52). */
+  @media (hover: hover) {
+    .row-lit:hover::before,
+    .row-lit:hover::after {
+      opacity: 1;
+    }
+  }
+  .row-lit:focus-visible::before,
+  .row-lit:focus-visible::after {
+    opacity: 1;
+  }
+}
+
+/*
+ * Landing (7669:10385).
+ * .telemetry-bar   one bar of a "Last 24 hours" field: bright near the top, falling to a
+ *                  dark foot.
+ * .telemetry-band  the scrim the figures sit on, 58% at the left and open to the right (#60).
+ * .story-divider   the rule between "The problem" and "Swarm's answer", fading downward.
+ * .quiet-edges     an Ecosystem card's two lit hairlines: 0.5px along the top, brightening
+ *                  to the right, and 0.3px down the right edge, gone after 170 of 243
+ *                  (--quiet-edge sets that length; Developer Hub's boxed cards run 75.5%).
+ *                  Hairlines on purpose (#16): don't round them to 1px.
+ */
+@layer components {
+  .telemetry-bar {
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-glint) 95%, transparent) 13%,
+      color-mix(in srgb, var(--color-light-edge) 87%, transparent) 52%,
+      color-mix(in srgb, var(--color-light-dim) 74%, transparent) 87%,
+      transparent
+    );
+  }
+  .telemetry-band {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-bg-page) 58%, transparent),
+      color-mix(in srgb, var(--color-bg-page) 54%, transparent) 58%,
+      color-mix(in srgb, var(--color-bg-page) 28%, transparent) 80%,
+      transparent
+    );
+  }
+  .telemetry-well {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-bg-page) 62%, transparent), transparent);
+  }
+  /* Brightest near its right end, fading out to the left (7669:10665, Andrea 19 Oct). */
+  .long-rule {
+    height: 1.5px;
+    background: linear-gradient(
+      270deg,
+      transparent,
+      var(--color-light-horizon) 6%,
+      color-mix(in srgb, var(--color-light-horizon) 62%, transparent) 42%,
+      transparent
+    );
+  }
+  .story-divider {
+    background: linear-gradient(
+      180deg,
+      var(--color-light-edge),
+      color-mix(in srgb, var(--color-light-edge) 25%, transparent) 55%,
+      transparent
+    );
+  }
+  /* The Access hero's two fades ("artwork fade", 7940:5320): page black easing out over
+     180px, under the nav (.fade-from-top) and at the foot (.fade-from-bottom). */
+  .fade-from-top {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg-page) 100%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg-page) 97%, transparent) 10%,
+      color-mix(in srgb, var(--color-bg-page) 90%, transparent) 20%,
+      color-mix(in srgb, var(--color-bg-page) 78%, transparent) 30%,
+      color-mix(in srgb, var(--color-bg-page) 65%, transparent) 40%,
+      color-mix(in srgb, var(--color-bg-page) 50%, transparent) 50%,
+      color-mix(in srgb, var(--color-bg-page) 35%, transparent) 60%,
+      color-mix(in srgb, var(--color-bg-page) 22%, transparent) 70%,
+      color-mix(in srgb, var(--color-bg-page) 10%, transparent) 80%,
+      color-mix(in srgb, var(--color-bg-page) 3%, transparent) 90%,
+      color-mix(in srgb, var(--color-bg-page) 0%, transparent) 100%
+    );
+  }
+  .fade-from-bottom {
+    background: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-bg-page) 100%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg-page) 97%, transparent) 10%,
+      color-mix(in srgb, var(--color-bg-page) 90%, transparent) 20%,
+      color-mix(in srgb, var(--color-bg-page) 78%, transparent) 30%,
+      color-mix(in srgb, var(--color-bg-page) 65%, transparent) 40%,
+      color-mix(in srgb, var(--color-bg-page) 50%, transparent) 50%,
+      color-mix(in srgb, var(--color-bg-page) 35%, transparent) 60%,
+      color-mix(in srgb, var(--color-bg-page) 22%, transparent) 70%,
+      color-mix(in srgb, var(--color-bg-page) 10%, transparent) 80%,
+      color-mix(in srgb, var(--color-bg-page) 3%, transparent) 90%,
+      color-mix(in srgb, var(--color-bg-page) 0%, transparent) 100%
+    );
+  }
+  /* The same stroke at 390 (8090:10740), read off the frame: in from nothing over its first 52,
+     brightest there, then thinning down the rows and gone by 960 of its 1020. */
+  .persona-edge-390 {
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-horizon) 95%, transparent) 5%,
+      color-mix(in srgb, var(--color-light-horizon) 94%, transparent) 6%,
+      color-mix(in srgb, var(--color-light-horizon) 80%, transparent) 6.5%,
+      color-mix(in srgb, var(--color-light-horizon) 72%, transparent) 15%,
+      color-mix(in srgb, var(--color-light-horizon) 52%, transparent) 25%,
+      color-mix(in srgb, var(--color-light-horizon) 35%, transparent) 35%,
+      color-mix(in srgb, var(--color-light-horizon) 18%, transparent) 50%,
+      color-mix(in srgb, var(--color-light-horizon) 9%, transparent) 65%,
+      color-mix(in srgb, var(--color-light-horizon) 3.5%, transparent) 80%,
+      color-mix(in srgb, var(--color-light-horizon) 1%, transparent) 92%,
+      transparent 94%
+    );
+  }
+  .persona-edge {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-light-horizon) 19%, transparent),
+      color-mix(in srgb, var(--color-light-horizon) 20%, transparent) 25%,
+      color-mix(in srgb, var(--color-light-horizon) 65%, transparent) 37%,
+      color-mix(in srgb, var(--color-light-horizon) 70%, transparent) 62%,
+      color-mix(in srgb, var(--color-light-horizon) 36%, transparent) 80%,
+      color-mix(in srgb, var(--color-light-horizon) 18%, transparent) 93%,
+      transparent
+    );
+  }
+  /* Possibility spaces' index at 390 (8034:5385, "index fade — right"): page black from nothing
+     over 120, solid past the column's edge. */
+  .index-fade {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-bg-page) 28%, transparent) calc((100% - var(--spacing-gutter)) * 0.4),
+      color-mix(in srgb, var(--color-bg-page) 61%, transparent) calc((100% - var(--spacing-gutter)) * 0.7),
+      var(--color-bg-page) calc(100% - var(--spacing-gutter))
+    );
+  }
+  /* The fade Collaborations' and Developer Hub's tab rows draw at 390 (8079:8090, 8079:8777): solid from
+     two thirds of its width, easing in before that. */
+  .index-fade-early {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-bg-page) 11%, transparent) 13%,
+      color-mix(in srgb, var(--color-bg-page) 28%, transparent) 27%,
+      color-mix(in srgb, var(--color-bg-page) 49%, transparent) 40%,
+      color-mix(in srgb, var(--color-bg-page) 73%, transparent) 54%,
+      var(--color-bg-page) 67%
+    );
+  }
+  /* Inside Swarm's comparison ledger at 390: the pinned column's edge, line/default fading out over
+     its lower length (8034:6817). */
+  .pinned-rule {
+    background: linear-gradient(
+      180deg,
+      var(--color-line-default),
+      color-mix(in srgb, var(--color-line-default) 77%, transparent) 23%,
+      color-mix(in srgb, var(--color-line-default) 50%, transparent) 36%,
+      color-mix(in srgb, var(--color-line-default) 23%, transparent) 50%,
+      color-mix(in srgb, var(--color-line-default) 4%, transparent) 63%,
+      transparent 72%
+    );
+  }
+  .column-edge {
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-horizon) 35%, transparent) 30%,
+      color-mix(in srgb, var(--color-light-horizon) 95%, transparent) 60%,
+      color-mix(in srgb, var(--color-light-horizon) 55%, transparent) 82%,
+      transparent
+    );
+  }
+  .tapering-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-horizon) 35%, transparent) 50%,
+      color-mix(in srgb, var(--color-light-horizon) 95%, transparent)
+    );
+  }
+  .tab-rule-lit {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-light-edge) 20%, transparent),
+      color-mix(in srgb, var(--color-light-edge) 90%, transparent) 55%,
+      color-mix(in srgb, var(--color-light-glint) 95%, transparent)
+    );
+  }
+  .quiet-edges {
+    position: relative;
+  }
+  .quiet-edges::before,
+  .quiet-edges::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  .quiet-edges::before {
+    inset: 0 0 auto;
+    /* 0.5px drawn as a scaled 1px: a 0.5px-high box rounds up to a whole pixel. */
+    height: 1px;
+    transform: scaleY(0.5);
+    transform-origin: top;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-text-primary) 55%, transparent) 65%,
+      color-mix(in srgb, var(--color-text-primary) 90%, transparent)
+    );
+  }
+  /* 0.3px, never rounded to 1px (Andrea, #21). Drawn as a 1px line scaled to 0.3 from the
+     right edge: a 0.3px box vanishes when the card's edge falls between pixels (three cards
+     in a 1160 row do), the scaled line is always painted at 0.3px. */
+  .quiet-edges::after {
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: var(--quiet-edge, 70%);
+    transform: scaleX(0.3);
+    transform-origin: right;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-text-primary) 90%, transparent), transparent);
+  }
+}
+
+/*
+ * The upright companion of .horizon-rule (Figma "stroke — vertical (tapering)",
+ * 7558:2174): brightest just under its top, thinning to a point at the bottom.
+ */
+@layer components {
+  .vertical-rule {
+    width: 1.5px;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-light-horizon) 95%, transparent) 5%,
+      color-mix(in srgb, var(--color-light-horizon) 30%, transparent) 55%,
+      transparent
+    );
+  }
+}
+
+/*
+ * The raised surface of "Card / Information" (7560:791, 7535:669), lit from corner to
+ * corner whatever the card's size; its edges are drawn by InfoCard. The shadow is the
+ * one the monthly card casts on the dot field.
+ */
+@layer components {
+  .info-card-surface {
+    background: linear-gradient(
+      to bottom right,
+      transparent 0%,
+      color-mix(in srgb, var(--color-bg-surface) 94%, transparent) 24%,
+      color-mix(in srgb, var(--color-bg-surface) 94%, transparent) 80%,
+      color-mix(in srgb, var(--color-bg-surface) 65%, transparent) 100%
+    );
+  }
+  .info-card-shadow {
+    filter: drop-shadow(0 24px 40px color-mix(in srgb, var(--color-bg-page) 85%, transparent));
+  }
+}
+
+/* A category panel sliding in when its tab is chosen ("Projects by use case"). */
+@layer components {
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateX(2.5rem);
+    }
+  }
+  .panel-in {
+    animation: panel-in 0.3s ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel-in {
+      animation: none;
+    }
+  }
+}
+
+/*
+ * The Release Catalog's upgrade-check panel: a raised surface, lit along its top edge
+ * and fading down its left, with a bottom line overhanging to the left and a trim mark
+ * at the top right. From Andrea's design/release-catalog.html (.since-panel).
+ */
+@layer components {
+  .upgrade-panel {
+    position: relative;
+    background:
+      linear-gradient(90deg, var(--color-line-default), var(--color-light-edge)) 100% 0 / 82% 1px no-repeat,
+      /* "edge — left": from 47px below the top to 6px above the foot. */
+      linear-gradient(180deg, var(--color-line-default), transparent) 0 47px / 1px calc(100% - 53px) no-repeat,
+      linear-gradient(
+        135deg,
+        transparent 0%,
+        color-mix(in srgb, var(--color-bg-surface) 94%, transparent) 24%,
+        color-mix(in srgb, var(--color-bg-surface) 94%, transparent) 80%,
+        color-mix(in srgb, var(--color-bg-surface) 65%, transparent) 100%
+      );
+  }
+  .upgrade-panel::before {
+    content: "";
+    position: absolute;
+    left: -20px;
+    bottom: 0;
+    width: 65%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-line-default));
+  }
+  /* The frame's trim marks: of its four, only the one under the bottom-left corner shows,
+     since the frame clips everything outside the 140-1300 column. */
+  .upgrade-trim {
+    position: absolute;
+    height: 1px;
+    pointer-events: none;
+  }
+  .upgrade-trim.bl-far { left: 1px; top: calc(100% + 15px); width: 32px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-light-edge) 25%, transparent)); }
+}
+
+/*
+ * Paper tier (blog frames 7595:698, 7595:925, 7595:1129): the light reading surface.
+ *
+ * .ink-rule   a section rule on paper: invisible at the label, full ink at the far end.
+ * .trim-marks the eight hairlines off the corners of the block that holds the substance
+ *             (the featured card on the index, a callout in a post). Three of the four
+ *             uprights taper away; the lower right one is solid.
+ */
+@layer components {
+  .ink-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-paper-text-primary) 35%, transparent) 50%,
+      color-mix(in srgb, var(--color-paper-text-primary) 95%, transparent)
+    );
+  }
+  /* The diagram viewer's corner marks (Figma "trim mark", Inside Swarm and Developer Hub): off
+     the bottom left a quiet rule 32–8 out, 1 below, and an upright 10–24 below. The frame's
+     top-right pair lies outside its clipped row, so it never shows (Gasper, 21 Oct). */
+  .diagram-marks::before {
+    content: "";
+    position: absolute;
+    inset: -12px -22px -24px -32px;
+    pointer-events: none;
+    background:
+      linear-gradient(color-mix(in srgb, var(--color-line-default) 60%, transparent), color-mix(in srgb, var(--color-line-default) 60%, transparent)) left 0 bottom 23px / 24px 1px no-repeat,
+      linear-gradient(color-mix(in srgb, var(--color-line-default) 60%, transparent), color-mix(in srgb, var(--color-line-default) 60%, transparent)) left 32px bottom 0 / 1px 14px no-repeat;
+  }
+  .trim-marks {
+    position: relative;
+  }
+  .trim-marks::before {
+    content: "";
+    position: absolute;
+    inset: -33px -20px -30px -20px;
+    pointer-events: none;
+    --mark: var(--color-paper-line-strong);
+    --up: linear-gradient(0deg, var(--mark), color-mix(in srgb, var(--mark) 60%, transparent) 40%, color-mix(in srgb, var(--mark) 18%, transparent) 76%, transparent);
+    --down: linear-gradient(180deg, var(--mark), color-mix(in srgb, var(--mark) 60%, transparent) 40%, color-mix(in srgb, var(--mark) 18%, transparent) 76%, transparent);
+    --solid: linear-gradient(var(--mark), var(--mark));
+    background:
+      var(--up) left 20px top 6px / 1px 21px no-repeat,
+      var(--solid) left 2px top 32px / 12px 1px no-repeat,
+      var(--up) right 20px top 0 / 1px 23px no-repeat,
+      var(--solid) right 6px top 32px / 12px 1px no-repeat,
+      var(--down) left 20px bottom 0 / 1px 20px no-repeat,
+      var(--solid) left 5px bottom 30px / 12px 1px no-repeat,
+      var(--solid) right 20px bottom 9px / 1px 16px no-repeat,
+      var(--solid) right 5px bottom 30px / 10px 1px no-repeat;
+  }
+}
+
+/*
+ * Blog post body (Markdown rendered at build time), on paper: "Surface / Paper — the
+ * read" (7595:962). Blocks sit 24px apart. Inline code is JetBrains Mono at body size and
+ * leading, with no chip. Callouts carry no severity colour: danger, warning and info
+ * differ by surface and rule weight only.
+ */
+@layer components {
+  .post-body {
+    @apply type-body;
+    color: var(--color-paper-text-secondary);
+  }
+  .post-body > * + * { margin-top: 1.5rem; }
+  .post-body :is(h2, h3, h4, h5, h6) { scroll-margin-top: 5rem; }
+  .post-body h2 { @apply type-h2; color: var(--color-paper-text-primary); }
+  .post-body h3 { @apply type-h3; color: var(--color-paper-text-primary); }
+  .post-body h4 { @apply type-action; color: var(--color-paper-text-primary); }
+  .post-body a { color: var(--color-paper-accent); text-decoration: underline; text-underline-offset: 2px; }
+  .post-body strong { color: var(--color-paper-text-primary); font-weight: 500; }
+  .post-body ul { list-style: disc; padding-left: 1.25rem; }
+  .post-body ol { list-style: decimal; padding-left: 1.25rem; }
+  .post-body li + li { margin-top: 0.375rem; }
+  .post-body li::marker { color: var(--color-paper-text-muted); }
+  .post-body img { max-width: 100%; height: auto; }
+  .post-body blockquote { @apply type-voice-line; border-left: 2px solid var(--color-paper-line-strong); padding-left: 1rem; color: var(--color-paper-text-primary); }
+  .post-body code { font-family: var(--font-mono); }
+  .post-body pre { @apply type-body-small; background: var(--color-paper-surface); border: 1px solid var(--color-paper-line-strong); padding: 1rem 1.25rem; overflow-x: auto; }
+  .post-body pre code { font-size: 0.8125rem; }
+  .post-body table { @apply type-body-small; display: block; overflow-x: auto; border-collapse: collapse; }
+  .post-body th, .post-body td { border: 1px solid var(--color-paper-line-default); padding: 0.5rem 0.75rem; text-align: left; }
+  .post-body th { color: var(--color-paper-text-primary); font-weight: 500; }
+  .post-body hr { border-color: var(--color-paper-line-default); }
+  .post-body .callout { border: 1px solid var(--color-paper-line-strong); padding: 1.5rem 1.75rem; margin-block: 1.5rem; }
+  .post-body .callout > * + * { margin-top: 0.75rem; }
+  .post-body .callout-label { @apply type-label; color: var(--color-paper-text-primary); }
+  .post-body .callout-warning { background: var(--color-paper-surface); border-left-width: 2px; }
+  .post-body .callout-danger { background: var(--color-paper-surface-hover); border-left-width: 4px; }
+  .post-body .video { position: relative; aspect-ratio: 16 / 9; }
+  .post-body .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+}
+
+/*
+ * The Book of Swarm read online (pages/book-of-swarm/), on top of .post-body: what the book has
+ * that posts don't. Figures on white with their caption under them; footnotes gathered at the
+ * end of the chapter under a rule; formulas drawn as SVG at import (scripts/import-book.mjs) in
+ * the text colour, display ones centred and scrolling sideways if wider than the column; the
+ * MathML beside each formula is for screen readers only. No frame of its own yet.
+ */
+@layer components {
+  .book-body h2 .book-num, .book-body h3 .book-num, .book-body h4 .book-num { color: var(--color-paper-text-muted); }
+  /* Every spot a link can land on (sections, citations, equations, figures) clears the sticky header,
+     as the site's own headings do (scroll-mt-28; the anchor test caught 237 under it). */
+  .book-body [id] { scroll-margin-top: 7rem; }
+  .book-body figure { margin-block: 2rem; }
+  .book-body figure figure { margin: 0; }
+  /* Figures at the column's width (at their own size they were too small to read, Gasper 24 Oct), at
+     most 720 tall; each opens full size (components/book/FigureViewer.tsx). */
+  .book-body figure img { display: block; width: 100%; height: auto; max-height: 45rem; object-fit: contain; margin-inline: auto; background: var(--color-paper-surface); }
+  .book-body .book-zoom { display: block; cursor: zoom-in; }
+  .book-body figcaption { @apply type-body-small; margin-top: 0.75rem; color: var(--color-paper-text-muted); }
+  .book-body figcaption strong { color: var(--color-paper-text-primary); }
+  .book-body .sc { font-variant: small-caps; }
+  .book-body code { font-size: 0.875em; overflow-wrap: anywhere; }
+  .book-body dl > dt { color: var(--color-paper-text-primary); font-weight: 500; }
+  .book-body dl > dd { margin: 0.25rem 0 0.75rem 1.25rem; }
+  .book-body .textsuperscript, .book-body .footnote-mark sup { font-size: 0.7em; line-height: 0; vertical-align: super; }
+  .book-body .footnote-mark a { text-decoration: none; }
+  .book-body .footnotes { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--color-paper-line-default); }
+  .book-body .footnotes, .book-body .footnotetext { @apply type-body-small; }
+  .book-body .footnotetext + .footnotetext { margin-top: 0.75rem; }
+  .book-body mjx-container { display: inline-block; }
+  .book-body mjx-container svg { display: inline; }
+  .book-body .mathjax-env { overflow-x: auto; text-align: center; margin-block: 1.5rem; }
+  .book-body mjx-container[display="true"] { display: block; text-align: center; margin: 1rem 0; }
+  .book-body mjx-assistive-mml { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .book-body table { margin-block: 1.5rem; }
+}
+
+/*
+ * Hairlines: Figma's 0.5px strokes. Chrome rounds a 0.5px border (or a 0.5px-high box) up
+ * to a whole CSS pixel, two device pixels on a retina screen; an inset shadow keeps it at
+ * half a pixel, one device pixel, as the frame draws it. Inside the box, like a Figma
+ * inside stroke, so it takes no layout space. Colour: line/strong.
+ */
+@utility hairline {
+  box-shadow: inset 0 0 0 0.5px var(--color-line-strong);
+}
+@utility hairline-t {
+  box-shadow: inset 0 0.5px 0 var(--color-line-strong);
+}
+@utility hairline-b {
+  box-shadow: inset 0 -0.5px 0 var(--color-line-strong);
+}
+
+/*
+ * Section spacing below desktop width (#43): 56 at 390, 64 at 768, top equal to bottom,
+ * whatever the section has at 1440. Page tops that start their copy at the 240 line (sm:pt-60)
+ * start it at 96 until the hero geometry lands. Unlayered so it outranks the utilities; at
+ * desktop width nothing changes.
+ */
+@media (width < 64rem) {
+  main :is(.pt-16, .py-20, .pt-20, .py-24, .pt-24, .py-30, .pt-30) { padding-top: var(--spacing-section); }
+  main :is(.py-20, .pb-20, .py-24, .pb-24, .py-30, .pb-30, .pb-\[120px\], .pb-40) { padding-bottom: var(--spacing-section); }
+  main :is(.sm\:pt-60, .sm\:pt-\[280px\]) { padding-top: 6rem; }
+}
+
+/*
+ * Heroes below desktop width (#43, "Hero geometry"). Not the dot-field heroes (Developer Hub,
+ * Run a Node): their dots stay behind the copy, the hero as tall as its copy (Gasper, 23 Oct).
+ *
+ * Below 768 the hero is banded: the artwork band from the top of the page, under the
+ * transparent nav, covering it with no letterboxing; a fade over its lower part and the
+ * closing line at its foot; the copy below it on page black, 40 under the line and ending 24
+ * clear of the fold. The hero is one small viewport tall (100svh, the screen with the address
+ * bar showing) and the band takes whatever the copy leaves, so heroes share a baseline, not a
+ * top line. The page's shading layers are left out: the copy sits on black and needs none.
+ *
+ * From 768 to 1024 the hero stays overlaid: the artwork covers one large viewport (100lvh, the
+ * screen with the bar retracted) and the copy sits on it from 480, over the page's own shade.
+ * Unlayered so it outranks the hero's own utilities; at desktop width nothing changes.
+ */
+@media (width < 48rem) {
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero))),
+  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero)) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+  /* the band: the artwork's layer (Access, Events, …), or the
+     artwork itself where it has none (Landing, Inside Swarm, Vision) */
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero))),
+  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero) {
+    position: relative;
+    inset: auto;
+    flex: 1 0 15rem;
+    min-height: 15rem;
+    border-bottom: 1px solid var(--color-line-read);
+  }
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"])) > :not([class*="art-"]) {
+    display: none;
+  }
+  /* the fade: 0.55 of the band, at most 240, light for most of its run and closing in the last third */
+  [data-hero] > div:has(> :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero)))::after,
+  [data-hero] > [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: min(55%, 15rem);
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-bg-page) 12%, transparent) 40%,
+      color-mix(in srgb, var(--color-bg-page) 40%, transparent) 66%,
+      color-mix(in srgb, var(--color-bg-page) 85%, transparent) 88%,
+      var(--color-bg-page)
+    );
+  }
+  /* the copy */
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero))) > .max-w-content,
+  [data-hero]:has(> [class*="art-"][class*="-hero"]:not(.art-devhub-hero, .art-run-hero, .art-landing-hero, .art-vision-hero, .art-inside-hero, .art-collaborations-hero, .art-tokenomics-hero, .art-access-hero, .art-grants-hero)) > .max-w-content {
+    order: 2;
+    padding-top: 2.5rem;
+    padding-bottom: 1.5rem;
+  }
+  /* Landing's "Last 24 hours" band, pinned to the hero's foot at desktop width: here it follows the copy. */
+  [data-hero] > :has(> .telemetry-band) {
+    position: relative;
+    inset: auto;
+    order: 3;
+  }
+}
+
+/*
+ * Landing, Vision and Inside Swarm at 390 (Andrea, #48: LANDING · 390 8034:5239, VISION · 390
+ * 8034:5690, INSIDE SWARM · 390 8034:6235), the first pages with their own narrow frames; the
+ * others keep the rule above until theirs arrive. The hero ends at its content, not at the
+ * screen's foot. Each page has its own narrow artwork, exported with its shading.
+ *
+ * Vision and Inside Swarm: the artwork band (390 × 428 at 390, its fade baked in) scales with
+ * the screen up to the largest phone's (430), then crops at the sides, so on wider screens below
+ * 768 the copy stays in the first screen; the copy starts 40 under it (the copy tops align at 468) and the hero closes 56
+ * after the copy, on the page's horizon rule.
+ *
+ * Landing: overlaid. The artwork, its shades and the oval behind the copy (390 × 708) cover the
+ * hero; the copy sits on it with its foot 90 above the artwork's, and the "Last 24 hours" band
+ * follows on black.
+ */
+@media (width < 48rem) {
+  [data-hero]:has(> :is(.art-landing-hero, .art-vision-hero, .art-inside-hero)) { min-height: 0; }
+  [data-hero] > :is(.art-vision-hero, .art-inside-hero) {
+    position: relative;
+    inset: auto;
+    height: min(calc(100vw * 428 / 390), 29.5rem);
+    background-position: top;
+  }
+  [data-hero]:has(> :is(.art-vision-hero, .art-inside-hero)) > .max-w-content {
+    padding-top: 2.5rem;
+    padding-bottom: 3.5rem;
+  }
+  [data-hero] > .art-landing-hero {
+    inset: 0 0 auto;
+    height: min(calc(100vw * 708 / 390), 48.75rem);
+    background-position: top;
+  }
+  [data-hero]:has(> .art-landing-hero) > .max-w-content {
+    padding-top: calc(min(calc(100vw * 708 / 390), 48.75rem) - 20.375rem);
+    padding-bottom: 5.625rem;
+  }
+  .art-landing-hero { background-image: url("./images/landing-hero-390.webp"); }
+  .art-vision-hero { background-image: url("./images/vision-hero-390.webp"); }
+  .art-inside-hero { background-image: url("./images/inside-hero-390.webp"); }
+  /* the Book of Swarm's dot fields, drawn for the narrow column (8034:5512) */
+  .art-landing-book { background-image: url("./images/landing-book-390.webp"); }
+  /* Inside Swarm's At a glance field, at the card's lower left (8034:6249) */
+  .art-inside-glance { background-image: url("./images/inside-glance-390.webp"); background-size: 100% auto; background-position: bottom; }
+  /* Vision's principle cards: one picture running on across the four (8034:5775) */
+  .art-vision-principle-1 { background-image: url("./images/vision-principle-390-1.webp"); }
+  .art-vision-principle-2 { background-image: url("./images/vision-principle-390-2.webp"); }
+  .art-vision-principle-3 { background-image: url("./images/vision-principle-390-3.webp"); }
+  .art-vision-principle-4 { background-image: url("./images/vision-principle-390-4.webp"); }
+  @media (min-resolution: 1.5dppx) {
+    .art-landing-book { background-image: url("./images/landing-book-390-2x.webp"); }
+    .art-inside-glance { background-image: url("./images/inside-glance-390-2x.webp"); }
+    .art-vision-principle-1 { background-image: url("./images/vision-principle-390-1-2x.webp"); }
+    .art-vision-principle-2 { background-image: url("./images/vision-principle-390-2-2x.webp"); }
+    .art-vision-principle-3 { background-image: url("./images/vision-principle-390-3-2x.webp"); }
+    .art-vision-principle-4 { background-image: url("./images/vision-principle-390-4-2x.webp"); }
+    .art-landing-hero { background-image: url("./images/landing-hero-390-2x.webp"); }
+    .art-vision-hero { background-image: url("./images/vision-hero-390-2x.webp"); }
+    .art-inside-hero { background-image: url("./images/inside-hero-390-2x.webp"); }
+  }
+}
+
+/*
+ * Tablet heroes (Andrea, #66): one fixed geometry on every page, the dot-field heroes too. 844 tall
+ * (not the screen, not the copy), the copy from 480, and a shader over the artwork ending on the
+ * hero's foot, 240 tall, less where the artwork is already dark there (--hero-shade on the page).
+ * Landing and Vision draw their own foot (the live band; Vision's fade), so they take no shader.
+ */
+@media (48rem <= width < 64rem) {
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category)),
+  [data-hero]:has(> [class*="art-"][class*="-hero"]) {
+    min-height: 52.75rem;
+  }
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category)) > .max-w-content,
+  [data-hero]:has(> [class*="art-"][class*="-hero"]) > .max-w-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 30rem;
+    padding-bottom: 1.5rem;
+  }
+  [data-hero]:has(> div > [class*="art-"][class*="-hero"], > [class*="art-"][class*="-hero"]):not(:has(.art-landing-hero, .art-vision-hero))::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--hero-shade, 15rem);
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, var(--color-bg-page));
+  }
+  [data-hero] > .horizon-rule { z-index: 1; }
+  /* The frames' own crops (INSIDE SWARM · 768 8119:10662, ACCESS · 768 8119:11300): the strands clear
+     of the copy. Access's sits low, a 768 × 596 band from 248, under its own two fades. */
+  .art-inside-hero { background-image: url("./images/inside-hero-768.webp"); background-position: top; }
+  .art-access-hero { background-image: url("./images/access-hero-768.webp"); background-size: 100% auto; background-position: 0 15.5rem; }
+  @media (min-resolution: 1.5dppx) {
+    .art-inside-hero { background-image: url("./images/inside-hero-768-2x.webp"); }
+    .art-access-hero { background-image: url("./images/access-hero-768-2x.webp"); }
+  }
+  [data-hero] > [class*="art-"][class*="-hero"] { top: 0; }
+  /* Vision is not the fold (no live band to land on a screen's edge): its hero ends 132 under the
+     copy, 844 at 768, not one viewport tall (Andrea, #63; VISION · 768 8113:5985). */
+  section[data-hero]:has(> [class*="art-"][class*="-hero"].art-vision-hero) { min-height: 0; }
+  section[data-hero]:has(> [class*="art-"][class*="-hero"].art-vision-hero) > .max-w-content { padding-bottom: 8.25rem; }
+}
+
+@media (width < 48rem) {
+  [data-hero]:has(> div > :is(.art-devhub-hero, .art-run-hero)) { min-height: 0; }
+}
+
+@media (width < 64rem) {
+  /* Developer Hub's field, stretched to the hero's width, ran its dense middle behind the copy: drawn
+     at its 1440 size instead and pulled right, so the sparse edge of the field sits behind the text
+     and the dense part at the screen's right edge, as Run a Node's falls (Gasper, 23 Oct). */
+  .art-devhub-hero { background-size: 1440px auto; background-position: right -620px top; }
+
+  /* The nav is transparent over the page (#43): the artwork runs to the very top, and one shade,
+     120 tall, black to nothing, protects the logo and the menu icon. Pages that open on a hero
+     start under the nav; the rest start below it. */
+  main { padding-top: 2.75rem; }
+  main:has(> [data-hero]:first-child, > article:first-child > [data-hero]:first-child) { padding-top: 0; }
+}
+
+/*
+ * Touch targets below 1024 (Andrea, #43): nothing interactive under 44. The target is the hit
+ * area, not the ink: an invisible 44 × 44 (or the element's own size, if larger) centred on the
+ * mark, which may reach into a neighbour's padding. Layout doesn't move. The area sits behind the
+ * element's own content (its own stacking context, z-index −1), so a control inside another one
+ * (the GitHub mark on a release card, the arrow in the newsletter field) stays on top. In the
+ * base layer, so an element's own position utility (absolute, sticky, …) still wins. Links in
+ * running text are left alone, and so are the parts that draw with ::after already.
+ */
+@layer base {
+  @media (width < 64rem) {
+    :is(
+      a[href]:is([class*="flex"], [class*="block"], [class*="grid"], [class*="absolute"]),
+      a[href]:not(:is(p, li, dd, td, blockquote, figcaption, .post-body) a),
+      button, summary, [role="tab"], label:has(> input)
+    ):not(.row-lit, .quiet-edges, .diagram-marks, .trim-marks, .upgrade-panel, [class*="after:"]) {
+      position: relative;
+      isolation: isolate;
+
+      &::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 2.75rem);
+        height: max(100%, 2.75rem);
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+}
+
+/* Sideways rows whose affordance is in the design (edge fade, chevron, a peeking column): no browser scrollbar (Andrea, #48). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Site search (/search/): the words found, in the passage, as the lo-fi results frame marks them (7127:4752). */
+@layer components {
+  .search-excerpt mark {
+    background: none;
+    color: var(--color-text-primary);
+    font-weight: 500;
+  }
+}
+
+/*
+ * Grants at 390 (#56): the rule under a REQUIRES label is 96 wide, not the column's width, so it
+ * marks its own label instead of reading as "a new group starts here". Unlayered, to replace the
+ * list's border-t.
+ */
+@media (width < 48rem) {
+  .requires-rule {
+    position: relative;
+    border-top-width: 0;
+    padding-top: 0.8125rem;
+  }
+  .requires-rule::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6rem;
+    height: 1px;
+    background: var(--color-line-strong);
+  }
+}
+
+/*
+ * The Landing hero's thermal reveal (#54, components/landing/Hero.tsx): its canvas sits over the
+ * artwork at the crop the module copies from this stylesheet, and takes over from the CSS
+ * background once it is painting (until then, and without WebGL, the background is what shows).
+ * The canvas leaves the pointer to the artwork element it is mounted on.
+ */
+.thermal-hero-canvas {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.art-landing-hero.thermal-hero-ready {
+  background-image: none;
 }

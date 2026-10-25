@@ -10,7 +10,7 @@ const config = [
     },
   },
   {
-    ignores: [".next/**", "out/**", "node_modules/**", "next-env.d.ts"],
+    ignores: [".next/**", "out/**", "public/pagefind/**", "public/hero/**", "node_modules/**", "next-env.d.ts", "playwright-report/**", "test-results/**"],
   },
 ];
 

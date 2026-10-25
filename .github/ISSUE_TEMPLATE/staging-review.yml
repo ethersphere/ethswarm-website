@@ -7,22 +7,20 @@ body:
     attributes:
       value: |
         **How this works**
-        1. Tick each item once you've reviewed it on staging.
-        2. For anything that should change, open a feedback issue
-           (https://github.com/ethersphere/ethswarm-website/issues/new?template=staging-feedback.yml)
-           and write "Part of #<this issue's number>" in it.
-        3. Approved = every item ticked and no blocking feedback issue open. Then it goes to main.
+        1. Tick each item once you've reviewed it (Vercel or Swarm, same build).
+        2. For changes, comment here, one point per comment.
+        3. When everything is ticked and resolved, comment **"Approved"** and move the issue to "Approved – ready to merge". Then it goes to main.
 
-        Staging: https://ethswarm-website-staging.vercel.app · https://bah5acgzaquthtpcczce2kj2ksnouqzcj2zh3pboertfeapjhhcyvbp6j22la.bzz.link
+        Staging: [Vercel](https://ethswarm-website-staging.vercel.app) · [Swarm](https://bah5acgzaquthtpcczce2kj2ksnouqzcj2zh3pboertfeapjhhcyvbp6j22la.bzz.link)
 
   - type: textarea
     id: items
     attributes:
       label: What to review
-      description: One line per page or change, with its staging link.
+      description: One line per page or change, with its Vercel and Swarm links.
       value: |
-        - [ ] Page: https://ethswarm-website-staging.vercel.app/… (what changed)
-        - [ ] Page: https://ethswarm-website-staging.vercel.app/… (what changed)
+        - [ ] **Page** (what changed). [Vercel](https://ethswarm-website-staging.vercel.app/…/) · [Swarm](https://bah5acgzaquthtpcczce2kj2ksnouqzcj2zh3pboertfeapjhhcyvbp6j22la.bzz.link/…/)
+        - [ ] **Page** (what changed). [Vercel](https://ethswarm-website-staging.vercel.app/…/) · [Swarm](https://bah5acgzaquthtpcczce2kj2ksnouqzcj2zh3pboertfeapjhhcyvbp6j22la.bzz.link/…/)
     validations:
       required: true
 

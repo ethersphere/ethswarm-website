@@ -17,7 +17,7 @@ export type NavItem = {
 export type NavGroup = {
   label: string;
   description: string;
-  /** A group with an href and no items is a direct link (Run a Node). */
+  /** A group with an href and no items is a direct link (Access, Run a Node). */
   href?: string;
   items?: NavItem[];
 };
@@ -31,32 +31,24 @@ export const navigation: NavGroup[] = [
       { name: "Inside Swarm", description: "See how Swarm works under the hood", href: "/inside-swarm" },
       { name: "Tokenomics", description: "What BZZ is and how to use it", href: "/tokenomics" },
       { name: "Collaborations", description: "Meet the projects shaping the network", href: "/collaborations" },
-      { name: "Events", description: "Bee there: upcoming events", href: "/events", planned: true },
+      { name: "Events", description: "Bee there: upcoming events", href: "/events" },
     ],
   },
   {
     label: "Access",
     description: "Foundation-built ways into Swarm",
-    items: [
-      { name: "Desktop App", description: "Upload and manage your files with ease", href: "/desktop" },
-      { name: "Beeport", description: "Use Swarm without running a node", href: "/beeport" },
-      {
-        name: "Swarm Gateway",
-        description: "Share files on Swarm from your browser",
-        href: "https://gateway.ethswarm.org/",
-        external: true,
-      },
-    ],
+    // A page, not a group (Andrea, #43, 24 Oct): Gateway, Beeport and Swarm Desktop are part of
+    // the merged Access page (#28), so the dropdown that predates it is gone.
+    href: "/access",
   },
   {
     label: "Build",
     description: "Tools, funding, and research",
+    // "Build open" variant: Roadmap dropped, Research Hub moved to the Reading Room.
     items: [
       { name: "Developer Hub", description: "Build with Swarm's open-source stack", href: "/developer-hub" },
-      { name: "Roadmap", description: "See what's ahead for Swarm", href: "/roadmap", planned: true },
+      { name: "Grants", description: "What gets funded, and the bar to clear", href: "/grants" },
       { name: "Release Catalog", description: "Full release history", href: "/release-catalog" },
-      { name: "Research Hub", description: "Explore the ideas powering change", href: "/research-hub", planned: true },
-      { name: "Grants & Funding", description: "What gets funded, and the bar to clear", href: "/grants", planned: true },
     ],
   },
   {
@@ -67,11 +59,20 @@ export const navigation: NavGroup[] = [
   {
     label: "Reading Room",
     description: "News, docs, papers, and media",
+    // "Reading Room open" variant, with Docs back at every width (Andrea, #44, 24 Oct: the sitemap
+    // puts it here; it had only been in the strip, which is gone at 390). Media Archive dropped.
+    // Research Hub left out until its page exists (Gasper, 22 Oct; see plannedPages).
     items: [
-      { name: "Blog", description: "News and updates from the ecosystem", href: "https://blog.ethswarm.org/", external: true },
+      { name: "Papers", description: "Swarm's formalized research output", href: "/papers" },
+      { name: "Blog", description: "News and updates from the ecosystem", href: "/blog" },
       { name: "Docs", description: "Official Swarm documentation", href: "https://docs.ethswarm.org/", external: true },
-      { name: "Papers", description: "Swarm's formalized research output", href: "/papers", planned: true },
-      { name: "Media Archive", description: "Browse our videos, articles, and publications", href: "/media-archive", planned: true },
     ],
   },
 ];
+
+/**
+ * Pages drawn in the frames but not built, and not in the menu yet (Gasper, 22 Oct). Content
+ * files may still name them (a "Where to go next" card, the page's own entry); a card that
+ * points at one is shown as plain text, not a link, until the page exists.
+ */
+export const plannedPages = ["/research-hub"];

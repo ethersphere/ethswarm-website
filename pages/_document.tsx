@@ -21,7 +21,11 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        <link rel="icon" href="/favicon.png" />
+        {/* The build gives every page a <base> at the site root (scripts/relativize-build.mjs)
+            so relative paths like "uploads/x.webp" resolve. The dev server always runs at the
+            root and gets no build step, so it gets the same base here. */}
+        {process.env.NODE_ENV === "development" && <base href="/" />}
+        <link rel="icon" href="favicon.png" />
         {matomoSiteId && (
           <script dangerouslySetInnerHTML={{ __html: matomoSnippet }} />
         )}

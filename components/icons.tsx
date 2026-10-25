@@ -65,7 +65,7 @@ export function MeterIcon(props: IconProps) {
 }
 
 type LogoProps = SVGProps<SVGSVGElement> & {
-  /** Class for the hexagon mark, e.g. "text-accent" in the footer. */
+  /** Class for the hexagon mark, to colour it apart from the wordmark. */
   markClassName?: string;
 };
 
@@ -110,6 +110,34 @@ export function CloseIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" {...props}>
       <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Opens elsewhere: the link marker on a release card. */
+export function ExternalLinkIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M6.668 2.667H4a1.333 1.333 0 0 0-1.333 1.333v8A1.333 1.333 0 0 0 4 13.333h8A1.333 1.333 0 0 0 13.335 12V9.334M8 8l5.335-5.333M10 2.667h3.335V6" />
+    </svg>
+  );
+}
+
+/** "mdi:github" (Figma 7348:3628): a destination tag that goes to GitHub. */
+export function GitHubIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M8 1.33333C7.12452 1.33333 6.25761 1.50577 5.44878 1.8408C4.63994 2.17583 3.90501 2.6669 3.28595 3.28596C2.03571 4.5362 1.33333 6.23189 1.33333 8C1.33333 10.9467 3.24667 13.4467 5.89333 14.3333C6.22667 14.3867 6.33333 14.18 6.33333 14V12.8733C4.48667 13.2733 4.09333 11.98 4.09333 11.98C3.78667 11.2067 3.35333 11 3.35333 11C2.74667 10.5867 3.4 10.6 3.4 10.6C4.06667 10.6467 4.42 11.2867 4.42 11.2867C5 12.3 5.98 12 6.36 11.84C6.42 11.4067 6.59333 11.1133 6.78 10.9467C5.3 10.78 3.74667 10.2067 3.74667 7.66667C3.74667 6.92667 4 6.33333 4.43333 5.86C4.36667 5.69333 4.13333 5 4.5 4.1C4.5 4.1 5.06 3.92 6.33333 4.78C6.86 4.63333 7.43333 4.56 8 4.56C8.56667 4.56 9.14 4.63333 9.66667 4.78C10.94 3.92 11.5 4.1 11.5 4.1C11.8667 5 11.6333 5.69333 11.5667 5.86C12 6.33333 12.2533 6.92667 12.2533 7.66667C12.2533 10.2133 10.6933 10.7733 9.20667 10.94C9.44667 11.1467 9.66667 11.5533 9.66667 12.1733V14C9.66667 14.18 9.77333 14.3933 10.1133 14.3333C12.76 13.44 14.6667 10.9467 14.6667 8C14.6667 7.12452 14.4942 6.25761 14.1592 5.44878C13.8242 4.63994 13.3331 3.90501 12.714 3.28596C12.095 2.6669 11.3601 2.17583 10.5512 1.8408C9.74239 1.50577 8.87548 1.33333 8 1.33333Z" />
+    </svg>
+  );
+}
+
+/** "lineicons:download-1" (Figma 7788:7909): the mark on "Text link / pdf". */
+export function DownloadIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" strokeWidth={0} aria-hidden="true" {...props}>
+      <path d="M7.95 10.72a.48.48 0 0 1-.35-.15L4.65 7.62a.48.48 0 0 1 .68-.68l2.14 2.14V2.56a.48.48 0 1 1 .96 0v6.52l2.14-2.14a.48.48 0 1 1 .68.68l-2.93 2.93a.48.48 0 0 1-.37.17Z" />
+      <path d="M3.31 10.24a.48.48 0 0 0-.96 0v1.6c0 .8.64 1.44 1.44 1.44h8.32c.8 0 1.44-.64 1.44-1.44v-1.6a.48.48 0 0 0-.96 0v1.6a.48.48 0 0 1-.48.48H3.79a.48.48 0 0 1-.48-.48v-1.6Z" />
     </svg>
   );
 }

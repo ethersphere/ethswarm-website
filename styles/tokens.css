@@ -1,11 +1,13 @@
 /*
  * Design tokens — the only place colours, fonts and type styles are defined.
  *
- * Source: the variables and text styles on the sticker sheet of the Figma file
- * Z8nkUZAiAYxtj3Vpr5Pnc5 (node 2956:253), read 24 Sep 2026. Token names match the
- * Figma names exactly, so a change in Figma is a one-line change here.
+ * Source: "THE SWARM DARK UI SYSTEM" in the Figma file Z8nkUZAiAYxtj3Vpr5Pnc5
+ * (node 7363:533: Color roles — dark, Type roles — dark), read 6 Oct 2026; updated 14 Oct
+ * from the variables after the 13 Oct consolidation (#19). Token names
+ * are the Figma role names with "/" written as "-" (bg/page → --color-bg-page, used as
+ * `bg-bg-page`), so a change in Figma is a one-line change here. Aliases stay separate
+ * tokens, as in Figma, so a role can later change on its own.
  *
- * These are the wireframe values and may still change as the visual design lands.
  * `static` makes Tailwind emit every token as a CSS variable, used or not.
  */
 
@@ -15,145 +17,239 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* ---- colour ---- */
-  --color-page-bg: #f7f8fa;
-  --color-surface: #ffffff;
-  --color-surface-2: #eceef1;
+  /* ---- surfaces: green-grey for what you act on, cool grey for what you read ---- */
+  --color-bg-page: #000000;
+  --color-bg-surface: #101411;
+  /* One step darker than bg/surface: a card implied rather than drawn (Landing, #16). */
+  --color-bg-surface-quiet: #080a09;
+  /* The recommended card that stays on this site (Run a Node, Developer Hub: 7802:7288). */
+  --color-bg-surface-green: #11150a;
+  --color-bg-surface-hover: #1e2621;
+  --color-bg-read: #202327;
+  --color-bg-section-alt: var(--color-bg-page);
 
-  --color-text-primary: #1a1d23;
-  --color-text-secondary: #565a63;
-  --color-text-muted: #9499a3;
-  --color-text-on-accent: #ffffff;
+  /* ---- lines and light: light means elevation, on a raised surface only ---- */
+  --color-line-default: #313a34;
+  --color-line-read: #3a3f45;
+  --color-line-strong: #6f7872;
+  --color-light-edge: #979e7c;
+  /* The bright end of a lit row rule ("Client row" hover, 7728:1839): a plain value in
+     Figma, not a role. */
+  --color-light-glint: #def4b6;
+  /* The dark foot of a telemetry bar (Landing, 7669:10575): a plain value in Figma. */
+  --color-light-dim: #424a36;
+  --color-line-hover: var(--color-line-default);
+  /* light/edge-hover (library variable on "Card / Destination" Hover): same value as light/edge today. */
+  --color-light-edge-hover: var(--color-light-edge);
+  /* The tapering rules: one value ramped by opacity only, not a colour role (Andrea, #12). */
+  --color-light-horizon: #d2d9d4;
 
-  --color-border: #e2e4e8;
-  --color-border-strong: #c8cdd6;
+  /* ---- text: emphasis is brightness and weight, never hue ---- */
+  --color-text-primary: #f2f2f2;
+  --color-text-secondary: #b5b5b5;
+  /* No longer the same value as line/strong (#19): don't re-unify them. */
+  --color-text-muted: #818c85;
+  --color-text-on-accent: #171c19;
+  --color-text-label: var(--color-text-secondary);
 
-  --color-accent: #e85d04;
-  --color-accent-hover: #cc5003;
-  --color-accent-pressed: #b34503;
+  /* ---- accent: orange marks the action, and nothing else ---- */
+  --color-accent-default: #f47a20;
+  --color-accent-hover: #f78b3d;
+  --color-accent-pressed: #f79c5a;
 
-  --color-status-live: #4cbb17;
+  /* ---- green names things: concept names, section eyebrows, the live dot ---- */
+  --color-green-name: #a5d367;
 
-  /* Chip fills; Figma files these under "placeholder/". */
-  --color-placeholder-status-active: #fdefe6;
-  --color-placeholder-status-done: #eaf7e4;
-  --color-placeholder-topic: #ede9f7;
-  --color-placeholder-filter: #e8eef7;
+  /* ---- logo: the wordmark is its own pair ---- */
+  --color-logo-rest: #d6d6d6;
+  --color-logo-hover: #ffffff;
+
+  /* ---- paper: the light reading surface inside the dark shell (blog) ----
+     Its own roles, from the "Color" variables used on the blog frames (7595:698, 7595:925,
+     7595:1129); not the dark tier at reduced opacity. */
+  --color-paper-bg: #f2f2f2;
+  --color-paper-surface: #e6e9e5;
+  --color-paper-surface-hover: #e1e5e0;
+  --color-paper-text-primary: #121613;
+  --color-paper-text-secondary: #454c47;
+  --color-paper-text-muted: #636b65;
+  --color-paper-line-default: #d9ddd8;
+  --color-paper-line-strong: #c2c7c1;
+  --color-paper-line-read: #bebaac;
+  --color-paper-green-name: #4e6b23;
+  --color-paper-accent: #e85d04;
 
   /* ---- layout ---- */
   /* Content width: 1160px, measured from the nav/footer components on a 1440 frame. */
   --container-content: 72.5rem;
+  /* Side margins of the content column below 1280: 24 at 390, 32 at 768 and above (#43). */
+  --spacing-gutter: clamp(1.5rem, 0.9841rem + 2.1164vw, 2rem);
+  /* Section padding below 1024: 56 at 390, 64 at 768 and above, top equal to bottom (#43). */
+  --spacing-section: clamp(3.5rem, 2.9841rem + 2.1164vw, 4rem);
 
   /* ---- type ---- */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-label: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-quote: "Spectral", Georgia, serif;
+  --font-display: "Vend Sans", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 /*
  * Text styles, one utility per Figma text style: `type-h1`, `type-body`, …
- * Sizes are Figma px / 16. Values checked against the sticker sheet's Typography table.
+ * Sizes are Figma px / 16; line heights are Figma's, in rem. Colour is not part of a
+ * text style; set it with a text-* role.
  */
 @utility type-h1 {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-weight: 500;
-  font-size: 2.75rem;
-  line-height: 1.1;
+  /* 36/42 at 390 to 48/52 at 1440, straight between (#43: one clamp, no narrow-only styles). */
+  font-size: clamp(2.25rem, 1.9714rem + 1.1429vw, 3rem);
+  line-height: clamp(2.625rem, 2.3929rem + 0.9524vw, 3.25rem);
+  letter-spacing: -0.045rem;
 }
 
 @utility type-h2 {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-weight: 500;
-  font-size: 1.875rem;
-  line-height: 1.2;
+  /* 24/30 at 390 to 30/36 at 1440 (#43). */
+  font-size: clamp(1.5rem, 1.3607rem + 0.5714vw, 1.875rem);
+  line-height: clamp(1.875rem, 1.7357rem + 0.5714vw, 2.25rem);
+  letter-spacing: -0.01875rem;
 }
 
 @utility type-h3 {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-weight: 500;
-  font-size: 1.25rem;
-  line-height: 1.3;
-}
-
-@utility type-panel-title {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 1.5rem;
-  line-height: 1.3;
-  letter-spacing: 0.02em;
-}
-
-@utility type-card-title {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 0.9375rem;
-  line-height: 1.4;
+  /* 16/22 at 390 to 20/28 at 768, then 20/28 up to 1440 (#43: H3 at 768 is the desktop size). */
+  font-size: clamp(1rem, 0.742rem + 1.0582vw, 1.25rem);
+  line-height: clamp(1.375rem, 0.9881rem + 1.5873vw, 1.75rem);
 }
 
 @utility type-body {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 0.9375rem;
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.75rem;
 }
 
 @utility type-body-small {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 0.8125rem;
-  line-height: 1.7;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
 }
 
+@utility type-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1rem;
+  letter-spacing: 0.0325rem;
+  text-transform: uppercase;
+}
+
+@utility type-label-value {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1rem;
+  letter-spacing: 0.0325rem;
+}
+
+/* "Inline emphasis": Geist Medium 13, uppercase, 4px tracking (Andrea, #13: Inter was a
+ * leftover from the wireframe tier, never meant). A lead-in, so not the mono label. */
 @utility type-inline-emphasis {
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: 0.8125rem;
-  line-height: 1.7;
-  letter-spacing: 4px;
-}
-
-@utility type-label {
-  font-family: var(--font-label);
-  font-weight: 500;
-  font-size: 0.75rem;
-  line-height: 1;
-  letter-spacing: 0.1em;
+  line-height: 1.38125rem;
+  letter-spacing: 0.25rem;
+  text-transform: uppercase;
 }
 
 @utility type-caption {
-  font-family: var(--font-label);
+  font-family: var(--font-mono);
   font-weight: 400;
   font-size: 0.75rem;
-  line-height: 1.3;
+  line-height: 1rem;
 }
 
-@utility type-date-numeral {
-  font-family: var(--font-quote);
+@utility type-action {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+@utility type-nav {
+  font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 2.25rem;
-  line-height: 1.2;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/*
+ * The telemetry figures under the Landing hero (7669:10575). Not Figma text styles: the
+ * frame sets them by hand (JetBrains Mono Medium 32/38 with a 20px unit, 11/14 labels). At 390
+ * (8034:5256) 20/24 with a 12px unit, and 9.5/12 labels spaced 0.52.
+ */
+/* The hero's "Last 24 hours" figures, Light (Andrea, #60, 25 Oct): 32 / 20 at 1440,
+ * 24 / 14 at 768 (#63), 20 / 12 at 390, the unit a second run. */
+@utility type-figure {
+  font-family: var(--font-mono);
+  font-weight: 300;
+  font-size: 2rem;
+  line-height: 2.375rem;
+  @media (width < 64rem) {
+    font-size: 1.5rem;
+    line-height: 1.75rem;
+  }
+  @media (width < 48rem) {
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+  }
+}
+
+@utility type-figure-unit {
+  font-family: var(--font-mono);
+  font-weight: 300;
+  font-size: 1.25rem;
+  @media (width < 64rem) {
+    font-size: 0.875rem;
+  }
+  @media (width < 48rem) {
+    font-size: 0.75rem;
+  }
+}
+
+/* 11/14 at 1440, 10/12 at 768, 12/16 at 390 (Andrea, #60). */
+@utility type-figure-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  line-height: 0.875rem;
+  letter-spacing: 0.0325rem;
+  text-transform: uppercase;
+  @media (width < 64rem) {
+    font-size: 0.625rem;
+    line-height: 0.75rem;
+  }
+  @media (width < 48rem) {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+}
+
+/* Standalone links (#19: JetBrains Mono Regular 14/18; the orange sits on the mark). */
+@utility type-link {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.125rem;
 }
 
 @utility type-voice-line {
-  font-family: var(--font-quote);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.1875rem;
-  line-height: 1.5;
-}
-
-@utility type-link {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 0.9375rem;
-  line-height: 1.8;
-  color: var(--color-accent);
-}
-
-@utility type-link-small {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 0.8125rem;
-  line-height: 1.7;
-  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
 }

@@ -10,7 +10,7 @@ const ALLOWED = new Set(["styles/tokens.css"]);
 const EXTENSIONS = /\.(tsx?|jsx?|css)$/;
 const COLOUR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\(/g;
 const OWN_COLUMN = /\bmx-auto\b[^"'`]*\bmax-w-|\bmax-w-[^"'`]*\bmx-auto\b/g;
-const CONTAINER = "components/layout/Container.tsx";
+const WIDTH_COMPONENTS = new Set(["components/layout/Container.tsx"]);
 
 function* files(dir) {
   let entries;
@@ -37,7 +37,7 @@ for (const root of ROOTS) {
         for (const match of line.matchAll(COLOUR)) {
           problems.push(`${file}:${i + 1}  ${match[0]}  →  use a token from styles/tokens.css`);
         }
-        if (file !== CONTAINER && OWN_COLUMN.test(line)) {
+        if (!WIDTH_COMPONENTS.has(file) && OWN_COLUMN.test(line)) {
           problems.push(`${file}:${i + 1}  centred max-width  →  use <Container> for the content column`);
         }
         OWN_COLUMN.lastIndex = 0;

@@ -1,17 +1,25 @@
+import { sitePath } from "@/components/Link";
 import { SearchIcon } from "@/components/icons";
 import { cn } from "@/utils/cn";
 
-// TODO: search scope is not decided yet (see HANDOVER). The field is visual only.
-export function SearchField({ className }: { className?: string }) {
+/*
+ * The search field in the nav and the phone menu: a plain GET form to /search/?q=…, so it
+ * needs no script to submit and works at a root and under /bzz/<hash>/ (sitePath).
+ */
+export function SearchField({ className, placeholderClass }: { className?: string; placeholderClass: string }) {
   return (
-    <label className={cn("flex items-center gap-2 rounded-md border border-border bg-surface px-3", className)}>
-      <SearchIcon className="size-4 shrink-0 text-text-muted" />
-      <span className="sr-only">Search</span>
-      <input
-        type="search"
-        placeholder="Search"
-        className="type-body-small w-full bg-transparent text-text-primary outline-none placeholder:text-text-muted"
-      />
-    </label>
+    <form role="search" action={sitePath("/search/")} method="get" className={className}>
+      <label className="contents">
+        <SearchIcon className="size-5 shrink-0 text-text-secondary" />
+        <span className="sr-only">Search the site</span>
+        <input
+          type="search"
+          name="q"
+          placeholder="Search"
+          enterKeyHint="search"
+          className={cn("type-nav w-full bg-transparent text-text-primary outline-none", placeholderClass)}
+        />
+      </label>
+    </form>
   );
 }

@@ -1,0 +1,32 @@
+name: External links
+
+# Links to other sites (tests/external-links.spec.ts), once a week and on demand: a red run
+# means an address on the site's own pages is gone. The full list, dead links inside old
+# blog posts and sites that refuse robots included, is in the external-links artifact.
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC, on main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  external:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:external
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: external-links
+          path: test-results/**/external-links.json
+          retention-days: 30
