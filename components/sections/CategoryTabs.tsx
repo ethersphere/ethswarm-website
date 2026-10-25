@@ -9,7 +9,8 @@ import { cn } from "@/utils/cn";
  *
  * At 390 the row is one line that scrolls sideways under a soft right fade (Andrea, #48):
  * - `narrow="slider"` (Swarm news, Landing 8034:5601): the rules shortened to 22, the row
- *   running to the screen's edge, room after the last tab to scroll it clear of the fade.
+ *   running to the screen's edge, room after the last tab to scroll it clear of the fade. At 768
+ *   (Landing 8113:5419; Andrea, #63) the rules come down to 44 and the band to 12 above and below.
  * - `narrow="steps"` (How data moves, Inside Swarm 8034:6543; the Collaborations chooser's
  *   pattern): no rules, the steps separated by a middle dot, a 70 fade and a chevron at the
  *   row's end that moves to the next step, and 70 of room after the last step.
@@ -82,7 +83,7 @@ export function CategoryTabs({
         className={cn(
           "flex flex-wrap gap-x-6 gap-y-3 py-5",
           narrow && "max-md:flex-nowrap max-md:overflow-x-auto max-md:scrollbar-none",
-          narrow === "slider" && "max-md:-mx-gutter max-md:gap-x-3 max-md:py-4 max-md:pr-30 max-md:pl-gutter",
+          narrow === "slider" && "max-md:-mx-gutter max-md:gap-x-3 max-md:py-4 max-md:pr-30 max-md:pl-gutter md:max-lg:py-3",
           steps && "max-md:pr-[70px]",
         )}
       >
@@ -107,7 +108,7 @@ export function CategoryTabs({
                 className="group -my-3 flex shrink-0 cursor-pointer items-center gap-2 py-3 outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-text-primary"
               >
                 <span className={cn("type-label whitespace-nowrap transition-colors", active ? "text-text-primary" : cn("text-text-secondary group-hover:text-text-primary", quiet && "max-md:font-normal"))}>{tab}</span>
-                <span aria-hidden="true" className={cn("relative flex w-18 items-center", narrow === "slider" && "max-md:w-[22px]", steps && "max-md:hidden")}>
+                <span aria-hidden="true" className={cn("relative flex w-18 items-center", narrow === "slider" && "max-md:w-[22px] md:max-lg:w-11", steps && "max-md:hidden")}>
                   <span className={cn("h-px flex-1", active ? "tab-rule-lit" : "bg-line-default group-hover:tab-rule-lit")} />
                   {active && <span className="size-[7px] shrink-0 rounded-full bg-light-glint" />}
                 </span>

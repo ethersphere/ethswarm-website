@@ -76,8 +76,18 @@ const narrowArt = { index: "art-blog-top-390", category: "art-blog-category-top-
 export function Masthead({ art, children }: { art: "index" | "category" | "post"; children: ReactNode }) {
   const post = art === "post";
   return (
-    <section data-hero className={cn("relative overflow-hidden bg-bg-page", !post && "lg:min-h-[810px]")}>
-      <div aria-hidden="true" className={cn("pointer-events-none absolute inset-x-0 top-0 overflow-hidden text-bg-page max-md:hidden", post ? "h-[592px]" : "h-full min-h-[810px]")}>
+    <section data-hero className={cn("relative overflow-hidden bg-bg-page", art !== "post" && "lg:min-h-[810px]")}>
+      {art === "index" && (
+        // The frame's placement (Andrea, #15, 25 Oct): the artwork 1649 x 941, at x 0, y -130 of the 1440
+        // band, so the strands stay clear of the copy. From 1024 to 1440 cropped on the right; wider, it
+        // keeps its place against the copy (on a 1440 band at the centre), its left edge fading in and its right reaching the screen's edge. Below
+        // 1024 the hero fills the screen, so the artwork covers it as before.
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-full overflow-hidden text-bg-page max-lg:hidden">
+          <div className={cn("absolute -top-[130px] left-[max(0px,calc(50%-45rem))] aspect-[1649/941] w-[max(1649px,calc(50%+45rem))] bg-size-[100%_100%] bg-no-repeat min-[90.0625rem]:[mask-image:linear-gradient(90deg,transparent,black_7.5rem)]", artwork.index)} />
+          <Shades art={art} />
+        </div>
+      )}
+      <div aria-hidden="true" className={cn("pointer-events-none absolute inset-x-0 top-0 overflow-hidden text-bg-page max-md:hidden", post ? "h-[592px]" : "h-full min-h-[810px]", art === "index" && "lg:hidden")}>
         <div className={cn("absolute inset-0 bg-cover bg-no-repeat", post ? "bg-left-top" : "bg-center", artwork[art])} />
         <Shades art={art} />
       </div>

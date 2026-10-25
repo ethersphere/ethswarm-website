@@ -69,7 +69,7 @@ function Caret({ className }: { className?: string }) {
 
 /* A child of an open group in the menu: Geist 16/28, 44 tall, no chevron and no rule. */
 function MenuLink({ item, current }: { item: NavItem; current: boolean }) {
-  const classes = cn("type-body flex h-11 items-center outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary", current ? "text-text-primary" : "text-text-secondary hover:text-text-primary");
+  const classes = cn("type-body block w-fit outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary", current ? "text-text-primary" : "text-text-secondary hover:text-text-primary");
   if (item.planned) {
     return (
       <span className={cn(classes, "opacity-60")} title="Coming soon">
@@ -237,19 +237,22 @@ export function SiteHeader() {
             <div className="menu-dim fixed inset-0 -z-10 overflow-y-auto">
               <Container className="pt-16 pb-24">
                 <SearchField className="flex h-13 items-center gap-2.5" placeholderClass="placeholder:text-text-muted" />
-                <ul>
+                {/* Rows hug their text and the gaps do the work: 8 between a group's pages, 12 from a
+                    group's label to its first page, 32 between groups (Andrea, #44, 25 Oct). */}
+                <ul className="mt-4 flex flex-col gap-8">
                   {navigation.map((group) => {
-                    const row = "flex h-15 cursor-pointer list-none items-center justify-between outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary [&::-webkit-details-marker]:hidden";
-                    const title = "menu-title relative font-display text-xl/7 font-medium text-text-primary";
+                    const focus = "outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-text-primary";
                     return (
                       <li key={group.label}>
                         {group.items ? (
-                          <details name="mobile-nav" className="group/group">
-                            <summary className={row}>
-                              <span className={title}>{group.label}</span>
+                          // A group name opens its pages, it goes nowhere, so it is a quiet label; the
+                          // caret alone says which group is open. Groups open independently (no shared name).
+                          <details className="group/group">
+                            <summary className={cn("flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden", focus)}>
+                              <span className="type-label text-text-muted">{group.label}</span>
                               <Caret className="text-text-muted group-open/group:rotate-180 group-open/group:text-text-primary" />
                             </summary>
-                            <ul className="pb-3">
+                            <ul className="mt-3 flex flex-col gap-2">
                               {group.items.map((item) => (
                                 <li key={item.name}>
                                   <MenuLink item={item} current={isCurrentItem(item, path)} />
@@ -258,11 +261,8 @@ export function SiteHeader() {
                             </ul>
                           </details>
                         ) : (
-                          // A page, not a group (Access, Run a Node): no mark; the caret means there is
-                          // more inside the row (Andrea, #43, 24 Oct, superseding #44's right chevron).
-                          <Link href={group.href!} className={row}>
-                            <span className={title}>{group.label}</span>
-                          </Link>
+                          // A page, not a group (Access, Run a Node): a destination, set like the open group's pages.
+                          <MenuLink item={{ name: group.label, description: "", href: group.href! }} current={isCurrentGroup(group, path)} />
                         )}
                       </li>
                     );

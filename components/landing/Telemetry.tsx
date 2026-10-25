@@ -5,15 +5,26 @@ const percent = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 const speed = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 /*
- * One bar per SLA reading of the last 24 hours (four, 6 hours apart), 1.5px wide across the
- * figure's 180px (7669:10639); a missing reading stays empty. The frame draws 24 hourly bars,
- * but the server has no hourly values (Andrea, #29: four real readings).
+ * Where each of the field's 24 bars starts, as a share of the field's width: the frames' one
+ * irregular spacing at every width (7669:10582, 8113:5432, 8034:5264), so the field reads as a
+ * record rather than a comb.
  */
-function Bars({ bars }: { bars: number[] }) {
+const BARS = [
+  0, 4.5, 8.12, 12.95, 16.24, 21.01, 25.37, 28.79, 33.36, 37.92, 41.41, 46.04, 49.4, 54.3, 58.59, 62.08, 66.58, 71.21, 74.63, 79.33,
+  82.75, 87.52, 91.95, 95.57,
+];
+
+/*
+ * The field above a figure (Andrea, #60, 25 Oct, correcting #29 and #33): 24 bars of one height, a
+ * texture that says "measured all along", not a chart; the figure beneath carries the data. It is
+ * as wide as its column's widest line, and adds no width of its own. Bars 1.5 × 20 on the field's
+ * foot, 1.3 × 8 at 390; the whole field at 70%.
+ */
+function Field() {
   return (
-    <div aria-hidden="true" className="flex h-[26px] w-[180px] items-end justify-between max-md:order-last max-md:h-2.5 max-md:w-[102px] max-md:max-w-full">
-      {bars.map((height, i) => (
-        <span key={i} className="telemetry-bar w-[1.5px]" style={{ height: `${Math.max(0, Math.min(1, height)) * 100}%` }} />
+    <div aria-hidden="true" className="relative h-[26px] w-full opacity-70 max-md:h-2">
+      {BARS.map((left) => (
+        <span key={left} className="telemetry-bar absolute bottom-0 h-5 w-[1.5px] max-md:h-2 max-md:w-[1.3px]" style={{ left: `${left}%` }} />
       ))}
     </div>
   );
@@ -21,22 +32,24 @@ function Bars({ bars }: { bars: number[] }) {
 
 function Figure({ figure, label, format }: { figure: SlaFigure | null; label: string; format: (value: number) => string }) {
   return (
-    <div className="flex w-[180px] flex-col gap-2 max-md:w-auto max-md:min-w-0 max-md:flex-1 max-md:gap-0.5">
-      {figure ? <Bars bars={figure.bars} /> : <div aria-hidden="true" className="h-[26px] max-md:order-last max-md:h-2.5" />}
-      <p className="type-figure text-text-primary">
-        {figure ? (
-          <>
-            {format(figure.value)}
-            <span className="type-figure-unit max-md:leading-none max-md:text-text-secondary">{figure.unit === "%" ? "%" : ` ${figure.unit}`}</span>
-          </>
-        ) : (
-          <span title="Unavailable">—</span>
-        )}
-      </p>
-      <p className="type-figure-label text-text-secondary max-md:w-min">
-        {label}
-        {!figure && <span className="text-text-muted"> · unavailable</span>}
-      </p>
+    <div className="w-[180px] max-lg:w-auto max-lg:min-w-0">
+      <div className="flex w-fit flex-col gap-2 max-lg:gap-1 max-md:w-full">
+        {figure ? <Field /> : <div aria-hidden="true" className="h-[26px] max-md:h-2" />}
+        <p className="type-figure text-text-primary">
+          {figure ? (
+            <>
+              {format(figure.value)}
+              <span className="type-figure-unit leading-none text-text-secondary">{figure.unit === "%" ? "%" : ` ${figure.unit}`}</span>
+            </>
+          ) : (
+            <span title="Unavailable">—</span>
+          )}
+        </p>
+        <p className="type-figure-label text-text-secondary max-md:w-min">
+          {label}
+          {!figure && <span className="text-text-muted"> · unavailable</span>}
+        </p>
+      </div>
     </div>
   );
 }
@@ -47,22 +60,21 @@ function Figure({ figure, label, format }: { figure: SlaFigure | null; label: st
  * The time they were measured is not shown: the frames have none (Gasper, 24 Oct); it is in
  * the data (`sla.measuredAt`) if a design places it. On a failed fetch each figure is a dash, marked unavailable.
  *
- * At 390 (8034:5256) the band follows the copy on black: no well, one rule along its top, the
- * three figures in one row (value, then its label on two lines, then its bars). The frame
- * draws 24 bars per figure; we have four readings, so four bars across the same 102.
+ * At 1440 the band sits on a 58% scrim under the tapering 1300 rule, 6 above its top (#60). At 768
+ * (LANDING · 768 8113:5419) no scrim: one full-width tapering rule, the three figures in equal
+ * columns 25 apart. At 390 (8034:5256) it follows the copy on black: the same rule, three 106
+ * columns 12 apart, each field → figure → label, and no "Last 24 hours" line (the field says it).
  */
 export function Telemetry({ sla }: { sla: Sla }) {
   return (
-    <div className="absolute inset-x-0 bottom-0 h-[156px] max-md:h-auto">
-      <div aria-hidden="true" className="telemetry-band absolute inset-0 max-md:hidden" />
-      <div aria-hidden="true" className="telemetry-well absolute inset-x-0 top-px h-8 max-md:hidden" />
-      <div aria-hidden="true" className="tapering-rule absolute inset-x-0 top-0 h-[1.5px]! max-md:h-0.5!" />
-      <div aria-hidden="true" className="long-rule absolute top-[-6px] left-0 w-[90.28%] max-md:hidden" />
-      <Container className="relative pt-4 max-md:pt-3 max-md:pb-3">
-        <h2 className="type-label text-text-primary max-md:type-figure-label">
-          Last 24 hours
-        </h2>
-        <div className="mt-2 flex flex-wrap gap-x-14 gap-y-4 max-md:mt-1 max-md:flex-nowrap max-md:gap-2.5">
+    <div className="absolute inset-x-0 bottom-0 h-[156px] max-lg:h-[114px] max-md:h-auto">
+      <div aria-hidden="true" className="telemetry-band absolute inset-0 max-lg:hidden" />
+      <div aria-hidden="true" className="telemetry-well absolute inset-x-0 top-px h-8 max-lg:hidden" />
+      <div aria-hidden="true" className="tapering-rule absolute inset-x-0 top-0 h-[1.5px]! lg:hidden" />
+      <div aria-hidden="true" className="long-rule absolute top-[-6px] left-0 w-[90.28%] max-lg:hidden" />
+      <Container className="relative pt-4 max-lg:pt-2 max-md:py-[15px]">
+        <h2 className="type-label text-text-primary max-md:sr-only">Last 24 hours</h2>
+        <div className="mt-2 flex gap-x-14 max-lg:mt-1 max-lg:grid max-lg:grid-cols-3 max-lg:gap-x-[25px] max-md:mt-0 max-md:gap-x-3">
           <Figure figure={sla?.download ?? null} label="Download availability" format={(v) => percent.format(v)} />
           <Figure figure={sla?.upload ?? null} label="Upload availability" format={(v) => percent.format(v)} />
           <Figure figure={sla?.speed ?? null} label="Download speed" format={(v) => speed.format(v)} />

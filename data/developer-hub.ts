@@ -163,6 +163,15 @@ export const buildWith = {
           code: gh("Solar-Punk-Ltd/msrs-client"),
         },
         {
+          // Not in the frame: added by Gasper (24 Oct, #62). The text is Nook's own (its site's description);
+          // Beta as on Access and on the site.
+          name: "Nook",
+          status: "Beta",
+          text: "Store files, share them privately, message people and publish websites. No servers in between. Free and open source, in beta.",
+          open: "https://nook-drive.eth.limo/",
+          code: gh("GasperX93/nook"),
+        },
+        {
           name: "Apps on Swarm",
           status: "Shipped",
           text: "A curated list of popular open-source web apps published directly on Swarm. A proof of concept for what happens when the centralized host is replaced.",

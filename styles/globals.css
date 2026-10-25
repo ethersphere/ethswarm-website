@@ -53,29 +53,18 @@
   }
 
   /* The menu below 1024 (#44): its own backdrop, the same on every page (menu · closed 8020:11810):
-     the artwork across its top, faded into page black, under a 68% dim; the page does not show
-     through (Gasper, 24 Oct: the page's own hero showed behind it). */
+     the artwork across its top, faded into page black, under a dim; the page does not show
+     through (Gasper, 24 Oct: the page's own hero showed behind it). The export carries a 68% dim;
+     the flat layer over it takes that to 90% (Andrea, #44, 25 Oct: 1 - 0.32 x 0.3125 = 0.90). */
   .menu-dim {
-    background: url("./images/menu-backdrop.webp") top / 100% auto no-repeat, var(--color-bg-page);
+    background: linear-gradient(color-mix(in srgb, var(--color-bg-page) 68.75%, transparent)),
+      url("./images/menu-backdrop.webp") top / 100% auto no-repeat, var(--color-bg-page);
   }
   @media (min-resolution: 1.5dppx) {
     .menu-dim {
-      background: url("./images/menu-backdrop-2x.webp") top / 100% auto no-repeat, var(--color-bg-page);
+      background: linear-gradient(color-mix(in srgb, var(--color-bg-page) 68.75%, transparent)),
+        url("./images/menu-backdrop-2x.webp") top / 100% auto no-repeat, var(--color-bg-page);
     }
-  }
-  /* The open group's title carries the soft line, 8 below the text and 8 past each end. */
-  details[open] > summary > .menu-title::after {
-    content: "";
-    position: absolute;
-    inset: auto -0.5rem -0.5rem;
-    height: 2px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      color-mix(in srgb, var(--color-text-primary) 80%, transparent) 15%,
-      color-mix(in srgb, var(--color-text-primary) 80%, transparent) 85%,
-      transparent
-    );
   }
 }
 
@@ -122,6 +111,7 @@
   .art-grants-hero { background-image: url("./images/grants-hero.webp"); }
   .art-dots-glance { background-image: url("./images/dot-field-glance.webp"); }
   .art-dots-next { background-image: url("./images/dot-field-next.webp"); }
+  .art-dots-next-768 { background-image: url("./images/dots-next-768.webp"); }
   .art-dots-funded { background-image: url("./images/dot-field-funded.webp"); }
   .art-collaborations-hero { background-image: url("./images/collaborations-hero.webp"); }
   .art-dots-month { background-image: url("./images/dot-field-month.webp"); }
@@ -135,6 +125,7 @@
   .art-inside-hero { background-image: url("./images/inside-hero.webp"); }
   .art-vision-hero { background-image: url("./images/vision-hero.webp"); }
   .art-vision-principles { background-image: url("./images/vision-principles.webp"); }
+  .art-vision-principles-768 { background-image: url("./images/vision-principles-768.webp"); }
   /* the four panels of vision-principles, one per card, for widths where the cards leave the
      places the picture puts them (below 1280); cut from the 2x file at the 1440 card boxes */
   .art-vision-principle-1 { background-image: url("./images/vision-principle-1.webp"); }
@@ -143,12 +134,14 @@
   .art-vision-principle-4 { background-image: url("./images/vision-principle-4.webp"); }
   .art-vision-manifesto { background-image: url("./images/vision-manifesto.webp"); }
   .art-vision-manifesto-390 { background-image: url("./images/vision-manifesto-390.webp"); }
+  .art-vision-manifesto-768 { background-image: url("./images/vision-manifesto-768.webp"); }
   .art-inside-glance { background-image: url("./images/inside-glance.webp"); }
   .art-inside-incentives-390 { background-image: url("./images/inside-incentives-390.webp"); }
   .art-inside-incentives { background-image: url("./images/inside-incentives.webp"); }
   .art-landing-book { background-image: url("./images/landing-book.webp"); }
   .art-possibility-signature { background-image: url("./images/possibility-signature.webp"); }
   .art-possibility-signature-390 { background-image: url("./images/possibility-signature-390.webp"); }
+  .art-possibility-signature-768 { background-image: url("./images/possibility-signature-768.webp"); }
   .art-access-hero { background-image: url("./images/access-hero.webp"); }
   .art-events-hero { background-image: url("./images/events-hero.webp"); }
   .art-devhub-hero { background-image: url("./images/devhub-hero.webp"); }
@@ -173,6 +166,7 @@
     .art-events-hero { background-image: url("./images/events-hero-2x.webp"); }
     .art-dots-glance { background-image: url("./images/dot-field-glance-2x.webp"); }
     .art-dots-next { background-image: url("./images/dot-field-next-2x.webp"); }
+    .art-dots-next-768 { background-image: url("./images/dots-next-768-2x.webp"); }
     .art-dots-funded { background-image: url("./images/dot-field-funded-2x.webp"); }
     .art-collaborations-hero { background-image: url("./images/collaborations-hero-2x.webp"); }
     .art-dots-month { background-image: url("./images/dot-field-month-2x.webp"); }
@@ -186,14 +180,17 @@
     .art-inside-hero { background-image: url("./images/inside-hero-2x.webp"); }
     .art-vision-hero { background-image: url("./images/vision-hero-2x.webp"); }
     .art-vision-principles { background-image: url("./images/vision-principles-2x.webp"); }
+    .art-vision-principles-768 { background-image: url("./images/vision-principles-768-2x.webp"); }
     .art-vision-manifesto { background-image: url("./images/vision-manifesto-2x.webp"); }
     .art-vision-manifesto-390 { background-image: url("./images/vision-manifesto-390-2x.webp"); }
+    .art-vision-manifesto-768 { background-image: url("./images/vision-manifesto-768-2x.webp"); }
     .art-inside-glance { background-image: url("./images/inside-glance-2x.webp"); }
     .art-inside-incentives-390 { background-image: url("./images/inside-incentives-390-2x.webp"); }
     .art-inside-incentives { background-image: url("./images/inside-incentives-2x.webp"); }
     .art-landing-book { background-image: url("./images/landing-book-2x.webp"); }
     .art-possibility-signature { background-image: url("./images/possibility-signature-2x.webp"); }
     .art-possibility-signature-390 { background-image: url("./images/possibility-signature-390-2x.webp"); }
+    .art-possibility-signature-768 { background-image: url("./images/possibility-signature-768-2x.webp"); }
     .art-access-hero { background-image: url("./images/access-hero-2x.webp"); }
     .art-devhub-hero { background-image: url("./images/devhub-hero-2x.webp"); }
     .art-devhub-band { background-image: url("./images/devhub-band-2x.webp"); }
@@ -280,9 +277,9 @@
 
 /*
  * Landing (7669:10385).
- * .telemetry-bar   one hour of a "Last 24 hours" figure: bright at the top, falling to a
+ * .telemetry-bar   one bar of a "Last 24 hours" field: bright near the top, falling to a
  *                  dark foot.
- * .telemetry-band  the well the figures sit in, dark at the left and open to the right.
+ * .telemetry-band  the scrim the figures sit on, 58% at the left and open to the right (#60).
  * .story-divider   the rule between "The problem" and "Swarm's answer", fading downward.
  * .quiet-edges     an Ecosystem card's two lit hairlines: 0.5px along the top, brightening
  *                  to the right, and 0.3px down the right edge, gone after 170 of 243
@@ -294,18 +291,18 @@
     background: linear-gradient(
       180deg,
       transparent,
-      color-mix(in srgb, var(--color-light-glint) 95%, transparent) 14%,
+      color-mix(in srgb, var(--color-light-glint) 95%, transparent) 13%,
       color-mix(in srgb, var(--color-light-edge) 87%, transparent) 52%,
-      color-mix(in srgb, var(--color-light-dim) 74%, transparent) 86%,
+      color-mix(in srgb, var(--color-light-dim) 74%, transparent) 87%,
       transparent
     );
   }
   .telemetry-band {
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--color-bg-page) 84%, transparent),
-      color-mix(in srgb, var(--color-bg-page) 80%, transparent) 58%,
-      color-mix(in srgb, var(--color-bg-page) 42%, transparent) 80%,
+      color-mix(in srgb, var(--color-bg-page) 58%, transparent),
+      color-mix(in srgb, var(--color-bg-page) 54%, transparent) 58%,
+      color-mix(in srgb, var(--color-bg-page) 28%, transparent) 80%,
       transparent
     );
   }
@@ -853,6 +850,10 @@
     padding-bottom: 1.5rem;
   }
   [data-hero] > [class*="art-"][class*="-hero"] { top: 0; }
+  /* Vision is not the fold (no live band to land on a screen's edge): its hero ends 132 under the
+     copy, 844 at 768, not one viewport tall (Andrea, #63; VISION · 768 8113:5985). */
+  section[data-hero]:has(> [class*="art-"][class*="-hero"].art-vision-hero) { min-height: 0; }
+  section[data-hero]:has(> [class*="art-"][class*="-hero"].art-vision-hero) > .max-w-content { padding-bottom: 8.25rem; }
 }
 
 @media (width < 64rem) {
