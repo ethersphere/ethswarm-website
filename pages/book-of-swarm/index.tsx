@@ -79,12 +79,8 @@ export default function BookIndex({ contents }: Props) {
       <article>
         <Masthead art="post">
           <header className="max-w-[840px]">
-            <p className="type-label-value flex flex-wrap items-center gap-x-4 gap-y-1 text-text-secondary">
-              <Link href={`/papers/${book.slug}/`} className="inline-block hover:text-text-primary">
-                <span aria-hidden="true">← </span>Paper Library
-              </Link>
-            </p>
-            <h1 className="type-h1 mt-2 text-text-primary">{book.title}</h1>
+            {/* No eyebrow link back to the Paper Library: the menu takes people back (Andrea, 25 Oct). */}
+            <h1 className="type-h1 text-text-primary">{book.title}</h1>
             <p className="type-body mt-8 max-w-[36rem] text-text-secondary">
               {book.subtitle} {book.authors}, {book.version}.
             </p>
