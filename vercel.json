@@ -6,5 +6,82 @@
   "trailingSlash": true,
   "git": {
     "deploymentEnabled": false
-  }
+  },
+  "redirects": [
+    {
+      "source": "/build{/}?",
+      "destination": "/developer-hub/",
+      "permanent": true
+    },
+    {
+      "source": "/build/desktop{/}?",
+      "destination": "/access/",
+      "permanent": true
+    },
+    {
+      "source": "/build/run-a-full-node{/}?",
+      "destination": "/run-a-node/",
+      "permanent": true
+    },
+    {
+      "source": "/get-bzz{/}?",
+      "destination": "/tokenomics/",
+      "permanent": true
+    },
+    {
+      "source": "/why{/}?",
+      "destination": "/inside-swarm/",
+      "permanent": true
+    },
+    {
+      "source": "/contribute{/}?",
+      "destination": "/developer-hub/",
+      "permanent": true
+    },
+    {
+      "source": "/The-Book-of-Swarm.pdf{/}?",
+      "destination": "/papers/book-of-swarm.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/the-book-of-swarm-2.pdf{/}?",
+      "destination": "/papers/book-of-swarm.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/swarm-whitepaper.pdf{/}?",
+      "destination": "/papers/whitepaper.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/specs.pdf{/}?",
+      "destination": "/papers/protocol-specification.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/dream-1.pdf{/}?",
+      "destination": "/papers/dream.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/fellowships{/}?",
+      "destination": "/grants/",
+      "permanent": true
+    },
+    {
+      "source": "/fellowships/datafund{/}?",
+      "destination": "/collaborations/",
+      "permanent": true
+    },
+    {
+      "source": "/fellowships/solarpunk{/}?",
+      "destination": "/collaborations/",
+      "permanent": true
+    },
+    {
+      "source": "/grants/swarm-grants-programme{/}?",
+      "destination": "/grants/",
+      "permanent": true
+    }
+  ]
 }
