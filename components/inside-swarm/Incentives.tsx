@@ -23,7 +23,7 @@ export function Incentives() {
             <h2 id="incentive-design" className="type-h2 scroll-mt-28 text-text-primary">
               {incentives.title}
             </h2>
-            <p className="type-body-small mt-9 text-text-secondary">{incentives.text}</p>
+            <p className="type-body-small mt-9 text-text-secondary md:max-lg:mt-6">{incentives.text}</p>
             <p className="type-body-small mt-6 text-text-secondary">
               {before}
               <Link href="/tokenomics/" className="text-text-primary underline underline-offset-2">

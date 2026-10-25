@@ -135,9 +135,10 @@ export const buildWith = {
         {
           name: "EtherJot",
           status: "Shipped",
-          text: "A CLI tool that imports existing Hugo or Jekyll blogs straight onto Swarm, plus a companion web app for publishing without leaving the browser.",
+          // A web app, not a CLI importer; its repo is Cafe137/etherjot (Aron, 25 Oct).
+          text: "A web app for publishing a blog straight onto Swarm, without leaving the browser.",
           open: "https://etherjot.eth.limo/",
-          code: gh("ethersphere/etherjot"),
+          code: gh("Cafe137/etherjot"),
         },
         {
           name: "bChan",
@@ -149,6 +150,7 @@ export const buildWith = {
           name: "OpenStreetMap on Swarm",
           status: "Shipped",
           text: "A decentralized mirror of OpenStreetMap, built into Swarm Desktop. Maintained in memory of ldeffenb, the community member who built and looked after it.",
+          open: "https://osm.swarm.bzz.link/",
         },
         {
           // The frame's maturity reads "??": not settled, so no label, and it shows under All only.

@@ -62,7 +62,7 @@ export function Glance() {
           </ul>
 
           <h3 className="type-label mt-8 text-green-name">{glance.minimum.label}</h3>
-          <ul className="mt-2 flex flex-wrap gap-4 max-md:mt-4 max-md:gap-2">
+          <ul className="mt-2 flex flex-wrap gap-4 max-lg:mt-3 max-lg:gap-2 max-md:mt-4">
             {glance.minimum.chips.map((chip, i) => (
               <li key={chip.label} className={i === 1 ? "max-md:order-1" : i === 3 ? "max-md:order-2" : undefined}>
                 <Pill>

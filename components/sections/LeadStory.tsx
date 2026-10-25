@@ -31,6 +31,8 @@ const diagrams = {
 /* The diagram well's height at 390 ("Diagram preview"): 342 x 220 on Inside Swarm (8034:6720), 342 x 200 on Developer Hub (8079:8777). */
 const NARROW_WELLS: Partial<Record<keyof typeof diagrams, number>> = { Development: 200 };
 const NARROW_WELL_DEFAULT = 220;
+/* At 768 the well is 328 wide beside the text: 378 tall for architecture, 234 for development (8119:10662, 8119:10996). */
+const TABLET_WELLS: Record<keyof typeof diagrams, number> = { Architecture: 378, Development: 234 };
 const NARROW_DIAGRAM = 408;
 
 /* The prototype's Smart Animate between Collapsed and Expanded: 0.6s, ease in and out. */
@@ -63,7 +65,15 @@ function DiagramViewer({ index, title, label, kind, open }: { index: number; tit
     return () => ro.disconnect();
   }, []);
   const narrow = width < 576;
-  const NARROW_WELL = NARROW_WELLS[kind] ?? NARROW_WELL_DEFAULT;
+  const [tablet, setTablet] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(48rem <= width < 64rem)");
+    const update = () => setTablet(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  const NARROW_WELL = tablet ? TABLET_WELLS[kind] : (NARROW_WELLS[kind] ?? NARROW_WELL_DEFAULT);
   const base = diagrams[kind];
   const set = narrow ? { ...base, height: NARROW_WELL, fit: { x: 16, y: 16, w: width - 32, h: NARROW_WELL - 32 } } : base;
   // The picture's own size, once loaded; until then it sits contained in its fit box.
@@ -153,7 +163,7 @@ function DiagramViewer({ index, title, label, kind, open }: { index: number; tit
     return () => d?.removeEventListener("click", close);
   }, []);
   return (
-    <figure className={cn("flex flex-col gap-2 pb-2 max-md:order-3 max-md:mt-6 lg:w-[576px] lg:shrink-0", kind === "Development" && "max-md:gap-[11px]")}>
+    <figure className={cn("flex flex-col gap-2 pb-2 max-md:order-3 max-md:mt-6 md:max-lg:w-[328px] md:max-lg:shrink-0 lg:w-[576px] lg:shrink-0", kind === "Development" && "max-md:gap-[11px]")}>
       <div ref={well} style={narrow ? { height: NARROW_WELL } : undefined} className={cn("diagram-marks group relative bg-bg-surface transition-colors hover:bg-bg-surface-hover", set.well)}>
         <div ref={pane} className={cn("absolute inset-0", scroll ? "overflow-y-auto [scrollbar-width:thin]" : "overflow-hidden")}>
           <img
@@ -226,10 +236,11 @@ function VisionGraphic({ index, title, label }: { index: number; title: string; 
  * its figure above its name and text, and the other readings follow it as muted rows (65%) with
  * their chevrons, a rule above each. A diagram's text is clamped to 11 lines there, 12 elsewhere.
  *
- * Vision at 768 (8113:5985; Andrea, #63): the other readings stay on top as the index, 32 under the
- * head, each row hugging its copy (the label in 144 at text/primary, the sentence in 500 at body
- * size, the chevron in a 24 box at the top right); the lead reading's text (9 lines) and its
- * graphic sit side by side, 328 each, 48 apart.
+ * At 768 (Vision 8113:5985, #63; Inside Swarm 8119:10662 and Developer Hub 8119:10996, #66): the
+ * other readings stay on top as the index, 32 under the head, each row hugging its copy (the label
+ * in 144 at text/primary, the sentence in 500 at body size, the chevron in a 24 box at the top
+ * right); the lead reading's text and its figure sit side by side, 328 each, 48 apart: Vision's
+ * graphic (its text 9 lines), the diagram well 378 tall for architecture and 234 for development.
  */
 function LeadStory({ story, index, lead }: { story: PossibilityStory; index: number; lead: "Architecture" | "Vision" | "Development" }) {
   const [open, setOpen] = useState(false);
@@ -274,38 +285,36 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
   }, [clamped]);
   const closed = story.registers.filter((r) => r.label !== lead);
   const reading = lead === "Architecture" ? story.architecture : lead === "Development" ? story.development : story.vision;
-  // Vision's own layout at 768 (8113:5985): only that page has a tablet frame.
-  const v = lead === "Vision";
   const chips = lead === "Vision" ? null : lead === "Architecture" ? { label: "Building blocks", items: story.architecture.chips } : { label: "Tools", items: story.development.chips };
   return (
     <div className="max-md:flex max-md:flex-col">
       <StoryHead story={story} twoLines />
-      <ul className={cn("mt-1 border-t border-line-default max-md:order-3 max-md:mt-0 max-md:border-t-0", v && "md:max-lg:mt-8")}>
+      <ul className={cn("mt-1 border-t border-line-default max-md:order-3 max-md:mt-0 max-md:border-t-0", "md:max-lg:mt-8")}>
         {closed.map((row) => (
           <li key={row.label} className="border-b border-line-default max-md:border-t max-md:border-b-0">
             <Link
               href={registerHref(story, row.label)}
               className={cn(
                 "group row-lit flex min-h-24 flex-col gap-2 pt-4 pr-4 pb-6 outline-none [--row-gap:0px] before:inset-x-0 after:inset-x-0 after:bottom-[-1px] focus-visible:outline-1 focus-visible:outline-text-primary max-md:grid max-md:min-h-0 max-md:grid-cols-[1fr_1.5rem] max-md:gap-0 max-md:py-4 max-md:pr-0 md:flex-row md:items-center md:gap-10",
-                v && "md:max-lg:min-h-0 md:max-lg:items-start md:max-lg:gap-0 md:max-lg:py-4",
+                "md:max-lg:min-h-0 md:max-lg:items-start md:max-lg:gap-0 md:max-lg:py-4",
               )}
             >
               {/* "Register row" (7639:5029, #26): the title lights to text/primary with the rules.
                   Title and summary share a top line; the pair is centred in the row. */}
-              <div className={cn("flex flex-1 flex-col gap-2 max-md:gap-2.5 max-md:opacity-65 md:mr-6 md:flex-row md:gap-10", v && "md:max-lg:mr-0 md:max-lg:flex-none md:max-lg:gap-5")}>
-                <p className={cn("type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary max-md:w-auto", v && "md:max-lg:w-[144px] md:max-lg:text-text-primary")}>
+              <div className={cn("flex flex-1 flex-col gap-2 max-md:gap-2.5 max-md:opacity-65 md:mr-6 md:flex-row md:gap-10", "md:max-lg:mr-0 md:max-lg:flex-none md:max-lg:gap-5")}>
+                <p className={cn("type-label w-[140px] shrink-0 text-text-muted transition-colors group-hover:text-text-primary max-md:w-auto", "md:max-lg:w-[144px] md:max-lg:text-text-primary")}>
                   Read it as {row.label.toLowerCase()}
                 </p>
-                <p className={cn("type-body-small flex-1 text-text-secondary", v && "md:max-lg:type-body md:max-lg:w-[31.25rem] md:max-lg:flex-none")}>{row.text}</p>
+                <p className={cn("type-body-small flex-1 text-text-secondary", "md:max-lg:type-body md:max-lg:w-[31.25rem] md:max-lg:flex-none")}>{row.text}</p>
               </div>
-              <RowChevron center className={cn("max-md:opacity-65 md:ml-auto", v && "md:max-lg:size-6 md:max-lg:items-center md:max-lg:self-start")} />
+              <RowChevron center className={cn("max-md:opacity-65 md:ml-auto", "md:max-lg:size-6 md:max-lg:items-center md:max-lg:self-start")} />
             </Link>
           </li>
         ))}
       </ul>
       <div className="pt-6 pb-6 max-md:order-2 max-md:mt-1 max-md:flex max-md:flex-col">
         <p className={cn("type-label text-text-primary", lead !== "Vision" && "max-md:order-1")}>{lead}</p>
-        <div className={cn("mt-5 flex flex-col gap-11 max-md:contents lg:flex-row", v && "md:max-lg:flex-row md:max-lg:gap-12")}>
+        <div className={cn("mt-5 flex flex-col gap-11 max-md:contents lg:flex-row", "md:max-lg:flex-row md:max-lg:gap-12")}>
           {/* At 390 a diagram follows the text (Inside Swarm 8034:6720), the graphic leads it (Vision). */}
           <div className={cn("min-w-0 flex-1", lead === "Vision" ? "max-md:mt-6" : "max-md:contents")}>
             {/* Developer Hub at 390 ("Clamp (12 lines)", 8079:8777): the text clipped at 259, under its last
@@ -313,7 +322,7 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
             <div className={cn("relative", lead !== "Vision" && "max-md:order-2 max-md:mt-5", clamped && lead === "Development" && "max-md:pb-[29px]")}>
               {/* "Clamp (12 lines)": 12 lines, paragraphs 16 apart; "Continue reading" sits in a
                   360-wide band at the bottom right that fades in over its first 28px. */}
-              <div ref={textRef} className={cn("type-body-small overflow-hidden text-text-secondary", clamped && "line-clamp-[12]", clamped && lead !== "Vision" && "max-md:line-clamp-[11]", clamped && v && "md:max-lg:line-clamp-[9]", clamped && lead === "Development" && "max-md:line-clamp-none max-md:h-[259px] max-md:overflow-hidden")}>
+              <div ref={textRef} className={cn("type-body-small overflow-hidden text-text-secondary", clamped && "line-clamp-[12]", clamped && lead !== "Vision" && "max-md:line-clamp-[11]", clamped && lead === "Vision" && "md:max-lg:line-clamp-[9]", clamped && lead === "Development" && "max-md:line-clamp-none max-md:h-[259px] max-md:overflow-hidden")}>
                 {reading.text.split("\n").map((paragraph, i) => (
                   <p key={i} className={i ? "mt-4" : undefined}>
                     {paragraph}
@@ -326,7 +335,7 @@ function LeadStory({ story, index, lead }: { story: PossibilityStory; index: num
                 aria-expanded={open}
                 className={cn(
                   "type-body-small cursor-pointer text-left text-text-primary underline", // underlined in all three frames; no hover state, on purpose (#26)
-                  open ? "mt-3" : cn("absolute right-0 bottom-0 w-[360px] max-w-full bg-linear-to-r from-transparent via-bg-page via-8% to-bg-page pl-7 max-md:left-0 max-md:w-full max-md:bg-none max-md:bg-bg-page max-md:pl-0", v && "md:max-lg:pl-[5.8125rem]"),
+                  open ? "mt-3" : cn("absolute right-0 bottom-0 w-[360px] max-w-full bg-linear-to-r from-transparent via-bg-page via-8% to-bg-page pl-7 max-md:left-0 max-md:w-full max-md:bg-none max-md:bg-bg-page max-md:pl-0", "md:max-lg:pl-[5.8125rem]"),
                 )}
               >
                 {open ? "Show less" : "Continue reading"}

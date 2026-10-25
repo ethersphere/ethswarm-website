@@ -82,7 +82,7 @@ export function Hero() {
             The Swarm Foundation funds work that advances what&apos;s possible on the network. The bar is substance — a clear idea and a
             defined scope.
           </p>
-          <div className="mt-8 flex flex-wrap gap-4 max-md:flex-col max-md:gap-3">
+          <div className="mt-8 flex flex-wrap gap-4 max-[26.875rem]:flex-col max-[26.875rem]:gap-3">
             <Cta href={DISCORD_INVITE}>Pitch your idea on Discord</Cta>
             <Cta href="/collaborations" variant="secondary">
               See who’s building

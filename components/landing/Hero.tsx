@@ -24,7 +24,7 @@ export function Hero({ sla }: { sla: Sla }) {
         <div className="max-w-[29.5rem]">
           <h1 className="type-h1 text-text-primary max-md:max-w-[16.5rem]">{hero.title}</h1>
           <p className="type-body mt-2 text-text-secondary max-md:max-w-[13.75rem] max-md:leading-6">{hero.text}</p>
-          <div className="mt-8 flex flex-wrap gap-4 max-lg:mt-4 max-md:flex-col max-md:gap-2">
+          <div className="mt-8 flex flex-wrap gap-4 max-lg:mt-4 max-[26.875rem]:flex-col max-[26.875rem]:gap-2">
             <Cta href={hero.primary.href}>{hero.primary.label}</Cta>
             <Cta href={hero.secondary.href} variant="secondary">
               {hero.secondary.label}

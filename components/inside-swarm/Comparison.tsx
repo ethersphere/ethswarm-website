@@ -33,13 +33,15 @@ export function Comparison() {
           </svg>
           <div className="overflow-x-auto scrollbar-none">
             <div className="max-md:w-max max-md:pr-[70px]">
-              <div aria-hidden="true" className="tapering-rule min-w-[1160px] max-md:hidden" />
-              <table className="w-full min-w-[1160px] table-fixed border-collapse text-left max-md:w-[668px] max-md:min-w-0">
+              <div aria-hidden="true" className="tapering-rule min-w-[1160px] max-md:hidden md:max-lg:min-w-0" />
+              {/* At 768 (8119:10662; Andrea, #66) the table fits the column without scrolling: the feature in 112, the four
+                  projects sharing the rest, 16 apart. */}
+              <table className="w-full min-w-[1160px] table-fixed border-collapse text-left max-md:w-[668px] max-md:min-w-0 md:max-lg:min-w-0">
                 <thead>
                   <tr>
-                    <td className="w-[312px] pr-8 max-md:sticky max-md:left-0 max-md:z-10 max-md:w-32 max-md:bg-bg-page max-md:pr-0" />
+                    <td className="w-[312px] pr-8 md:max-lg:w-32 md:max-lg:pr-4 max-md:sticky max-md:left-0 max-md:z-10 max-md:w-32 max-md:bg-bg-page max-md:pr-0" />
                     {comparison.columns.map((column, i) => (
-                      <th key={column} scope="col" className={cn("type-label w-[212px] py-4 pr-8 font-medium max-md:w-[135px] max-md:pt-0 max-md:pr-0 max-md:pb-3 max-md:pl-5", i === 0 ? "text-text-primary" : "text-text-muted")}>
+                      <th key={column} scope="col" className={cn("type-label w-[212px] py-4 pr-8 font-medium md:max-lg:w-auto md:max-lg:pr-4 md:max-lg:last:pr-0 max-md:w-[135px] max-md:pt-0 max-md:pr-0 max-md:pb-3 max-md:pl-5", i === 0 ? "text-text-primary" : "text-text-muted")}>
                         {column}
                       </th>
                     ))}
@@ -50,7 +52,7 @@ export function Comparison() {
                     <tr key={row.feature}>
                       <th
                         scope="row"
-                        className="type-body py-5 pr-8 align-top font-normal text-text-primary max-md:sticky max-md:left-0 max-md:z-10 max-md:bg-bg-page max-md:py-3 max-md:pr-0 max-md:pl-gutter"
+                        className="type-body py-5 pr-8 align-top font-normal text-text-primary md:max-lg:pr-4 max-md:sticky max-md:left-0 max-md:z-10 max-md:bg-bg-page max-md:py-3 max-md:pr-0 max-md:pl-gutter"
                       >
                         {"short" in row && row.short ? (
                           <>
@@ -62,7 +64,7 @@ export function Comparison() {
                         )}
                       </th>
                       {row.values.map((value, i) => (
-                        <td key={i} className={cn("type-body-small py-5 pr-8 align-top max-md:py-3 max-md:pr-0 max-md:pl-5", i === 0 ? "text-text-secondary" : "text-text-muted")}>
+                        <td key={i} className={cn("type-body-small py-5 pr-8 align-top md:max-lg:pr-4 md:max-lg:last:pr-0 max-md:py-3 max-md:pr-0 max-md:pl-5", i === 0 ? "text-text-secondary" : "text-text-muted")}>
                           {value}
                         </td>
                       ))}
@@ -70,7 +72,7 @@ export function Comparison() {
                   ))}
                 </tbody>
               </table>
-              <div aria-hidden="true" className="tapering-rule min-w-[1160px] max-md:hidden" />
+              <div aria-hidden="true" className="tapering-rule min-w-[1160px] max-md:hidden md:max-lg:min-w-0" />
             </div>
           </div>
         </div>
