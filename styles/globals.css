@@ -685,6 +685,40 @@
 }
 
 /*
+ * The Book of Swarm read online (pages/book-of-swarm/), on top of .post-body: what the book has
+ * that posts don't. Figures on white with their caption under them; footnotes gathered at the
+ * end of the chapter under a rule; formulas drawn as SVG at import (scripts/import-book.mjs) in
+ * the text colour, display ones centred and scrolling sideways if wider than the column; the
+ * MathML beside each formula is for screen readers only. No frame of its own yet.
+ */
+@layer components {
+  .book-body h2 .book-num, .book-body h3 .book-num, .book-body h4 .book-num { color: var(--color-paper-text-muted); }
+  .book-body figure { margin-block: 2rem; }
+  .book-body figure figure { margin: 0; }
+  /* Figures at the column's width (at their own size they were too small to read, Gasper 24 Oct), at
+     most 720 tall; each opens full size (components/book/FigureViewer.tsx). */
+  .book-body figure img { display: block; width: 100%; height: auto; max-height: 45rem; object-fit: contain; margin-inline: auto; background: var(--color-paper-surface); }
+  .book-body .book-zoom { display: block; cursor: zoom-in; }
+  .book-body figcaption { @apply type-body-small; margin-top: 0.75rem; color: var(--color-paper-text-muted); }
+  .book-body figcaption strong { color: var(--color-paper-text-primary); }
+  .book-body .sc { font-variant: small-caps; }
+  .book-body code { font-size: 0.875em; overflow-wrap: anywhere; }
+  .book-body dl > dt { color: var(--color-paper-text-primary); font-weight: 500; }
+  .book-body dl > dd { margin: 0.25rem 0 0.75rem 1.25rem; }
+  .book-body .textsuperscript, .book-body .footnote-mark sup { font-size: 0.7em; line-height: 0; vertical-align: super; }
+  .book-body .footnote-mark a { text-decoration: none; }
+  .book-body .footnotes { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--color-paper-line-default); }
+  .book-body .footnotes, .book-body .footnotetext { @apply type-body-small; }
+  .book-body .footnotetext + .footnotetext { margin-top: 0.75rem; }
+  .book-body mjx-container { display: inline-block; }
+  .book-body mjx-container svg { display: inline; }
+  .book-body .mathjax-env { overflow-x: auto; text-align: center; margin-block: 1.5rem; }
+  .book-body mjx-container[display="true"] { display: block; text-align: center; margin: 1rem 0; }
+  .book-body mjx-assistive-mml { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .book-body table { margin-block: 1.5rem; }
+}
+
+/*
  * Hairlines: Figma's 0.5px strokes. Chrome rounds a 0.5px border (or a 0.5px-high box) up
  * to a whole CSS pixel, two device pixels on a retina screen; an inset shadow keeps it at
  * half a pixel, one device pixel, as the frame draws it. Inside the box, like a Figma

@@ -48,9 +48,15 @@ function Facts({ paper, size }: Props) {
           </div>
         ))}
       </dl>
-      <Cta href={paperPdf(paper.slug)} className="mt-6">
-        Open the PDF
-      </Cta>
+      <div className="mt-6 flex flex-wrap gap-4">
+        <Cta href={paperPdf(paper.slug)}>Open the PDF</Cta>
+        {/* The Book of Swarm also reads online, chapter by chapter (/book-of-swarm/). */}
+        {paper.slug === "book-of-swarm" && (
+          <Cta href="/book-of-swarm/" variant="secondary">
+            Read online
+          </Cta>
+        )}
+      </div>
     </div>
   );
 }

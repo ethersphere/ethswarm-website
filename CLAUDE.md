@@ -90,6 +90,11 @@ a machine needs the browser: `npx playwright install chromium`.
   the posts (decided 24 Sep).
 - **Adding a post or changing featured posts:** use the `add-blog-post` skill
   (`.claude/skills/add-blog-post/SKILL.md`).
+- `content/book/book.json` — The Book of Swarm read online (`/book-of-swarm/<chapter>/`), with its
+  figures in `public/book-of-swarm/fig/`. Written by `node scripts/import-book.mjs <dist/>` from the
+  book's HTML build (ethersphere/the-book-of-swarm, branch html-build, "dist 2.zip"); the formulas
+  are drawn as SVG then (MathJax, dev dependency), so the pages load no script and work on Swarm.
+  Re-run it when the book changes; never edit the JSON by hand.
 - `content/events.json` — the Events page (community calls, workshops), checked by
   `lib/events.ts`. The page features the next event and moves ended ones to Past events by
   itself. **Adding a call or its agenda:** use the `add-event` skill

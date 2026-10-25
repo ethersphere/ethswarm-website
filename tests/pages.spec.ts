@@ -26,6 +26,8 @@ const PAGES = [
   "events/",
   "events/streams/",
   "papers/",
+  "book-of-swarm/",
+  "book-of-swarm/persistence/",
   "search/",
   "foundation/",
   "jobs/",
