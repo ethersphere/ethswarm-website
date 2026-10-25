@@ -205,7 +205,7 @@ export const categories: Category[] = [
 /** Status words are plain labels at three brightness levels: early dim, active mid, done bright. */
 export type Status = { label: string; tone: "early" | "active" | "done" };
 
-export type Row = { name: string; by: string; text: string; date?: string; status: Status; destination?: string; href?: string };
+export type Row = { name: string; by: string; text: string; status: Status; destination?: string; href?: string };
 
 /** "Rebuilding the client". */
 export const clients: Row[] = [
@@ -223,7 +223,6 @@ export const horizon: Row[] = [
     name: "Swarm Mobile",
     by: "Solar Punk",
     text: "A working Android app running a light or ultra-light node, with stamp creation and file upload through Android's share menu. The repo is open for developers to build on.",
-    date: "Mar 2026",
     status: { label: "Demoed", tone: "active" },
     destination: "Repo on GitHub",
     href: "https://github.com/Solar-Punk-Ltd/swarm-mobile-android",
@@ -232,7 +231,6 @@ export const horizon: Row[] = [
     name: "SwarmID",
     by: "Snaha",
     text: "A JavaScript library and account interface that separates identity from infrastructure: one master identity, personas and session keys, via wallet or passkey.",
-    date: "Feb 2026",
     status: { label: "Demoed", tone: "active" },
     // The demo's entry in the Media Archive (Andrea, 19 Oct), not an external video host:
     // no link until that page is built.
@@ -242,7 +240,6 @@ export const horizon: Row[] = [
     name: "Swarm in the browser",
     by: "Community-led",
     text: "Three community efforts are bringing a Bee node into the browser: the Freedom Browser, a Rust client, and a WebAssembly Bee client. Bee 2.7 shipped the protocol groundwork.",
-    date: "Jan 2026",
     status: { label: "In progress", tone: "active" },
     // As SwarmID: its Media Archive entry, once that page exists.
     destination: "Watch the demo",
