@@ -1,0 +1,67 @@
+name: Swarm blog redirect
+
+# Replaces the old Hugo blog on its Swarm feed (`swarm-blog`: blog.swarm.eth,
+# blog.swarm.bzz.link) with a page that sends every old link to the same post
+# on swarm.bzz.link/blog/. Built by scripts/swarm-blog-redirect.py from
+# docs/blog-redirects.vercel.json. The old blog repo (ethswarm-blog-hugo) is
+# archived, so nothing else writes this feed any more.
+on:
+  push:
+    branches:
+      - staging
+    paths:
+      - scripts/swarm-blog-redirect.py
+      - docs/blog-redirects.vercel.json
+      - .github/workflows/swarm-blog-redirect.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swarm-blog-redirect
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, Linux, bee]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Build
+        run: python3 scripts/swarm-blog-redirect.py out-swarm-blog
+
+      - name: Upload to Swarm
+        uses: ethersphere/swarm-actions/upload-dir@3b70cb9979d0c00ad958a9db44e408f26a60e3ce # v2.0.3
+        id: upload
+        with:
+          dir: ./out-swarm-blog
+          index-document: index.html
+          error-document: 404.html
+          postage-batch-id: ${{ secrets.PRIVATE_POSTAGE_BATCH_ID }}
+          bee-url: ${{ secrets.PRIVATE_BEE_URL }}
+          timeout: 300000
+          deferred: false
+          headers: |
+            authorization: ${{ secrets.PRIVATE_API_TOKEN }}
+
+      - name: Write feed (swarm-blog)
+        uses: ethersphere/swarm-actions/write-feed@3b70cb9979d0c00ad958a9db44e408f26a60e3ce # v2.0.3
+        id: feed
+        with:
+          reference: ${{ steps.upload.outputs.reference }}
+          topic: swarm-blog
+          postage-batch-id: ${{ secrets.PRIVATE_POSTAGE_BATCH_ID }}
+          bee-url: ${{ secrets.PRIVATE_BEE_URL }}
+          signer: ${{ secrets.PRIVATE_SIGNER }}
+          headers: |
+            authorization: ${{ secrets.PRIVATE_API_TOKEN }}
+
+      - name: Summary
+        run: |
+          {
+            echo "### Swarm blog redirect"
+            echo "- Content reference: \`${{ steps.upload.outputs.reference }}\`"
+            echo "- Feed topic: \`swarm-blog\` (blog.swarm.eth)"
+            echo "- Feed manifest: \`${{ steps.feed.outputs.manifest }}\`"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
