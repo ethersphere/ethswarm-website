@@ -44,7 +44,7 @@ function Entry({ entry }: { entry: BookEntry }) {
           {intro ? "Introduction" : entry.title}
         </Link>
         {sections.length > 0 && (
-          <ol className="mt-2 flex flex-col gap-1">
+          <ol className="mt-1.5 flex flex-col gap-0.5">
             {sections.map((section) => {
               const [n, text] = split(section.text);
               return (
@@ -97,16 +97,16 @@ export default function BookIndex({ contents }: Props) {
           <Container className="py-20">
             <section aria-labelledby="contents" className="max-w-[720px]">
               <SectionHead id="contents">Contents</SectionHead>
-              <div className="mt-8 flex flex-col gap-12">
+              <div className="mt-6 flex flex-col gap-8">
                 {GROUPS.map(({ group, title }) => {
                   const entries = contents.filter((e) => e.group === group);
                   if (entries.length === 0) return null;
                   return (
                     <div key={group}>
-                      {title && <h3 className="type-label mb-4 text-paper-text-muted">{title}</h3>}
+                      {title && <h3 className="type-label mb-2 text-paper-text-muted">{title}</h3>}
                       <ol className="divide-y divide-paper-line-default border-y border-paper-line-default">
                         {entries.map((entry) => (
-                          <li key={entry.slug} className="py-4">
+                          <li key={entry.slug} className="py-3">
                             <Entry entry={entry} />
                           </li>
                         ))}
@@ -115,7 +115,7 @@ export default function BookIndex({ contents }: Props) {
                   );
                 })}
               </div>
-              <p className="type-body-small mt-12 text-paper-text-muted">
+              <p className="type-body-small mt-10 text-paper-text-muted">
                 This work is licensed under a Creative Commons “Attribution-NonCommercial-ShareAlike 3.0 Unported” license.{" "}
                 <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/deed.en" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-paper-text-primary">
                   CC BY-NC-SA 3.0
