@@ -1,0 +1,17 @@
+{
+  "_about": "One written line per post (~70 characters) for the series rows, in place of the post's opening sentence (Andrea, #74, from BLOG CATEGORY · 768 8130:5910). Keyed by the file in content/blog/. A key with no such file fails the build.",
+  "notes": {
+    "monthly-development-update-august-2026.md": "Bee 2.8.2, Bee-JS 13 and the Core SDK; the call streamed over Swarm",
+    "monthly-development-update-july-2026.md": "Back to pace after the 2.8.1 stabilization release",
+    "monthly-development-update-june-2026.md": "Bee 2.8.1 locked in; Swarm-CLI 3.3.0 redesigned ACT access control",
+    "monthly-development-update-may-2026.md": "Bee 2.8.0 shipped; the tokenomics roadmap moved toward publishing",
+    "monthly-development-update-april-2026.md": "Performance, cleaner tooling, reliability and smoother user flows",
+    "monthly-development-update-march-2026.md": "Bee 2.7.1 patch debrief and the Building on Swarm guides",
+    "monthly-development-update-feb-2026.md": "Bee 2.7 retrospective and the Building on Swarm developer guides",
+    "monthly-development-update-jan-2026.md": "What is shipping in Bee 2.7, and two ecosystem integrations",
+    "monthly-development-update-dec-2025.md": "The Solstice edition: half a year reviewed in one pass",
+    "monthly-development-update-nov-2025.md": "Devconnect Buenos Aires, and a deep dive into Swarmonomics",
+    "monthly-development-update-oct-2025.md": "Storage incentives tuning and the first PubSub experiments",
+    "monthly-development-update-september-2025.md": "Erasure coding moved from paper into a working branch"
+  }
+}

@@ -15,6 +15,9 @@ const DIR = join(process.cwd(), "content/blog");
 const FRONT = /^\+\+\+\n([\s\S]*?)\n\+\+\+\n/;
 const NOW = new Date(process.env.BUILD_TIME ?? Date.now());
 
+/* The written one-liners for the series rows (content/blog-notes.json), by file. */
+const NOTES: Record<string, string> = JSON.parse(readFileSync(join(process.cwd(), "content/blog-notes.json"), "utf8")).notes;
+
 /*
  * Hugo shortcodes used in posts: {{< admonition TYPE [ignored] >}}…{{< /admonition >}} and
  * {{< youtube ID >}}. The design has three callouts (danger, warning, info), told apart
@@ -80,7 +83,7 @@ function parseFile(file: string): Parsed | null {
 
   return {
     file,
-    summary: { title, date: date.toISOString(), excerpt, banner, categories, path: `/blog/${date.getUTCFullYear()}/${slug}/`, series },
+    summary: { title, date: date.toISOString(), excerpt, note: NOTES[file] ?? null, banner, categories, path: `/blog/${date.getUTCFullYear()}/${slug}/`, series },
     body,
     description,
   };
@@ -133,7 +136,11 @@ export function homeSelection(): HomeSelection {
 
 /** Newest first. */
 export function listPosts(): PostSummary[] {
-  return all().map((p) => p.summary);
+  const posts = all();
+  const files = new Set(posts.map((p) => p.file));
+  const stray = Object.keys(NOTES).filter((file) => !files.has(file));
+  if (stray.length) throw new Error(`content/blog-notes.json: no post ${stray.join(", ")}`);
+  return posts.map((p) => p.summary);
 }
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0" };
