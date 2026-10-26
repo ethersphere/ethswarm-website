@@ -1,5 +1,6 @@
 import { Container } from "@/components/layout/Container";
 import { GlanceIcon } from "@/components/sections/GlanceIcon";
+import { GlanceField768 } from "@/components/sections/GlanceField768";
 import { InfoCard } from "@/components/sections/InfoCard";
 import { Pill } from "@/components/sections/Pill";
 import { glance } from "@/data/run-a-node";
@@ -25,12 +26,13 @@ export function Glance() {
   return (
     <section className="relative overflow-x-clip" aria-labelledby="running-a-node-at-a-glance">
       {/* The field runs 60px up under the hero and stops at the section's foot. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-[60px] bottom-0 overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-[60px] bottom-0 overflow-hidden md:max-lg:hidden">
         <div className="art-run-glance h-[985px] bg-cover bg-center bg-no-repeat" />
       </div>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[30px] flex h-[863px] justify-center overflow-x-clip">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[30px] flex h-[863px] justify-center overflow-x-clip md:max-lg:hidden">
         <div className="w-[1120px] shrink-0 bg-bg-page blur-[45px]" />
       </div>
+      <GlanceField768 />
       <Container className="relative flex justify-center py-20 max-md:pt-8!">
         <div aria-hidden="true" className="vertical-rule absolute top-[-70px] left-[96.64%] hidden h-[944px] xl:block" />
         <InfoCard shadow className="w-full max-w-[62.5rem] p-6 sm:p-10">

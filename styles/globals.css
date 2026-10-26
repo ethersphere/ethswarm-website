@@ -162,6 +162,7 @@
   .art-run-personas-390 { background-image: url("./images/run-personas-390.webp"); }
   .art-tokenomics-hero { background-image: url("./images/tokenomics-hero.webp"); }
   .art-tokenomics-glance { background-image: url("./images/tokenomics-glance.webp"); }
+  .art-glance-field-768 { background-image: url("./images/glance-field-768.webp"); }
   @media (min-resolution: 1.5dppx) {
     .art-grants-hero { background-image: url("./images/grants-hero-2x.webp"); }
     .art-events-hero { background-image: url("./images/events-hero-2x.webp"); }
@@ -211,6 +212,7 @@
     .art-run-personas-390 { background-image: url("./images/run-personas-390-2x.webp"); }
     .art-tokenomics-hero { background-image: url("./images/tokenomics-hero-2x.webp"); }
     .art-tokenomics-glance { background-image: url("./images/tokenomics-glance-2x.webp"); }
+    .art-glance-field-768 { background-image: url("./images/glance-field-768-2x.webp"); }
   }
 }
 

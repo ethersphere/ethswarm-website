@@ -1,6 +1,7 @@
 import { Container } from "@/components/layout/Container";
 import { LiveFigure } from "@/components/LiveFigure";
 import { GlanceIcon } from "@/components/sections/GlanceIcon";
+import { GlanceField768 } from "@/components/sections/GlanceField768";
 import { InfoCard } from "@/components/sections/InfoCard";
 import { glance } from "@/data/tokenomics";
 import type { LiveState } from "@/lib/live/fetch";
@@ -37,7 +38,7 @@ function Live({ label, unit, source, state }: { label: string; unit: string; sou
       <p className="type-h3 mt-2 text-text-primary">
         <LiveFigure state={state ?? { status: "error" }} format={(v) => bzz.format(v)} className="min-w-[1ch]" /> {unit}
       </p>
-      <p className="type-body-small mt-1 flex items-center gap-2 text-text-secondary">
+      <p className="type-body-small mt-1 flex flex-wrap items-center gap-x-2 text-text-secondary">
         {source}
         {status === "error" && <span className="text-text-muted">· unavailable</span>}
       </p>
@@ -50,7 +51,8 @@ function Live({ label, unit, source, state }: { label: string; unit: string; sou
  * supply and Circulating are fixed text; storage price and the redistribution pot are read
  * from swarmscan in the browser, as on the current Get BZZ page.
  *
- * At 390 (8079:9512, #49) the card sits 32 under the hero, its groups 24 apart.
+ * At 390 (8079:9512, #49) the card sits 32 under the hero, its groups 24 apart. At 768 the field and
+ * falloff are the shared ones (GlanceField768).
  */
 export function Glance() {
   const price = useLive(storagePrice);
@@ -62,17 +64,19 @@ export function Glance() {
       {/* The frame's vertical stroke (x 1261, 944 tall), from 21px above the section down past
           it; above the following sections so their surfaces don't hide it. */}
       <div aria-hidden="true" className="vertical-rule pointer-events-none absolute top-[-21px] left-[calc(50%+541px)] z-10 hidden h-[944px] xl:block" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-2.5 h-[629px] overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-2.5 h-[629px] overflow-hidden md:max-lg:hidden">
         <div className="art-tokenomics-glance size-full bg-cover bg-center bg-no-repeat" />
       </div>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[30px] flex h-[589px] justify-center overflow-x-clip">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[30px] flex h-[589px] justify-center overflow-x-clip md:max-lg:hidden">
         <div className="w-[1120px] shrink-0 bg-bg-page blur-[45px]" />
       </div>
+      <GlanceField768 />
       <Container className="relative flex justify-center py-20 max-md:pt-8!">
         <InfoCard shadow className="w-full max-w-[62.5rem] p-6 sm:p-10">
           {/* The header sits on the same three columns as the blocks below (40 / 357 / 675). */}
-          <div className="grid gap-8 max-md:gap-6 md:grid-cols-3">
-            <div className="flex items-start gap-4">
+          {/* At 768 (8136:6207, Andrea #74) the title runs across the card and the two figures sit under it, 32 apart. */}
+          <div className="grid gap-8 max-md:gap-6 md:grid-cols-3 md:max-lg:grid-cols-2">
+            <div className="flex items-start gap-4 md:max-lg:col-span-2">
               <GlanceIcon />
               <div className="min-w-0">
                 <h2 id="at-a-glance-bzz" className="type-h2 text-text-primary uppercase">
