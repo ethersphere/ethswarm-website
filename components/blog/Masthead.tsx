@@ -70,6 +70,11 @@ const artwork = { index: "art-blog-masthead", category: "art-blog-masthead-categ
  * like the other narrow heroes: their own crop of the artwork, 428 from the top under the nav,
  * its fade closing on the band's foot, the copy on page black 40 below it and the section 56
  * under the copy. No shade behind the copy, and no full-screen height.
+ *
+ * At 768 (8130:5426, 5700, 5910; Andrea, #74) all three follow the tablet hero: 844 tall, the copy from
+ * 480, over each frame's own crop (the post's dot field flipped, like the index). No ovals; the fade
+ * runs from the copy's top to the foot, so it grows with a longer post title, and the index and category
+ * keep a 120 fade under the nav.
  */
 const narrowArt = { index: "art-blog-top-390", category: "art-blog-category-top-390", post: "art-blog-post-top-390" };
 
@@ -87,7 +92,12 @@ export function Masthead({ art, children }: { art: "index" | "category" | "post"
           <Shades art={art} />
         </div>
       )}
-      <div aria-hidden="true" className={cn("pointer-events-none absolute inset-x-0 top-0 overflow-hidden text-bg-page max-md:hidden", post ? "h-[592px]" : "h-full min-h-[810px]", art === "index" && "lg:hidden")}>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:max-lg:block">
+        <div className={cn("absolute inset-x-0 top-0 h-[52.75rem] bg-cover bg-top bg-no-repeat", `${artwork[art]}-768`)} />
+        {!post && <div className="masthead-top-fade-768 absolute inset-x-0 top-0 h-30" />}
+        <div className="masthead-fade-768 absolute inset-x-0 top-[30rem] bottom-0" />
+      </div>
+      <div aria-hidden="true" className={cn("pointer-events-none absolute inset-x-0 top-0 overflow-hidden text-bg-page max-md:hidden md:max-lg:hidden", post ? "h-[592px]" : "h-full min-h-[810px]", art === "index" && "lg:hidden")}>
         <div className={cn("absolute inset-0 bg-cover bg-no-repeat", post ? "bg-left-top" : "bg-center", artwork[art])} />
         <Shades art={art} />
       </div>

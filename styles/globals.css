@@ -408,6 +408,39 @@
       var(--color-bg-page) calc(100% - var(--spacing-gutter))
     );
   }
+  /* The blog mastheads at 768 (Andrea, #74): from the top of the copy block to the masthead's foot, so it
+     grows with a longer post title; and the 120 under the nav on the index and category. */
+  .masthead-fade-768 {
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-bg-page) 3%, transparent) 10%,
+      color-mix(in srgb, var(--color-bg-page) 10%, transparent) 20%,
+      color-mix(in srgb, var(--color-bg-page) 22%, transparent) 30%,
+      color-mix(in srgb, var(--color-bg-page) 35%, transparent) 40%,
+      color-mix(in srgb, var(--color-bg-page) 50%, transparent) 50%,
+      color-mix(in srgb, var(--color-bg-page) 65%, transparent) 60%,
+      color-mix(in srgb, var(--color-bg-page) 78%, transparent) 70%,
+      color-mix(in srgb, var(--color-bg-page) 90%, transparent) 80%,
+      color-mix(in srgb, var(--color-bg-page) 97%, transparent) 90%,
+      var(--color-bg-page)
+    );
+  }
+  .masthead-top-fade-768 {
+    background: linear-gradient(
+      180deg,
+      var(--color-bg-page),
+      color-mix(in srgb, var(--color-bg-page) 97%, transparent) 12%,
+      color-mix(in srgb, var(--color-bg-page) 88%, transparent) 25%,
+      color-mix(in srgb, var(--color-bg-page) 74%, transparent) 38%,
+      color-mix(in srgb, var(--color-bg-page) 56%, transparent) 50%,
+      color-mix(in srgb, var(--color-bg-page) 38%, transparent) 62%,
+      color-mix(in srgb, var(--color-bg-page) 22%, transparent) 74%,
+      color-mix(in srgb, var(--color-bg-page) 10%, transparent) 85%,
+      color-mix(in srgb, var(--color-bg-page) 4%, transparent) 93%,
+      transparent
+    );
+  }
   /* Swarm news at 390 (8034:5601, Andrea #75): the lead's shade, page black rising from its middle under
      the copy set on the artwork; and the two tiles' fade, from 20 below the image's top (22%) to solid at its foot. */
   .news-lead-fade {
@@ -912,11 +945,11 @@
  * Landing and Vision draw their own foot (the live band; Vision's fade), so they take no shader.
  */
 @media (48rem <= width < 64rem) {
-  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category)),
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category, .art-blog-masthead-post)),
   [data-hero]:has(> [class*="art-"][class*="-hero"]) {
     min-height: 52.75rem;
   }
-  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category)) > .max-w-content,
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category, .art-blog-masthead-post)) > .max-w-content,
   [data-hero]:has(> [class*="art-"][class*="-hero"]) > .max-w-content {
     position: relative;
     z-index: 1;
@@ -941,6 +974,11 @@
      so the heroes' own ovals and the bottom shade stand down at this width. Wider than 768 it covers
      from the foot, so the fade into the page always shows. */
   .art-tokenomics-hero, .art-grants-hero, .art-collaborations-hero { background-size: cover; background-position: bottom; }
+  /* The blog mastheads (BLOG FRONT 8130:5426, POST 8130:5700, CATEGORY 8130:5910; Andrea, #74): each its
+     own crop, the post's dot field flipped like the index; the fades are drawn by Masthead. */
+  .art-blog-masthead-768 { background-image: url("./images/blog-masthead-768.webp"); }
+  .art-blog-masthead-category-768 { background-image: url("./images/blog-masthead-category-768.webp"); }
+  .art-blog-masthead-post-768 { background-image: url("./images/blog-masthead-post-768.webp"); }
   .art-tokenomics-hero { background-image: url("./images/tokenomics-hero-768.webp"); }
   .art-grants-hero { background-image: url("./images/grants-hero-768.webp"); }
   .art-collaborations-hero { background-image: url("./images/collaborations-hero-768.webp"); }
@@ -950,6 +988,9 @@
     .art-tokenomics-hero { background-image: url("./images/tokenomics-hero-768-2x.webp"); }
     .art-grants-hero { background-image: url("./images/grants-hero-768-2x.webp"); }
     .art-collaborations-hero { background-image: url("./images/collaborations-hero-768-2x.webp"); }
+    .art-blog-masthead-768 { background-image: url("./images/blog-masthead-768-2x.webp"); }
+    .art-blog-masthead-category-768 { background-image: url("./images/blog-masthead-category-768-2x.webp"); }
+    .art-blog-masthead-post-768 { background-image: url("./images/blog-masthead-post-768-2x.webp"); }
   }
   [data-hero] > [class*="art-"][class*="-hero"] { top: 0; }
   /* Vision is not the fold (no live band to land on a screen's edge): its hero ends 132 under the
