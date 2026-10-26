@@ -936,9 +936,20 @@
      of the copy. Access's sits low, a 768 × 596 band from 248, under its own two fades. */
   .art-inside-hero { background-image: url("./images/inside-hero-768.webp"); background-position: top; }
   .art-access-hero { background-image: url("./images/access-hero-768.webp"); background-size: 100% auto; background-position: 0 15.5rem; }
+  /* Tokenomics, Grants and Collaborations (Andrea, #74): each frame's own artwork layer, its crop, bottom
+     fade and shade ovals baked in (8136:6208, 6759, 7317, with the copy ovals of the hero above them),
+     so the heroes' own ovals and the bottom shade stand down at this width. Wider than 768 it covers
+     from the foot, so the fade into the page always shows. */
+  .art-tokenomics-hero, .art-grants-hero, .art-collaborations-hero { background-size: cover; background-position: bottom; }
+  .art-tokenomics-hero { background-image: url("./images/tokenomics-hero-768.webp"); }
+  .art-grants-hero { background-image: url("./images/grants-hero-768.webp"); }
+  .art-collaborations-hero { background-image: url("./images/collaborations-hero-768.webp"); }
   @media (min-resolution: 1.5dppx) {
     .art-inside-hero { background-image: url("./images/inside-hero-768-2x.webp"); }
     .art-access-hero { background-image: url("./images/access-hero-768-2x.webp"); }
+    .art-tokenomics-hero { background-image: url("./images/tokenomics-hero-768-2x.webp"); }
+    .art-grants-hero { background-image: url("./images/grants-hero-768-2x.webp"); }
+    .art-collaborations-hero { background-image: url("./images/collaborations-hero-768-2x.webp"); }
   }
   [data-hero] > [class*="art-"][class*="-hero"] { top: 0; }
   /* Vision is not the fold (no live band to land on a screen's edge): its hero ends 132 under the

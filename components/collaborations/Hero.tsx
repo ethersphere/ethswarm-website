@@ -18,7 +18,7 @@ function HeroArt() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-bg-page max-md:hidden">
       <div className="art-collaborations-hero absolute inset-0 bg-cover bg-center bg-no-repeat" />
-      <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
+      <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full md:max-lg:hidden">
         <defs>
           <linearGradient id={`${id}top`} x1="0" y1="0" x2="0" y2="1">
             <FadeStops to="start" />
@@ -62,7 +62,7 @@ const NARROW_WIDTH = ["max-md:w-[66px]", "max-md:w-[81px]", "max-md:w-[120px]"];
  */
 export function Hero() {
   return (
-    <section data-hero className="relative min-h-[810px] max-md:min-h-0">
+    <section data-hero className="relative min-h-[810px] [--hero-shade:0rem] max-md:min-h-0">
       <HeroArt />
       <div aria-hidden="true" className="art-collab-top-390 h-[min(calc(100vw*428/390),29.5rem)] bg-cover bg-top bg-no-repeat md:hidden" />
       <Container className="relative pt-24 pb-20 max-md:flex max-md:flex-col max-md:pt-10! max-md:pb-[5.3125rem]! sm:pt-60">
