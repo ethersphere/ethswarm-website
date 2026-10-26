@@ -80,7 +80,9 @@ function newsTabs(): NewsTab[] {
       })),
   };
   const tabs = [blog("Development updates"), blog("Events"), network, workshops, blog("Ecosystem")].filter((t) => t.posts.length > 0);
-  return [...tabs, { name: "All", posts: pick(posts) }];
+  // All first, at every width: it is the default view, and last it sat off the scrolling row at 390
+  // and wrapped to a second row at 1024 (Andrea, #75).
+  return [{ name: "All", posts: pick(posts) }, ...tabs];
 }
 
 export const getStaticProps: GetStaticProps<{ sla: Sla; news: NewsTab[] }> = async () => ({ props: { sla: await loadSla(), news: newsTabs() } });

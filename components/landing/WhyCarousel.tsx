@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Container } from "@/components/layout/Container";
+import { useSwipe } from "@/utils/swipe";
 import { why, whyStories } from "@/data/landing";
 import { cn } from "@/utils/cn";
 
@@ -21,9 +22,12 @@ function Chevron({ left }: { left?: boolean }) {
  * first story shows.
  *
  * At 390 (8034:5347) the strip moves under the card, where it closes it, the two halves stack
- * 24 apart, the "01 / 08" counter goes (Andrea, #48), the chevrons are orange, and the card
- * fits the story shown: the frame draws no gap under it (Gasper, 24 Oct). The tallest-story
- * height (Andrea's desktop annotation, 19 Oct) holds from 768.
+ * 32 apart, the "01 / 08" counter goes (Andrea, #48), and the chevrons are orange. The answer
+ * carries the story's title under "Swarm's answer:" (4 under it, the text 12 below), since the two
+ * halves no longer sit side by side to make the point, and its first sentence loses the bold
+ * (Andrea, #48, 25 Oct); the card ends 32 above the strip. At every width the card is as tall as
+ * the tallest story, so the page below stays still as the stories change (Andrea, #75); below 1024
+ * a sideways swipe steps them too.
  *
  * At 768 (LANDING · 768 8113:5419) the intro runs to 600, 12 under the title and 24 above the strip;
  * the halves sit 24 into the card, their text 8 under the label, both in body type; the neighbours'
@@ -35,6 +39,7 @@ export function WhyCarousel() {
   const go = (to: number) => setIndex((to + count) % count);
   const prev = whyStories[(index - 1 + count) % count];
   const next = whyStories[(index + 1) % count];
+  const swipe = useSwipe((step) => go(index + step));
 
   return (
     <section className="py-30" aria-labelledby="why-swarm-exists">
@@ -52,6 +57,7 @@ export function WhyCarousel() {
           role="group"
           aria-roledescription="carousel"
           aria-label="Problems and Swarm's answers"
+          {...swipe}
           onKeyDown={(event) => {
             // The arrow keys step the stories while focus is anywhere in the carousel (Andrea, 19 Oct).
             const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
@@ -83,23 +89,26 @@ export function WhyCarousel() {
 
           {/* Every story sits in the same cell, the others hidden, so the card is as tall as the
               tallest one and the bottom rule never jumps (Andrea, 19 Oct). */}
-          <div aria-live="polite" className="grid border-b border-line-default max-md:border-b-0 max-md:py-4">
+          <div aria-live="polite" className="grid border-b border-line-default max-md:border-b-0 max-md:pt-4 max-md:pb-8">
             {whyStories.map((s, i) => (
               <div
                 key={s.title}
                 aria-hidden={i !== index}
-                className={cn("grid content-start [grid-area:1/1] md:grid-cols-[1fr_1px_1fr] md:gap-6", i !== index && "invisible max-md:hidden")}
+                className={cn("grid content-start [grid-area:1/1] md:grid-cols-[1fr_1px_1fr] md:gap-6", i !== index && "invisible")}
               >
                 <div className="pt-14 pb-8 max-lg:pt-6 max-lg:pb-6 max-md:p-0">
                   <p className="type-label text-text-muted">The problem</p>
                   <p className="mt-6 font-display text-base leading-7 font-medium text-text-secondary max-lg:type-body max-lg:mt-2">{s.problem}</p>
                 </div>
                 <span aria-hidden="true" className="story-divider hidden md:block" />
-                <div className="pt-6 pb-8 md:px-6 md:pt-14 md:max-lg:px-0 md:max-lg:pt-6 md:max-lg:pb-6 max-md:pb-0">
-                  <p className="type-label text-text-primary">Swarm’s answer</p>
-                  {/* The first sentence leads in text/primary at Medium; the rest is text/secondary. */}
-                  <p className="type-body mt-6 max-w-[27.5rem] text-text-secondary max-lg:mt-2">
-                    <span className="font-medium text-text-primary">{s.answer.slice(0, s.answer.indexOf(". ") + 1)}</span>
+                <div className="pt-6 pb-8 md:px-6 md:pt-14 md:max-lg:px-0 md:max-lg:pt-6 md:max-lg:pb-6 max-md:pt-8 max-md:pb-0">
+                  <p className="type-label text-text-primary max-md:text-text-secondary">
+                    Swarm’s answer<span className="md:hidden">:</span>
+                  </p>
+                  <p className="type-label mt-1 text-text-primary md:hidden">{s.title}</p>
+                  {/* The first sentence leads in text/primary at Medium (not at 390); the rest is text/secondary. */}
+                  <p className="type-body mt-6 max-w-[27.5rem] text-text-secondary max-lg:mt-2 max-md:mt-3">
+                    <span className="text-text-secondary md:font-medium md:text-text-primary">{s.answer.slice(0, s.answer.indexOf(". ") + 1)}</span>
                     {s.answer.slice(s.answer.indexOf(". ") + 1)}
                   </p>
                 </div>

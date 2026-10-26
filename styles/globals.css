@@ -406,6 +406,31 @@
       var(--color-bg-page) calc(100% - var(--spacing-gutter))
     );
   }
+  /* Swarm news at 390 (8034:5601, Andrea #75): the lead's shade, page black rising from its middle under
+     the copy set on the artwork; and the two tiles' fade, from 20 below the image's top (22%) to solid at its foot. */
+  .news-lead-fade {
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-bg-page) 4%, transparent) 13%,
+      color-mix(in srgb, var(--color-bg-page) 30%, transparent) 21%,
+      color-mix(in srgb, var(--color-bg-page) 70%, transparent) 35%,
+      color-mix(in srgb, var(--color-bg-page) 88%, transparent) 47%,
+      color-mix(in srgb, var(--color-bg-page) 92%, transparent)
+    );
+  }
+  .news-tile-fade {
+    background: linear-gradient(
+      180deg,
+      transparent 22%,
+      color-mix(in srgb, var(--color-bg-page) 10%, transparent) 39%,
+      color-mix(in srgb, var(--color-bg-page) 32%, transparent) 55%,
+      color-mix(in srgb, var(--color-bg-page) 60%, transparent) 69%,
+      color-mix(in srgb, var(--color-bg-page) 84%, transparent) 81%,
+      color-mix(in srgb, var(--color-bg-page) 95%, transparent) 91%,
+      var(--color-bg-page)
+    );
+  }
   /* The fade Collaborations' and Developer Hub's tab rows draw at 390 (8079:8090, 8079:8777): solid from
      two thirds of its width, easing in before that. */
   .index-fade-early {
