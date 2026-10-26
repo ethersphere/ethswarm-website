@@ -205,16 +205,17 @@ export const categories: Category[] = [
 /** Status words are plain labels at three brightness levels: early dim, active mid, done bright. */
 export type Status = { label: string; tone: "early" | "active" | "done" };
 
-export type Row = { name: string; by: string; text: string; status: Status; destination?: string; href?: string };
+/** `short`: the destination at 768, where the link has a fixed 96 lane (Andrea, #74): "GitHub", "Demo", "Download". */
+export type Row = { name: string; by: string; text: string; status: Status; destination?: string; short?: string; href?: string };
 
 /** "Rebuilding the client". */
 export const clients: Row[] = [
-  { name: "Vertex", by: "mfw78", text: "An independent Rust implementation of a Swarm node, built outside the Foundation.", status: { label: "Beta", tone: "active" }, destination: "Repo on GitHub", href: "https://github.com/nxm-rs/vertex" },
-  { name: "weeb-3", by: "Community", text: "A lightweight client written in Rust, for running a node inside the browser.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", href: "https://github.com/Solar-Punk-Ltd/weeb-3" },
-  { name: "Bee-wasm", by: "Community", text: "A WebAssembly build of Bee, so a node can run in a browser environment.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", href: "https://github.com/AuHau/bee-wasm-js" },
-  { name: "Freedom Browser", by: "Community", text: "A browser with a Swarm node built in.", status: { label: "In progress", tone: "early" }, destination: "Download Freedom Browser", href: "https://freedombrowser.eth.limo/#download" },
-  { name: "Mobile node", by: "Community", text: "A fork of the Bee client that allows mobile use.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", href: "https://github.com/Solar-Punk-Ltd/swarm-mobile-android" },
-  { name: "Gateway node", by: "Community", text: "Nodes that act as public entry points into the network without requiring users to run their own node.", status: { label: "Live", tone: "done" }, destination: "Repo on GitHub", href: "https://github.com/ethersphere/gateway-proxy" },
+  { name: "Vertex", by: "mfw78", text: "An independent Rust implementation of a Swarm node, built outside the Foundation.", status: { label: "Beta", tone: "active" }, destination: "Repo on GitHub", short: "GitHub", href: "https://github.com/nxm-rs/vertex" },
+  { name: "weeb-3", by: "Community", text: "A lightweight client written in Rust, for running a node inside the browser.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", short: "GitHub", href: "https://github.com/Solar-Punk-Ltd/weeb-3" },
+  { name: "Bee-wasm", by: "Community", text: "A WebAssembly build of Bee, so a node can run in a browser environment.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", short: "GitHub", href: "https://github.com/AuHau/bee-wasm-js" },
+  { name: "Freedom Browser", by: "Community", text: "A browser with a Swarm node built in.", status: { label: "In progress", tone: "early" }, destination: "Download Freedom Browser", short: "Download", href: "https://freedombrowser.eth.limo/#download" },
+  { name: "Mobile node", by: "Community", text: "A fork of the Bee client that allows mobile use.", status: { label: "In progress", tone: "early" }, destination: "Repo on GitHub", short: "GitHub", href: "https://github.com/Solar-Punk-Ltd/swarm-mobile-android" },
+  { name: "Gateway node", by: "Community", text: "Nodes that act as public entry points into the network without requiring users to run their own node.", status: { label: "Live", tone: "done" }, destination: "Repo on GitHub", short: "GitHub", href: "https://github.com/ethersphere/gateway-proxy" },
 ];
 
 /** "What's about to ship". */
@@ -225,6 +226,7 @@ export const horizon: Row[] = [
     text: "A working Android app running a light or ultra-light node, with stamp creation and file upload through Android's share menu. The repo is open for developers to build on.",
     status: { label: "Demoed", tone: "active" },
     destination: "Repo on GitHub",
+    short: "GitHub",
     href: "https://github.com/Solar-Punk-Ltd/swarm-mobile-android",
   },
   {
@@ -235,6 +237,7 @@ export const horizon: Row[] = [
     // The demo's entry in the Media Archive (Andrea, 19 Oct), not an external video host:
     // no link until that page is built.
     destination: "Watch the demo",
+    short: "Demo",
   },
   {
     name: "Swarm in the browser",
@@ -243,6 +246,7 @@ export const horizon: Row[] = [
     status: { label: "In progress", tone: "active" },
     // As SwarmID: its Media Archive entry, once that page exists.
     destination: "Watch the demo",
+    short: "Demo",
   },
 ];
 

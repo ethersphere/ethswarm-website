@@ -39,7 +39,12 @@ function Mark({ href }: { href: string }) {
  * "What's about to ship" (`spacious`; Andrea, #13 and #49, 25 Oct) has no dates: in a list of what
  * is about to ship a past date beside a status reads as a contradiction. The maker is an eyebrow
  * over the project name and the status sits under it, 8 apart; the link sits at the top of the
- * row, level with the eyebrow. Below 1024 it stacks, the link 24 under the summary.
+ * row, level with the eyebrow. At 390 it stacks, the link 24 under the summary.
+ *
+ * At 768 (COLLABORATIONS · 768 8136:7316; Andrea, #74) both lists are rows, not stacks. Clients: name
+ * and maintainer in 176, the text at 320 from 24 on, the status right-aligned with the link 12 under
+ * it; rules 24 either side. Horizon: 160 / 400 / a fixed 96 lane for the link, 24 apart, rules 32
+ * either side. The link takes its short label there ("GitHub", "Demo").
  */
 export function Rows({ id, label, title, rows, spacious, className }: { id: string; label: string; title: string; rows: Row[]; spacious?: boolean; className?: string }) {
   return (
@@ -52,15 +57,26 @@ export function Rows({ id, label, title, rows, spacious, className }: { id: stri
               <p
                 className={cn(
                   "type-link flex items-center gap-1.5 text-text-secondary transition-colors group-hover:font-medium group-hover:text-text-primary lg:ml-auto",
-                  spacious ? "max-lg:mt-6 lg:self-start" : "max-md:mt-3 lg:self-center",
+                  spacious
+                    ? "max-md:mt-6 md:max-lg:col-start-3 md:max-lg:row-start-1 md:max-lg:self-start md:max-lg:justify-self-end lg:self-start"
+                    : "max-md:mt-3 md:max-lg:col-start-3 md:max-lg:row-start-2 md:max-lg:mt-3 md:max-lg:self-start md:max-lg:justify-self-end lg:self-center",
                 )}
               >
-                {row.destination}
+                {row.short ? (
+                  <>
+                    <span className="md:max-lg:hidden">{row.destination}</span>
+                    <span className="hidden md:max-lg:inline">{row.short}</span>
+                  </>
+                ) : (
+                  row.destination
+                )}
                 {/* No destination yet: plain text, no mark, held where the mark-led labels end. */}
                 {row.href ? <Mark href={row.href} /> : <span aria-hidden="true" className="size-4 shrink-0" />}
               </p>
             );
-            const status = <p className={cn("type-label", statusTone[row.status.tone])}>{row.status.label}</p>;
+            const status = (
+              <p className={cn("type-label", statusTone[row.status.tone], !spacious && "md:max-lg:col-start-3 md:max-lg:row-start-1 md:max-lg:justify-self-end")}>{row.status.label}</p>
+            );
             const body = spacious ? (
               <>
                 <div className="flex flex-col gap-2 lg:w-[220px] lg:shrink-0">
@@ -68,23 +84,28 @@ export function Rows({ id, label, title, rows, spacious, className }: { id: stri
                   <h3 className="type-h3 text-text-primary">{row.name}</h3>
                   {status}
                 </div>
-                <p className="type-body-small min-w-0 text-text-secondary max-lg:mt-2 lg:flex-1 xl:w-[640px] xl:flex-none">{row.text}</p>
+                <p className="type-body-small min-w-0 text-text-secondary max-md:mt-2 lg:flex-1 xl:w-[640px] xl:flex-none">{row.text}</p>
                 {link}
               </>
             ) : (
               <>
-                <div className="lg:w-[220px] lg:shrink-0">
+                <div className="md:max-lg:row-span-2 lg:w-[220px] lg:shrink-0">
                   <h3 className="type-h3 text-text-primary">{row.name}</h3>
                   <p className="type-label text-text-secondary">{row.by}</p>
                 </div>
-                <div className="flex min-w-0 flex-col gap-1 max-md:mt-2 max-md:gap-0 lg:flex-1 xl:w-[640px] xl:flex-none">
-                  <p className="type-body-small text-text-secondary">{row.text}</p>
+                <div className="flex min-w-0 flex-col gap-1 max-md:mt-2 max-md:gap-0 md:max-lg:contents lg:flex-1 xl:w-[640px] xl:flex-none">
+                  <p className="type-body-small text-text-secondary md:max-lg:row-span-2">{row.text}</p>
                   {status}
                 </div>
                 {link}
               </>
             );
-            const classes = cn("flex flex-col lg:flex-row lg:items-start lg:gap-8", spacious ? "pt-6 pb-[23px]" : "gap-3 pt-4 pb-[15px] max-md:gap-0 max-md:pt-6 max-md:pb-[23px]");
+            const classes = cn(
+              "flex flex-col lg:flex-row lg:items-start lg:gap-8",
+              spacious
+                ? "pt-6 pb-[23px] md:max-lg:grid md:max-lg:grid-cols-[10rem_25rem_1fr] md:max-lg:gap-x-6 md:max-lg:pt-8 md:max-lg:pb-[31px]"
+                : "gap-3 pt-4 pb-[15px] max-md:gap-0 max-lg:pt-6 max-lg:pb-[23px] md:max-lg:grid md:max-lg:grid-cols-[11rem_20rem_1fr] md:max-lg:grid-rows-[auto_1fr] md:max-lg:gap-x-6 md:max-lg:gap-y-0",
+            );
             // The lit rules sit on the rest-state rules, not outside them (Andrea, 19 Oct): the row's
             // padding is inside the link, so they go at its edges.
             const lit = "group row-lit outline-none [--row-gap:0px] after:bottom-[-1px]";

@@ -56,6 +56,9 @@ const NARROW_WIDTH = ["max-md:w-[66px]", "max-md:w-[81px]", "max-md:w-[120px]"];
  * (exported with its fades), the copy from 468. The headline, then the three figures side by
  * side, each above its label (stacked they pushed out of the hero), then 64 lower the summary
  * and the action across the column.
+ *
+ * At 768 (8136:7316, Andrea #74) the figures run across the column, 48 under the copy, each label in
+ * 108 beside its number, so the three sit on one row.
  */
 export function Hero() {
   return (
@@ -86,7 +89,7 @@ export function Hero() {
             <Fragment key={figure.label}>
               {i > 0 && <span aria-hidden="true" className="h-9 w-px bg-line-strong max-md:h-auto" />}
               <div className={cn("flex flex-row-reverse items-center gap-2 px-4 max-md:flex-col-reverse max-md:items-start max-md:px-0", NARROW_WIDTH[i])}>
-                <dt className="type-caption w-min text-text-secondary">{figure.label}</dt>
+                <dt className="type-caption w-min text-text-secondary md:max-lg:w-[6.75rem]">{figure.label}</dt>
                 <dd className="type-h2 text-text-primary">{figure.value}</dd>
               </div>
             </Fragment>
