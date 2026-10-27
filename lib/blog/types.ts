@@ -55,6 +55,8 @@ export type PostSummary = {
   /** ISO date-time. */
   date: string;
   excerpt: string;
+  /** The written one-liner for the series rows (content/blog-notes.json), when there is one. */
+  note: string | null;
   banner: string | null;
   categories: CategoryName[];
   /** /blog/<year>/<slug>/ */

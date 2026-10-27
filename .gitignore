@@ -26,3 +26,4 @@ npm-debug.log*
 
 # the search index, built into out/pagefind by scripts/search-index.mjs; copied here so the dev server serves it
 /public/pagefind/
+out-swarm-blog/

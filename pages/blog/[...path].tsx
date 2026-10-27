@@ -11,7 +11,7 @@ import { CategoryStrands } from "@/components/blog/Strands";
 import Link, { sitePath } from "@/components/Link";
 import { Container } from "@/components/layout/Container";
 import { getPost, homeSelection, listPosts } from "@/lib/blog/load";
-import { CATEGORY_STRAND, firstRows, pageCount, pageOf, rest, strands, type Strand } from "@/lib/blog/pages";
+import { CATEGORY_STRAND, firstRows, nameFirst, pageCount, pageOf, rest, strands, type Strand } from "@/lib/blog/pages";
 import { CATEGORIES, SERIES, categorySlug, type Post, type PostSummary } from "@/lib/blog/types";
 import { cn } from "@/utils/cn";
 import { OG_HEIGHT, OG_WIDTH, SITE_URL, ogImagePath } from "@/lib/og";
@@ -73,7 +73,7 @@ export const getStaticProps: GetStaticProps<Props, { path: string[] }> = async (
     const page = Number(pageAt);
     return { props: { ...scope, kind: "list", page, pages, posts: pageOf(older, page) } };
   }
-  return { props: { ...scope, kind: "category", latest: inScope[0] ?? null, rows: firstRows(inScope), series: strands(inScope, CATEGORY_STRAND), pages } };
+  return { props: { ...scope, kind: "category", latest: inScope[0] ?? null, rows: firstRows(inScope), series: nameFirst(strands(inScope, CATEGORY_STRAND), category?.name), pages } };
 };
 
 export default function BlogPath(props: Props) {

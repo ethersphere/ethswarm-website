@@ -18,7 +18,7 @@ function HeroArt() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-bg-page max-md:hidden">
       <div className="art-collaborations-hero absolute inset-0 bg-cover bg-center bg-no-repeat" />
-      <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
+      <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full md:max-lg:hidden">
         <defs>
           <linearGradient id={`${id}top`} x1="0" y1="0" x2="0" y2="1">
             <FadeStops to="start" />
@@ -56,10 +56,13 @@ const NARROW_WIDTH = ["max-md:w-[66px]", "max-md:w-[81px]", "max-md:w-[120px]"];
  * (exported with its fades), the copy from 468. The headline, then the three figures side by
  * side, each above its label (stacked they pushed out of the hero), then 64 lower the summary
  * and the action across the column.
+ *
+ * At 768 (8136:7316, Andrea #74) the figures run across the column, 48 under the copy, each label in
+ * 108 beside its number, so the three sit on one row.
  */
 export function Hero() {
   return (
-    <section data-hero className="relative min-h-[810px] max-md:min-h-0">
+    <section data-hero className="relative min-h-[810px] [--hero-shade:0rem] max-md:min-h-0">
       <HeroArt />
       <div aria-hidden="true" className="art-collab-top-390 h-[min(calc(100vw*428/390),29.5rem)] bg-cover bg-top bg-no-repeat md:hidden" />
       <Container className="relative pt-24 pb-20 max-md:flex max-md:flex-col max-md:pt-10! max-md:pb-[5.3125rem]! sm:pt-60">
@@ -86,7 +89,7 @@ export function Hero() {
             <Fragment key={figure.label}>
               {i > 0 && <span aria-hidden="true" className="h-9 w-px bg-line-strong max-md:h-auto" />}
               <div className={cn("flex flex-row-reverse items-center gap-2 px-4 max-md:flex-col-reverse max-md:items-start max-md:px-0", NARROW_WIDTH[i])}>
-                <dt className="type-caption w-min text-text-secondary">{figure.label}</dt>
+                <dt className="type-caption w-min text-text-secondary md:max-lg:w-[6.75rem]">{figure.label}</dt>
                 <dd className="type-h2 text-text-primary">{figure.value}</dd>
               </div>
             </Fragment>

@@ -44,11 +44,12 @@ export const navigation: NavGroup[] = [
   {
     label: "Build",
     description: "Tools, funding, and research",
-    // "Build open" variant: Roadmap dropped, Research Hub moved to the Reading Room.
+    // "Build open" variant: Roadmap dropped, Research Hub moved to the Reading Room. Release Catalog
+    // under Developer Hub, the developer's own tools first; Grants closes the group (Andrea, #75).
     items: [
       { name: "Developer Hub", description: "Build with Swarm's open-source stack", href: "/developer-hub" },
-      { name: "Grants", description: "What gets funded, and the bar to clear", href: "/grants" },
       { name: "Release Catalog", description: "Full release history", href: "/release-catalog" },
+      { name: "Grants", description: "What gets funded, and the bar to clear", href: "/grants" },
     ],
   },
   {
@@ -61,11 +62,12 @@ export const navigation: NavGroup[] = [
     description: "News, docs, papers, and media",
     // "Reading Room open" variant, with Docs back at every width (Andrea, #44, 24 Oct: the sitemap
     // puts it here; it had only been in the strip, which is gone at 390). Media Archive dropped.
-    // Research Hub left out until its page exists (Gasper, 22 Oct; see plannedPages).
+    // Research Hub left out until its page exists (Gasper, 22 Oct; see plannedPages). Blog first, the
+    // one that changes week to week; Docs and Papers are reference (Andrea, #75).
     items: [
-      { name: "Papers", description: "Swarm's formalized research output", href: "/papers" },
       { name: "Blog", description: "News and updates from the ecosystem", href: "/blog" },
       { name: "Docs", description: "Official Swarm documentation", href: "https://docs.ethswarm.org/", external: true },
+      { name: "Papers", description: "Swarm's formalized research output", href: "/papers" },
     ],
   },
 ];

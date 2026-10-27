@@ -59,9 +59,11 @@ export const howItWorks = {
     { lead: "Continuous top-up is automated by subscription services, which guarantee to keep your data alive for extra cost.", text: "" },
   ] as Lead[],
   loop: {
-    title: "The Swarm value loop",
+    // "flow", not "loop": value comes in from stamp purchases and leaves as payment to the node that proved
+    // storage, two ends, not a circle (Andrea, #74). Renamed at every width.
+    title: "The Swarm value flow",
     // The diagram is a generated image; its labels are part of the picture (the note).
-    alt: "The Swarm value loop in four steps. 01, uploader buys stamps: prepaid, and it runs down; finite batches and new purchases and top-ups flow into 02, the payments pool, BZZ from every batch, held by the redistribution contract. 03, nodes prove storage: one neighborhood, every ~12 minutes, is selected and each node proves what it holds in the round. 04, winner is paid BZZ: random, weighted by stake density; one node is paid.",
+    alt: "The Swarm value flow in four steps. 01, uploader buys stamps: prepaid, and it runs down; finite batches and new purchases and top-ups flow into 02, the payments pool, BZZ from every batch, held by the redistribution contract. 03, nodes prove storage: one neighborhood, every ~12 minutes, is selected and each node proves what it holds in the round. 04, winner is paid BZZ: random, weighted by stake density; one node is paid.",
     // At 390 a portrait drawing of its own (8079:9628, #49), not the landscape one scaled: the
     // drawing without its words (public/images/tokenomics/value-loop-390.webp, 342 × 960) and
     // its eighteen labels set over it as text, at the frame's baselines.

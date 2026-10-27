@@ -162,6 +162,7 @@
   .art-run-personas-390 { background-image: url("./images/run-personas-390.webp"); }
   .art-tokenomics-hero { background-image: url("./images/tokenomics-hero.webp"); }
   .art-tokenomics-glance { background-image: url("./images/tokenomics-glance.webp"); }
+  .art-glance-field-768 { background-image: url("./images/glance-field-768.webp"); }
   @media (min-resolution: 1.5dppx) {
     .art-grants-hero { background-image: url("./images/grants-hero-2x.webp"); }
     .art-events-hero { background-image: url("./images/events-hero-2x.webp"); }
@@ -211,6 +212,7 @@
     .art-run-personas-390 { background-image: url("./images/run-personas-390-2x.webp"); }
     .art-tokenomics-hero { background-image: url("./images/tokenomics-hero-2x.webp"); }
     .art-tokenomics-glance { background-image: url("./images/tokenomics-glance-2x.webp"); }
+    .art-glance-field-768 { background-image: url("./images/glance-field-768-2x.webp"); }
   }
 }
 
@@ -404,6 +406,64 @@
       color-mix(in srgb, var(--color-bg-page) 28%, transparent) calc((100% - var(--spacing-gutter)) * 0.4),
       color-mix(in srgb, var(--color-bg-page) 61%, transparent) calc((100% - var(--spacing-gutter)) * 0.7),
       var(--color-bg-page) calc(100% - var(--spacing-gutter))
+    );
+  }
+  /* The blog mastheads at 768 (Andrea, #74): from the top of the copy block to the masthead's foot, so it
+     grows with a longer post title; and the 120 under the nav on the index and category. */
+  .masthead-fade-768 {
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-bg-page) 3%, transparent) 10%,
+      color-mix(in srgb, var(--color-bg-page) 10%, transparent) 20%,
+      color-mix(in srgb, var(--color-bg-page) 22%, transparent) 30%,
+      color-mix(in srgb, var(--color-bg-page) 35%, transparent) 40%,
+      color-mix(in srgb, var(--color-bg-page) 50%, transparent) 50%,
+      color-mix(in srgb, var(--color-bg-page) 65%, transparent) 60%,
+      color-mix(in srgb, var(--color-bg-page) 78%, transparent) 70%,
+      color-mix(in srgb, var(--color-bg-page) 90%, transparent) 80%,
+      color-mix(in srgb, var(--color-bg-page) 97%, transparent) 90%,
+      var(--color-bg-page)
+    );
+  }
+  .masthead-top-fade-768 {
+    background: linear-gradient(
+      180deg,
+      var(--color-bg-page),
+      color-mix(in srgb, var(--color-bg-page) 97%, transparent) 12%,
+      color-mix(in srgb, var(--color-bg-page) 88%, transparent) 25%,
+      color-mix(in srgb, var(--color-bg-page) 74%, transparent) 38%,
+      color-mix(in srgb, var(--color-bg-page) 56%, transparent) 50%,
+      color-mix(in srgb, var(--color-bg-page) 38%, transparent) 62%,
+      color-mix(in srgb, var(--color-bg-page) 22%, transparent) 74%,
+      color-mix(in srgb, var(--color-bg-page) 10%, transparent) 85%,
+      color-mix(in srgb, var(--color-bg-page) 4%, transparent) 93%,
+      transparent
+    );
+  }
+  /* Swarm news at 390 (8034:5601, Andrea #75): the lead's shade, page black rising from its middle under
+     the copy set on the artwork; and the two tiles' fade, from 20 below the image's top (22%) to solid at its foot. */
+  .news-lead-fade {
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--color-bg-page) 4%, transparent) 13%,
+      color-mix(in srgb, var(--color-bg-page) 30%, transparent) 21%,
+      color-mix(in srgb, var(--color-bg-page) 70%, transparent) 35%,
+      color-mix(in srgb, var(--color-bg-page) 88%, transparent) 47%,
+      color-mix(in srgb, var(--color-bg-page) 92%, transparent)
+    );
+  }
+  .news-tile-fade {
+    background: linear-gradient(
+      180deg,
+      transparent 22%,
+      color-mix(in srgb, var(--color-bg-page) 10%, transparent) 39%,
+      color-mix(in srgb, var(--color-bg-page) 32%, transparent) 55%,
+      color-mix(in srgb, var(--color-bg-page) 60%, transparent) 69%,
+      color-mix(in srgb, var(--color-bg-page) 84%, transparent) 81%,
+      color-mix(in srgb, var(--color-bg-page) 95%, transparent) 91%,
+      var(--color-bg-page)
     );
   }
   /* The fade Collaborations' and Developer Hub's tab rows draw at 390 (8079:8090, 8079:8777): solid from
@@ -885,11 +945,11 @@
  * Landing and Vision draw their own foot (the live band; Vision's fade), so they take no shader.
  */
 @media (48rem <= width < 64rem) {
-  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category)),
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category, .art-blog-masthead-post)),
   [data-hero]:has(> [class*="art-"][class*="-hero"]) {
     min-height: 52.75rem;
   }
-  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category)) > .max-w-content,
+  [data-hero]:has(> div > :is([class*="art-"][class*="-hero"], .art-blog-masthead, .art-blog-masthead-category, .art-blog-masthead-post)) > .max-w-content,
   [data-hero]:has(> [class*="art-"][class*="-hero"]) > .max-w-content {
     position: relative;
     z-index: 1;
@@ -909,9 +969,28 @@
      of the copy. Access's sits low, a 768 × 596 band from 248, under its own two fades. */
   .art-inside-hero { background-image: url("./images/inside-hero-768.webp"); background-position: top; }
   .art-access-hero { background-image: url("./images/access-hero-768.webp"); background-size: 100% auto; background-position: 0 15.5rem; }
+  /* Tokenomics, Grants and Collaborations (Andrea, #74): each frame's own artwork layer, its crop, bottom
+     fade and shade ovals baked in (8136:6208, 6759, 7317, with the copy ovals of the hero above them),
+     so the heroes' own ovals and the bottom shade stand down at this width. Wider than 768 it covers
+     from the foot, so the fade into the page always shows. */
+  .art-tokenomics-hero, .art-grants-hero, .art-collaborations-hero { background-size: cover; background-position: bottom; }
+  /* The blog mastheads (BLOG FRONT 8130:5426, POST 8130:5700, CATEGORY 8130:5910; Andrea, #74): each its
+     own crop, the post's dot field flipped like the index; the fades are drawn by Masthead. */
+  .art-blog-masthead-768 { background-image: url("./images/blog-masthead-768.webp"); }
+  .art-blog-masthead-category-768 { background-image: url("./images/blog-masthead-category-768.webp"); }
+  .art-blog-masthead-post-768 { background-image: url("./images/blog-masthead-post-768.webp"); }
+  .art-tokenomics-hero { background-image: url("./images/tokenomics-hero-768.webp"); }
+  .art-grants-hero { background-image: url("./images/grants-hero-768.webp"); }
+  .art-collaborations-hero { background-image: url("./images/collaborations-hero-768.webp"); }
   @media (min-resolution: 1.5dppx) {
     .art-inside-hero { background-image: url("./images/inside-hero-768-2x.webp"); }
     .art-access-hero { background-image: url("./images/access-hero-768-2x.webp"); }
+    .art-tokenomics-hero { background-image: url("./images/tokenomics-hero-768-2x.webp"); }
+    .art-grants-hero { background-image: url("./images/grants-hero-768-2x.webp"); }
+    .art-collaborations-hero { background-image: url("./images/collaborations-hero-768-2x.webp"); }
+    .art-blog-masthead-768 { background-image: url("./images/blog-masthead-768-2x.webp"); }
+    .art-blog-masthead-category-768 { background-image: url("./images/blog-masthead-category-768-2x.webp"); }
+    .art-blog-masthead-post-768 { background-image: url("./images/blog-masthead-post-768-2x.webp"); }
   }
   [data-hero] > [class*="art-"][class*="-hero"] { top: 0; }
   /* Vision is not the fold (no live band to land on a screen's edge): its hero ends 132 under the

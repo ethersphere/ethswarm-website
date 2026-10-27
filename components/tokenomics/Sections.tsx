@@ -19,7 +19,7 @@ function Led({ lead, text, className }: Lead & { className?: string }) {
 const LOOP_TONE = { primary: "fill-text-primary", secondary: "fill-text-secondary", strong: "fill-line-strong", green: "fill-green-name" };
 
 /*
- * The value loop at 390 (8079:9628, #49): a portrait drawing of its own, with its eighteen labels
+ * The value flow at 390 (8079:9628, #49): a portrait drawing of its own, with its eighteen labels
  * as text over it (an SVG on the drawing's 342 × 960 grid, so they scale with it). The
  * landscape image's alt text already says it all, so this one is read the same way.
  */
@@ -47,7 +47,7 @@ function NarrowLoop() {
 }
 
 /*
- * "How it works" (Figma 7871:13487): the mechanism in two columns, then the value loop.
+ * "How it works" (Figma 7871:13487): the mechanism in two columns, then the value flow.
  * At 390 (8079:9512) the columns stack, 40 apart.
  */
 export function HowItWorks() {
@@ -99,7 +99,11 @@ function ContractRow({ name, text, href }: Contract) {
   );
 }
 
-/* "Incentive mechanics" (Figma 7871:13507): storage and bandwidth, each with its contracts. */
+/*
+ * "Incentive mechanics" (Figma 7871:13507): storage and bandwidth, each with its contracts. At 768 two
+ * columns, not tabs, the heading blocks one height and the texts one height, so each column's text and
+ * its contracts start level with the other's (8136:6207, Andrea #74).
+ */
 export function Incentives() {
   const [current, setCurrent] = useState(0);
   return (
@@ -144,9 +148,9 @@ export function Incentives() {
             <div key={system.label} id={`incentive-${i}`} className={cn("incentive-system flex flex-col gap-9", i !== current && "max-md:hidden")}>
               <div>
                 <p className="type-label text-text-muted">{system.label}</p>
-                <h3 className="type-h3 mt-2 text-text-primary">{system.title}</h3>
+                <h3 className="type-h3 mt-2 text-text-primary md:max-lg:min-h-14">{system.title}</h3>
                 {/* Both columns keep the same height, so the rules line up (244 in the frame). */}
-                <div className="type-body mt-6 space-y-4 text-text-secondary lg:min-h-[244px]">
+                <div className="type-body mt-6 space-y-4 text-text-secondary md:max-lg:min-h-[23.75rem] lg:min-h-[244px]">
                   {system.text.map((p) => (
                     <p key={p}>{p}</p>
                   ))}

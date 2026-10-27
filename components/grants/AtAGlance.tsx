@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { Container } from "@/components/layout/Container";
 import { GlanceIcon } from "@/components/sections/GlanceIcon";
+import { GlanceField768 } from "@/components/sections/GlanceField768";
 import { InfoCard } from "@/components/sections/InfoCard";
 import { currentFocus, tiers } from "@/data/grants";
 
@@ -8,7 +9,7 @@ import { currentFocus, tiers } from "@/data/grants";
 function GlanceArt() {
   const id = useId();
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-2.5 h-[807px] overflow-hidden text-bg-page">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-2.5 h-[807px] overflow-hidden text-bg-page md:max-lg:hidden">
       <div className="art-dots-glance absolute inset-0 bg-cover bg-center bg-no-repeat" />
       <svg viewBox="0 0 1440 807" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
         <defs>
@@ -46,9 +47,10 @@ export function AtAGlance() {
     <section className="relative overflow-x-clip" aria-labelledby="grants-at-a-glance">
       <GlanceArt />
       {/* Page black behind the card, so the field darkens near it (7558:2120). */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[30px] flex h-[767px] justify-center overflow-x-clip">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[30px] flex h-[767px] justify-center overflow-x-clip md:max-lg:hidden">
         <div className="w-[1120px] shrink-0 bg-bg-page blur-[45px]" />
       </div>
+      <GlanceField768 />
       <Container className="relative flex justify-center py-20 max-md:pt-8!">
         <div aria-hidden="true" className="vertical-rule absolute top-[-19.5px] left-[96.64%] hidden h-[986px] xl:block" />
         <InfoCard className="w-full max-w-[62.5rem] p-6 sm:p-10">

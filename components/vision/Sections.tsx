@@ -1,5 +1,4 @@
 import { Fragment } from "react";
-import { Cta } from "@/components/Cta";
 import Link, { sitePath } from "@/components/Link";
 import { Container } from "@/components/layout/Container";
 import { MediaSlot } from "@/components/sections/MediaSlot";
@@ -240,9 +239,6 @@ export function Manifesto() {
               </p>
             ))}
           </div>
-          <Cta href={manifesto.action.href} variant="secondary" className="mt-6">
-            {manifesto.action.label}
-          </Cta>
         </div>
       </Container>
     </section>
