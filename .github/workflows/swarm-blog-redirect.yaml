@@ -5,10 +5,13 @@ name: Swarm blog redirect
 # on swarm.bzz.link/blog/. Built by scripts/swarm-blog-redirect.py from
 # docs/blog-redirects.vercel.json. The old blog repo (ethswarm-blog-hugo) is
 # archived, so nothing else writes this feed any more.
+#
+# This is a live feed, so it is only written from main (on merge), never from
+# staging; the job-level guard also stops a workflow_dispatch from another branch.
 on:
   push:
     branches:
-      - staging
+      - main
     paths:
       - scripts/swarm-blog-redirect.py
       - docs/blog-redirects.vercel.json
@@ -24,6 +27,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref_name == 'main'
     runs-on: [self-hosted, Linux, bee]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
