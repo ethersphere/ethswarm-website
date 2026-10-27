@@ -81,7 +81,7 @@ function SwapWidget() {
     return () => window.removeEventListener("message", onMessage);
   }, []);
   return (
-    <div className="w-full shrink-0 lg:w-[448px]">
+    <div className="w-full shrink-0 md:w-[448px]">
       <iframe
         ref={frame}
         title="CoW Swap: swap ETH for BZZ"
@@ -107,19 +107,23 @@ function SwapWidget() {
  * on purpose, the note), then decentralized and centralized exchanges. The six squares under
  * DEXs and CEXs carry the exchanges the current Get BZZ page lists, until Andrea decides which
  * go there (docs/missing-content.md).
+ *
+ * At 768 (8136:6207, Andrea #74) the intro and the swap panel stay side by side, 216 and 448, and the
+ * caution leaves the intro's column for a full-width row of its own, 64 under the panel.
  */
 export function GetBzz() {
   return (
     <section id={getBzz.id} className="scroll-mt-9" aria-labelledby="get-bzz-title">
       <Container className="py-20">
-        <div className="flex flex-col gap-10 lg:flex-row">
+        <div className="flex flex-col gap-10 md:flex-row">
           <div className="min-w-0 flex-1">
             <SectionHeading id="get-bzz-title" label={getBzz.label} title={getBzz.title} />
             <p className="type-body mt-8 max-w-[31.75rem] text-text-secondary">{getBzz.text}</p>
-            <p className="type-body-small mt-8 border-l-2 border-green-name px-4 text-text-secondary max-md:border-l max-md:pl-[15px]">{getBzz.caution}</p>
+            <p className="type-body-small mt-8 border-l-2 border-green-name px-4 text-text-secondary max-md:border-l max-md:pl-[15px] md:max-lg:hidden">{getBzz.caution}</p>
           </div>
           <SwapWidget />
         </div>
+        <p className="type-body-small mt-16 hidden border-l-2 border-green-name px-4 text-text-secondary md:max-lg:block">{getBzz.caution}</p>
         <div className="mt-16 grid gap-10 md:grid-cols-2">
           {getBzz.exchanges.map((exchange) => (
             <div key={exchange.title}>

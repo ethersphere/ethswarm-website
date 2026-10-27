@@ -88,6 +88,10 @@ a machine needs the browser: `npx playwright install chromium`.
   `featured`, `featured_secondary_first`, `featured_secondary_second` = `"posts/<file>.md"`.
   Images live in `public/uploads/` as WebP (quality 90, max 2400px wide), committed with
   the posts (decided 24 Sep).
+- `content/blog-notes.json` — the written one-liner (~70 characters) each series post shows in the
+  category view's rows instead of its opening sentence, keyed by file in `content/blog/`. Kept out of
+  the posts because the import rewrites them; a key with no post fails the build. A post without one
+  falls back to its excerpt.
 - **Adding a post or changing featured posts:** use the `add-blog-post` skill
   (`.claude/skills/add-blog-post/SKILL.md`).
 - `content/book/book.json` — The Book of Swarm read online (`/book-of-swarm/<chapter>/`), with its

@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/Container";
 import { DownloadIcon } from "@/components/icons";
 import { registerHref, storyId, type PossibilityStory } from "@/data/possibility";
 import { cn } from "@/utils/cn";
+import { useSwipe } from "@/utils/swipe";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -125,6 +126,10 @@ function LandingCard({ story }: { story: PossibilityStory }) {
  *
  * At 390 (Landing 8034:5385; Andrea, #48) the column gets its own dot field, the index scrolls
  * under a fade with no counter, and the register chevrons are back.
+ *
+ * Below 1024 every story is laid out in the same cell, the others hidden, so the card is as tall as
+ * the tallest story and the page below holds still as the reader steps through; a sideways swipe
+ * steps them too (Andrea, #75). At 1024 and up only the story shown is laid out, as before.
  */
 export function Possibility({
   label,
@@ -145,8 +150,8 @@ export function Possibility({
 }) {
   const Card = card;
   const [index, setIndex] = useState(0);
-  const story = stories[index];
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const swipe = useSwipe((step) => setIndex((index + step + stories.length) % stories.length));
 
   // Arrow keys step the stories: right advances, left from the first wraps to the last (implementation notes).
   const onKeyDown = (event: React.KeyboardEvent) => {
@@ -231,8 +236,12 @@ export function Possibility({
         </div>
 
         {/* The carousel puts 48 between the rules and the card on Landing, 40 where a reading leads. */}
-        <div id="possibility-story" role="tabpanel" aria-live="polite" className={card === LandingCard ? "mt-12 max-lg:mt-8 max-md:mt-6" : "mt-10 max-md:mt-6"}>
-          <Card key={index} story={story} index={index} />
+        <div id="possibility-story" role="tabpanel" aria-live="polite" className={cn("grid", card === LandingCard ? "mt-12 max-lg:mt-8 max-md:mt-6" : "mt-10 max-md:mt-6")} {...swipe}>
+          {stories.map((s, i) => (
+            <div key={s.title} aria-hidden={i !== index} inert={i !== index} className={cn("min-w-0 [grid-area:1/1]", i !== index && "invisible lg:hidden")}>
+              <Card story={s} index={i} />
+            </div>
+          ))}
         </div>
       </Container>
     </section>

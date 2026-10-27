@@ -15,7 +15,7 @@ function HeroArt() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden text-bg-page max-md:hidden">
       <div className="art-tokenomics-hero absolute inset-0 bg-cover bg-center bg-no-repeat" />
-      <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
+      <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full md:max-lg:hidden">
         <defs>
           <linearGradient id={`${id}top`} x1="0" y1="0" x2="0" y2="1">
             <FadeStops to="start" />
@@ -43,7 +43,7 @@ function HeroArt() {
  */
 export function Hero() {
   return (
-    <section data-hero className="relative min-h-[810px] max-md:min-h-0">
+    <section data-hero className="relative min-h-[810px] [--hero-shade:0rem] max-md:min-h-0">
       <HeroArt />
       <div aria-hidden="true" className="art-tokenomics-top-390 h-[min(calc(100vw*420/390),29rem)] bg-cover bg-top bg-no-repeat md:hidden" />
       <Container className="relative pt-24 pb-20 max-md:pt-12! max-md:pb-14! sm:pt-60">
@@ -51,7 +51,8 @@ export function Hero() {
           <p className="type-label text-text-label">{hero.label}</p>
           <h1 className="type-h1 mt-2 text-text-primary">{hero.title}</h1>
           <p className="type-body mt-8 text-text-secondary max-lg:hidden">{hero.text}</p>
-          <p data-pagefind-ignore className="type-body mt-8 text-text-secondary lg:hidden">{hero.textNarrow}</p>
+          {/* 472 at 768, as on every page hero (Andrea, #74). */}
+          <p data-pagefind-ignore className="type-body mt-8 text-text-secondary md:max-lg:max-w-[29.5rem] lg:hidden">{hero.textNarrow}</p>
           <div className="mt-8 flex flex-wrap gap-4 max-[26.875rem]:flex-col">
             <Cta href={hero.primary.href}>{hero.primary.label}</Cta>
             <Cta href={hero.secondary.href} variant="secondary">

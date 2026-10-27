@@ -1,5 +1,6 @@
 import { Container } from "@/components/layout/Container";
 import { GlanceIcon } from "@/components/sections/GlanceIcon";
+import { GlanceField768 } from "@/components/sections/GlanceField768";
 import { InfoCard } from "@/components/sections/InfoCard";
 import { glance } from "@/data/inside-swarm";
 
@@ -13,7 +14,8 @@ import { glance } from "@/data/inside-swarm";
 export function Glance() {
   return (
     <section className="relative overflow-x-clip" aria-labelledby="swarm-network-at-a-glance">
-      <div aria-hidden="true" className="art-inside-glance pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat" />
+      <div aria-hidden="true" className="art-inside-glance pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat md:max-lg:hidden" />
+      <GlanceField768 />
       <Container className="relative flex justify-center py-20 max-md:pt-8!">
         <InfoCard shadow className="w-full max-w-[62.5rem] p-6 max-md:-mx-2 max-md:w-[calc(100%+1rem)] sm:p-10">
           <div className="flex items-center gap-4">

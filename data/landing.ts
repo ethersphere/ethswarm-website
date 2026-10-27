@@ -13,7 +13,7 @@ export type Action = { label: string; href?: string };
 export const hero = {
   title: "Decentralized server",
   text: "Everything a server does, without a single off switch.",
-  primary: { label: "Read the manifesto", href: "/vision/#manifesto" } as Action,
+  // "Read the manifesto" removed with the manifesto PDF (Gasper, 27 Oct); Build on Swarm keeps its style.
   secondary: { label: "Build on Swarm", href: "/developer-hub/" } as Action,
 };
 

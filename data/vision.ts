@@ -3,7 +3,7 @@
  * stories under "Possibility spaces" are shared (data/possibility.ts). The media slots the frame
  * left empty say what belongs in them (`media`); "Why decentralization matters" has none since
  * 24 Oct (editorial); "Historical roadmap" is
- * switched off and not part of this build. Destinations from Andrea's link inventory (#20); the manifesto PDF is Andrea's (#57).
+ * switched off and not part of this build. Destinations from Andrea's link inventory (#20); the manifesto PDF (#57) was taken down (Gasper, 27 Oct).
  */
 
 export type Action = { label: string; href?: string };
@@ -103,5 +103,4 @@ export const manifesto = {
     "The question of how to rebuild what was lost — without repeating the same mistakes — is what inspired Swarm's inception. Our manifesto lays out the reasoning in full.",
     "It is a document about infrastructure, but also about values. About who gets to decide what information survives, who can access it, and on whose terms.",
   ],
-  action: { label: "Read the manifesto", href: "/papers/manifesto.pdf" } as Action,
 };

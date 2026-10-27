@@ -30,6 +30,17 @@ export function strands(posts: PostSummary[], size: number): Strand[] {
   );
 }
 
+/**
+ * A category view lists the strand that shares the page's name first (Andrea, #74): on Development
+ * updates, Monthly development update before State of the network. The rest keep the SERIES order.
+ */
+export function nameFirst(list: Strand[], category: string | undefined): Strand[] {
+  if (!category) return list;
+  const word = (key: Strand["key"]) => SERIES.find((s) => s.key === key)!.name.split(" ")[0].toLowerCase();
+  const own = (strand: Strand) => category.toLowerCase().includes(word(strand.key));
+  return [...list.filter(own), ...list.filter((strand) => !own(strand))];
+}
+
 /** Everything a first page does not show as a row, for the numbered pages. */
 export function rest(posts: PostSummary[], shown: PostSummary[]): PostSummary[] {
   const paths = new Set(shown.map((p) => p.path));
