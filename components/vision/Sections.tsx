@@ -187,7 +187,7 @@ export function Principles() {
         </div>
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {principles.cards.map((card, i) => (
-            <li key={card.title} className={cn("relative isolate flex min-h-[460px] flex-col justify-end border border-line-default p-6 max-md:min-h-0 max-md:justify-start max-md:*:max-w-[206px] md:max-lg:min-h-[400px]", i < 2 && "md:max-lg:justify-start")}>
+            <li key={card.title} className={cn("relative isolate flex min-h-[460px] flex-col justify-end border border-line-default p-6 max-md:min-h-0 max-md:justify-start max-md:[&>:not([aria-hidden])]:max-w-[206px] md:max-lg:min-h-[400px]", i < 2 && "md:max-lg:justify-start")}>
               {/* Below 1280 the cards move off the panels of the section's picture: each carries its own. */}
               <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 -z-10 bg-cover bg-top bg-no-repeat md:max-lg:hidden xl:hidden", PANELS[i])} />
               <div aria-hidden="true" className={cn("art-vision-principles-768 pointer-events-none absolute inset-0 -z-10 hidden bg-size-[205.85%_205%] bg-no-repeat md:max-lg:block", QUARTERS[i])} />
