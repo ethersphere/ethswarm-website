@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync, statSync, unlinkSync, writeFileSync, existsSync } from "node:fs";
 import { join, relative, extname } from "node:path";
 import sharp from "sharp";
-import { COMPRESS_OVER_BYTES, MAX_WIDTH, POSTS, RASTER, UPLOADS, WEBP_QUALITY } from "./image-rules.mjs";
+import { COMPRESS_OVER_BYTES, KEEP, MAX_WIDTH, POSTS, RASTER, UPLOADS, WEBP_QUALITY } from "./image-rules.mjs";
 
 const listChanged = process.argv.includes("--changed-files");
 const log = (...a) => console.error(...a);
@@ -36,6 +36,7 @@ for (const path of walk(UPLOADS)) {
     continue;
   }
   if (!RASTER.test(path)) continue;
+  if (KEEP.test(relative(UPLOADS, path))) continue;
   const size = statSync(path).size;
   const { width = 0 } = await sharp(path).metadata();
   if (size <= COMPRESS_OVER_BYTES && width <= MAX_WIDTH) continue;
