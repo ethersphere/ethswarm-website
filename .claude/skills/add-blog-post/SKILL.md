@@ -1,89 +1,116 @@
 ---
 name: add-blog-post
-description: Add a new post to the ethswarm.org blog (/blog), or change which posts are featured on the blog's front page. Use when asked to publish, add or draft a blog post, or to feature / unfeature a post.
+description: Add a new post to the ethswarm.org blog (/blog), with its banner from the Swarm social assets file in Figma, or change which posts are featured on the blog's front page. Use when asked to publish, add or draft a blog post (community call recaps, development updates, state of the network, announcements), to take a post's image from Figma, or to feature / unfeature a post.
 ---
 
 # Add a blog post
 
+The blog is served from this repo (www.ethswarm.org/blog, since the 28 Oct 2026 switch). The old
+Hugo blog (`ethersphere/ethswarm-blog-hugo`) is no longer where posts are published.
+
 Two jobs, often together:
 
-- **A. Add a post** — Markdown file + images in this repo.
-- **B. Set the featured posts** — which posts fill the three pinned spots on `/blog/`.
+- **A. Add a post**: Markdown file + banner (from Figma) in this repo.
+- **B. Set the featured posts**: which posts fill the three pinned spots on `/blog/`.
 
-Work on the `staging` branch. Commit locally; **push only when Gasper says so**.
-
-> **Before the switch to ethswarm.org/blog:** the live blog is still `blog.ethswarm.org`
-> (repo `ethersphere/ethswarm-blog-hugo`). Until then, publish there as before and bring
-> the post over with `python3 scripts/import-blog.py`. Use this skill directly once the
-> blog is served from this repo.
+Work on a feature branch (`feat/blog-<topic>`) from `origin/staging`. Commit locally; **push
+only when Gasper says so**, then open a PR into `staging` and merge it with his OK. Going live is
+a second PR, `staging` → `main`, which needs one approving review (Marko or darkobas2).
 
 ## Ask first (only what isn't already given)
 
 1. The post text (file, doc or pasted), and its **title**.
 2. **Publish date** (default: today).
-3. **Category** — exactly one of: `Development updates`, `Ecosystem`, `Events`, `Grants`,
-   `Tutorials`.
-4. **Banner image** (and any images in the text).
-5. **Featured?** — none, or one of the three spots below. If a spot is taken, say which
-   post it replaces before changing it.
+3. **Category**: exactly one of `Development updates`, `Ecosystem`, `Events`, `Grants`,
+   `Tutorials`. A community call recap is `Events`.
+4. **Banner**: which frame in the social assets file (below), or an image they give you.
+5. **Featured?** None, or one of the three spots below. If a spot is taken, say which post
+   it replaces before changing it.
 
 ## A. Add the post
 
 ### 1. File name and URL
 
-- File: `content/blog/<file-name>.md`, lower-case words joined by `-`, from the title
-  (e.g. `swarm-community-call-24-september-recap.md`).
-- URL: `/blog/<year>/<file-name>/`. For a different URL ending, add `slug = "…"`.
-- Check no post already uses that year + name: `ls content/blog | grep <file-name>`.
-- Keep the URL ending (file name, or `slug`) **at most 70 characters**: longer paths break
-  the Swarm upload, and `npm run build` fails on them.
+- File: `content/blog/<file-name>.md`, lower-case words joined by `-`.
+- URL: `/blog/<year>/<file-name>/`; for a different ending add `slug = "…"`. Follow the
+  series' pattern: recaps are file `swarm-community-call-<month>-<year>-recap.md` with
+  `slug = "swarm-community-call-<day>-<month>-recap"` (e.g. `…-29-october-recap`).
+- Check the name is free: `ls content/blog | grep <file-name>`.
+- Keep the URL ending **at most 70 characters**: longer paths break the Swarm upload and
+  `npm run build` fails on them.
 
 ### 2. Front matter (TOML, between `+++` lines)
 
 ```toml
 +++
-title = "Swarm Community Call, 24 September – recap"
-date = 2026-09-24T00:00:00.000Z
-description = "One or two sentences. Shown on cards and in search/social previews."
+slug = "swarm-community-call-29-october-recap"
+banner = "/uploads/scc-recap-october-2026.webp"
+images = [ "/uploads/scc-recap-october-2026.webp" ]
 categories = [ "Events" ]
-banner = "/uploads/scc-2609-recap.png"
-images = [ "/uploads/scc-2609-recap.png" ]
+date = 2026-11-02T00:00:00.000Z
+description = "One or two sentences, taken from the post's own opening. Shown on cards, in search and in link previews."
+title = "Swarm Community Call, 29 October – Recap"
 +++
 ```
 
-- `title`: **sentence case** (capitalise the first word and proper nouns only: Swarm,
-  Bee, ETHPrague…).
+- `title`: as the author wrote it; recaps follow `Swarm Community Call, <day> <Month> – Recap`.
 - `date`: ISO, UTC. A future date keeps the post hidden until a build after that date.
-- `draft = true` hides the post everywhere; remove it (or set `false`) to publish.
-- `categories`: one of the five above — anything else fails the build.
-- `banner` and `images`: same path.
-- The banner is also the post's link preview on X, LinkedIn, Slack, …: the build makes a
-  1200 × 630 JPG of it (`scripts/og-images.mjs`, `lib/og.ts`). Nothing to do by hand; keep the
-  banner's text and logo clear of its top and bottom edge, where that crop cuts a little.
+- `draft = true` hides the post everywhere.
+- `categories`: one of the five above; anything else fails the build.
+- `description`: don't write new copy. Use the opening sentence(s) of the post, or ask.
+- `banner` and `images`: same path. The build also makes the 1200 × 630 link preview from it.
 
 ### 3. Body
 
-Plain Markdown after the closing `+++`.
+Plain Markdown after the closing `+++`. **Keep the author's text.** Only fix what is plainly
+broken, and list every fix when you report back:
 
-- `##` / `###` headings, sentence case. They become the "Jump to" list.
-- Note box: `{{< admonition info >}}…{{< /admonition >}}` — types `info`, `tip`,
-  `warning`, `danger`, `note`.
-- YouTube: `{{< youtube VIDEO_ID >}}`.
-- Links to other posts: `/blog/<year>/<file-name>/`.
-- Writing rules: American English; "Swarm Foundation" for the organisation, "Swarm" for
-  the network; never token price or investment framing; plans are "goals", not facts.
+- links with spaces inside the brackets (`[text ](url)` → `[text](url)`), or glued to the next
+  word (`](url)word`, `for[ 26 November]`);
+- links to our own pages written as full URLs (`https://www.ethswarm.org/blog/…`) → site paths
+  (`/blog/2026/bee-2-8-3-release/`), so they work on Swarm too;
+- a missing full stop at the end of a paragraph.
 
-### 4. Images
+Formatting:
 
-- Put them in `public/uploads/` **at full size**, with a clear name
-  (`scc-2609-recap.png`), and link them as `/uploads/<name>`.
-- Compression is automatic: the pre-commit hook runs `npm run images` (PNG/JPG over
-  300 KB or wider than 2400px → WebP, links updated). You can run it yourself first to
-  see the result.
+- `##` / `###` headings become the "Jump to" list. Pasted headings often arrive as
+  `## **Heading**`; earlier posts keep the bold, so leave it.
+- Note box: `{{< admonition info >}}…{{< /admonition >}}`: `info`, `tip`, `warning`, `danger`,
+  `note`. YouTube: `{{< youtube VIDEO_ID >}}`.
+- Links to other posts: `/blog/<year>/<slug or file name>/`.
+
+### 4. Banner from Figma
+
+The banners are in Gasper's Figma file **"Swarm social assets — colour"**
+(`uT5Yp2xX6PzptrdeLgGkXr`), page **Monthly series**: one row per series, one frame per month,
+1462 × 860, named `<Series> — <Month>`:
+
+- `Community call — <Month>` (the announcement) and `Community call recap — <Month>` (the recap)
+- `Dev updates — <Month>`, `State of the Network — <Month>`, `Workshops — <Month>`, `Events — <Month>`
+
+Check the frame shows the right date before using it (the recap frame carries the call's day).
+
+```bash
+export FIGMA_TOKEN=…   # Gasper's token: in ../spindle/.env (FIGMA_TOKEN=…); never commit it
+node scripts/figma-banner.mjs --list                                          # frame names
+node scripts/figma-banner.mjs "Community call recap — October" scc-recap-october-2026
+npm run images      # PNG → WebP (quality 90), front-matter links updated
+```
+
+Look at the exported PNG before going on. Images inside the post go the same way: full size into
+`public/uploads/`, linked as `/uploads/<name>`, then `npm run images`.
+
+**Name new images so they don't collide with the KEEP list** in `scripts/image-rules.mjs`: old
+uploads linked from newsletters and old URLs, never converted (`0325.png`, `SCC102026.png`,
+`scc0426.jpg`, `newsletter-…`, …). A new file matching it would stay a big PNG and fail the
+500 KB check. `scc-recap-<month>-<year>`, `devupdate-<month>-<year>` are fine. After
+`npm run images`, `git status` must show only your new files: if old uploads turn up as deleted
+or converted, restore them (`git checkout -- public/uploads` and delete the stray `.webp`) and
+check the KEEP list.
 
 ## B. Set the featured posts
 
-Edit `content/blog/_index.md` — same keys as the old blog:
+Edit `content/blog/_index.md`:
 
 ```toml
 featured = "posts/<file-name>.md"                   # big card at the top of /blog/
@@ -92,32 +119,30 @@ featured_secondary_second = "posts/<file-name>.md"  # right large card
 ```
 
 - The value is the post's **file name** with `posts/` in front (not its URL).
-- All three must always be set, to published posts — otherwise the build fails and says
-  which key is wrong.
-- The same post shouldn't be in two spots.
-- Everything else on `/blog/` fills itself: newest posts, and the "Development updates"
-  band.
+- All three must be set to published posts, otherwise the build fails and names the key.
+- The same post shouldn't be in two spots. Everything else on `/blog/` fills itself.
 - The `*_blog = "foundation"` lines are leftovers from the old blog; leave them.
 
-To only change featured posts (no new post), do B alone.
+## Development updates: the row note
+
+The category view lists each development update with a one-line note
+(`content/blog-notes.json`, keyed by file). A new update shows its opening sentence until a note
+is added there; ask for the line (about 70 characters), don't write it.
 
 ## Check and commit
 
 ```bash
-npm run images      # optional; the commit hook does it anyway
 npm run check       # types, lint, design rules, images
-npm run build       # fails on a bad front matter, category or featured key
+npm run build       # fails on bad front matter, category, featured key or a long path
 ```
 
-Then look at it: `npm run dev` → `http://localhost:3000/blog/` and the post's URL. Check
-the card, the banner, the "Jump to" list and any featured spot you changed.
-
-Commit on `staging`:
+Restart the dev server (`rm -rf .next/dev && npm run dev`) and open `http://localhost:3000/blog/`
+and the post's URL: the card and banner on `/blog/`, the "Jump to" list, the internal links.
 
 ```bash
-git add content/blog/<file-name>.md content/blog/_index.md
-git commit -m "Blog: add <short title>"      # the hook compresses images first
+git add content/blog/<file-name>.md public/uploads/<banner>.webp content/blog/_index.md
+git commit -m "Blog: <title>"      # the hook runs the image step again; it should find nothing
 ```
 
-Report back: the post's local URL, what (if anything) is now featured and what it
-replaced, and that nothing is pushed yet.
+Report back: the post's local URL, the banner frame used, every text fix you made, what (if
+anything) is now featured and what it replaced, and that nothing is pushed yet.
