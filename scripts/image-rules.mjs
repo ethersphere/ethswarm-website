@@ -9,5 +9,6 @@ export const RASTER = /\.(png|jpe?g)$/i;
 export const COMPRESS_OVER_BYTES = 300_000;
 /** The check fails above this: a full-size upload that was never compressed. */
 export const CHECK_OVER_BYTES = 500_000;
-/** Files linked from outside the site (old newsletters, old ethswarm.org URLs): never converted or renamed. */
-export const KEEP = /^(\d{4}\.(png|jpe?g)|SCC\d+\.png|scc.*\.(png|jpe?g)|newsletter-.*\.png|Summit2024_icon\.png|summit-popup\.png|frame-[13]\.png|beeportOG\.png|fds-blog\.png|mec\.png|screenshot-2022-11-30-at-13-3[34]-\d+\.png)$/;
+/** Files linked from outside the site (old newsletters, old ethswarm.org URLs): never converted or renamed.
+    Named one by one, so a new upload (e.g. scc-recap-<month>-<year>.png) is still compressed. */
+export const KEEP = /^(\d{4}\.(png|jpe?g)|SCC\d+\.png|scc(-0526-banner|-recap-copy|-recap|102025)\.png|scc(0426|0826banner)\.jpg|newsletter-.*\.png|Summit2024_icon\.png|summit-popup\.png|frame-[13]\.png|beeportOG\.png|fds-blog\.png|mec\.png|screenshot-2022-11-30-at-13-3[34]-\d+\.png)$/;
