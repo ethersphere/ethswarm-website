@@ -114,15 +114,19 @@ function CategoryPage({ latest, rows, series, pages, ...scope }: CategoryProps) 
         <Container className="pt-14 pb-20">
           <Filters active={scope.active} />
           {latest && (
-            <p className="group relative mt-12 flex flex-col gap-x-5 gap-y-1 py-5 sm:flex-row sm:items-baseline">
+            // The newest post's short description under its title, as in the rows below (Gasper, 5 Nov).
+            <div className="group relative mt-12 flex flex-col gap-x-5 gap-y-1 py-5 sm:flex-row sm:items-baseline">
               <span className="type-label text-paper-text-muted">Latest</span>
-              <Link href={latest.path} className="type-h3 flex-1 text-paper-text-primary after:absolute after:inset-0 group-hover:underline">
-                {latest.title}
-              </Link>
+              <div className="min-w-0 flex-1">
+                <Link href={latest.path} className="type-h3 text-paper-text-primary after:absolute after:inset-0 group-hover:underline">
+                  {latest.title}
+                </Link>
+                <p className="type-body-small mt-2.5 max-w-[45rem] text-paper-text-secondary">{latest.excerpt}</p>
+              </div>
               <time dateTime={latest.date} className="type-label-value text-paper-text-muted">
                 {rowDate(latest.date)}
               </time>
-            </p>
+            </div>
           )}
           {rows.length > 0 && (
             <div className="mt-12">
