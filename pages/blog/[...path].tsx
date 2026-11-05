@@ -32,7 +32,7 @@ type Props = CategoryProps | ListProps | PostProps;
 function firstPage(posts: PostSummary[], category: (typeof CATEGORIES)[number] | undefined) {
   if (!category) {
     const { featured } = homeSelection();
-    return [featured, ...firstRows(posts, featured)];
+    return [featured, ...firstRows(posts, featured, { series: true })];
   }
   return firstRows(posts.filter((p) => p.categories.includes(category.name)));
 }
