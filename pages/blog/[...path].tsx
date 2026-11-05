@@ -32,7 +32,7 @@ type Props = CategoryProps | ListProps | PostProps;
 function firstPage(posts: PostSummary[], category: (typeof CATEGORIES)[number] | undefined) {
   if (!category) {
     const { featured } = homeSelection();
-    return [featured, ...firstRows(posts, featured)];
+    return [featured, ...firstRows(posts, featured, { series: true })];
   }
   return firstRows(posts.filter((p) => p.categories.includes(category.name)));
 }
@@ -114,19 +114,23 @@ function CategoryPage({ latest, rows, series, pages, ...scope }: CategoryProps) 
         <Container className="pt-14 pb-20">
           <Filters active={scope.active} />
           {latest && (
-            <p className="group relative mt-12 flex flex-col gap-x-5 gap-y-1 py-5 sm:flex-row sm:items-baseline">
+            // The newest post's short description under its title, as in the rows below (Gasper, 5 Nov).
+            <div className="group relative mt-12 flex flex-col gap-x-5 gap-y-1 py-5 sm:flex-row sm:items-baseline">
               <span className="type-label text-paper-text-muted">Latest</span>
-              <Link href={latest.path} className="type-h3 flex-1 text-paper-text-primary after:absolute after:inset-0 group-hover:underline">
-                {latest.title}
-              </Link>
+              <div className="min-w-0 flex-1">
+                <Link href={latest.path} className="type-h3 text-paper-text-primary after:absolute after:inset-0 group-hover:underline">
+                  {latest.title}
+                </Link>
+                <p className="type-body-small mt-2.5 max-w-[45rem] text-paper-text-secondary">{latest.excerpt}</p>
+              </div>
               <time dateTime={latest.date} className="type-label-value text-paper-text-muted">
                 {rowDate(latest.date)}
               </time>
-            </p>
+            </div>
           )}
           {rows.length > 0 && (
             <div className="mt-12">
-              <SectionHead>{scope.active === "development-updates" ? "Releases" : "Recent"}</SectionHead>
+              <SectionHead id="recent">{scope.active === "development-updates" ? "Releases" : "Recent"}</SectionHead>
               <div className="mt-12">
                 <PostRows posts={rows} roomy />
               </div>
@@ -165,7 +169,7 @@ function ListPage({ page, pages, posts, ...scope }: ListProps) {
         <Container className="pt-14 pb-20">
           <Filters active={scope.active} />
           <div className="mt-12">
-            <SectionHead>{`Page ${page}`}</SectionHead>
+            <SectionHead id="posts">{`Page ${page}`}</SectionHead>
             <div className="mt-4">
               <PostRows posts={posts} />
             </div>
@@ -204,7 +208,10 @@ const templated = (post: PostSummary) => post.series !== null || /^Bee (Version|
  */
 function PostPage({ post }: { post: Post }) {
   const category = post.categories[0];
-  const sections = post.toc.filter((entry) => entry.level === 2);
+  // "On this page" lists the ## sections; a post built on ### (the monthly updates) lists those too, so
+  // each of its sections is there (Gasper, 5 Nov: October's showed only its one ## heading).
+  const top = post.toc.filter((entry) => entry.level === 2);
+  const sections = top.length >= 2 ? top : post.toc;
   const several = post.html.length > 1;
   const body = (html: string, part: number) => (
     <div id={`post-part-${part}`} className="overflow-x-clip bg-paper-bg">
