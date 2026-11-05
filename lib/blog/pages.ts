@@ -12,15 +12,20 @@
 import { SERIES, type PostSummary, type SeriesKey } from "./types";
 
 export const PAGE_SIZE = 16;
-export const FIRST_ROWS = 3;
+/** The rows a first page lists before the pages: at least five (Gasper, 5 Nov). */
+export const FIRST_ROWS = 5;
 export const INDEX_STRAND = 5;
 export const CATEGORY_STRAND = 12;
 
 export type Strand = { key: SeriesKey; posts: PostSummary[] };
 
-/** The first rows of a list: newest posts outside the series, minus `skip`. */
-export function firstRows(posts: PostSummary[], skip?: PostSummary): PostSummary[] {
-  return posts.filter((p) => !p.series && p.path !== skip?.path).slice(0, FIRST_ROWS);
+/**
+ * The first rows of a list: the newest posts minus `skip`. A category view leaves the series out (they
+ * have their own block there); the blog's All view lists every post in date order (Gasper, 5 Nov:
+ * with the series left out, Recent ran from October straight to August).
+ */
+export function firstRows(posts: PostSummary[], skip?: PostSummary, { series = false } = {}): PostSummary[] {
+  return posts.filter((p) => (series || !p.series) && p.path !== skip?.path).slice(0, FIRST_ROWS);
 }
 
 /** Series present in `posts`, in the order of SERIES, each cut to `size`. */

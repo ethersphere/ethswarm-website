@@ -18,7 +18,7 @@ type Props = { featured: PostSummary; recent: PostSummary[]; series: Strand[]; p
 export const getStaticProps: GetStaticProps<Props> = async () => {
   const posts = listPosts();
   const { featured } = homeSelection();
-  const recent = firstRows(posts, featured);
+  const recent = firstRows(posts, featured, { series: true });
   return { props: { featured, recent, series: strands(posts, INDEX_STRAND), pages: pageCount(rest(posts, [featured, ...recent]).length) } };
 };
 

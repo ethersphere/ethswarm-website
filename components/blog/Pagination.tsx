@@ -4,10 +4,12 @@ import { cn } from "@/utils/cn";
 /*
  * Numbered pages, on paper. `base` is the list's first page, e.g. /blog/ or /blog/events/.
  * The blog frames show no paging; this stays until the design says how the archive is reached.
+ * Each link lands on the list itself (#recent on a first page, #posts on a numbered one), not on
+ * the masthead above it (Gasper, 5 Nov).
  */
 export function Pagination({ base, page, pages }: { base: string; page: number; pages: number }) {
   if (pages <= 1) return null;
-  const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
+  const href = (n: number) => (n === 1 ? `${base}#recent` : `${base}page/${n}/#posts`);
   return (
     <nav aria-label="Pages" className="flex flex-wrap items-center gap-2">
       {page > 1 && (
