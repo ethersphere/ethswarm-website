@@ -8,7 +8,7 @@ import { cn } from "@/utils/cn";
 export function SectionHead({ id, children }: { id?: string; children: ReactNode }) {
   return (
     <div className="flex items-center gap-6">
-      <h2 id={id} className="type-label whitespace-nowrap text-paper-green-name">
+      <h2 id={id} className="type-label scroll-mt-28 whitespace-nowrap text-paper-green-name">
         {children}
       </h2>
       <div aria-hidden="true" className="ink-rule flex-1" />

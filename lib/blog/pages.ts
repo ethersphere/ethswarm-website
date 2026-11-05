@@ -12,7 +12,8 @@
 import { SERIES, type PostSummary, type SeriesKey } from "./types";
 
 export const PAGE_SIZE = 16;
-export const FIRST_ROWS = 3;
+/** The rows a first page lists before the pages: at least five (Gasper, 5 Nov). */
+export const FIRST_ROWS = 5;
 export const INDEX_STRAND = 5;
 export const CATEGORY_STRAND = 12;
 

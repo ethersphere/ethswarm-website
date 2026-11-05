@@ -126,7 +126,7 @@ function CategoryPage({ latest, rows, series, pages, ...scope }: CategoryProps) 
           )}
           {rows.length > 0 && (
             <div className="mt-12">
-              <SectionHead>{scope.active === "development-updates" ? "Releases" : "Recent"}</SectionHead>
+              <SectionHead id="recent">{scope.active === "development-updates" ? "Releases" : "Recent"}</SectionHead>
               <div className="mt-12">
                 <PostRows posts={rows} roomy />
               </div>
@@ -165,7 +165,7 @@ function ListPage({ page, pages, posts, ...scope }: ListProps) {
         <Container className="pt-14 pb-20">
           <Filters active={scope.active} />
           <div className="mt-12">
-            <SectionHead>{`Page ${page}`}</SectionHead>
+            <SectionHead id="posts">{`Page ${page}`}</SectionHead>
             <div className="mt-4">
               <PostRows posts={posts} />
             </div>

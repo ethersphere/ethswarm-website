@@ -60,7 +60,9 @@ test("blog: category tab, page 2, a post", async ({ page, baseURL }) => {
   await expect(page).toHaveURL(`${baseURL}blog/events/`);
   await page.goto("blog/");
   await page.getByRole("navigation", { name: "Pages" }).getByRole("link", { name: "2", exact: true }).click();
-  await expect(page).toHaveURL(`${baseURL}blog/page/2/`);
+  // The page links land on the list, not the masthead (#posts).
+  await expect(page).toHaveURL(`${baseURL}blog/page/2/#posts`);
+  await expect(page.locator("#posts")).toBeInViewport();
   const post = page.locator(`main a[href*="blog/20"]`).first();
   const href = await post.evaluate((a: HTMLAnchorElement) => a.href);
   await post.click();
