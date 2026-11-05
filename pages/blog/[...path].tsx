@@ -204,7 +204,10 @@ const templated = (post: PostSummary) => post.series !== null || /^Bee (Version|
  */
 function PostPage({ post }: { post: Post }) {
   const category = post.categories[0];
-  const sections = post.toc.filter((entry) => entry.level === 2);
+  // "On this page" lists the ## sections; a post built on ### (the monthly updates) lists those too, so
+  // each of its sections is there (Gasper, 5 Nov: October's showed only its one ## heading).
+  const top = post.toc.filter((entry) => entry.level === 2);
+  const sections = top.length >= 2 ? top : post.toc;
   const several = post.html.length > 1;
   const body = (html: string, part: number) => (
     <div id={`post-part-${part}`} className="overflow-x-clip bg-paper-bg">
