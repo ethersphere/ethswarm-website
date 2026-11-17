@@ -83,7 +83,7 @@ function parseFile(file: string): Parsed | null {
 
   return {
     file,
-    summary: { title, date: date.toISOString(), excerpt, note: NOTES[file] ?? null, banner, categories, path: `/blog/${date.getUTCFullYear()}/${slug}/`, series },
+    summary: { title, date: date.toISOString(), excerpt, note: NOTES[file] ?? null, banner, bannerOnPost: meta.banner_on_post !== false, categories, path: `/blog/${date.getUTCFullYear()}/${slug}/`, series },
     body,
     description,
   };

@@ -58,6 +58,8 @@ export type PostSummary = {
   /** The written one-liner for the series rows (content/blog-notes.json), when there is one. */
   note: string | null;
   banner: string | null;
+  /** False when the post sets `banner_on_post = false`: the banner is a title card, kept for cards and link previews only. */
+  bannerOnPost: boolean;
   categories: CategoryName[];
   /** /blog/<year>/<slug>/ */
   path: string;
