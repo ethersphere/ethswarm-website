@@ -198,8 +198,8 @@ function Destination({ href, label, title, text }: { href: string; label: string
 }
 
 const kindOf = (post: PostSummary) => SERIES.find((s) => s.key === post.series?.key)?.kind;
-/** Posts from a repeating template (the series, Bee releases) share one cover each: it is not repeated on the post. */
-const templated = (post: PostSummary) => post.series !== null || /^Bee (Version|v)\s*\d/i.test(post.title);
+/** Posts from a repeating template (the series, Bee releases) share one cover each: it is not repeated on the post. A one-off post with a title card says so itself (`banner_on_post = false`). */
+const templated = (post: PostSummary) => !post.bannerOnPost || post.series !== null || /^Bee (Version|v)\s*\d/i.test(post.title);
 
 /*
  * A post (Figma 7595:925): the dot-field masthead with date, category, title and
