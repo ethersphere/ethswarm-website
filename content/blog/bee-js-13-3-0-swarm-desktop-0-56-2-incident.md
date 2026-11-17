@@ -5,7 +5,7 @@ banner_on_post = false
 categories = [ "Development updates" ]
 date = 2026-11-17T00:00:00.000Z
 description = "On November 9, 2026, an attacker published two malicious releases through Swarm Foundation's official release channels: version 13.3.0 of the JavaScript library @ethersphere/bee-js on npm, and version 0.56.2 of Swarm Desktop on GitHub. Neither was made by Swarm Foundation."
-title = "What happened with bee-js 13.3.0 and Swarm Desktop 0.56.2"
+title = "Security incident of November 9, 2026: bee-js 13.3.0 and Swarm Desktop 0.56.2"
 +++
 
 On November 9, 2026, an attacker published two malicious releases through Swarm Foundation's official release channels: version 13.3.0 of the JavaScript library `@ethersphere/bee-js` on npm, and version 0.56.2 of Swarm Desktop on GitHub.
