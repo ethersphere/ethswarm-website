@@ -94,7 +94,7 @@ export function ProofOfLifeStrip() {
             Docs
           </a>
           {next && !onEvents && (
-            <Link href="/events/" className="group ml-auto flex h-8 items-center gap-4 border-l border-line-default pl-6 max-lg:hidden">
+            <Link href="/events/#next" className="group ml-auto flex h-8 items-center gap-4 border-l border-line-default pl-6 max-lg:hidden">
               <span className="font-medium tracking-[0.03rem] text-green-name uppercase">{next.live ? "Live now" : "Next event"}</span>
               <span className="text-text-primary group-hover:underline group-hover:underline-offset-2">
                 <span className="max-xl:hidden">{shortTitle(next.event.title)} · </span>

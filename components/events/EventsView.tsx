@@ -254,7 +254,7 @@ export function EventsView({ events: all, builtAt, active: built }: EventsProps)
           <Filters active={active} filters={FILTERS} label="Kinds of events" onSelect={choose} />
 
           {(upcoming.length > 0 || !kind || kind.slug === "community-calls") && (
-            <section aria-labelledby="next-title">
+            <section id="next" aria-labelledby="next-title" className="scroll-mt-16">
               <SectionHead id="next-title">Next</SectionHead>
               <div className="mt-8">
                 {upcoming.length > 0 ? (

@@ -58,7 +58,7 @@ export function EventLine() {
       <Container>
         <div className="type-caption flex items-center gap-4 md:h-[35px] md:gap-6 md:whitespace-nowrap">
           {/* Label, title, when: one row from 768, two short rows below it. */}
-          <Link href="/events/" className="group flex min-w-0 flex-1 flex-col gap-1 py-2.5 md:flex-none md:shrink md:flex-row md:items-center md:gap-6 md:py-0">
+          <Link href="/events/#next" className="group flex min-w-0 flex-1 flex-col gap-1 py-2.5 md:flex-none md:shrink md:flex-row md:items-center md:gap-6 md:py-0">
             <span className="flex gap-3 md:contents">
               <span className="font-medium tracking-[0.03rem] text-green-name uppercase">{next.live ? "Live now" : "Next event"}</span>
               <span className="text-text-secondary md:order-last">
@@ -75,10 +75,10 @@ export function EventLine() {
 
           <div className="ml-auto flex shrink-0 items-center gap-2 md:gap-6">
             {event.calendar && <AddToCalendar event={event.calendar} />}
-            <Link href="/events/" className="type-action text-accent-default hover:text-accent-hover max-md:hidden">
+            <Link href="/events/#next" className="type-action text-accent-default hover:text-accent-hover max-md:hidden">
               See the event <span aria-hidden="true">→</span>
             </Link>
-            <Link href="/events/" aria-hidden="true" tabIndex={-1} className="type-body text-accent-default md:hidden">
+            <Link href="/events/#next" aria-hidden="true" tabIndex={-1} className="type-body text-accent-default md:hidden">
               →
             </Link>
             <button
