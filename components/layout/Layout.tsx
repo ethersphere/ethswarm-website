@@ -1,5 +1,6 @@
 import { useRouter } from "next/router";
 import type { ReactNode } from "react";
+import { EventLine } from "@/components/layout/EventLine";
 import { ProofOfLifeStrip } from "@/components/layout/ProofOfLifeStrip";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -18,12 +19,13 @@ function indexed(path: string) {
   return !p.startsWith("/search") && !p.startsWith("/404");
 }
 
-/** Page frame: nav, content, footer, and the strip fixed to the bottom of the screen. */
+/** Page frame: nav, the next event's line (while one is announced), content, footer, and the strip fixed to the bottom of the screen. */
 export function Layout({ children }: { children: ReactNode }) {
   const { asPath } = useRouter();
   return (
     <div className="flex min-h-screen flex-col md:pb-8">
       <SiteHeader />
+      <EventLine />
       <main className="flex-1" data-pagefind-body={indexed(asPath) ? "" : undefined}>
         {children}
       </main>

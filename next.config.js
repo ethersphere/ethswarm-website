@@ -1,3 +1,17 @@
+/*
+ * The events still to come, for the "Next event" line under the nav and the slot in the bottom
+ * strip (components/layout/EventLine.tsx, ProofOfLifeStrip.tsx): only what those show, so every
+ * page doesn't carry the whole events file. A coarse cut here (from yesterday on); which one is
+ * next is worked out in the browser (lib/next-event.ts). Streams that are not also a listed
+ * call (content/streams.json) are not included.
+ */
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- this file is CommonJS
+const { events } = require("./content/events.json");
+const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+const upcomingEvents = events
+  .filter((e) => e.date >= yesterday)
+  .map(({ title, date, time, place, calendar }) => ({ title, date, time, place, calendar }));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -15,6 +29,7 @@ const nextConfig = {
   // (e.g. which events are still upcoming).
   env: {
     BUILD_TIME: new Date().toISOString(),
+    UPCOMING_EVENTS: JSON.stringify(upcomingEvents),
   },
   images: {
     unoptimized: true,
