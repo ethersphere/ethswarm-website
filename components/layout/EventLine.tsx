@@ -24,7 +24,8 @@ const CLOSED = "event-line-closed";
  */
 export function EventLine() {
   const next = useNextEvent();
-  const { asPath } = useRouter();
+  // The route, not the address: under /bzz/<hash>/ the address differs between the built page and the browser.
+  const { pathname } = useRouter();
   const [closed, setClosed] = useState<string | null>(null);
   useEffect(() => {
     const read = setTimeout(() => {
@@ -37,7 +38,7 @@ export function EventLine() {
     return () => clearTimeout(read);
   }, []);
 
-  if (!next || closed === next.id || /^\/events(\/|$)/.test(asPath.split(/[?#]/)[0])) return null;
+  if (!next || closed === next.id || pathname.startsWith("/events")) return null;
   const { event, id } = next;
   const close = () => {
     setClosed(id);

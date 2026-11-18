@@ -55,8 +55,8 @@ export function ProofOfLifeStrip() {
   const price = useLive(bzzPriceUsd);
   const shown = useHeroGone();
   const next = useNextEvent();
-  const { asPath } = useRouter();
-  const onEvents = /^\/events(\/|$)/.test(asPath.split(/[?#]/)[0]);
+  // The route, not the address: under /bzz/<hash>/ the address differs between the built page and the browser.
+  const onEvents = useRouter().pathname.startsWith("/events");
 
   return (
     <aside
