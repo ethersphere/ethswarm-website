@@ -50,6 +50,16 @@
       pointer-events: none;
       background: linear-gradient(180deg, var(--color-bg-page), transparent);
     }
+    /* With the "Next event" line under the nav (components/layout/EventLine.tsx): at the top of
+       the page the nav sits on page black and the line must read clearly, so no shade there; it
+       comes in as the line scrolls away under the nav (--nav-shade, set by the line). The open
+       menu keeps it. */
+    .nav-shade:has(+ [data-event-line])::before {
+      opacity: var(--nav-shade, 0);
+    }
+    .nav-shade:has([data-mobile-menu][open])::before {
+      opacity: 1;
+    }
   }
 
   /* The menu below 1024 (#44): its own backdrop, the same on every page (menu · closed 8020:11810):

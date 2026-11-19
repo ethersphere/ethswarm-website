@@ -19,8 +19,8 @@ const CLOSED = "event-line-closed";
  * for that event, in that browser, and comes back for the next one.
  *
  * It steps aside while a menu of the nav is open (the menus are drawn over the top of the page).
- * Below 1024 the nav is fixed with no bar, so the line starts under its 44px and sits above
- * the nav's shade. Below 768 it is two short lines.
+ * Below 1024 the nav is fixed with no bar, so the line starts under its 44px and scrolls away
+ * under it; the nav's shade stays off while the line is at the top. Below 768 it is two short lines.
  */
 export function EventLine() {
   const next = useNextEvent();
@@ -38,7 +38,28 @@ export function EventLine() {
     return () => clearTimeout(read);
   }, []);
 
-  if (!next || closed === next.id || pathname.startsWith("/events")) return null;
+  const shown = !!next && closed !== next.id && !pathname.startsWith("/events");
+
+  // Below 1024 the line scrolls away under the fixed nav, whose shade would dim it at the top of
+  // the page: the shade stays off there and comes in over the line's own height of scroll
+  // (styles/globals.css, .nav-shade). Without JavaScript the shade simply stays off while the line shows.
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const line = ref.current;
+    if (!line) return;
+    const root = document.documentElement;
+    const set = () => root.style.setProperty("--nav-shade", Math.min(1, window.scrollY / line.offsetHeight).toFixed(2));
+    set();
+    window.addEventListener("scroll", set, { passive: true });
+    window.addEventListener("resize", set);
+    return () => {
+      window.removeEventListener("scroll", set);
+      window.removeEventListener("resize", set);
+      root.style.removeProperty("--nav-shade");
+    };
+  }, [shown]);
+
+  if (!next || !shown) return null;
   const { event, id } = next;
   const close = () => {
     setClosed(id);
@@ -52,8 +73,10 @@ export function EventLine() {
 
   return (
     <aside
+      ref={ref}
+      data-event-line
       aria-label="Next event"
-      className="relative z-40 border-b border-line-default bg-bg-surface max-lg:mt-11 max-lg:border-t lg:z-20 [header:has(details[open])+&]:invisible"
+      className="relative z-20 border-b border-line-default bg-bg-surface max-lg:mt-11 max-lg:border-t [header:has(details[open])+&]:invisible"
     >
       <Container>
         <div className="type-caption flex items-center gap-4 md:h-[35px] md:gap-6 md:whitespace-nowrap">
