@@ -21,7 +21,7 @@ export const OVERRUN = 10 * 60_000;
  * Start and end of an event: from its calendar details where it has them (the exact UTC
  * times), otherwise from its date and "HH:MM CET" (or CEST) plus an hour.
  */
-export function timesOf(e: SwarmEvent): { start: number; end: number } {
+export function timesOf(e: Pick<SwarmEvent, "date" | "time" | "calendar">): { start: number; end: number } {
   if (e.calendar) return { start: utcMs(e.calendar.start), end: utcMs(e.calendar.end) + OVERRUN };
   const m = e.time.match(/(\d{1,2}):(\d{2})\s*(CEST|CET)?/);
   const [y, mo, d] = e.date.split("-").map(Number);
@@ -31,7 +31,7 @@ export function timesOf(e: SwarmEvent): { start: number; end: number } {
 }
 
 /** At `now`: the events still to end (soonest first) and the ended ones (newest first). */
-export function splitAt(events: SwarmEvent[], now: number) {
+export function splitAt<E extends Pick<SwarmEvent, "date" | "time" | "calendar">>(events: E[], now: number) {
   const timed = events.map((e) => ({ e, ...timesOf(e) }));
   return {
     upcoming: timed.filter((t) => t.end > now).sort((a, b) => a.start - b.start).map((t) => t.e),

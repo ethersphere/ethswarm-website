@@ -1,10 +1,12 @@
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
+import Link from "@/components/Link";
 import { LiveFigure } from "@/components/LiveFigure";
 import { ExternalLinkIcon } from "@/components/icons";
 import { Container } from "@/components/layout/Container";
 import { bzzPriceUsd, nodesOnline } from "@/lib/live/sources";
 import { useLive } from "@/lib/live/useLive";
+import { shortDate, shortTitle, useNextEvent } from "@/lib/next-event";
 import { cn } from "@/utils/cn";
 
 const nodeFormat = new Intl.NumberFormat("en-US");
@@ -25,6 +27,10 @@ const usdFormat = new Intl.NumberFormat("en-US", {
  * The hero is the section marked `data-hero`; a page without one (the Release Catalog)
  * shows the strip after one viewport of scroll.
  * Not below 768 (Andrea, #44: pinned, it took the phone's thumb zone and repeated the hero).
+ *
+ * While an event is still to come, it has a slot at the right end of the strip, linking to
+ * /events/ (trial for review, Gasper 18 Nov; not a frame of Andrea's): from 1024, with the
+ * event's name from 1280. No event to come, or on the Events pages: the strip as before.
  */
 function useHeroGone() {
   const { asPath } = useRouter();
@@ -48,6 +54,9 @@ export function ProofOfLifeStrip() {
   const nodes = useLive(nodesOnline);
   const price = useLive(bzzPriceUsd);
   const shown = useHeroGone();
+  const next = useNextEvent();
+  // The route, not the address: under /bzz/<hash>/ the address differs between the built page and the browser.
+  const onEvents = useRouter().pathname.startsWith("/events");
 
   return (
     <aside
@@ -84,6 +93,18 @@ export function ProofOfLifeStrip() {
           <a href="https://docs.ethswarm.org/" target="_blank" rel="noopener noreferrer" className="px-3.5 hover:font-medium hover:text-text-primary">
             Docs
           </a>
+          {next && !onEvents && (
+            <Link href="/events/#next" className="group ml-auto flex h-8 items-center gap-4 border-l border-line-default pl-6 max-lg:hidden">
+              <span className="font-medium tracking-[0.03rem] text-green-name uppercase">{next.live ? "Live now" : "Next event"}</span>
+              <span className="text-text-primary group-hover:underline group-hover:underline-offset-2">
+                <span className="max-xl:hidden">{shortTitle(next.event.title)} · </span>
+                {shortDate(next.event.date)}, {next.event.time}
+              </span>
+              <span aria-hidden="true" className="text-accent-default">
+                →
+              </span>
+            </Link>
+          )}
         </div>
       </Container>
     </aside>
