@@ -87,18 +87,18 @@ Released version 3.6.0, which adds support for new features released in Bee.
 
 ##### **Swarm Community Call – 27 August**
 
-For the first time, the **[Swarm Community Call](https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/b882a334-7146-4daa-a3ec-99b3f8be02e8) was streamed over Swarm itself**. The public stream ran alongside the usual X and YouTube broadcasts, while behind the scenes the team successfully opened the same stream through a Swarm node running directly in the browser – a milestone after months of work on decentralized multimedia streaming.
+For the first time, the **[Swarm Community Call](https://streamoverswarm.eth.limo/#/watch/video/0a7e2a5f38603b066a9ddfbff6b783638520788a/ad8b83d0-38fa-5ebd-9324-9359c999e191) was streamed over Swarm itself**. The public stream ran alongside the usual X and YouTube broadcasts, while behind the scenes the team successfully opened the same stream through a Swarm node running directly in the browser – a milestone after months of work on decentralized multimedia streaming.
 
 The call moved through the usual development layers: Elad covered the security-focused **[Bee 2.8.2 release](/blog/2026/bee-2-8-2-release/)** and ongoing work to harden the network, while Áron introduced **[Etherchunk](https://github.com/Cafe137/etherchunk)**, an experiment that tackles a deceptively ordinary problem for immutable storage: how to let users “delete” files by reclaiming the postage-batch capacity they occupy. From securing the network to making storage more manageable and finally using Swarm for a live broadcast, August’s call put several pieces of the infrastructure into practice at once.
 
-You are welcome to watch the full event [recording here](https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/b882a334-7146-4daa-a3ec-99b3f8be02e8).
+You are welcome to watch the full event [recording here](https://streamoverswarm.eth.limo/#/watch/video/0a7e2a5f38603b066a9ddfbff6b783638520788a/ad8b83d0-38fa-5ebd-9324-9359c999e191).
 
 
 ### Upcoming events
 
 ##### **Swarm Community Call – 24 September**
 
-The next Swarm Community Call will take place on **[Thursday, 24 September,](https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/9bfaad4f-5bf4-4c2b-a402-23acd36e8fbc)** as usual on the last Thursday of the month, at 17:00 CEST – [broadcast on the Swarm Foundation’s X, YouTube and the Swarm network itself](https://scc.swarm.bzz.link/).
+The next Swarm Community Call will take place on **[Thursday, 24 September,](https://streamoverswarm.eth.limo/#/watch/video/0a7e2a5f38603b066a9ddfbff6b783638520788a/62ca7008-bbaa-7dd7-d1fd-1bb900477ab3)** as usual on the last Thursday of the month, at 17:00 CEST – [broadcast on the Swarm Foundation’s X, YouTube and the Swarm network itself](https://scc.swarm.bzz.link/).
 
 
 ### People & Culture team

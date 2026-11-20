@@ -78,18 +78,18 @@ The submission flow and the showcase both run on Swarm: entries were signed with
 
 ##### **Swarm Community Call – 24 September**
 
-[September’s Swarm Community Call](https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/9bfaad4f-5bf4-4c2b-a402-23acd36e8fbc) showed several strands of development moving from proposition into practice. SwarmID made perhaps the clearest jump: from the proof of concept introduced earlier this year to a working identity layer used by 12 of the 14 Swarm projects at ETHRome, demonstrating portable identity across applications and a simpler route for developers and users to interact with Swarm.
+[September’s Swarm Community Call](https://streamoverswarm.eth.limo/#/watch/video/0a7e2a5f38603b066a9ddfbff6b783638520788a/62ca7008-bbaa-7dd7-d1fd-1bb900477ab3) showed several strands of development moving from proposition into practice. SwarmID made perhaps the clearest jump: from the proof of concept introduced earlier this year to a working identity layer used by 12 of the 14 Swarm projects at ETHRome, demonstrating portable identity across applications and a simpler route for developers and users to interact with Swarm.
 
 The call also presented the efforts on following a quite ambitious AI roadmap. Andras from the Solar Punk team demonstrated an emerging stack for agent identity, data access, payments and verifiable reputation, including working agent marketplaces built around Swarm, MCP, ERC-8004, x402 and ACT. Core and research updates covered ongoing Bee performance and security work, the first PubSub implementation for streaming and other real-time applications, and the publication of the DREAM paper on deletable content in immutable storage.
 
-You are welcome to watch the full event [recording here](https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/9bfaad4f-5bf4-4c2b-a402-23acd36e8fbc).
+You are welcome to watch the full event [recording here](https://streamoverswarm.eth.limo/#/watch/video/0a7e2a5f38603b066a9ddfbff6b783638520788a/62ca7008-bbaa-7dd7-d1fd-1bb900477ab3).
 
 
 ### Upcoming events
 
 ##### **Swarm Community Call – 29 October**
 
-The next Swarm Community Call will take place on **[Thursday, 29 October,](https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/fd4ba42d-e9fa-4a57-ac84-51a74b6d2532)** as usual on the last Thursday of the month, at 17:00 CET – [broadcast on the Swarm Foundation’s X, YouTube and the Swarm network itself](https://scc.swarm.bzz.link/).
+The next Swarm Community Call will take place on **[Thursday, 29 October,](https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/a484f1c6-a621-4d9f-a668-aa1d5d9e82a2)** as usual on the last Thursday of the month, at 17:00 CET – [broadcast on the Swarm Foundation’s X, YouTube and the Swarm network itself](https://scc.swarm.bzz.link/).
 
 ##### **Swarm Foundation Team at Devcon 8, Mumbai – 2–7 November**
 

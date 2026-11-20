@@ -10,7 +10,7 @@ title = "Swarm Community Call, 27 August – Recap"
 _template = "post"
 +++
 
-[August’s Swarm Community Call](https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/b882a334-7146-4daa-a3ec-99b3f8be02e8) was, in part, its own demonstration. For the first time, the call was streamed over Swarm alongside the usual X and YouTube broadcasts. Behind the scenes, another test was running in parallel: the team was watching the same stream through an in-browser Swarm node. Both worked. It was a small but consequential moment – Swarm was no longer only the subject of the broadcast, but part of the infrastructure delivering it.
+[August’s Swarm Community Call](https://streamoverswarm.eth.limo/#/watch/video/0a7e2a5f38603b066a9ddfbff6b783638520788a/ad8b83d0-38fa-5ebd-9324-9359c999e191) was, in part, its own demonstration. For the first time, the call was streamed over Swarm alongside the usual X and YouTube broadcasts. Behind the scenes, another test was running in parallel: the team was watching the same stream through an in-browser Swarm node. Both worked. It was a small but consequential moment – Swarm was no longer only the subject of the broadcast, but part of the infrastructure delivering it.
 
 The call also covered the security-focused [Bee 2.8.2 release](/blog/2026/bee-2-8-2-release/) and introduced [Etherchunk](https://github.com/Cafe137/etherchunk), a practical form of “deletion” without changing the underlying immutability of Swarm itself.
 
@@ -47,7 +47,7 @@ There is still a coordination problem to solve. Because Etherchunk currently kee
 
 ## **Streaming Over Swarm: This Time, We Used It**
 
-The Community Talk began with a fact rather than a slide: **the call was already [streaming over Swarm](https://streamoverswarm.bzz.link/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/b882a334-7146-4daa-a3ec-99b3f8be02e8).**
+The Community Talk began with a fact rather than a slide: **the call was already [streaming over Swarm](https://streamoverswarm.bzz.link/#/watch/video/0a7e2a5f38603b066a9ddfbff6b783638520788a/ad8b83d0-38fa-5ebd-9324-9359c999e191).**
 
 Levilk, Solar Punk’s multimedia streaming development lead, walked us through the system that made it possible. The production side still speaks the language broadcasters already use – RTMP, SRT, and HLS – but after the stream has been ingested and packaged, its segments are uploaded to Swarm. Viewers using the Swarm streaming site then receive the video from Swarm rather than from a conventional CDN.
 
@@ -68,7 +68,7 @@ Because Swarm provides both delivery and storage, the livestream is archived as 
 
 The Community Call was not the only live test.
 
-At the same time, [the streaming setup](https://streamoverswarm.bzz.link/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/0df18d95-6f50-4f3c-9e67-fa82f5cd9817) was being used at the [Valley of the Commons](https://www.valleyofthecommons.com/), where Koss joined the call from the event and the on-site AV team used Swarm streaming for the first time.
+At the same time, [the streaming setup](https://streamoverswarm.bzz.link/#/watch/video/0a7e2a5f38603b066a9ddfbff6b783638520788a/a971a563-1604-22f8-d461-78fd89ee8f2e) was being used at the [Valley of the Commons](https://www.valleyofthecommons.com/), where Koss joined the call from the event and the on-site AV team used Swarm streaming for the first time.
 
 This put the system into an event-production workflow outside the development team, providing a practical test of how well it integrates with existing broadcasting tools and processes.
 

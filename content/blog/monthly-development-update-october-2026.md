@@ -62,11 +62,11 @@ We added ENS resolution to the gateway, because the ENSv2 names couldn’t resol
 
 ##### **Swarm Community Call – 29 October**
 
-[The October Swarm Community Call](https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/fd4ba42d-e9fa-4a57-ac84-51a74b6d2532) covered the release of Bee 2.8.3, with improvements to storage incentive sampling and network synchronization. Gregor Žavcer from Datafund introduced their work on verifiable provenance for AI agent memory, demonstrating how Swarm can help detect tampering with recorded information by using plur.ai. Meinhard Benn presented a prototype of mobile livestreaming through Freedom Browser, showing how video can be published directly to Swarm without relying on conventional streaming servers or gateways.
+[The October Swarm Community Call](https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/a484f1c6-a621-4d9f-a668-aa1d5d9e82a2) covered the release of Bee 2.8.3, with improvements to storage incentive sampling and network synchronization. Gregor Žavcer from Datafund introduced their work on verifiable provenance for AI agent memory, demonstrating how Swarm can help detect tampering with recorded information by using plur.ai. Meinhard Benn presented a prototype of mobile livestreaming through Freedom Browser, showing how video can be published directly to Swarm without relying on conventional streaming servers or gateways.
 
 The call also previewed Swarm’s extensive presence at Devcon 8 – more on that below!
 
-You are welcome to watch the full event [recording here](https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/fd4ba42d-e9fa-4a57-ac84-51a74b6d2532).
+You are welcome to watch the full event [recording here](https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/a484f1c6-a621-4d9f-a668-aa1d5d9e82a2).
 
 ### Upcoming events
 
