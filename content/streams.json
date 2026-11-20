@@ -3,9 +3,10 @@
   "streams": [
     {
       "title": "Swarm Community Call — October 2026",
-      "description": "Monthly community call for development updates, ecosystem news, and live Q&A.  \n\nThis month’s agenda:\n\n- Core Development Updates\n- In Focus: TBD\n- Community Talk: TBD\n- Community AMA & Open Space",
-      "state": "scheduled",
+      "description": "Monthly community call for development updates, ecosystem news, and live Q&A.  \n\nThis month’s agenda:\n\n- Core Development Updates: Bee 2.8.3 release and what's ahead with Elad Nachmias\n- In Focus: Swarm Foundation at Devcon 8\n- Community Talk: Freedom Browser goes streaming mode with Meinhard Benn\n- Community Talk: Provenance Toolkit with Gregor Žavcer\n- Community AMA & Open Space",
+      "state": "vod",
       "start": "2026-10-29T16:00:00.000Z",
+      "durationSeconds": 3069,
       "watch": "https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/fd4ba42d-e9fa-4a57-ac84-51a74b6d2532",
       "image": "/images/events/streams/fd4ba42d.webp"
     },
@@ -18,15 +19,6 @@
       "image": "/images/events/streams/3906d761.webp"
     },
     {
-      "title": "Experimental, “Subcult” Pirate Radio, Live from Tokyo",
-      "description": "Broadcast from the underground. 📻\n\nTune in to an experimental “Subcult” Pirate Radio broadcast transmission, streaming live on Swarm from the neon-lit depths of Tokyo.\n\nIn collaboration with Alaska and Badger a.k.a Fractal Drip from https://subcult.music/",
-      "state": "vod",
-      "start": "2026-10-04T11:00:00.000Z",
-      "durationSeconds": 5467,
-      "watch": "https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/a89f98c9-befc-486a-a534-66adee59ac36",
-      "image": "/images/events/streams/a89f98c9.webp"
-    },
-    {
       "title": "Opening Party of the Musubiya Community Center",
       "description": "We are live from the grand opening party of the Musubiya Community Center, a vibrant creative community hub in a beautifully renovated kominka house right here in Nakagomi, Nagano!\n\n📍 36°13'43.9\"N 138°28'35.6\"E",
       "state": "vod",
@@ -36,13 +28,22 @@
       "image": "/images/events/streams/5a02aeff.webp"
     },
     {
-      "title": "Touch the Grass - ZuCity Edition EP03",
-      "description": "In our ZuCity Edition EP03, we meet Alaska, the founder of Subcult and MDRN, producer and curator of Devcon Mumbai's music stage, and an alchemist of both music and code.\n\n🌿 Touch the Grass is a Swarm field interview series about what happens when decentralized ideas meet real life. We speak with people building and testing new systems and ask what worked, what failed, and what they learned along the way.",
+      "title": "Experimental, “Subcult” Pirate Radio, Live from Tokyo",
+      "description": "Broadcast from the underground. 📻\n\nTune in to an experimental “Subcult” Pirate Radio broadcast transmission, streaming live on Swarm from the neon-lit depths of Tokyo.\n\nIn collaboration with Alaska and Badger a.k.a Fractal Drip from https://subcult.music/",
       "state": "vod",
-      "start": "2026-10-02T08:00:00.000Z",
-      "durationSeconds": 588,
-      "watch": "https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/94766ffb-41b8-4fbe-aaf4-23ffb32e9802",
-      "image": "/images/events/streams/94766ffb.webp"
+      "start": "2026-10-04T11:00:00.000Z",
+      "durationSeconds": 5467,
+      "watch": "https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/a89f98c9-befc-486a-a534-66adee59ac36",
+      "image": "/images/events/streams/a89f98c9.webp"
+    },
+    {
+      "title": "Touch the Grass - ZuCity Edition EP01",
+      "description": "In this first edition, we meet Irohas, one of the forces of nature behind Ethereum Japan and ETHTokyo, and a local from Komoro, Nagano, where ZuCity takes place.\n\n🌿 Touch the Grass is a Swarm field interview series about what happens when decentralized ideas meet real life. We speak with people building and testing new systems and ask what worked, what failed, and what they learned along the way.",
+      "state": "vod",
+      "start": "2026-09-30T08:00:00.000Z",
+      "durationSeconds": 1535,
+      "watch": "https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/ed6927fe-89cd-4adc-b9c6-7310322068a6",
+      "image": "/images/events/streams/ed6927fe.webp"
     },
     {
       "title": "Touch the Grass - ZuCity Edition EP02",
@@ -54,13 +55,13 @@
       "image": "/images/events/streams/a22e9111.webp"
     },
     {
-      "title": "Touch the Grass - ZuCity Edition EP01",
-      "description": "In this first edition, we meet Irohas, one of the forces of nature behind Ethereum Japan and ETHTokyo, and a local from Komoro, Nagano, where ZuCity takes place.\n\n🌿 Touch the Grass is a Swarm field interview series about what happens when decentralized ideas meet real life. We speak with people building and testing new systems and ask what worked, what failed, and what they learned along the way.",
+      "title": "Touch the Grass - ZuCity Edition EP03",
+      "description": "In our ZuCity Edition EP03, we meet Alaska, the founder of Subcult and MDRN, producer and curator of Devcon Mumbai's music stage, and an alchemist of both music and code.\n\n🌿 Touch the Grass is a Swarm field interview series about what happens when decentralized ideas meet real life. We speak with people building and testing new systems and ask what worked, what failed, and what they learned along the way.",
       "state": "vod",
-      "start": "2026-09-30T08:00:00.000Z",
-      "durationSeconds": 1535,
-      "watch": "https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/ed6927fe-89cd-4adc-b9c6-7310322068a6",
-      "image": "/images/events/streams/ed6927fe.webp"
+      "start": "2026-10-02T08:00:00.000Z",
+      "durationSeconds": 588,
+      "watch": "https://streamoverswarm.eth.limo/#/watch/video/6F2728386F8a47ef5EBe323721188e630Ff0FdE9/94766ffb-41b8-4fbe-aaf4-23ffb32e9802",
+      "image": "/images/events/streams/94766ffb.webp"
     },
     {
       "title": "Web3Privacy Now Tokyo Meetup",
