@@ -73,6 +73,11 @@ a machine needs the browser: `npx playwright install chromium`.
   standalone `swarm-release-catalog` page, with the 2026-09 accuracy review applied
   (ethersphere/DevRel#923). Repo keys match the review spreadsheet: `bee`, `bee-js`,
   `swarm-cli`.
+  **New releases:** run by hand, nothing watches for them. `npm run releases`
+  (`scripts/fetch-releases.mjs`) adds every release newer than the newest one in the file
+  as a draft: version, date and link are facts, the bullets, audience and breaking flag are
+  a first guess from the release note. Read the note, fix them, and show Gasper the wording
+  before committing.
 - `content/faqs.json` — every FAQ, written once. Each lists the `pages` it appears on;
   `<FaqSection page="/…" />` shows the ones for that page. Answers are paragraphs of plain
   text with `[label](https://…)` links. Seeded from spindle `knowledge/faq.md`.
