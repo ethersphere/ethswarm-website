@@ -65,7 +65,11 @@ copy of it, made by hand with this skill:
 
 - The watch links use the stream site's hash form, `streamoverswarm.eth.limo/#/watch/…`;
   the plain path doesn't open the stream.
-- Feed: owner `352eabdea9cb05e984a8828d2a6df3d3b5023260`, topic `swarm-stream` (from the
-  stream site's `config.js`). If streamoverswarm moves to a new feed, update the two
-  constants at the top of `scripts/fetch-streams.mjs`.
+- Feed: owner `fad39428dfd0af6c45d8c1eb01145d7483446b3d`, topic `swarm-stream-devcon` (from the
+  stream site's `config.json`, `catalog`; since Devcon 8). If the page shows fewer streams than
+  streamoverswarm does, the site has probably moved to a new feed again: read its
+  `config.json` and update the two constants at the top of `scripts/fetch-streams.mjs`
+  (the topic constant is keccak256 of the topic name).
+- Streams from before Devcon 8 have no start time in the new feed; the script keeps the one
+  already in `content/streams.json`, matched by title. Don't delete those entries by hand.
 - The page never reads the feed itself: a new stream shows after this update and a deploy.

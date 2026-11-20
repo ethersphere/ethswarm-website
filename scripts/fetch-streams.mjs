@@ -6,9 +6,10 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import sharp from "sharp";
 
 const GATEWAY = "https://api.gateway.ethswarm.org";
-// streamoverswarm.eth.limo/config.js: VITE_STREAM_STATE_OWNER and VITE_STREAM_STATE_TOPIC "swarm-stream"
-const OWNER = "352eabdea9cb05e984a8828d2a6df3d3b5023260";
-const TOPIC = "cfbbc155d709547b198638d0fb11d733359561538d8bd606a9ab257354d13bcc"; // keccak256("swarm-stream")
+// streamoverswarm.eth.limo/config.json: catalog.owner and catalog.topic "swarm-stream-devcon"
+// (since Devcon 8, November 2026; before that owner 352eabde…, topic "swarm-stream").
+const OWNER = "fad39428dfd0af6c45d8c1eb01145d7483446b3d";
+const TOPIC = "a6b0ef7e38dfed78ab5b09dd612c4bede645305305c43bd83c338c7f1c56520d"; // keccak256("swarm-stream-devcon")
 const WATCH = "https://streamoverswarm.eth.limo/#/watch"; // the stream site uses a hash router
 const OUT = "content/streams.json";
 const IMAGES = "public/images/events/streams";
@@ -22,18 +23,27 @@ const get = async (url) => {
 let feed;
 try {
   feed = await (await get(`${GATEWAY}/feeds/${OWNER}/${TOPIC}`)).json();
-  if (!Array.isArray(feed?.entries)) throw new Error("the stream feed has no entries list");
+  // The feed is the list itself; the one before Devcon 8 kept it under "entries".
+  if (!Array.isArray(feed)) feed = feed?.entries;
+  if (!Array.isArray(feed)) throw new Error("the stream feed is not a list of streams");
 } catch (err) {
   console.error(`Stream list not updated, the last copy stays: ${err.message}`);
   process.exit(1);
 }
 
 mkdirSync(IMAGES, { recursive: true });
+// The last copy: what changed is printed below, and it remembers when the streams from
+// before Devcon 8 started. They were moved to the new feed without their start time (its
+// "timestamp" is when the stream was created, days before some of them), and their links
+// changed, so they are told apart by title.
+const before = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")).streams : [];
+const knownStart = new Map(before.map((s) => [s.title, s.start]));
 const streams = [];
 const skipped = [];
-for (const e of feed.entries) {
+for (const e of feed) {
+  const start = e.scheduledStartTime ?? knownStart.get(e.title?.trim());
   // Streams without a date or poster (the setup demos) can't be placed on the page.
-  if (!e.scheduledStartTime || !e.thumbnail || !e.topic) {
+  if (!start || !e.thumbnail || !e.topic) {
     skipped.push(e.title?.trim() || e.topic);
     continue;
   }
@@ -46,9 +56,9 @@ for (const e of feed.entries) {
     title: e.title.trim(),
     description: e.description ?? "",
     state: e.state,
-    start: e.scheduledStartTime,
+    start,
     durationSeconds: e.duration ? Math.round(e.duration) : undefined,
-    watch: `${WATCH}/${e.mediaType ?? "video"}/${e.owner}/${e.topic}`,
+    watch: `${WATCH}/${e.mediatype ?? e.mediaType ?? "video"}/${e.owner}/${e.topic}`,
     image: image.replace(/^public/, ""),
   });
 }
@@ -59,8 +69,7 @@ const dropped = readdirSync(IMAGES).filter((f) => !used.has(`${IMAGES}/${f}`));
 for (const f of dropped) rmSync(`${IMAGES}/${f}`);
 
 // What changed since the last copy, for the person running it.
-const before = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")).streams : [];
-const key = (s) => s.watch;
+const key = (s) => s.title;
 const old = new Map(before.map((s) => [key(s), s]));
 const now = new Map(streams.map((s) => [key(s), s]));
 const day = (s) => s.start.slice(0, 10);
