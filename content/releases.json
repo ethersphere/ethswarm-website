@@ -1,6 +1,18 @@
 [
   {
     "repo": "swarm-cli",
+    "version": "v3.7.0",
+    "date": "2026-10-19",
+    "bullets": [
+      "Prompt for stamp type, when the flag is not set",
+      "Fix bee-js import"
+    ],
+    "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v3.7.0",
+    "breaking": false,
+    "audience": "Node operators"
+  },
+  {
+    "repo": "swarm-cli",
     "version": "v3.6.0",
     "date": "2026-09-02",
     "bullets": [
@@ -770,6 +782,30 @@
     "link": "https://github.com/ethersphere/swarm-cli/releases/tag/v1.0.0",
     "breaking": false,
     "audience": "Node operators"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v13.2.0",
+    "date": "2026-10-15",
+    "bullets": [
+      "Add getMinimumDeposit for stake",
+      "Add GSOC subscribe options",
+      "Add redistribution toggle"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v13.2.0",
+    "breaking": false,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
+    "version": "v13.1.0",
+    "date": "2026-09-11",
+    "bullets": [
+      "Rolling feed"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v13.1.0",
+    "breaking": false,
+    "audience": "Developers"
   },
   {
     "repo": "bee-js",
@@ -1879,6 +1915,19 @@
     "link": "https://github.com/ethersphere/bee-js/releases/tag/v1.0.0",
     "breaking": false,
     "audience": "Everyone"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.8.3",
+    "date": "2026-10-15",
+    "bullets": [
+      "Security fix: stricter checks on file metadata, stamp records and single-owner chunks received from peers; upgrade promptly",
+      "ACT headers removed from POST /chunks and POST /soc; OpenAPI spec is now 8.2.1",
+      "Redistribution can be paused without a restart; uploads no longer stall on one invalid chunk"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.8.3",
+    "breaking": true,
+    "audience": "Node operators"
   },
   {
     "repo": "bee",
