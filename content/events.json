@@ -4,6 +4,38 @@
     {
       "kind": "Community call",
       "host": "Swarm-hosted",
+      "date": "2026-12-21",
+      "time": "14:00 CET",
+      "place": "Online",
+      "title": "Swarm Solstice Event",
+      "intro": "It’s that time of the year again! Join us for our annual online Solstice event on 21 December. There’s much to show for the year behind us, but perhaps even more to talk about for the year ahead. If you’ve been following Swarm closely - or not quite closely enough - this is a perfect occasion to catch up, get a glimpse of 2027 priorities and milestones, and celebrate with us.",
+      "items": [],
+      "image": "/images/events/solstice-2026.webp",
+      "links": [
+        {
+          "label": "Watch on Swarm",
+          "href": "https://streamoverswarm.eth.limo/"
+        },
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/ethswarm"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://www.youtube.com/@ethswarm"
+        }
+      ],
+      "calendar": {
+        "start": "20261221T130000Z",
+        "end": "20261221T143000Z",
+        "title": "Swarm Solstice Event",
+        "description": "Swarm’s annual online Solstice event: the year behind us, a glimpse of 2027 priorities and milestones, and a celebration.\n\nStreaming live on Swarm, X and YouTube:\n▸ Swarm: https://streamoverswarm.eth.limo/\n▸ X: https://x.com/ethswarm\n▸ YouTube: https://www.youtube.com/@ethswarm",
+        "location": "https://streamoverswarm.eth.limo/"
+      }
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
       "date": "2026-11-26",
       "time": "17:00 CET",
       "place": "Online",
