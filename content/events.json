@@ -18,18 +18,18 @@
         },
         {
           "label": "Watch on X",
-          "href": "https://x.com/ethswarm"
+          "href": "https://x.com/i/broadcasts/2AMjryAObzznJz"
         },
         {
           "label": "Watch on YouTube",
-          "href": "https://www.youtube.com/@ethswarm"
+          "href": "https://youtube.com/live/zXC7iCaoYBc"
         }
       ],
       "calendar": {
         "start": "20261221T130000Z",
         "end": "20261221T143000Z",
         "title": "Swarm Solstice Event",
-        "description": "Swarm’s annual online Solstice event: the year behind us, a glimpse of 2027 priorities and milestones, and a celebration.\n\nStreaming live on Swarm, X and YouTube:\n▸ Swarm: https://streamoverswarm.eth.limo/\n▸ X: https://x.com/ethswarm\n▸ YouTube: https://www.youtube.com/@ethswarm",
+        "description": "Swarm’s annual online Solstice event: the year behind us, a glimpse of 2027 priorities and milestones, and a celebration.\n\nStreaming live on Swarm, X and YouTube:\n▸ Swarm: https://streamoverswarm.eth.limo/\n▸ X: https://x.com/i/broadcasts/2AMjryAObzznJz\n▸ YouTube: https://youtube.com/live/zXC7iCaoYBc",
         "location": "https://streamoverswarm.eth.limo/"
       }
     },
