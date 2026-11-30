@@ -8,7 +8,7 @@ description = "The November Swarm Community Call offered a look at both the imme
 title = "Swarm Community Call, 26 November – Recap"
 +++
 
-[The November Swarm Community Call](https://streamoverswarm.eth.limo/) offered a look at both the immediate and longer-term technical developments at Swarm. With a new Bee release planned for December, an initiative to streamline the Bee client was introduced, while Henning Diedrich, Swarm's newly appointed CTO, outlined research priorities and shared insights into the technical considerations behind Swarm's Homecoming to Ethereum. We also looked back at Devcon 8 in Mumbai, and welcomed back Alaska, who demonstrated how Subcult is bringing music discovery, curation, publishing, and broadcasting together.
+[The November Swarm Community Call](https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/867f3c63-a9ef-4e4f-9cee-1aa8b9e5d621) offered a look at both the immediate and longer-term technical developments at Swarm. With a new Bee release planned for December, an initiative to streamline the Bee client was introduced, while Henning Diedrich, Swarm's newly appointed CTO, outlined research priorities and shared insights into the technical considerations behind Swarm's Homecoming to Ethereum. We also looked back at Devcon 8 in Mumbai, and welcomed back Alaska, who demonstrated how Subcult is bringing music discovery, curation, publishing, and broadcasting together.
 
 ## **Bee: More Reliable Uploads and a Leaner Client**
 
