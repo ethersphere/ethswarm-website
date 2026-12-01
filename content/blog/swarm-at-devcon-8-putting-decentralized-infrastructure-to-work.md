@@ -5,7 +5,12 @@ categories = [ "Events" ]
 date = 2026-12-01T00:00:00.000Z
 description = "Devcon 8 brought the Ethereum community to Mumbai from 3 to 6 November. For the Swarm Foundation and the teams building on Swarm, the week began a day earlier and stretched well beyond the conference floor."
 title = "Swarm at Devcon 8: Putting Decentralized Infrastructure to Work"
+banner_on_post = false
 +++
+
+![Swarm team at Devcon 8](/uploads/devcon-8-swarm-team.jpeg)
+
+*Swarm team at Devcon 8*
 
 *From livestreaming the [Ethereum Cypherpunk Congress](https://cypherpunkcongress.eth.limo/) to collaborative coding, decentralized media, music, and AI, Swarm Foundation and its wider ecosystem brought working technology, practical experiments, and made impact beyond the Impact Hub, spreading to stages and Community Hubs across Devcon.*
 
@@ -28,6 +33,8 @@ For an event devoted to privacy, censorship, and digital freedom, the choice of 
 Back at Devcon, Swarm Foundation maintained an Impact Booth throughout the conference, meeting developers, uncovering possibility spaces, and discussing ways to integrate Swarm into existing and emerging projects.
 
 Much of this work converged on **Decentralized Media Day**, held on 5 November at the Resilient Networking Hub. Together with contributors from across the peer-to-peer ecosystem, we explored what independent publishing and media distribution require beyond putting files on a decentralized network.
+
+![Speakers at Decentralized Media Day at the Resilient Networking Hub](/uploads/devcon-8-decentralized-media-day.webp)
 
 Watch the recordings on Swarm: [Decentralized Media Day @ Devcon Mumbai – Part 1](https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/8945fd5a-a7b9-48ea-bdc8-f9c729f173b5) and [Part 2](https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/f1982171-bef3-4dbb-b1a6-a555369c120b).
 
