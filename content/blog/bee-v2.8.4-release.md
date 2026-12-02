@@ -4,14 +4,14 @@ banner = "/uploads/bee-v2-8-4-release.webp"
 images = [ "/uploads/bee-v2-8-4-release.webp" ]
 categories = [ "Development updates" ]
 date = 2026-12-02T00:00:00.000Z
-description = "Bee v2.8.4 includes security fixes, and all node operators should upgrade as soon as it is released on December 9th, 2026. It also makes uploads more reliable and downloads more efficient, and introduces PubSub for live feed updates. A few API changes need attention from developers, so please read the API notes before upgrading."
+description = "Bee v2.8.4 includes security fixes, and all node operators should upgrade as soon as it is released on December 9th, 2026. It also makes uploads more reliable and downloads more efficient, and introduces PubSub for real-time messaging between apps. A few API changes need attention from developers, so please read the API notes before upgrading."
 references_and_footnotes = [ ]
 title = "Bee Version 2.8.4 Pre-release Notice"
 _template = "post"
 +++
 
 *Bee v2.8.4 includes security fixes, and all node operators should upgrade as soon as it is released on **December 9th, 2026**.
-It also makes uploads more reliable and downloads more efficient, and introduces PubSub for live feed updates.
+It also makes uploads more reliable and downloads more efficient, and introduces PubSub for real-time messaging between apps.
 A few API changes need attention from developers, so please read the API notes before upgrading.*
 
 ## Security Fixes
@@ -24,7 +24,7 @@ They will be added to this post later.
 
 Alongside security fixes, the headline of Bee v2.8.4 is reliability.
 Uploads no longer report success for chunks that were never stored, downloads go to closer peers, which proved to sharply cut failed requests, and transactions cope better with an unreliable RPC connection.
-The release also introduces PubSub which lets apps receive feed updates the moment they are published, helps full nodes that are expanding their reserve take part in the redistribution game, and adds a single `node-mode` option for choosing the node type.
+The release also introduces PubSub, which lets apps send each other messages in real time, helps full nodes that are expanding their reserve take part in the redistribution game, and adds a single `node-mode` option for choosing the node type.
 
 {{< admonition danger >}}
 **Upgrade to v2.8.4 as soon as it is released on December 9th.**
@@ -82,24 +82,38 @@ This was a single test run.
 Setting `redistribution-game-fee-priority: aggressive` raises the amount of xDAI your node needs to take part in a round, and a node below that amount skips rounds.
 {{< /admonition >}}
 
-## PubSub: Live Feed Updates
+## PubSub: Real-Time Messaging
 
-Bee v2.8.4 adds PubSub for feeds.
-Instead of polling a feed, an app opens a WebSocket on its own Bee node and receives each update as soon as a broker node relays it.
-A channel's owner publishes updates and can allow other addresses to publish, and anyone can listen:
+Bee v2.8.4 introduces PubSub, a way for apps to send each other messages in real time over Swarm, without polling.
+A channel is identified by its owner's address and a topic.
+The owner publishes to it and can name other addresses that may publish too, and anyone who knows the channel can listen.
+A broker, a full node that relays the channel, passes each message to every listener as soon as it arrives.
+Every message is signed by its publisher and checked on delivery, so a broker can drop messages but cannot forge them.
+
+This suits anything that needs to reach people live: notifications, live scores and price tickers, chat and presence, multiplayer game state, or commands between devices and agents.
+A message holds up to 4 KB, so send a Swarm reference for anything larger.
+
+Apps can join a channel through their own Bee node by opening a WebSocket on its API.
+The node must be connected to the broker first:
 
 ```
 GET /bps/feeds/subscribe/{principal}/{topic}?broker={broker-overlay}
 ```
 
+The `feeds` in the path refers to how each message travels, as a signed feed update.
+
 {{< admonition info >}}
-Updates are relayed live and are **not stored**, so keep using regular feeds for anything that needs to last.
-The app's node must be connected to the broker first.
-PubSub is not yet available in bee-js; the message format is in the [OpenAPI specification](https://github.com/ethersphere/bee/blob/v2.8.4-rc2/openapi/Swarm.yaml).
+Messages are live only and **not stored**.
+Listeners receive what is sent while they are connected, and delivery is not guaranteed, so keep anything that needs to last in a regular feed.
+Support in bee-js is in development; until then, the message format is in the [OpenAPI specification](https://github.com/ethersphere/bee/blob/v2.8.4-rc2/openapi/Swarm.yaml).
 {{< /admonition >}}
 
-Full-node operators can relay channels for their apps by setting `bps-broker: true` (`--bps-broker`, `BEE_BPS_BROKER`).
+Full-node operators can run a broker by setting `bps-broker: true` (`--bps-broker`, `BEE_BPS_BROKER`).
 A broker uses bandwidth, but it stores nothing and spends no postage.
+
+**What comes next.**
+This release is the first step for PubSub.
+Extensions planned in the protocol's design include message history, so listeners can catch up on what they missed; relaying across several nodes, so listeners do not need a direct connection to the broker; and automatic broker discovery, so apps no longer need to know a broker in advance.
 
 ## Redistribution While Your Reserve Grows
 
