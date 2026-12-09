@@ -17,6 +17,9 @@ const nextConfig = {
   reactStrictMode: true,
   // Keep CLAUDE.md hand-written: next dev would otherwise append its own agent rules.
   agentRules: false,
+  experimental: {
+    agentUpgrade: "security",
+  },
   // Static files only: no server runtime, so the output can be served from Swarm.
   output: "export",
   // Every page is written as <path>/index.html, so URLs ending in "/" (e.g.
