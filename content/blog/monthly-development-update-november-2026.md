@@ -11,7 +11,7 @@ November took Swarm to Devcon 8 in Mumbai. Bee 2.8.4 was prepared for release wi
 
 ### [Bee Track](https://github.com/ethersphere/bee)
 
-* [Bee 2.8.4 pre-release notice](/blog/2026/bee-2-8-4-release/) (2 Dec): security fixes, more reliable uploads, more efficient downloads and the first step for PubSub. Release scheduled for 9 Dec
+* [Bee 2.8.4 pre-release notice](/blog/2026/bee-2-8-4-release/) (2 Dec): security fixes, more reliable uploads, more efficient downloads and the first step for PubSub. Release scheduled for 14 Dec
 * Uploads are more reliable: a chunk only counts as uploaded once a node in its neighborhood confirms it, and uploads were about 16% cheaper in mainnet tests
 * Downloads go to the closest reachable peer; in a mainnet test this halved the number of peer requests
 * PubSub: apps will be able to exchange real-time messages through broker full nodes
