@@ -4,13 +4,13 @@ banner = "/uploads/bee-v2-8-4-release.webp"
 images = [ "/uploads/bee-v2-8-4-release.webp" ]
 categories = [ "Development updates" ]
 date = 2026-12-02T00:00:00.000Z
-description = "Bee v2.8.4 includes security fixes, and all node operators should upgrade as soon as it is released on December 9th, 2026. It also makes uploads more reliable and downloads more efficient, and introduces PubSub for real-time messaging between apps. A few API changes need attention from developers, so please read the API notes before upgrading."
+description = "Bee v2.8.4 includes security fixes, and all node operators should upgrade as soon as it is released on December 14th, 2026. It also makes uploads more reliable and downloads more efficient, and introduces PubSub for real-time messaging between apps. A few API changes need attention from developers, so please read the API notes before upgrading."
 references_and_footnotes = [ ]
 title = "Bee Version 2.8.4 Pre-release Notice"
 _template = "post"
 +++
 
-*Bee v2.8.4 includes security fixes, and all node operators should upgrade as soon as it is released on **December 9th, 2026**.
+*Bee v2.8.4 includes security fixes, and all node operators should upgrade as soon as it is released on **December 14th, 2026** (postponed from December 9th).
 It also makes uploads more reliable and downloads more efficient, and introduces PubSub for real-time messaging between apps.
 A few API changes need attention from developers, so please read the API notes before upgrading.*
 
@@ -27,7 +27,7 @@ Uploads no longer report success for chunks that were never stored, downloads go
 The release also introduces PubSub, which lets apps send each other messages in real time, helps full nodes that are expanding their reserve take part in the redistribution game, and adds a single `node-mode` option for choosing the node type.
 
 {{< admonition danger >}}
-**Upgrade to v2.8.4 as soon as it is released on December 9th.**
+**Upgrade to v2.8.4 as soon as it is released on December 14th.**
 This release includes security fixes that every node operator should apply.
 {{< /admonition >}}
 
@@ -211,6 +211,6 @@ If you're a node operator or developer with questions about upgrading or the new
 
 ---
 
-*Bee v2.8.4 is scheduled for release on **December 9th, 2026**.
+*Bee v2.8.4 is scheduled for release on **December 14th, 2026**.
 This post will be updated when it goes live.
 Plan to upgrade on release day.*
