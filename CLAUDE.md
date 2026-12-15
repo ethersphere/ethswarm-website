@@ -12,6 +12,9 @@ statically exported so it can be served from Swarm.
 Design source: Figma file `Z8nkUZAiAYxtj3Vpr5Pnc5` (Lo-fi wireframes page). Design
 instructions arrive as comments in that file.
 
+`AGENTS.md` is for other coding agents: it points them here.
+Its Next.js upgrade block is written by `next dev` (`experimental.agentUpgrade`); don't edit it, and commit the change when a Next.js upgrade rewrites it.
+
 ## Commands
 
 ```bash
