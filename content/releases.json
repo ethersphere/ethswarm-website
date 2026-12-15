@@ -785,6 +785,19 @@
   },
   {
     "repo": "bee-js",
+    "version": "v14.0.0",
+    "date": "2026-12-14",
+    "bullets": [
+      "Built on @ethersphere/core-sdk 2.0.0; a codemod helps migrate from v13",
+      "Works with Bee v2.8.4: chunk streams over WebSocket, the new ACT references, the feed after option",
+      "Pub/sub, fee priority, and transaction resend with a fee bump"
+    ],
+    "link": "https://github.com/ethersphere/bee-js/releases/tag/v14.0.0",
+    "breaking": true,
+    "audience": "Developers"
+  },
+  {
+    "repo": "bee-js",
     "version": "v13.2.0",
     "date": "2026-10-15",
     "bullets": [
@@ -1915,6 +1928,19 @@
     "link": "https://github.com/ethersphere/bee-js/releases/tag/v1.0.0",
     "breaking": false,
     "audience": "Everyone"
+  },
+  {
+    "repo": "bee",
+    "version": "v2.8.4",
+    "date": "2026-12-14",
+    "bullets": [
+      "Staked full nodes must upgrade before 2027-01-05, when mainnet moves to a new redistribution contract",
+      "Security fixes for P2P, storage and the API; browser apps on another origin need cors-allowed-origins",
+      "New GET /chunks/stream protocol, epoch feeds removed, 81-byte ACT references; OpenAPI spec is now 9.3.0"
+    ],
+    "link": "https://github.com/ethersphere/bee/releases/tag/v2.8.4",
+    "breaking": true,
+    "audience": "Node operators"
   },
   {
     "repo": "bee",

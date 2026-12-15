@@ -1,34 +1,35 @@
 +++
 slug = "bee-2-8-4-release"
-banner = "/uploads/bee-v2-8-4-release.webp"
-images = [ "/uploads/bee-v2-8-4-release.webp" ]
+banner = "/uploads/bee-v2-8-4-released.webp"
+images = [ "/uploads/bee-v2-8-4-released.webp" ]
 categories = [ "Development updates" ]
-date = 2026-12-02T00:00:00.000Z
-description = "Bee v2.8.4 includes security fixes, and all node operators should upgrade as soon as it is released on December 14th, 2026. It also makes uploads more reliable and downloads more efficient, and introduces PubSub for real-time messaging between apps. A few API changes need attention from developers, so please read the API notes before upgrading."
+date = 2026-12-14T00:00:00.000Z
+description = "Bee v2.8.4 is now available. It includes security fixes, and all node operators should upgrade as soon as possible. Staked full nodes must be on v2.8.4 before January 5th, 2027, when the redistribution game moves to a new contract. The release also makes uploads more reliable and downloads more efficient, and introduces PubSub for real-time messaging between apps."
 references_and_footnotes = [ ]
-title = "Bee Version 2.8.4 Pre-release Notice"
+title = "Bee Version 2.8.4 Release Announcement"
 _template = "post"
 +++
 
-*Bee v2.8.4 includes security fixes, and all node operators should upgrade as soon as it is released on **December 14th, 2026** (postponed from December 9th).
-It also makes uploads more reliable and downloads more efficient, and introduces PubSub for real-time messaging between apps.
-A few API changes need attention from developers, so please read the API notes before upgrading.*
-
-## Security Fixes
-
-Bee v2.8.4 includes security fixes.
-To protect nodes that have not yet upgraded, Swarm Foundation is holding back the details until operators have had time to move to the new version.
-They will be added to this post later.
+*Bee v2.8.4 is now available.
+It includes security fixes, and all node operators should upgrade as soon as possible.
+Staked full nodes must be on v2.8.4 before January 5th, 2027, when the redistribution game moves to a new contract.
+The release also makes uploads more reliable and downloads more efficient, and introduces PubSub for real-time messaging between apps.*
 
 ## What Is Changing
 
-Alongside security fixes, the headline of Bee v2.8.4 is reliability.
+As announced on December 2nd, Bee v2.8.4 includes security fixes.
+Swarm Foundation held back the details until the release was available, and they are described below.
+The release also moves the redistribution game to a new contract.
+
+Beyond these, the headline of Bee v2.8.4 is reliability.
 Uploads no longer report success for chunks that were never stored, downloads go to closer peers, which proved to sharply cut failed requests, and transactions cope better with an unreliable RPC connection.
 The release also introduces PubSub, which lets apps send each other messages in real time, helps full nodes that are expanding their reserve take part in the redistribution game, and adds a single `node-mode` option for choosing the node type.
 
 {{< admonition danger >}}
-**Upgrade to v2.8.4 as soon as it is released on December 14th.**
-This release includes security fixes that every node operator should apply.
+**Upgrade to v2.8.4 now.**
+It fixes security issues that could let a malicious peer or malicious content crash a node or tie up its resources, and every node operator should apply it.
+**Staked full nodes must be on v2.8.4 before January 5th, 2027**, when the redistribution game moves to a new contract.
+See "New Redistribution Contract" section below.
 {{< /admonition >}}
 
 {{< admonition warning >}}
@@ -38,13 +39,45 @@ Most apps are unaffected, but check your integration if you:
 - use the `/chunks/stream` WebSocket endpoint, poll feeds with the `after` parameter, or use epoch-type feeds. See "API & Developer Changes" section below.
 - write to a node from a web app served on a different origin. Such requests (`POST`, `PUT`, `PATCH`, `DELETE`) now get `403` unless the app's origin is listed in `cors-allowed-origins`. See "API & Developer Changes" section below.
 - rely on uploads reporting success, for example when updating feeds, or wait for stamp purchases and stake transactions to finish. See "More Reliable Uploads" and "More Reliable Transactions" sections below.
+- use access control (ACT), PSS or GSOC, or serve web pages through `/bzz`. See "Security Fixes" section below.
 {{< /admonition >}}
 
 {{< admonition info >}}
 For node operators, the upgrade is **non-disruptive**.
 Bee v2.8.4 includes no breaking p2p protocol changes and needs no manual migration, and existing configurations keep working.
 Nevertheless, we recommend switching your configuration to the new `node-mode` option now; see "Choosing Your Node Type with `node-mode`" section below.
+
+**One exception:** if your node reaches other nodes by DNS names that resolve to private addresses, for example on a LAN, in docker-compose or in Kubernetes, set `allow-private-cidrs: true`.
+Otherwise it will no longer connect to them.
+See "Security Fixes" section below.
 {{< /admonition >}}
+
+## Security Fixes
+
+Bee v2.8.4 fixes a number of security issues, including ways a malicious peer or malicious content could crash a node or tie up its resources, and it strengthens access control (ACT).
+For most node operators, upgrading is all that is needed.
+The full list of changes is in the [release notes on GitHub](https://github.com/ethersphere/bee/releases/tag/v2.8.4).
+These are the changes to be aware of:
+
+- **Private addresses.** With `allow-private-cidrs: false`, the default, Bee no longer connects to private addresses, including DNS names that resolve to them, so a peer cannot point a node into the operator's internal network. Setups that need such connections must now set it to `true`, as described in the info box at the top of this post.
+- **Access control (ACT).** Content uploaded with ACT is now always encrypted, and the response carries `Swarm-Encryption-Forced: true` when the upload did not ask for encryption. ACT uploads and grantee lists now return longer references, 162 hex characters. References from earlier versions still work, so if your app checks reference lengths, allow the new one. A download without a timestamp now reads the latest version of the ACT. Content protected with an earlier version keeps its old protection; upload it again with v2.8.4 to protect it the new way.
+- **PSS and GSOC.** Messages are now delivered only after their postage stamp is checked and the chunk is stored. A node that only forwards a message no longer delivers it to its own subscribers, and other nodes in the neighborhood may receive it later, through syncing.
+- **Content type in browsers.** API responses now carry `X-Content-Type-Options: nosniff`, so browsers follow each file's declared content type. A script or stylesheet uploaded with the wrong type may stop loading; upload it again with the right one.
+- **Unusual content structure.** Downloads of content whose structure Bee would never produce now fail with a `malformed tree` error. Content uploaded through Bee is not affected, but content built by other tools may be.
+
+Thank you to the security researchers and auditors who found and reported these issues.
+
+## New Redistribution Contract
+
+Bee v2.8.4 moves the redistribution game to a new contract, which fixes a flaw in how the current one checks reveals.
+
+The switch happens at round **329,983** (block 50,157,416), expected on **January 5th, 2027**.
+Until then, nodes on v2.8.4 keep using the current contract, and from that round on they use the new one automatically.
+Stakes stay where they are, so there is nothing to re-stake or configure.
+Staked full nodes still running an older version at that point will no longer take part in the redistribution game, and earn no rewards until they upgrade.
+
+The new contract is at `0xf33A7b949C077b5c88534180B84876E07F8A4d06` on Gnosis Chain.
+Testnet already switched to its own new contract on December 11th, so testnet nodes need v2.8.4 as well.
 
 ## More Reliable Uploads
 
@@ -58,7 +91,7 @@ In the team's mainnet tests with 100 MB uploads, these changes reduced the chunk
 
 {{< admonition warning >}}
 **Uploads can now report failures they used to hide.**
-When no node in a chunk's neighborhood accepts it, direct uploads now fail with HTTP 500.
+When no node in a chunk's neighborhood accepts it, direct uploads now fail with HTTP 500 and the message `could not sync chunk`.
 This covers `POST /chunks` and `POST /soc` sent without a tag (feed updates use these), and `/bytes` or `/bzz` sent with `Swarm-Deferred-Upload: false`.
 Deferred uploads, the default for `/bytes` and `/bzz`, still return a reference straight away, but those chunks are never counted as synced in the upload's tag.
 Bee does not retry them later, so upload the data again.
@@ -105,7 +138,7 @@ The `feeds` in the path refers to how each message travels, as a signed feed upd
 {{< admonition info >}}
 Messages are live only and **not stored**.
 Listeners receive what is sent while they are connected, and delivery is not guaranteed, so keep anything that needs to last in a regular feed.
-Support in bee-js is in development; until then, the message format is in the [OpenAPI specification](https://github.com/ethersphere/bee/blob/v2.8.4-rc2/openapi/Swarm.yaml).
+Support in bee-js is in development; until then, the message format is in the [OpenAPI specification](https://github.com/ethersphere/bee/blob/v2.8.4/openapi/Swarm.yaml).
 {{< /admonition >}}
 
 Full-node operators can run a broker by setting `bps-broker: true` (`--bps-broker`, `BEE_BPS_BROKER`).
@@ -156,7 +189,7 @@ Invalid configurations, such as `reserve-capacity-doubling` on a node that is no
 {{< admonition warning >}}
 **The `/chunks/stream` WebSocket protocol has been replaced, and old clients stop working.**
 It is now a two-way protocol that mixes chunk downloads and uploads on one connection, with a status reply for each request.
-Apps and gateways that use it must move to the new protocol, described in the [OpenAPI specification](https://github.com/ethersphere/bee/blob/v2.8.4-rc2/openapi/Swarm.yaml).
+Apps and gateways that use it must move to the new protocol, described in the [OpenAPI specification](https://github.com/ethersphere/bee/blob/v2.8.4/openapi/Swarm.yaml).
 Tagged and deferred uploads are no longer supported on the stream; use `POST /chunks` or `POST /bytes` for those.
 bee-js does not use this endpoint, so apps built on bee-js are not affected.
 {{< /admonition >}}
@@ -165,7 +198,7 @@ bee-js does not use this endpoint, so apps built on bee-js are not affected.
 
 - `after` on `GET /feeds/{owner}/{topic}` now returns the latest update with `200` when there is no update at the given index, where earlier versions returned `404`. **If your app polls for the next update with `after`, use the new `index` parameter instead**, which returns exactly that update, or `404` until it exists.
 - Epoch feeds are no longer supported, and an epoch-type feed manifest now returns `404` on `/bzz`. Bee has always created sequence feeds, so this only affects manifests made with other tools.
-- Other parameters of `GET` and `POST /feeds/{owner}/{topic}` have changed as well. If your app uses them, check the [OpenAPI specification](https://github.com/ethersphere/bee/blob/v2.8.4-rc2/openapi/Swarm.yaml).
+- Other parameters of `GET` and `POST /feeds/{owner}/{topic}` have changed as well. If your app uses them, check the [OpenAPI specification](https://github.com/ethersphere/bee/blob/v2.8.4/openapi/Swarm.yaml).
 
 **Other changes:**
 
@@ -199,11 +232,12 @@ Developers using generated clients should regenerate them.
 ## Bug Fixes & Maintenance
 
 This release also includes smaller fixes, such as cleaner WebSocket shutdowns, and corrections to the OpenAPI specification.
-Bee is now built with Go 1.27.4 (needed if you build from source), and this release lays the groundwork for future staking and redistribution contract upgrades, which needs no action now.
+Bee is now built with Go 1.27.4 (needed if you build from source).
+The postage snapshot bundled with Bee is refreshed as well, so a new node has fewer blocks of postage history to catch up on.
 
 ## Full Changelog
 
-For the complete list of changes, see the [Bee v2.8.4 release notes](https://github.com/ethersphere/bee/releases/tag/v2.8.4) on GitHub (live on release day).
+For the complete list of changes, see the [Bee v2.8.4 release notes](https://github.com/ethersphere/bee/releases/tag/v2.8.4) on GitHub.
 
 ## Need Help?
 
@@ -211,6 +245,5 @@ If you're a node operator or developer with questions about upgrading or the new
 
 ---
 
-*Bee v2.8.4 is scheduled for release on **December 14th, 2026**.
-This post will be updated when it goes live.
-Plan to upgrade on release day.*
+*Bee v2.8.4 was released on **December 14th, 2026**.
+Upgrade as soon as you can, and make sure staked full nodes are on v2.8.4 before **January 5th, 2027**.*
