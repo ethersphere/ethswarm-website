@@ -78,6 +78,7 @@ a machine needs the browser: `npx playwright install chromium`.
   as a draft: version, date and link are facts, the bullets, audience and breaking flag are
   a first guess from the release note. Read the note, fix them, and show Gasper the wording
   before committing.
+  Run it whenever a release post for bee, bee-js or swarm-cli goes on the blog, on the same branch (see the `add-blog-post` skill).
 - `content/faqs.json` — every FAQ, written once. Each lists the `pages` it appears on;
   `<FaqSection page="/…" />` shows the ones for that page. Answers are paragraphs of plain
   text with `[label](https://…)` links. Seeded from spindle `knowledge/faq.md`.
@@ -99,6 +100,7 @@ a machine needs the browser: `npx playwright install chromium`.
   falls back to its excerpt.
 - **Adding a post or changing featured posts:** use the `add-blog-post` skill
   (`.claude/skills/add-blog-post/SKILL.md`).
+  A release post also needs `npm run releases` for the Release Catalog.
 - `content/book/book.json` — The Book of Swarm read online (`/book-of-swarm/<chapter>/`), with its
   figures in `public/book-of-swarm/fig/`. Written by `node scripts/import-book.mjs <dist/>` from the
   book's HTML build (ethersphere/the-book-of-swarm, branch html-build, "dist 2.zip"); the formulas

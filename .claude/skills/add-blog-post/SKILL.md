@@ -1,6 +1,6 @@
 ---
 name: add-blog-post
-description: Add a new post to the ethswarm.org blog (/blog), with its banner from the Swarm social assets file in Figma, or change which posts are featured on the blog's front page. Use when asked to publish, add or draft a blog post (community call recaps, development updates, state of the network, announcements), to take a post's image from Figma, or to feature / unfeature a post.
+description: Add a new post to the ethswarm.org blog (/blog), with its banner from the Swarm social assets file in Figma, or change which posts are featured on the blog's front page. Use when asked to publish, add or draft a blog post (community call recaps, development updates, state of the network, release announcements, other announcements), to take a post's image from Figma, or to feature / unfeature a post. A Bee, bee-js or swarm-cli release post also adds the release to the Release Catalog.
 ---
 
 # Add a blog post
@@ -132,6 +132,21 @@ The category view lists each development update with a one-line note
 (`content/blog-notes.json`, keyed by file). A new update shows its opening sentence until a note
 is added there; ask for the line (about 70 characters), don't write it.
 
+## Release posts: update the Release Catalog
+
+A post announcing a Bee, bee-js or swarm-cli release (`bee-v2.8.4-release.md` and the like) ships with that release in the Release Catalog (`/release-catalog/`, `content/releases.json`), on the same branch.
+Nothing adds releases by itself, so the release post is the reminder.
+
+```bash
+npm run releases              # adds every GitHub release newer than the newest in the file, as a draft
+git diff content/releases.json
+```
+
+- It checks all three repos, so other releases since the last run turn up too (bee-js v14.0.0 came in with Bee v2.8.4). Keep them.
+- Version, date and link come from GitHub. The bullets, `audience` and `breaking` are a first guess from the release note: read each note, fix them, and show Gasper the wording before committing.
+- A pre-release notice doesn't need it: the script skips release candidates and the tag isn't out yet. Run it for the release post itself.
+- Commit it separately from the post: `Release Catalog: bee v2.8.4, bee-js v14.0.0`.
+
 ## Check and commit
 
 ```bash
@@ -149,3 +164,4 @@ git commit -m "Blog: <title>"      # the hook runs the image step again; it shou
 
 Report back: the post's local URL, the banner frame used, every text fix you made, what (if
 anything) is now featured and what it replaced, and that nothing is pushed yet.
+For a release post, also list the releases added to the Release Catalog and which bullets you changed.
