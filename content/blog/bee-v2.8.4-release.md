@@ -1,7 +1,7 @@
 +++
 slug = "bee-2-8-4-release"
-banner = "/uploads/bee-v2-8-4-release.webp"
-images = [ "/uploads/bee-v2-8-4-release.webp" ]
+banner = "/uploads/bee-v2-8-4-released.webp"
+images = [ "/uploads/bee-v2-8-4-released.webp" ]
 categories = [ "Development updates" ]
 date = 2026-12-14T00:00:00.000Z
 description = "Bee v2.8.4 is now available. It includes security fixes, and all node operators should upgrade as soon as possible. Staked full nodes must be on v2.8.4 before January 5th, 2027, when the redistribution game moves to a new contract. The release also makes uploads more reliable and downloads more efficient, and introduces PubSub for real-time messaging between apps."
