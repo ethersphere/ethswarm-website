@@ -8,9 +8,7 @@ export const DISCORD_INVITE = "https://discord.ethswarm.org";
 
 /** "Current focus": in the at-a-glance card and again under "What gets funded". */
 export const currentFocus = [
-  { name: "Blobs on Swarm", text: "Blob viewers, cross-chain blobs, search over blobs" },
   { name: "Data availability", text: "Insurance groups, fee comparison tooling, sequencer integrations" },
-  { name: "Polygon / cross-chain", text: "Scalable, interoperable dApp solutions across chains" },
   { name: "Web3 social networking", text: "Messaging mailbox, social dApps with private identity" },
 ];
 
