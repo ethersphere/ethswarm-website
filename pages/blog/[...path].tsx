@@ -274,7 +274,8 @@ function PostPage({ post }: { post: Post }) {
         ))}
       </article>
 
-      <section aria-labelledby="read-more" className="overflow-x-clip bg-paper-bg">
+      {/* Other posts' titles and openings: kept out of the search index, or every post matches the words of its neighbours. */}
+      <section aria-labelledby="read-more" data-pagefind-ignore="all" className="overflow-x-clip bg-paper-bg">
         <Container className={cn("pb-20", post.html.length > 1 ? "pt-0" : "pt-20")}>
           <SectionHead id="read-more">Read more</SectionHead>
           <div className="mt-14 grid gap-5 md:grid-cols-2">

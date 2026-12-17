@@ -38,7 +38,7 @@ export function WhereToGoNext({ page }: { page: string }) {
   if (!steps) return null;
 
   return (
-    <section className="relative border-t border-line-read" aria-labelledby="where-to-go-next">
+    <section data-pagefind-ignore="all" className="relative border-t border-line-read" aria-labelledby="where-to-go-next">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="art-dots-next absolute inset-x-0 bottom-0 h-[510px] bg-cover bg-center bg-no-repeat max-lg:hidden" />
         <div className="art-dots-next-768 absolute bottom-0 left-0 hidden h-[272px] w-[768px] bg-size-[768px_272px] bg-no-repeat md:max-lg:block" />

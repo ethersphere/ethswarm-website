@@ -4,6 +4,43 @@
     {
       "kind": "Community call",
       "host": "Swarm-hosted",
+      "date": "2027-01-28",
+      "time": "17:00 CET",
+      "place": "Online",
+      "title": "Swarm Community Call — January 2027",
+      "intro": "This month’s agenda:",
+      "items": [
+        "<strong>Core Development Updates</strong>",
+        "<strong>In Focus:</strong> TBD",
+        "<strong>Community Talk:</strong> TBD",
+        "<strong>Community AMA & Open Space</strong>"
+      ],
+      "image": "/images/events/scc0127.webp",
+      "links": [
+        {
+          "label": "Watch on Swarm",
+          "href": "https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/609d1379-c99f-4338-bd36-c69b89319dc9"
+        },
+        {
+          "label": "Watch on X",
+          "href": "https://x.com/i/broadcasts/2JQJNrojRlVyKp"
+        },
+        {
+          "label": "Watch on YouTube",
+          "href": "https://youtube.com/live/z35Y-0nuUVg"
+        }
+      ],
+      "calendar": {
+        "start": "20270128T160000Z",
+        "end": "20270128T170000Z",
+        "title": "Swarm Community Call — January 2027",
+        "description": "Monthly community call for development updates, ecosystem news, and live Q&A.\n\nStreaming live on Swarm, X and YouTube:\n▸ Swarm: https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/609d1379-c99f-4338-bd36-c69b89319dc9\n▸ X: https://x.com/i/broadcasts/2JQJNrojRlVyKp\n▸ YouTube: https://youtube.com/live/z35Y-0nuUVg\n\nAsk a question: https://airtable.com/appNS3aNAw7rihPeg/shrBRyrMkXFsJvLS3",
+        "location": "https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/609d1379-c99f-4338-bd36-c69b89319dc9"
+      }
+    },
+    {
+      "kind": "Community call",
+      "host": "Swarm-hosted",
       "date": "2026-12-21",
       "time": "14:00 CET",
       "place": "Online",
