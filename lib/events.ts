@@ -58,7 +58,7 @@ function check(entries: unknown[]): SwarmEvent[] {
 
 /*
  * Streams from streamoverswarm (content/streams.json, copied from its Swarm feed by
- * scripts/fetch-streams.mjs). A community call that is also in the feed gets that stream's own
+ * scripts/fetch-streams.mjs). A call or event of ours that is also in the feed gets that stream's own
  * "Watch on Swarm" link; every other stream is listed as an event of its own.
  */
 type Stream = { title: string; description: string; state: string; start: string; watch: string; image: string };
@@ -77,7 +77,8 @@ function withStreams(listed: SwarmEvent[], streams: Stream[]): SwarmEvent[] {
   const out = listed.map((e) => ({ ...e, links: [...e.links] }));
   for (const s of streams) {
     const { date, time } = berlin(s.start);
-    const call = /community call/i.test(s.title) && out.find((e) => e.kind === "Community call" && e.date === date);
+    // Ours when it is a community call, or carries the event's own title ("Swarm Solstice Event 2026").
+    const call = out.find((e) => e.kind === "Community call" && e.date === date && (/community call/i.test(s.title) || s.title.toLowerCase().startsWith(e.title.toLowerCase())));
     if (call) {
       const own = call.links.find((l) => l.label === "Watch on Swarm");
       if (own) own.href = s.watch;

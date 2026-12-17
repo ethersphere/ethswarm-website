@@ -274,10 +274,27 @@
     {
       "title": "Swarm Community Call — November 2026",
       "description": "Monthly community call for development updates, ecosystem news, and live Q&A.  \n\nThis month’s agenda:\n- Core Development Updates: Client and Research updates with Elad Nachmias and Henning Diedrich\n- In Focus: Swarm at Devcon 8 Report\n- Community Talk: Subcult Goes Live with Alaska\n- Community AMA & Open Space — bring your questions to the comments box and/or Discord stage-chat and continue the discussion there after the call",
-      "state": "scheduled",
+      "state": "vod",
       "start": "2026-11-26T16:00:00.000Z",
+      "durationSeconds": 3503,
       "watch": "https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/867f3c63-a9ef-4e4f-9cee-1aa8b9e5d621",
       "image": "/images/events/streams/867f3c63.webp"
+    },
+    {
+      "title": "Swarm Solstice Event 2026",
+      "description": "It's that time of the year again! Join us for our annual online Solstice event on 21 December. There's much to show for the year behind us, but perhaps even more to talk about for the year ahead.\nIf you've been following Swarm closely - or not quite closely enough - this is a perfect occasion to catch up, get a glimpse of 2027 priorities and milestones, and celebrate with us.",
+      "state": "scheduled",
+      "start": "2026-12-21T13:00:00.000Z",
+      "watch": "https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/61412101-f36e-456c-9b6f-b10607d6cc55",
+      "image": "/images/events/streams/61412101.webp"
+    },
+    {
+      "title": "Swarm Community Call — January 2026",
+      "description": "* Core Development Updates\n* In Focus: TBD\n* Community Talk: TBD\n* Community AMA & Open Space",
+      "state": "scheduled",
+      "start": "2027-01-28T16:00:00.000Z",
+      "watch": "https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/609d1379-c99f-4338-bd36-c69b89319dc9",
+      "image": "/images/events/streams/609d1379.webp"
     }
   ]
 }
