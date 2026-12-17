@@ -10,7 +10,7 @@ banner_on_post = false
 
 *Freedom Browser announces a €410,000 pre-seed funding round, bringing the vision of a user-owned internet a little closer to everyday life.*
 
-![Freedom Browser](/uploads/freedom-browser-logo-black.svg)
+![The Freedom Browser start page](/uploads/freedom-browser-start-page.webp)
 
 Much of the conversation around the adoption of decentralised technologies revolves around how to get people to use them. Is it a question of user experience? Convenience? Cost? How much do people actually value their privacy, ownership of their data and agency over their digital lives, and how much convenience are they willing to sacrifice in exchange?
 
