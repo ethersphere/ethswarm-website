@@ -3,12 +3,12 @@ banner = "/uploads/ecosystem-freedom-browser.webp"
 images = [ "/uploads/ecosystem-freedom-browser.webp" ]
 categories = [ "Ecosystem" ]
 date = 2026-12-18T00:00:00.000Z
-description = "Freedom Browser announces a €410,000 pre-seed funding round, bringing the vision of a user-owned internet a little closer to everyday life."
+description = "Freedom, an open-source browser, announces a €410,000 pre-seed funding round, to go from its desktop alpha to a public launch in the first quarter of 2027, bringing the vision of a user-owned internet a little closer to everyday life."
 title = "Do we need a browser to adopt freedom?"
 banner_on_post = false
 +++
 
-*Freedom Browser announces a €410,000 pre-seed funding round, bringing the vision of a user-owned internet a little closer to everyday life.*
+*Freedom, an open-source browser, announces a €410,000 pre-seed funding round, to go from its desktop alpha to a public launch in the first quarter of 2027, bringing the vision of a user-owned internet a little closer to everyday life.*
 
 ![The Freedom Browser start page](/uploads/freedom-browser-start-page.webp)
 
@@ -24,11 +24,11 @@ The browser is where a considerable part of our digital lives happens. Or, at th
 
 ## **The other half**
 
-> “For years we built the server side of the decentralised web; Freedom is the other half. In Freedom, the browser itself joins the network instead of asking a gateway for permission. I have been waiting for a browser like this since the early days of Ethereum.”
+> “With Swarm we built the server side of the decentralised web; Freedom is the other half. It is a browser with a Swarm client built in, no separate install needed, and a wallet at its centre. Freedom became in a week what Ethereum’s Mist browser was meant to be for years.”
 >
 > — Viktor Trón, founder of the Swarm Foundation and partner at FPTV
 
-There is a certain irony in having spent the better part of a decade developing decentralised infrastructure, only to considerably rely on centralised gateways to make it accessible to the general public.
+There is a certain irony in developing decentralised infrastructure, only to considerably rely on centralised gateways to make it accessible to the general public.
 
 Gateways have served an important purpose in bridging the two worlds, but they also reintroduce some of the very dependencies we set out to eliminate. Whoever operates a gateway can restrict access to content, observe requests or simply decide to discontinue the service. And several have.
 
@@ -52,10 +52,12 @@ And perhaps that is where the question of adoption gets interesting. How differe
 
 ## **Hello, Freedom!**
 
-[Freedom browser](https://freedom.baby/) has raised €410,000 in a pre-seed funding round led by FPTV, an investment fund co-owned by Swarm Foundation founder Viktor Trón, with participation from London Stock Exchange-quoted Blue Star Capital and three angel investors, among them Christoph Jentzsch, co-founder of Slock.it and founder of beel.
+Freedom browser has raised €410,000 in a pre-seed funding round led by FPTV, an investment fund co-owned by Swarm Foundation founder Viktor Trón, with participation from London Stock Exchange-quoted Blue Star Capital and three angel investors, among them Christoph Jentzsch, co-founder of Slock.it and founder of beel.
 
 Since its first release on 1 January 2026, Freedom has been downloaded some 11,000 times across 150 countries. The funding will support its transition from desktop alpha to public launch in the first quarter of 2027.
 
-Our congratulations to Meinhard Benn, Florian Glatz and the extended Freedom ecosystem, on a remarkable piece of engineering, and reintroducing pioneering zeal.
+Freedom’s alpha is available today for macOS, Windows and Linux at [freedom.baby](https://freedom.baby/), and its code is open source.
+
+Our congratulations to founders Meinhard Benn, Florian Glatz and the extended Freedom ecosystem, on a remarkable piece of engineering, and reintroducing pioneering zeal.
 
 Let’s proceed together apace.
