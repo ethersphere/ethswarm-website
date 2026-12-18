@@ -32,7 +32,7 @@ There is a certain irony in having spent the better part of a decade developing 
 
 Gateways have served an important purpose in bridging the two worlds, but they also reintroduce some of the very dependencies we set out to eliminate. Whoever operates a gateway can restrict access to content, observe requests or simply decide to discontinue the service. And several have.
 
-Freedom takes a different approach. The open-source browser comes with its own Swarm node, an IPFS node and an Ethereum client. It resolves .eth names independently, retrieves content directly from the respective networks and comes with a built-in wallet, website publishing capabilities and support for Tor.
+[Freedom](https://freedom.baby/) takes a different approach. The open-source browser comes with its own Swarm node, an IPFS node and an Ethereum client. It resolves .eth names independently, retrieves content directly from the respective networks and comes with a built-in wallet, website publishing capabilities and support for Tor.
 
 All of this with remarkably little ceremony.
 
@@ -52,7 +52,7 @@ And perhaps that is where the question of adoption gets interesting. How differe
 
 ## **Hello, Freedom!**
 
-Freedom browser has raised €410,000 in a pre-seed funding round led by FPTV, an investment fund co-owned by Swarm Foundation founder Viktor Trón, with participation from London Stock Exchange-quoted Blue Star Capital and three angel investors, among them Christoph Jentzsch, co-founder of Slock.it and founder of beel.
+[Freedom browser](https://freedom.baby/) has raised €410,000 in a pre-seed funding round led by FPTV, an investment fund co-owned by Swarm Foundation founder Viktor Trón, with participation from London Stock Exchange-quoted Blue Star Capital and three angel investors, among them Christoph Jentzsch, co-founder of Slock.it and founder of beel.
 
 Since its first release on 1 January 2026, Freedom has been downloaded some 11,000 times across 150 countries. The funding will support its transition from desktop alpha to public launch in the first quarter of 2027.
 
