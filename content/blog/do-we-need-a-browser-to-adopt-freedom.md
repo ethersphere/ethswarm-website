@@ -10,7 +10,7 @@ banner_on_post = false
 
 *Freedom, an open-source browser, announces a €410,000 pre-seed funding round, to go from its desktop alpha to a public launch in the first quarter of 2027, bringing the vision of a user-owned internet a little closer to everyday life.*
 
-![The Freedom Browser start page](/uploads/freedom-browser-start-page.webp)
+![Freedom showing freedombrowser.eth with the nodes panel open: Swarm and IPFS switched on, and switches for Ethereum, Gnosis, Radicle and Tor](/uploads/freedom-browser-nodes-panel.webp)
 
 Much of the conversation around the adoption of decentralised technologies revolves around how to get people to use them. Is it a question of user experience? Convenience? Cost? How much do people actually value their privacy, ownership of their data and agency over their digital lives, and how much convenience are they willing to sacrifice in exchange?
 
@@ -52,7 +52,7 @@ And perhaps that is where the question of adoption gets interesting. How differe
 
 ## **Hello, Freedom!**
 
-Freedom browser has raised €410,000 in a pre-seed funding round led by FPTV, an investment fund co-owned by Swarm Foundation founder Viktor Trón, with participation from London Stock Exchange-quoted Blue Star Capital and three angel investors, among them Christoph Jentzsch, co-founder of Slock.it and founder of beel.
+Freedom browser has [raised €410,000 in a pre-seed funding round](https://freedom.baby/freedom-browser-raises-410k.html) led by FPTV, an investment fund co-owned by Swarm Foundation founder Viktor Trón, with participation from London Stock Exchange-quoted Blue Star Capital and three angel investors, among them Christoph Jentzsch, co-founder of Slock.it and founder of beel.
 
 Since its first release on 1 January 2026, Freedom has been downloaded some 11,000 times across 150 countries. The funding will support its transition from desktop alpha to public launch in the first quarter of 2027.
 
