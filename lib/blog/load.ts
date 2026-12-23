@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { Marked } from "marked";
 import { parse as parseToml } from "smol-toml";
 import { sitePath } from "@/lib/site-path";
-import { CATEGORIES, SERIES, type CategoryName, type Post, type PostSummary, type TocEntry } from "./types";
+import { CATEGORIES, SERIES, type CategoryName, type Post, type PostSummary, type TocEntry, type WatchLinks } from "./types";
 
 const DIR = join(process.cwd(), "content/blog");
 const FRONT = /^\+\+\+\n([\s\S]*?)\n\+\+\+\n/;
@@ -50,7 +50,7 @@ function plainText(markdown: string): string {
     .trim();
 }
 
-type Parsed = { file: string; summary: PostSummary; body: string; description: string };
+type Parsed = { file: string; summary: PostSummary; body: string; description: string; watch: WatchLinks | null };
 
 function parseFile(file: string): Parsed | null {
   const where = `content/blog/${file}`;
@@ -86,6 +86,23 @@ function parseFile(file: string): Parsed | null {
     summary: { title, date: date.toISOString(), excerpt, note: NOTES[file] ?? null, banner, bannerOnPost: meta.banner_on_post !== false, categories, path: `/blog/${date.getUTCFullYear()}/${slug}/`, series },
     body,
     description,
+    watch: watchLinks(meta, where),
+  };
+}
+
+/* `watch_label = "Watch the recording:"` and `watch = [ { label = "YouTube", href = "https://…" } ]`: both or neither. */
+function watchLinks(meta: Record<string, unknown>, where: string): WatchLinks | null {
+  if (meta.watch === undefined && meta.watch_label === undefined) return null;
+  const label = typeof meta.watch_label === "string" ? meta.watch_label.trim() : "";
+  const links = Array.isArray(meta.watch) ? meta.watch : [];
+  if (!label || links.length === 0) throw new Error(`${where}: watch_label and watch go together`);
+  return {
+    label,
+    links: links.map((link) => {
+      const { label: name, href } = (link ?? {}) as Record<string, unknown>;
+      if (typeof name !== "string" || !name.trim() || typeof href !== "string" || !/^https:\/\//.test(href)) throw new Error(`${where}: each watch link needs a label and an https href`);
+      return { label: name.trim(), href };
+    }),
   };
 }
 
@@ -226,5 +243,5 @@ export function getPost(path: string): Post | undefined {
   const found = all().find((p) => p.summary.path === path);
   if (!found) return undefined;
   const { html, toc } = render(withoutStandfirst(found.body, found.description), found.summary.path);
-  return { ...found.summary, description: found.description, html: inParts(html), toc, related: relatedTo(found.summary) };
+  return { ...found.summary, description: found.description, watch: found.watch, html: inParts(html), toc, related: relatedTo(found.summary) };
 }
