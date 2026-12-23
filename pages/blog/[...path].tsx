@@ -263,9 +263,9 @@ function PostPage({ post }: { post: Post }) {
               ))}
             </p>
             <h1 className="type-h1 mt-2 text-text-primary">{post.title}</h1>
-            {post.description && <p className="type-body mt-8 max-w-[29.5rem] text-text-secondary">{post.description}</p>}
+            {post.description && <p className="type-body mt-8 max-w-[45rem] text-text-secondary">{post.description}</p>}
             {post.watch && (
-              <p className="type-body mt-4 max-w-[29.5rem] text-text-secondary">
+              <p className="type-body mt-4 max-w-[45rem] text-text-secondary">
                 {post.watch.label}{" "}
                 {post.watch.links.map((link, i) => (
                   <span key={link.href}>
