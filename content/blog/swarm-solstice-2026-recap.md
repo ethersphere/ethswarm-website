@@ -10,6 +10,8 @@ title = "Swarm Solstice 2026: A network at work, and a Homecoming"
 
 *From portable identity, independent client implementations and real-time communication to decentralised media, AI infrastructure and collaborative applications, Swarm Solstice brought together much of what took shape over the past year. It also marked the announcement of a significant undertaking for 2027: Swarm is coming home to Ethereum.*
 
+**Watch the full Swarm Solstice 2026 recording:** [Stream over Swarm](https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/61412101-f36e-456c-9b6f-b10607d6cc55), [X](https://x.com/i/broadcasts/2zkYQLJgkQJpZb), [YouTube](https://youtube.com/live/zXC7iCaoYBc)
+
 There is a difference between demonstrating that something is technologically possible and providing infrastructure that people can confidently build upon. Much of Swarm's development in 2026 was concerned with narrowing that gap.
 
 Opening this year's Solstice, Swarm Foundation COO Sándor Nagy reflected on precisely this distinction. Rather than describing what we had built over the past year, he asked: what had we made possible for others?
@@ -212,4 +214,4 @@ To everyone who contributed to that work throughout 2026, thank you.
 
 Let's proceed together apace.
 
-**Watch the full Swarm Solstice 2026 recording:** [Stream over Swarm](https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/61412101-f36e-456c-9b6f-b10607d6cc55)
+**Watch the full Swarm Solstice 2026 recording:** [Stream over Swarm](https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/61412101-f36e-456c-9b6f-b10607d6cc55), [X](https://x.com/i/broadcasts/2zkYQLJgkQJpZb), [YouTube](https://youtube.com/live/zXC7iCaoYBc)
