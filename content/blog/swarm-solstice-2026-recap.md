@@ -5,12 +5,16 @@ images = [ "/uploads/solstice-2026.webp" ]
 categories = [ "Events" ]
 date = 2026-12-23T00:00:00.000Z
 description = "From portable identity, independent client implementations and real-time communication to decentralised media, AI infrastructure and collaborative applications, Swarm Solstice brought together much of what took shape over the past year. It also marked the announcement of a significant undertaking for 2027: Swarm is coming home to Ethereum."
+watch_label = "Watch the full Swarm Solstice 2026 recording:"
+watch = [
+  { label = "Stream over Swarm", href = "https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/61412101-f36e-456c-9b6f-b10607d6cc55" },
+  { label = "X", href = "https://x.com/i/broadcasts/2zkYQLJgkQJpZb" },
+  { label = "YouTube", href = "https://youtube.com/live/zXC7iCaoYBc" },
+]
 title = "Swarm Solstice 2026: A network at work, and a Homecoming"
 +++
 
 *From portable identity, independent client implementations and real-time communication to decentralised media, AI infrastructure and collaborative applications, Swarm Solstice brought together much of what took shape over the past year. It also marked the announcement of a significant undertaking for 2027: Swarm is coming home to Ethereum.*
-
-**Watch the full Swarm Solstice 2026 recording:** [Stream over Swarm](https://streamoverswarm.eth.limo/#/watch/video/49f3d50b597ba68e3fbca7d0fb21cb5563d1324b/61412101-f36e-456c-9b6f-b10607d6cc55), [X](https://x.com/i/broadcasts/2zkYQLJgkQJpZb), [YouTube](https://youtube.com/live/zXC7iCaoYBc)
 
 There is a difference between demonstrating that something is technologically possible and providing infrastructure that people can confidently build upon. Much of Swarm's development in 2026 was concerned with narrowing that gap.
 

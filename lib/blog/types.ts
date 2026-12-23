@@ -70,7 +70,10 @@ export type PostSummary = {
 export type TocEntry = { id: string; text: string; level: 2 | 3 };
 
 /** `html` is the body in parts: a dot band sits between two parts (see lib/blog/load.ts). */
-export type Post = PostSummary & { html: string[]; description: string; toc: TocEntry[]; related: PostSummary[] };
+/** A line of links under the masthead description, e.g. where to watch an event's recording (front matter `watch_label`, `watch`). */
+export type WatchLinks = { label: string; links: { label: string; href: string }[] };
+
+export type Post = PostSummary & { html: string[]; description: string; watch: WatchLinks | null; toc: TocEntry[]; related: PostSummary[] };
 
 export function categorySlug(name: CategoryName): string {
   return CATEGORIES.find((c) => c.name === name)!.slug;
