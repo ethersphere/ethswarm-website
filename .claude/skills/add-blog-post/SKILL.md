@@ -59,6 +59,10 @@ title = "Swarm Community Call, 29 October – Recap"
 - `categories`: one of the five above; anything else fails the build.
 - `description`: don't write new copy. Use the opening sentence(s) of the post, or ask.
 - `banner` and `images`: same path. The build also makes the 1200 × 630 link preview from it.
+- `watch_label` + `watch`: a line of links under the description in the post's masthead, for an
+  event recap's recording: `watch_label = "Watch the full … recording:"` and
+  `watch = [ { label = "Stream over Swarm", href = "https://…" }, { label = "YouTube", href = "https://…" } ]`.
+  Both or neither; the build fails on a link without a label or an https address.
 - `banner_on_post = false`: for a one-off post whose banner is a title card (text in boxes, like
   the series banners). The banner stays on cards and link previews but is not repeated above the
   text. The series and Bee releases do this by themselves; a post with real artwork leaves it out.
